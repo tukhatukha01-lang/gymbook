@@ -300,6 +300,175 @@
   color: var(--accent);
 }
 
+/* --- bottom sheet --- */
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+.sheet-body {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  background: var(--card);
+  border-radius: 20px 20px 0 0;
+  padding: 12px 20px calc(20px + env(safe-area-inset-bottom));
+  max-height: 82vh;
+  overflow: auto;
+  animation: slideup 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sheet-handle {
+  width: 36px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--sep);
+  margin: 0 auto 14px;
+}
+@keyframes slideup {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* --- поиск и выбор продукта --- */
+.search {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--sep);
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  outline: none;
+  background: var(--section);
+  color: var(--tx);
+  margin-bottom: 10px;
+}
+.search:focus {
+  border-color: var(--accent);
+}
+.flist {
+  max-height: 46vh;
+  overflow: auto;
+}
+.pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 4px;
+  border-bottom: 0.5px solid var(--sep);
+  cursor: pointer;
+}
+.pick:last-child {
+  border-bottom: none;
+}
+.pick .pn {
+  font-weight: 600;
+  font-size: 15px;
+}
+.pick .pv {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--mut);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ginput {
+  width: 120px;
+  padding: 10px 12px;
+  border: 1px solid var(--sep);
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  background: var(--section);
+  color: var(--tx);
+  text-align: center;
+  outline: none;
+}
+.ginput:focus {
+  border-color: var(--accent);
+}
+
+/* --- дневник --- */
+.meal {
+  margin-bottom: 4px;
+}
+.meal-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0 6px;
+}
+.meal-name {
+  font-weight: 700;
+  font-size: 15px;
+}
+.meal-kcal {
+  margin-left: auto;
+  color: var(--mut);
+  font-size: 13px;
+  font-weight: 600;
+}
+.link {
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px;
+}
+.x {
+  border: none;
+  background: none;
+  color: var(--mut);
+  font-size: 15px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 8px;
+  line-height: 1;
+}
+.x:hover {
+  background: var(--section);
+  color: var(--err);
+}
+
+/* --- норма --- */
+.norm {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.norm-kcal {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.norm-macros {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--mut);
+  font-weight: 600;
+}
+.norm-macros b {
+  color: var(--tx);
+  font-weight: 700;
+}
+
 @media (max-width: 480px) {
   .rings {
     grid-template-columns: repeat(2, 1fr);

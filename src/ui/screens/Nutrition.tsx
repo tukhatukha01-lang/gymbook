@@ -1,32 +1,122 @@
+import { useState } from 'preact/hooks';
 import { useApp } from '../store';
 import { Ring } from '../components/Ring';
+import { BottomSheet } from '../components/BottomSheet';
+import { FoodPicker } from '../components/FoodPicker';
+import { fmt } from '../../format';
 import { todayKey } from '../../domain/dates';
-import { dayTotal } from '../../domain/diary';
-import { macros } from '../../domain/calories';
+import { dayTotal, mealTotal } from '../../domain/diary';
+import { kcalTargetByPace, defaultPace, macrosByPreset, PRESET_LABELS, type MacroPreset } from '../../domain/calories';
+import { CURATED_FOODS } from '../../data/foods';
+import { addDiaryItem, removeDiaryItem, fromFood } from '../../data/mutations';
+import type { DiaryItem, Food, Meal } from '../../types';
+
+const MEAL_NAMES: Record<Meal, string> = { b: 'Завтрак', l: 'Обед', d: 'Ужин', s: 'Перекус' };
+const MEALS: Meal[] = ['b', 'l', 'd', 's'];
 
 export function Nutrition() {
-  const { db } = useApp();
-  const goal = macros(db.profile, db.kcalGoal);
-  const eaten = dayTotal(db.diary, todayKey());
+  const { db, update } = useApp();
+  const [addMeal, setAddMeal] = useState<Meal | null>(null);
+  const today = todayKey();
+
+  const preset: MacroPreset = 'balanced';
+  const pace = defaultPace(db.profile.goal);
+  const targetKcal = kcalTargetByPace(db.profile, pace, db.kcalGoal);
+  const plan = macrosByPreset(targetKcal, db.profile.w, preset);
+  const eaten = dayTotal(db.diary, today);
+
+  const entry = db.diary[today] || { b: [], l: [], d: [], s: [] };
+  const foods: Food[] = [...CURATED_FOODS, ...db.foods];
+
+  const onAdd = (food: Food, grams: number) => {
+    if (addMeal == null) return;
+    const item = fromFood(food.n, grams, food);
+    update(addDiaryItem(db, today, addMeal, item));
+    setAddMeal(null);
+  };
+
+  const onRemove = (meal: Meal, index: number) => {
+    update(removeDiaryItem(db, today, meal, index));
+  };
+
+  const paceLabel = pace === 0 ? 'поддержание' : (pace > 0 ? '+' : '') + pace.toFixed(2) + ' кг/нед';
 
   return (
     <section class="screen">
       <div class="section-title">Питание</div>
-      <div class="section-sub">калории, белки, жиры, углеводы</div>
+      <div class="section-sub">норма и дневник еды</div>
 
       <div class="card">
-        <div class="rings">
-          <Ring value={eaten.k} max={goal.k} color="#0071e3" label="ккал" goal={goal.k} />
-          <Ring value={eaten.p} max={goal.p} color="#34c759" label="белки" goal={goal.p} />
-          <Ring value={eaten.f} max={goal.f} color="#ff9f0a" label="жиры" goal={goal.f} />
-          <Ring value={eaten.c} max={goal.c} color="#bf5af2" label="углеводы" goal={goal.c} />
+        <div class="headline" style="margin-bottom:10px">
+          Моя норма
+        </div>
+        <div class="norm">
+          <div class="norm-kcal">{fmt(targetKcal)} <span class="hero-unit" style="font-size:15px">ккал</span></div>
+          <div class="norm-macros">
+            <span>Белки <b>{fmt(plan.p)} г</b></span>
+            <span>Жиры <b>{fmt(plan.f)} г</b></span>
+            <span>Углеводы <b>{fmt(plan.c)} г</b></span>
+          </div>
+        </div>
+        <div class="caption" style="margin-top:10px">
+          {PRESET_LABELS[preset]} · темп {paceLabel}
         </div>
       </div>
 
-      <div class="card empty">
-        <div class="big">🍽</div>
-        <p>Дневник еды, база продуктов и сканер штрихкода появятся в спринте «Питание».</p>
+      <div class="card">
+        <div class="rings">
+          <Ring value={eaten.k} max={plan.k} color="#0071e3" label="ккал" goal={plan.k} />
+          <Ring value={eaten.p} max={plan.p} color="#34c759" label="белки" goal={plan.p} />
+          <Ring value={eaten.f} max={plan.f} color="#ff9f0a" label="жиры" goal={plan.f} />
+          <Ring value={eaten.c} max={plan.c} color="#bf5af2" label="углеводы" goal={plan.c} />
+        </div>
       </div>
+
+      <div class="card">
+        <div class="headline" style="margin-bottom:4px">
+          Дневник
+        </div>
+        {MEALS.map((meal) => {
+          const items: DiaryItem[] = entry[meal] || [];
+          return (
+            <div class="meal" key={meal}>
+              <div class="meal-head">
+                <span class="meal-name">{MEAL_NAMES[meal]}</span>
+                <span class="meal-kcal">{fmt(mealTotal(items).k)} ккал</span>
+                <button class="link" onClick={() => setAddMeal(meal)}>
+                  + Добавить
+                </button>
+              </div>
+              {items.length === 0 ? (
+                <div class="caption" style="padding:4px 0 8px">
+                  Пока пусто
+                </div>
+              ) : (
+                items.map((it, i) => (
+                  <div class="row" key={i}>
+                    <span class="rn">{it.n}</span>
+                    <span class="rv">{it.g} г · {fmt(it.k)} ккал</span>
+                    <button class="x" aria-label="Удалить" onClick={() => onRemove(meal, i)}>
+                      ✕
+                    </button>
+                  </div>
+                ))
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      <BottomSheet open={addMeal != null} onClose={() => setAddMeal(null)}>
+        {addMeal != null && (
+          <FoodPicker
+            foods={foods}
+            mealLabel={'Добавить · ' + MEAL_NAMES[addMeal]}
+            onAdd={onAdd}
+            onClose={() => setAddMeal(null)}
+          />
+        )}
+      </BottomSheet>
     </section>
   );
 }

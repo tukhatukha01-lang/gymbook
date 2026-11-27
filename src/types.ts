@@ -72,6 +72,10 @@ export interface Food {
   f: number; // жиры
   c: number; // углеводы
   cat?: string;
+  /** 'curated' | 'user' | 'off' | 'fatsecret' (см. ТЗ 3.2). */
+  source?: string;
+  /** Проверено модерацией/куратором — выше в выдаче. */
+  verified?: boolean;
 }
 
 export type Meal = 'b' | 'l' | 'd' | 's';

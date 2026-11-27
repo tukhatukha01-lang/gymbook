@@ -2,7 +2,7 @@
 // базовые формулы из ТЗ 3.1: Кетч-Макардл при известном проценте жира
 // и пересчёт темпа (кг/нед) в дефицит/профицит ккал.
 
-import type { Profile } from '../types';
+import type { Goal, Profile } from '../types';
 
 export interface Macros {
   p: number; // белки, г
@@ -72,4 +72,61 @@ export function kcalTargetByPace(
   if (kcalGoal) return Number(kcalGoal);
   const floor = p.sex === 'f' ? 1200 : 1500;
   return Math.max(floor, tdee(p) + paceToKcalDelta(paceKgPerWeek));
+}
+
+/* ===== ТЗ 3.1: темп и пресеты макросов ===== */
+
+export type MacroPreset = 'balanced' | 'highProtein' | 'lowCarb';
+
+export const PACE_MIN = -1;
+export const PACE_MAX = 0.5;
+export const PACE_STEP = 0.25;
+
+/** Рекомендуемый темп изменения веса (кг/нед) по цели. */
+export function defaultPace(goal: Goal): number {
+  if (goal === 'loss') return -0.5;
+  if (goal === 'gain') return 0.25;
+  return 0;
+}
+
+/** Округление темпа до шага 0.25. */
+export function roundPace(pace: number): number {
+  return Math.round(pace / PACE_STEP) * PACE_STEP;
+}
+
+/**
+ * Ограничители: темп в диапазоне [−1, +0.5] кг/нед и не быстрее 1% массы тела в неделю.
+ */
+export function clampPace(pace: number, weight: number): number {
+  const p = roundPace(pace);
+  const bw = Math.max(PACE_STEP, Math.floor((weight * 0.01) / PACE_STEP) * PACE_STEP);
+  const min = Math.max(PACE_MIN, -bw);
+  const max = Math.min(PACE_MAX, bw);
+  return Math.min(max, Math.max(min, p));
+}
+
+const PRESETS: Record<MacroPreset, { p: number; f: number }> = {
+  balanced: { p: 1.8, f: 0.9 },
+  highProtein: { p: 2.2, f: 0.7 },
+  lowCarb: { p: 2.0, f: 1.1 },
+};
+
+export const PRESET_LABELS: Record<MacroPreset, string> = {
+  balanced: 'Сбалансированно',
+  highProtein: 'Высокобелково',
+  lowCarb: 'Низкоуглеводно',
+};
+
+/** Макросы (Б/Ж/У) по пресету: белки и жиры в г/кг, углеводы — остаток калорий. */
+export function macrosByPreset(kcal: number, weight: number, preset: MacroPreset): Macros {
+  const pp = PRESETS[preset];
+  const p = pp.p * weight;
+  const f = pp.f * weight;
+  const c = Math.max(0, (kcal - p * 4 - f * 9) / 4);
+  return { p, f, c, k: kcal };
+}
+
+/** Разная норма в дни тренировок/отдыха (по умолчанию +200 ккал в день тренировки). */
+export function trainingDayKcal(kcal: number, isTraining: boolean, delta = 200): number {
+  return isTraining ? kcal + delta : kcal;
 }

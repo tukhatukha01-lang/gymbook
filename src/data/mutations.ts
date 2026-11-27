@@ -1,0 +1,32 @@
+// Мутации дневника питания: возвращают новую копию DB, не трогая исходник.
+
+import type { DB, DiaryEntry, DiaryItem, Meal } from '../types';
+
+export function ensureDiaryEntry(db: DB, date: string): DiaryEntry {
+  return db.diary[date] || { b: [], l: [], d: [], s: [] };
+}
+
+export function addDiaryItem(db: DB, date: string, meal: Meal, item: DiaryItem): DB {
+  const entry = ensureDiaryEntry(db, date);
+  return {
+    ...db,
+    diary: { ...db.diary, [date]: { ...entry, [meal]: [...entry[meal], item] } },
+  };
+}
+
+export function removeDiaryItem(db: DB, date: string, meal: Meal, index: number): DB {
+  const entry = ensureDiaryEntry(db, date);
+  const next = entry[meal].slice();
+  next.splice(index, 1);
+  return { ...db, diary: { ...db.diary, [date]: { ...entry, [meal]: next } } };
+}
+
+/** Еда из Food + граммовка: пересчёт КБЖУ на указанный вес. */
+export function fromFood(name: string, grams: number, per100: { k: number; p: number; f: number; c: number }): DiaryItem {
+  const g = Math.max(1, grams);
+  const k = (per100.k * g) / 100;
+  const p = (per100.p * g) / 100;
+  const f = (per100.f * g) / 100;
+  const c = (per100.c * g) / 100;
+  return { n: name, g, k, p, f, c };
+}

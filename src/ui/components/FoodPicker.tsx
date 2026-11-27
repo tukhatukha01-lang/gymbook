@@ -1,0 +1,96 @@
+import { useState } from 'preact/hooks';
+import type { Food } from '../../types';
+import { searchFoods } from '../../data/foods';
+import { fmt } from '../../format';
+
+interface FoodPickerProps {
+  foods: Food[];
+  mealLabel: string;
+  onAdd: (food: Food, grams: number) => void;
+  onClose: () => void;
+}
+
+export function FoodPicker({ foods, mealLabel, onAdd, onClose }: FoodPickerProps) {
+  const [query, setQuery] = useState('');
+  const [selected, setSelected] = useState<Food | null>(null);
+  const [grams, setGrams] = useState('100');
+
+  const results = searchFoods(query, foods, 30);
+
+  const commit = () => {
+    if (!selected) return;
+    const g = Math.max(1, Math.min(5000, Number(grams) || 100));
+    onAdd(selected, g);
+  };
+
+  return (
+    <div>
+      <div class="sheet-handle" onClick={onClose} />
+      <div class="headline" style="margin-bottom:12px">
+        {mealLabel}
+      </div>
+
+      {!selected ? (
+        <div>
+          <input
+            class="search"
+            type="search"
+            placeholder="Поиск продукта…"
+            value={query}
+            autoFocus
+            onInput={(e) => setQuery((e.target as HTMLInputElement).value)}
+          />
+          <div class="flist">
+            {results.map((f) => (
+              <div
+                class="pick"
+                key={f.n}
+                onClick={() => {
+                  setSelected(f);
+                  setGrams('100');
+                }}
+              >
+                <span class="pn">
+                  {f.n}
+                  {f.verified ? ' ✓' : ''}
+                </span>
+                <span class="pv">
+                  {fmt(f.k)} ккал{f.cat ? ' · ' + f.cat : ''}
+                </span>
+              </div>
+            ))}
+            {results.length === 0 && <div class="empty">Ничего не найдено</div>}
+          </div>
+        </div>
+      ) : (
+        <div>
+          <div class="headline" style="margin-bottom:4px">
+            {selected.n}
+          </div>
+          <div class="caption" style="margin-bottom:14px">
+            {fmt(selected.k)} ккал на 100 г · {selected.cat || ''}
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <input
+              class="ginput"
+              type="number"
+              inputMode="decimal"
+              min="1"
+              max="5000"
+              value={grams}
+              autoFocus
+              onInput={(e) => setGrams((e.target as HTMLInputElement).value)}
+            />
+            <span class="caption">грамм</span>
+          </div>
+          <button class="btn block" style="margin-top:16px" onClick={commit}>
+            Добавить
+          </button>
+          <button class="btn ghost block" style="margin-top:8px" onClick={() => setSelected(null)}>
+            ← Другой продукт
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
