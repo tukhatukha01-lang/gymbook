@@ -23,19 +23,45 @@ gymbook/
 ├─ railway.toml             # healthcheck и рестарт-политика Railway
 ├─ scripts/serve.js         # локальный сервер без зависимостей
 ├─ scripts/check.js         # статическая проверка сборки
-└─ scripts/make-zip.ps1     # сборка zip для ручной установки
+├─ scripts/make-zip.ps1     # сборка zip для ручной установки
+├─ src/domain/              # Sprint 0: доменная логика на TypeScript
+│  ├─ progression.ts        #   прогрессия нагрузки, тоннаж, ISO-неделя
+│  ├─ calories.ts           #   Mifflin / Katch-McArdle, TDEE, макросы, темп
+│  └─ backup.ts             #   валидатор резервной копии
+├─ tests/                   # юнит-тесты Vitest (прогрессия, калории, импорт)
+├─ tsconfig.json            # строгий TypeScript (noEmit)
+├─ vitest.config.mts        # конфиг тестов
+└─ .github/workflows/ci.yml # CI: check + typecheck + test
 ```
 
 ## Локальный запуск
 
 ```powershell
 cd C:\Users\tukha\gymbook
-npm start            # http://localhost:4173
-npm run check        # 50+ проверок: файлы, манифест, SW, синтаксис JS
-npm run zip          # dist/gymbook-1.2.0.zip
+npm install           # один раз: dev-зависимости (TypeScript, Vite, Vitest)
+npm start             # http://localhost:4173
+npm run check         # 50+ проверок: файлы, манифест, SW, синтаксис JS
+npm test              # юнит-тесты доменной логики
+npm run typecheck     # проверка типов TypeScript
+npm run zip           # dist/gymbook-1.2.0.zip
 ```
 
-Node.js 18+ (уже установлен). Внешние пакеты не нужны.
+Сайт по-прежнему собирается без сборки: `public/` — это готовый корень. Node.js 18+.
+Внешние рантайм-зависимости приложению не нужны (dev-зависимости — только для тестов).
+
+## Разработка (Sprint 0)
+
+Начата перестройка в сторону GymBook 2.0 (см. ТЗ). Доменная логика перенесена из
+`public/index.html` в чистые TypeScript-модули `src/domain/`, чтобы её можно было
+тестировать и развивать независимо от UI:
+
+- `progression.ts` — прогрессия нагрузки (авто/по весу, разгрузка, тоннаж);
+- `calories.ts` — Mifflin-St Jeor и Katch-McArdle, TDEE, макросы, темп (кг/нед → ккал);
+- `backup.ts` — структурная валидация файла резервной копии.
+
+CI (GitHub Actions) на каждый push в `main` запускает `npm run check`, `npm run typecheck`
+и `npm test`. Пока это фундамент; UI и дизайн-система переезжают в следующих спринтах,
+текущий сайт продолжает работать как есть.
 
 ## Что нового в 1.2
 
