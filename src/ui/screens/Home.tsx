@@ -92,11 +92,13 @@ export function Home() {
           <p>Здесь появятся твои тренировки и питание. Хочешь посмотреть, как выглядит GymBook с данными?</p>
           <button
             class="btn"
-            onClick={() => {
-              const demo = makeDemoDB();
-              demo.settings.theme = db.settings.theme;
-              update(demo);
-            }}
+            onClick={() =>
+              update((d) => {
+                const demo = makeDemoDB();
+                demo.settings.theme = d.settings.theme;
+                return demo;
+              })
+            }
           >
             ✨ Заполнить демо-данными
           </button>

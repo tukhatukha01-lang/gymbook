@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { loadDB, saveDB } from '../data/db';
 import type { DB } from '../types';
 import { AppCtx, type Tab } from './store';
@@ -21,24 +21,28 @@ export function App() {
   const [tab, setTab] = useState<Tab>('home');
   const [themeMode, setThemeMode] = useState<'auto' | 'light' | 'dark'>(db.settings.theme || 'auto');
 
+  // Актуальная копия состояния для функциональных обновлений без stale-замыканий.
+  const dbRef = useRef(db);
+
   const theme = useMemo(() => resolveTheme(themeMode), [themeMode]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
-  const toggleTheme = () => {
-    const next = theme === 'light' ? 'dark' : 'light';
-    setThemeMode(next);
-    db.settings.theme = next;
-    saveDB(db);
-  };
-
-  const update = (patch: Partial<DB>) => {
-    const next = { ...db, ...patch };
+  const setAndSave = (next: DB) => {
+    dbRef.current = next;
     setDb(next);
     saveDB(next);
   };
+
+  const toggleTheme = () => {
+    const next = theme === 'light' ? 'dark' : 'light';
+    setThemeMode(next);
+    setAndSave({ ...dbRef.current, settings: { ...dbRef.current.settings, theme: next } });
+  };
+
+  const update = (mutate: (d: DB) => DB) => setAndSave(mutate(dbRef.current));
 
   return (
     <AppCtx.Provider value={{ db, tab, setTab, theme, toggleTheme, update }}>

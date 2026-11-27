@@ -10,7 +10,8 @@ export interface AppState {
   setTab: (t: Tab) => void;
   theme: 'light' | 'dark';
   toggleTheme: () => void;
-  update: (patch: Partial<DB>) => void;
+  /** Функциональное обновление из актуального состояния — не теряет быстрые правки. */
+  update: (mutate: (db: DB) => DB) => void;
 }
 
 export const AppCtx = createContext<AppState>(null as unknown as AppState);

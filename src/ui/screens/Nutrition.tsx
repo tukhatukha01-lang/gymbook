@@ -31,12 +31,12 @@ export function Nutrition() {
   const onAdd = (food: Food, grams: number) => {
     if (addMeal == null) return;
     const item = fromFood(food.n, grams, food);
-    update(addDiaryItem(db, today, addMeal, item));
+    update((d) => addDiaryItem(d, today, addMeal, item));
     setAddMeal(null);
   };
 
   const onRemove = (meal: Meal, index: number) => {
-    update(removeDiaryItem(db, today, meal, index));
+    update((d) => removeDiaryItem(d, today, meal, index));
   };
 
   const paceLabel = pace === 0 ? 'поддержание' : (pace > 0 ? '+' : '') + pace.toFixed(2) + ' кг/нед';

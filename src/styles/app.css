@@ -475,3 +475,137 @@
     row-gap: 18px;
   }
 }
+
+/* --- тренировка --- */
+.pbar {
+  height: 6px;
+  background: var(--section);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 8px 0 16px;
+}
+.pbar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 4px;
+  transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ex {
+  padding: 16px 0;
+  border-top: 0.5px solid var(--sep);
+}
+.ex:first-of-type {
+  border-top: none;
+}
+.ex-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ex-name {
+  font-weight: 700;
+  font-size: 16px;
+}
+.ex-check {
+  margin-left: auto;
+  color: var(--ok);
+  font-weight: 800;
+  font-size: 15px;
+}
+.ex-hint {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--mut);
+}
+.ex-ctl {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.ex-ctl label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ex-ctl label span {
+  font-size: 10.5px;
+  color: var(--mut);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.ex-ctl input {
+  width: 68px;
+  padding: 9px 6px;
+  border: 1px solid var(--sep);
+  border-radius: 12px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  background: var(--section);
+  color: var(--tx);
+  outline: none;
+}
+.ex-ctl input:focus {
+  border-color: var(--accent);
+}
+.ex.done .ex-name {
+  color: var(--mut);
+  text-decoration: line-through;
+}
+
+/* --- таймер отдыха --- */
+.rtimer {
+  position: fixed;
+  left: 50%;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  border: 0.5px solid var(--sep);
+  border-radius: 16px;
+  padding: 10px 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+  animation: slideup 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.rtimer b {
+  font-size: 11px;
+  color: var(--mut);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.rtimer .num {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 46px;
+  text-align: center;
+}
+.rtimer button {
+  border: none;
+  background: var(--section);
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.rtimer button:last-child {
+  color: var(--mut);
+  background: transparent;
+  padding: 7px 8px;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  filter: none;
+}
