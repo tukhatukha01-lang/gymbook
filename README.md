@@ -31,7 +31,7 @@ gymbook/
 ├─ tests/                   # юнит-тесты Vitest (прогрессия, калории, импорт)
 ├─ tsconfig.json            # строгий TypeScript (noEmit)
 ├─ vitest.config.mts        # конфиг тестов
-└─ .github/workflows/ci.yml # CI: check + typecheck + test
+└─ docs/ci.yml              # готовый CI-конвейер (активируется вручную, см. ниже)
 ```
 
 ## Локальный запуск
@@ -59,9 +59,11 @@ npm run zip           # dist/gymbook-1.2.0.zip
 - `calories.ts` — Mifflin-St Jeor и Katch-McArdle, TDEE, макросы, темп (кг/нед → ккал);
 - `backup.ts` — структурная валидация файла резервной копии.
 
-CI (GitHub Actions) на каждый push в `main` запускает `npm run check`, `npm run typecheck`
-и `npm test`. Пока это фундамент; UI и дизайн-система переезжают в следующих спринтах,
-текущий сайт продолжает работать как есть.
+Готовый CI-конвейер лежит в `docs/ci.yml`: он запускает `npm run check`, `npm run typecheck`
+и `npm test`. Чтобы включить его, перенесите файл в `.github/workflows/ci.yml` и запушьте —
+для этого токену нужен scope `workflow` (`gh auth refresh -h github.com -s workflow`).
+Сам конвейер уже проверен локально теми же командами. Пока это фундамент; UI и
+дизайн-система переезжают в следующих спринтах, текущий сайт продолжает работать как есть.
 
 ## Что нового в 1.2
 
