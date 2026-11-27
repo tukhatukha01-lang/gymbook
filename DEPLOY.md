@@ -156,7 +156,7 @@ cd C:\Users\tukha\gymbook
 npm run zip
 ```
 
-Получится `dist/gymbook-1.1.0.zip`: распакуйте на любом HTTPS-хостинге или откройте
+Получится `dist/gymbook-1.2.0.zip`: распакуйте на любом HTTPS-хостинге или откройте
 `index.html` локально (без установки PWA офлайн-кэш не появится).
 
 ---
@@ -166,7 +166,7 @@ npm run zip
 1. Открыть сайт по HTTPS, в DevTools → Application:
    - Manifest без ошибок, иконки 192/512/maskable видны;
    - Service Workers → `sw.js` — **activated and is running**;
-   - Cache Storage → `gymbook-shell-v1.1.0`.
+   - Cache Storage → `gymbook-shell-v1.2.0`.
 2. Выключить сеть (DevTools → Network → Offline) и перезагрузить страницу — приложение
    должно открыться, данные остаться.
 3. Пройти сценарий: анкета → программа → тренировка → «Выполнено» → «Завершить» →

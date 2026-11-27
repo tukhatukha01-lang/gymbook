@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
 <meta name="description" content="GymBook — офлайн-дневник тренировок и питания: прогрессия нагрузки, готовые программы, счётчик калорий">
-<meta name="version" content="1.1.0">
+<meta name="version" content="1.2.0">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GymBook">
 <meta property="og:title" content="GymBook — дневник тренировок и питания">
@@ -164,6 +164,8 @@ input,select,button,textarea{font-family:inherit}
 table{width:100%;border-collapse:collapse;font-size:13px}
 td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}
 th{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+#hT tr[data-hview]{cursor:pointer}
+#hT tr[data-hview]:hover td{background:rgba(47,140,255,.06)}
 .empty{color:var(--mut);font-size:13px;text-align:center;padding:13px 0}
 .note{background:#fff6f1;border-left:4px solid var(--o);border-radius:12px;
  padding:12px 14px;font-size:12.8px;color:#7a4a33;line-height:1.55;margin-top:14px}
@@ -401,6 +403,7 @@ html.light .ncard .src{color:#0369a1}
   <div class="stat"><b id="sVol">0</b><span>объём за неделю, кг</span></div>
   <div class="stat"><b id="sKcal">—</b><span>ккал сегодня</span></div>
  </div>
+ <div class="card" id="backupNudge" style="display:none"></div>
  <div class="plabel" id="streakLabel"></div>
  <div class="card">
   <h2>📰 Наука и спорт <span class="sub">обновляется с приложением</span></h2>
@@ -633,7 +636,7 @@ html.light .ncard .src{color:#0369a1}
   <button class="btn gh sm" id="btnInstall" style="display:none">📲 Установить приложение</button>
   <button class="btn" id="btnProfileSave">Сохранить</button>
  </div>
- <div class="note" style="margin-top:12px">GymBook <span id="appVer">1.1.0</span> · данные хранятся только на этом устройстве. Регулярно делай резервную копию.</div>
+ <div class="note" style="margin-top:12px">GymBook <span id="appVer">1.2.0</span> · данные хранятся только на этом устройстве.<br><span id="backupNote"></span></div>
 </div></div>
 
 <div class="modal" id="mEx"><div class="mbox">
@@ -661,6 +664,8 @@ html.light .ncard .src{color:#0369a1}
  <div id="infoBody"></div>
  <div class="mfoot"><button class="btn gh sm" data-close>Закрыть</button></div>
 </div></div>
+
+<div class="modal" id="mHist"><div class="mbox" id="histBody"></div></div>
 
 <div class="toast" id="toast"></div>
 <div class="ubar" id="ubar" role="status" aria-live="polite">
@@ -706,7 +711,7 @@ function defaultDB(){
  return{
   profile:{sex:'m',age:25,w:75,h:175,goal:'gain',act:1.375},
   settings:{mode:'auto',maxR:16,pct:2,deload:0,rest:90},
-  kcalGoal:null,progStart:todayKey(),activeDay:0,
+  kcalGoal:null,progStart:todayKey(),activeDay:0,lastBackupAt:null,
   program:seedProgram('fb3'),
   log:[],foods:[],diary:{},bw:[],onb:{quiz:0,prog:0,food:0,work:0}
  };
@@ -1521,11 +1526,31 @@ function renderHistory(){
   (rows.map(h=>{
    const idx=db.log.indexOf(h);
    const n=(h.items||[]).filter(i=>i.done).length;
-   return `<tr><td>${new Date(h.d+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'})}</td>
+   return `<tr data-hview="${idx}"><td>${new Date(h.d+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'})}</td>
     <td>${esc(h.day||'')}</td><td>${n}</td>
     <td style="font-weight:800;color:var(--o)">${fmt(tonnageOf(h))} кг</td>
-    <td><button class="btn x" data-hdel="${idx}" aria-label="Удалить тренировку">✕</button></td></tr>`;
+    <td><button class="btn x" data-hview="${idx}" style="color:var(--o);font-size:18px" aria-label="Открыть тренировку" title="Детали тренировки">›</button></td></tr>`;
   }).join('')||'<tr><td colspan="5" class="empty">Пока нет тренировок — начни сегодня!</td></tr>');
+}
+function openHistory(idx){
+ const h=db.log[idx];if(!h)return;
+ const items=(h.items||[]).filter(i=>i.done);
+ const dstr=new Date(h.d+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+ const rows=items.length?items.map(i=>`<div class="frow">
+   <span class="fn">${esc(i.n)}</span>
+   <span class="fv">${+i.w>0?(+i.w)+' кг · ':''}${+i.r||0} повт × ${+i.s||0} подх</span>
+   <span class="fk">${fmt(tonOf(i))} кг</span></div>`).join(''):'<div class="empty">Нет отмеченных упражнений</div>';
+ $('histBody').innerHTML=`<button class="btn x mclose" data-close title="Закрыть" aria-label="Закрыть">✕</button>
+  <h2>📜 ${dstr}</h2>
+  <div class="plabel" style="text-align:left;margin:0 0 8px">${esc(h.day||'Тренировка')} · ${items.length} упр. · объём ${fmt(tonnageOf(h))} кг</div>
+  ${rows}
+  <div class="mfoot"><button class="btn red sm" id="histDel">🗑 Удалить</button><button class="btn gh sm" data-close>Закрыть</button></div>`;
+ $('mHist').classList.add('on');
+ $('histDel').addEventListener('click',()=>{
+  if(!confirm('Удалить тренировку за '+dstr+'? Это действие нельзя отменить.'))return;
+  db.log.splice(idx,1);save();renderToday();renderStats();renderStatTab();
+  $('mHist').classList.remove('on');toast('🗑 Запись удалена');
+ });
 }
 let newsFilter='all';
 function renderNews(){
@@ -1567,11 +1592,17 @@ function renderWeekStrip(){
  const el=$('wstrip');if(el)el.innerHTML=out.join('');
 }
 function renderHome(){
- const h=new Date().getHours();
- $('homeHello').textContent=(h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер')+'! 👋';
+ const hour=new Date().getHours();
+ $('homeHello').textContent=(hour<12?'Доброе утро':hour<18?'Добрый день':'Добрый вечер')+'! 👋';
  $('homeDate').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})+
   (db.program?' · '+db.program.name+' · неделя '+weekNo():'');
- renderOnboard();
+ const rec=db.log.find(x=>x.d===todayKey());
+ const doneCnt=rec?(rec.items||[]).filter(i=>i.done).length:0;
+ const start=$('btnStart');
+ if(rec&&rec.finished){start.textContent='✅ Тренировка завершена — открыть';start.classList.add('done')}
+ else if(doneCnt){start.textContent='▶ Продолжить тренировку ('+doneCnt+' упр.)';start.classList.remove('done')}
+ else{start.textContent='▶ Начать тренировку';start.classList.remove('done')}
+ renderOnboard();renderBackupNudge();
 }
 function renderOnboard(){
  const box=$('onboard');if(!box)return;
@@ -1653,10 +1684,12 @@ function fallbackInfo(e){
 }
 
 /* ================= ТАЙМЕР ОТДЫХА ================= */
-let rtState={left:0,int:null,ctx:null};
+const RTKEY='gymbook.rest.v1';
+let rtState={endAt:0,int:null,ctx:null};
 function beep(){
  try{
   if(!rtState.ctx)rtState.ctx=new (window.AudioContext||window.webkitAudioContext)();
+  if(rtState.ctx.state==='suspended'&&rtState.ctx.resume)rtState.ctx.resume().catch(()=>{});
   const o=rtState.ctx.createOscillator(),g=rtState.ctx.createGain();
   o.connect(g);g.connect(rtState.ctx.destination);
   o.frequency.value=880;
@@ -1665,24 +1698,46 @@ function beep(){
   o.start();o.stop(rtState.ctx.currentTime+.7);
  }catch(e){}
 }
+function rtRemaining(){return Math.max(0,Math.ceil((rtState.endAt-Date.now())/1000))}
+function persistRest(){
+ try{if(rtState.endAt)localStorage.setItem(RTKEY,String(rtState.endAt));else localStorage.removeItem(RTKEY)}catch(e){}
+}
 function startRest(sec){
  if(!sec||sec<=0)return;
- clearInterval(rtState.int);
  try{if(!rtState.ctx)rtState.ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
- rtState.left=sec;updateRT();
+ clearInterval(rtState.int);
+ rtState.endAt=Date.now()+sec*1000;
+ persistRest();
  $('rtimer').classList.add('on');
- rtState.int=setInterval(()=>{
-  rtState.left--;updateRT();
-  if(rtState.left<=0){stopRest();beep();buzz([150,80,150]);toast('💪 Отдых закончен — следующий подход!')}
- },1000);
+ updateRT();
+ rtState.int=setInterval(tickRest,250);
+}
+function tickRest(){
+ if(!rtState.endAt)return;
+ if(rtRemaining()<=0){finishRest();return}
+ updateRT();
 }
 function updateRT(){
- const m=Math.floor(rtState.left/60),s=rtState.left%60;
+ const left=rtRemaining(),m=Math.floor(left/60),s=left%60;
  $('rtLeft').textContent=m+':'+String(s).padStart(2,'0');
 }
-function stopRest(){
- clearInterval(rtState.int);rtState.left=0;
+function finishRest(){
+ if(!rtState.endAt)return;
+ clearInterval(rtState.int);rtState.int=null;rtState.endAt=0;persistRest();
  $('rtimer').classList.remove('on');
+ beep();buzz([150,80,150]);toast('💪 Отдых закончен — следующий подход!');
+}
+function stopRest(){
+ clearInterval(rtState.int);rtState.int=null;rtState.endAt=0;persistRest();
+ $('rtimer').classList.remove('on');
+}
+function restoreRest(){
+ let endAt=0;
+ try{endAt=+localStorage.getItem(RTKEY)||0}catch(e){}
+ if(endAt>Date.now()){
+  rtState.endAt=endAt;$('rtimer').classList.add('on');updateRT();
+  rtState.int=setInterval(tickRest,250);
+ }else if(endAt){try{localStorage.removeItem(RTKEY)}catch(e){}}
 }
 
 /* ================= ПРОФИЛЬ / НАСТРОЙКИ ================= */
@@ -1692,6 +1747,7 @@ function fillProfile(){
  $('pGoal').value=p.goal;$('pAct').value=p.act;
  $('pMode').value=s.mode;$('pMaxR').value=s.maxR;$('pPct').value=s.pct;$('pDeload').value=s.deload;
  $('pRest').value=(s.rest==null?90:s.rest);
+ renderBackupNote();
 }
 function saveProfile(){
  db.profile={sex:$('pSex').value,age:Math.max(10,Math.min(90,+$('pAge').value||25)),
@@ -1707,12 +1763,39 @@ function saveProfile(){
 }
 function doExport(){
  try{
+  db.lastBackupAt=todayKey();save();
   const blob=new Blob([JSON.stringify(db,null,1)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
   a.download='gymbook-backup-'+todayKey()+'.json';a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  renderBackupNote();renderBackupNudge();
   toast('⬇️ Файл сохранён — держи его в надёжном месте');
  }catch(e){toast('⚠️ Не получилось сохранить файл')}
+}
+function backupAgeDays(){
+ if(!db.lastBackupAt)return null;
+ const t=new Date(db.lastBackupAt+'T12:00:00').getTime();
+ if(!isFinite(t))return null;
+ return Math.max(0,Math.floor((Date.now()-t)/864e5));
+}
+function renderBackupNote(){
+ const el=$('backupNote');if(!el)return;
+ const d=backupAgeDays();
+ if(d==null){el.innerHTML='<b style="color:var(--red)">Резервной копии ещё не было.</b> Нажми «Сохранить данные в файл» — это займёт секунду.';return}
+ el.textContent='Последняя резервная копия: '+(d===0?'сегодня':d===1?'вчера':d+' дн. назад')+'.';
+}
+function renderBackupNudge(){
+ const el=$('backupNudge');if(!el)return;
+ const hasData=db.log.some(h=>h.finished)||Object.keys(db.diary||{}).length>0||(db.bw||[]).length>0;
+ const d=backupAgeDays();
+ const show=hasData&&(d==null||d>=30);
+ el.style.display=show?'':'none';
+ if(!show)return;
+ el.innerHTML='<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">'+
+  '<div style="flex:1;min-width:180px"><b style="font-size:13.5px">🛡 Резервная копия</b>'+
+  '<div class="plabel" style="text-align:left;margin-top:4px">'+(d==null?'Копии ещё не было.':d+' дн. без копии.')+
+  ' Данные живут только в этом браузере — сохрани файл, чтобы не потерять прогресс.</div></div>'+
+  '<button class="btn sm" data-backup>⬇️ Сохранить копию</button></div>';
 }
 function validateBackup(d){
  const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
@@ -1840,6 +1923,24 @@ function bodySVG(info){
   <span><i style="background:#ec8d72"></i> вспомогательные</span>
   <span><i style="background:#c2c9d8"></i> не работают</span></div>`;
 }
+function exHistory(name){
+ let best=null,last=null;
+ (db.log||[]).forEach(h=>(h.items||[]).forEach(i=>{
+  if(!i.done||i.n!==name)return;
+  const w=+i.w||0,r=+i.r||0,s=+i.s||0;
+  if(!last||h.d>last.d)last={d:h.d,w:w,r:r,s:s};
+  if(w>0&&(!best||w>best.w||(w===best.w&&r>best.r)))best={d:h.d,w:w,r:r};
+ }));
+ return{best:best,last:last};
+}
+function exHistHtml(name){
+ const hist=exHistory(name),dstr=d=>new Date(d+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'});
+ const bits=[];
+ if(hist.best)bits.push('🏆 Рекорд: <b>'+hist.best.w+' кг × '+hist.best.r+'</b> ('+dstr(hist.best.d)+')');
+ if(hist.last&&(!hist.best||hist.last.d!==hist.best.d||hist.last.w!==hist.best.w||hist.last.r!==hist.best.r))
+  bits.push('🕘 Последний раз: '+(hist.last.w>0?hist.last.w+' кг × ':'')+hist.last.r+' повт ('+dstr(hist.last.d)+')');
+ return bits.length?'<div class="note b" style="margin-top:12px">'+bits.join('<br>')+'</div>':'';
+}
 function openInfo(name){
  const e=libByName(name)||{n:name,m:'Своё',eq:'bar'};
  const info=EXINFO[name]||fallbackInfo(e);
@@ -1849,6 +1950,7 @@ function openInfo(name){
    ${info.p.map(m=>`<span class="tag" style="background:#fde8e4;color:#c2410c;cursor:default">${MUSN[m]||m}</span>`).join('')}
    ${info.s.map(m=>`<span class="tag" style="cursor:default">${MUSN[m]||m}</span>`).join('')}</div>
   <ol class="ol">${info.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+  ${exHistHtml(name)}
   <div class="note b" style="margin-top:12px">Инвентарь: ${EQN[e.eq]||'—'} · группа: ${esc(e.m)}</div>`;
  $('mInfo').classList.add('on');
 }
@@ -1863,8 +1965,13 @@ function bindEvents(){
  $('btnStart').addEventListener('click',()=>{
   document.querySelector('.bnav button[data-s="secWork"]').click();
  });
- $('rtAdd').addEventListener('click',()=>{rtState.left+=30;updateRT()});
+ $('rtAdd').addEventListener('click',()=>{
+  if(rtState.endAt>Date.now()){rtState.endAt+=30000;persistRest();updateRT()}
+ });
  $('rtStop').addEventListener('click',stopRest);
+ $('backupNudge').addEventListener('click',ev=>{
+  if(ev.target.closest('[data-backup]'))doExport();
+ });
  /* онбординг-чеклист */
  $('onboard').addEventListener('click',ev=>{
   const r=ev.target.closest('[data-ob]');if(!r)return;
@@ -1899,6 +2006,7 @@ function bindEvents(){
   if(confirm('Точно удалить ВСЕ данные (тренировки, еду, настройки)?')&&
      confirm('Точно-точно? Это нельзя отменить. Сначала лучше сохрани данные в файл.')){
    db=defaultDB();save();renderAll();$('mProfile').classList.remove('on');
+   stopRest();
    toast('🗑 Всё сброшено');
   }
  });
@@ -2039,9 +2147,8 @@ function bindEvents(){
  $('mPrev').addEventListener('click',()=>{monthOffset--;renderCalendar()});
  $('mNext').addEventListener('click',()=>{monthOffset++;renderCalendar()});
  $('hT').addEventListener('click',ev=>{
-  const d=ev.target.closest('[data-hdel]');if(!d)return;
-  db.log.splice(+d.dataset.hdel,1);save();renderToday();renderStats();renderStatTab();
-  toast('🗑 Запись удалена');
+  const r=ev.target.closest('[data-hview]');
+  if(r)openHistory(+r.dataset.hview);
  });
  /* новости */
  $('newsChips').addEventListener('click',ev=>{
@@ -2062,6 +2169,10 @@ window.addEventListener('unhandledrejection',ev=>{try{toast('⚠️ Не уда�
 bindEvents();
 renderAll();
 applyTheme();
+restoreRest();
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='visible')tickRest();
+});
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{
  if((db.settings.theme||'auto')==='auto')applyTheme()})}catch(e){}
 
@@ -2077,6 +2188,7 @@ function openTab(id,updateHash){
  document.querySelectorAll('.sec').forEach(x=>x.classList.toggle('on',x.id===id));
  window.scrollTo({top:0});
  if(updateHash!==false){try{history.replaceState(null,'','#'+HASHES[id])}catch(e){}}
+ if(id==='secHome')renderHome();
 }
 function tabFromHash(){
  const h=location.hash.replace(/^#/,'');

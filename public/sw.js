@@ -1,6 +1,6 @@
 /* GymBook Service Worker — офлайн-оболочка и контролируемые обновления.
    При изменении списка файлов или логики обязательно поднимайте VERSION. */
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 const CACHE = 'gymbook-shell-v' + VERSION;
 const SHELL = [
   './',
