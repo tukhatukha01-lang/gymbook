@@ -1,0 +1,308 @@
+/* ================= Компоненты GymBook 2.0 ================= */
+
+/* --- верхняя панель --- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px var(--pad);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  border-bottom: 0.5px solid var(--sep);
+}
+.brand {
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+.brand i {
+  font-style: normal;
+  color: var(--accent);
+}
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--tx);
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-btn:hover {
+  background: var(--section);
+}
+.icon-btn:active {
+  opacity: 0.55;
+}
+
+/* --- экраны --- */
+.screen {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 8px var(--pad) 28px;
+  animation: fade 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.section-title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 10px 0 4px;
+}
+.section-sub {
+  color: var(--mut);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+/* --- карточка --- */
+.card {
+  background: var(--card);
+  border-radius: var(--r-card);
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+  border: 0.5px solid var(--sep);
+}
+
+/* --- hero-число --- */
+.hero-num {
+  font-size: 56px;
+  line-height: 60px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.hero-unit {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--mut);
+  margin-left: 6px;
+}
+
+/* --- сегментированный переключатель --- */
+.segmented {
+  display: flex;
+  background: var(--section);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+}
+.segmented button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--mut);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 7px 0;
+  border-radius: 8px;
+  cursor: pointer;
+  min-height: 32px;
+}
+.segmented button.on {
+  background: var(--card);
+  color: var(--tx);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+/* --- кольца --- */
+.rings {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.ring {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.ring-svg {
+  position: relative;
+  width: 76px;
+  height: 76px;
+}
+.ring-val {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.ring .lbl {
+  font-size: 12px;
+  color: var(--mut);
+  font-weight: 600;
+}
+.ring .sub {
+  font-size: 11px;
+  color: var(--mut);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- iOS-список --- */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 0.5px solid var(--sep);
+}
+.row:last-child {
+  border-bottom: none;
+}
+.row .rn {
+  font-weight: 600;
+  font-size: 15px;
+}
+.row .rv {
+  margin-left: auto;
+  color: var(--mut);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* --- недельная полоска --- */
+.wstrip {
+  display: flex;
+  gap: 6px;
+}
+.wd {
+  flex: 1;
+  text-align: center;
+  padding: 10px 0 9px;
+  border-radius: 14px;
+  background: var(--section);
+}
+.wd span {
+  display: block;
+  font-size: 11px;
+  color: var(--mut);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.wd b {
+  font-size: 16px;
+  font-weight: 700;
+}
+.wd.w {
+  background: rgba(52, 199, 89, 0.14);
+  color: var(--ok);
+}
+.wd.t {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* --- пустое состояние --- */
+.empty {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--mut);
+}
+.empty .big {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+.empty p {
+  font-size: 15px;
+  line-height: 22px;
+  margin-bottom: 16px;
+}
+
+/* --- кнопки --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 12px 22px;
+  font-size: 15px;
+  font-weight: 600;
+  background: var(--accent);
+  color: #fff;
+  min-height: 44px;
+}
+.btn:hover {
+  filter: brightness(1.06);
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn.ghost {
+  background: var(--section);
+  color: var(--accent);
+}
+.btn.block {
+  width: 100%;
+}
+
+/* --- нижняя панель --- */
+.bnav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  border-top: 0.5px solid var(--sep);
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+}
+.bnav button {
+  flex: 1;
+  border: none;
+  background: none;
+  color: var(--mut);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 4px 0;
+  border-radius: 12px;
+  min-height: 52px;
+}
+.bnav button .ic {
+  font-size: 22px;
+  line-height: 1;
+}
+.bnav button.on {
+  color: var(--accent);
+}
+
+@media (max-width: 480px) {
+  .rings {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 18px;
+  }
+}

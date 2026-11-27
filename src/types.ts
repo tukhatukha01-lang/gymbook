@@ -73,3 +73,46 @@ export interface Food {
   c: number; // углеводы
   cat?: string;
 }
+
+export type Meal = 'b' | 'l' | 'd' | 's';
+
+/** Одна запись в дневнике питания (снимок на момент добавления). */
+export interface DiaryItem {
+  n: string;
+  g: number; // граммы
+  k: number;
+  p: number;
+  f: number;
+  c: number;
+}
+
+export type DiaryEntry = Record<Meal, DiaryItem[]>;
+export type Diary = Record<string, DiaryEntry>; // ключ — ISO-дата
+
+export interface BodyWeight {
+  d: string;
+  kg: number;
+}
+
+export interface Onboarding {
+  quiz: number;
+  prog: number;
+  food: number;
+  work: number;
+}
+
+/** Полная модель данных приложения (слепок с localStorage gymbook.v1). */
+export interface DB {
+  profile: Profile;
+  settings: Settings;
+  kcalGoal: number | null;
+  progStart: string;
+  activeDay: number;
+  lastBackupAt: string | null;
+  program: Program;
+  log: LogEntry[];
+  foods: Food[];
+  diary: Diary;
+  bw: BodyWeight[];
+  onb: Onboarding;
+}

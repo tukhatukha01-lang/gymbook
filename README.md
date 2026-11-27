@@ -24,11 +24,16 @@ gymbook/
 ├─ scripts/serve.js         # локальный сервер без зависимостей
 ├─ scripts/check.js         # статическая проверка сборки
 ├─ scripts/make-zip.ps1     # сборка zip для ручной установки
-├─ src/domain/              # Sprint 0: доменная логика на TypeScript
-│  ├─ progression.ts        #   прогрессия нагрузки, тоннаж, ISO-неделя
-│  ├─ calories.ts           #   Mifflin / Katch-McArdle, TDEE, макросы, темп
-│  └─ backup.ts             #   валидатор резервной копии
-├─ tests/                   # юнит-тесты Vitest (прогрессия, калории, импорт)
+├─ index.html               # Vite-точка входа нового приложения (Sprint 1)
+├─ vite.config.mts          # конфиг Vite + Preact
+├─ src/                     # исходники нового приложения (TypeScript + Preact)
+│  ├─ main.tsx              #   точка монтирования
+│  ├─ types.ts              #   типы доменной модели
+│  ├─ domain/               #   чистая доменная логика (прогрессия, калории, дневник, …)
+│  ├─ data/                 #   слой данных (localStorage, демо-данные)
+│  ├─ ui/                   #   компоненты и экраны (дизайн-система)
+│  └─ styles/               #   токены и стили
+├─ tests/                   # юнит-тесты Vitest
 ├─ tsconfig.json            # строгий TypeScript (noEmit)
 ├─ vitest.config.mts        # конфиг тестов
 └─ docs/ci.yml              # готовый CI-конвейер (активируется вручную, см. ниже)
@@ -38,32 +43,42 @@ gymbook/
 
 ```powershell
 cd C:\Users\tukha\gymbook
-npm install           # один раз: dev-зависимости (TypeScript, Vite, Vitest)
-npm start             # http://localhost:4173
-npm run check         # 50+ проверок: файлы, манифест, SW, синтаксис JS
+npm install           # один раз: dev-зависимости (TypeScript, Vite, Vitest, Preact)
+npm start             # текущий сайт (public/):  http://localhost:4173
+npm run dev           # новое приложение (Vite HMR): http://localhost:5173
+npm run build         # сборка нового приложения в dist/
+npm run preview       # предпросмотр собранного dist/
+npm run check         # 50+ проверок статики
 npm test              # юнит-тесты доменной логики
 npm run typecheck     # проверка типов TypeScript
 npm run zip           # dist/gymbook-1.2.0.zip
 ```
 
-Сайт по-прежнему собирается без сборки: `public/` — это готовый корень. Node.js 18+.
-Внешние рантайм-зависимости приложению не нужны (dev-зависимости — только для тестов).
+Текущий сайт по-прежнему раздаётся из `public/` без сборки. Новое приложение
+(Sprint 1) живёт в `src/` и собирается Vite в `dist/`, но пока не публикуется —
+оно заменит `public/`, когда дойдёт до паритета функций.
 
-## Разработка (Sprint 0)
+## Разработка (Sprint 0–1)
 
-Начата перестройка в сторону GymBook 2.0 (см. ТЗ). Доменная логика перенесена из
-`public/index.html` в чистые TypeScript-модули `src/domain/`, чтобы её можно было
-тестировать и развивать независимо от UI:
+Перестройка в сторону GymBook 2.0 (см. ТЗ) идёт слоями, текущий сайт работает как раньше.
+
+**Sprint 0 — фундамент.** Доменная логика вынесена в чистые TypeScript-модули `src/domain/`:
 
 - `progression.ts` — прогрессия нагрузки (авто/по весу, разгрузка, тоннаж);
 - `calories.ts` — Mifflin-St Jeor и Katch-McArdle, TDEE, макросы, темп (кг/нед → ккал);
-- `backup.ts` — структурная валидация файла резервной копии.
+- `backup.ts` — структурная валидация файла резервной копии;
+- `diary.ts`, `stats.ts`, `dates.ts` — дневник питания, объёмы/серии, даты.
+
+**Sprint 1 — каркас и дизайн-система.** Новое приложение на Vite + TypeScript + Preact
+(`index.html` → `src/main.tsx`), дизайн в стиле apple.com: токены светлой/тёмной темы,
+стеклянная нижняя панель, карточки 20 px, hero-число, кольца КБЖУ, сегментированный
+переключатель, iOS-списки, `prefers-reduced-motion`. Готовы 5 экранов (остальные — с
+пустыми состояниями), переключение темы и демо-данные для предпросмотра.
 
 Готовый CI-конвейер лежит в `docs/ci.yml`: он запускает `npm run check`, `npm run typecheck`
 и `npm test`. Чтобы включить его, перенесите файл в `.github/workflows/ci.yml` и запушьте —
 для этого токену нужен scope `workflow` (`gh auth refresh -h github.com -s workflow`).
-Сам конвейер уже проверен локально теми же командами. Пока это фундамент; UI и
-дизайн-система переезжают в следующих спринтах, текущий сайт продолжает работать как есть.
+Сам конвейер уже проверен локально теми же командами.
 
 ## Что нового в 1.2
 
