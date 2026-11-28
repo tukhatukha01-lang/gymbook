@@ -4,14 +4,17 @@ import { PROGRAMS, PROGRAM_FILTERS, CATEGORY_LABELS, seedProgram, type ProgramTe
 import { applyProgram } from '../../data/mutations';
 import { Quiz } from './Quiz';
 import { Builder } from './Builder';
+import { ExerciseCatalog } from './ExerciseCatalog';
 
 type BuilderMode = 'none' | 'new' | 'edit';
+type ProgramMode = 'programs' | 'exercises';
 
 export function Programs() {
   const { db, update } = useApp();
   const [filter, setFilter] = useState('all');
   const [expanded, setExpanded] = useState<string | null>(null);
   const [builder, setBuilder] = useState<BuilderMode>('none');
+  const [mode, setMode] = useState<ProgramMode>('programs');
 
   const list = PROGRAMS.filter((p) => filter === 'all' || p.cat.includes(filter));
 
@@ -21,10 +24,32 @@ export function Programs() {
     update((d) => applyProgram(d, prog));
   };
 
+  const nav = (
+    <div class="segmented" style="margin-bottom:16px">
+      <button class={mode === 'programs' ? 'on' : ''} onClick={() => setMode('programs')}>
+        Программы
+      </button>
+      <button class={mode === 'exercises' ? 'on' : ''} onClick={() => setMode('exercises')}>
+        База упражнений
+      </button>
+    </div>
+  );
+
+  if (mode === 'exercises') {
+    return (
+      <section class="screen">
+        <div class="section-title">Программы</div>
+        {nav}
+        <ExerciseCatalog />
+      </section>
+    );
+  }
+
   return (
     <section class="screen">
       <div class="section-title">Программы</div>
       <div class="section-sub">анкета, готовые программы и конструктор</div>
+      {nav}
 
       <Quiz />
 

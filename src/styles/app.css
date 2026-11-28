@@ -916,3 +916,11 @@
   letter-spacing: 0.3px;
   margin-bottom: 6px;
 }
+.ol {
+  margin: 8px 0 0 18px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.ol li {
+  margin-bottom: 6px;
+}

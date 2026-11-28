@@ -19,7 +19,7 @@ gymbook/
 ├─ app-public/              # статические PWA-ассеты (копируются в сборку)
 │  ├─ icons/                #   иконки 192/512/maskable
 │  ├─ robots.txt, 404.html
-│  └─ _headers, .nojekyll   #   заголовки для GitHub Pages
+│  └─ exercises.json, _headers, .nojekyll
 ├─ public/                  # собранное приложение (корень GitHub Pages, генерируется npm run build)
 ├─ src/
 │  ├─ main.tsx              #   точка монтирования
@@ -30,7 +30,7 @@ gymbook/
 │  ├─ ui/                   #   компоненты и экраны (App, Home, Workout, Programs, Nutrition, Progress)
 │  └─ styles/               #   tokens.css + app.css
 ├─ tests/                   # 84 юнит-теста Vitest
-├─ scripts/                 # serve.js, check.js, make-zip.ps1, deploy-pages.ps1
+├─ scripts/                 # serve.js, check.js, make-zip.ps1, deploy-pages.ps1, fetch-exercises.mjs
 ├─ tsconfig.json, vitest.config.mts
 └─ docs/ci.yml              # готовый CI-конвейер (активируется вручную)
 ```
@@ -59,6 +59,25 @@ npm run check         # проверка собранного приложени
 - **Прогресс**: график объёма по неделям, личные рекорды с оценкой 1ПМ, календарь, история.
 - **Дизайн-система**: токены светлой/тёмной темы, стеклянная нижняя панель, кольца КБЖУ,
   bottom sheet, iOS-списки, `prefers-reduced-motion`, deep links `/#work` и др.
+
+## Внешняя база упражнений (обогащение данных)
+
+В приложении есть каталог **876 упражнений** из открытого датасета
+[`yuhonas/free-exercise-db`](https://github.com/yuhonas/free-exercise-db) (Public Domain).
+Открывается: **Программы → «База упражнений»**. У каждого упражнения — оборудование, уровень,
+основные и вспомогательные мышцы (по-русски), техника и картинка. Названия и инструкции —
+на английском (это внешний каталог), русские подписи у мышц/оборудования/уровня.
+
+Данные лежат отдельным ассетом `app-public/exercises.json` (грузится по требованию и кэшируется
+service worker'ом, в JS-бандл не попадает). Обновить каталог:
+
+```powershell
+npm run enrich:exercises   # скачивает датасет и пересобирает app-public/exercises.json
+```
+
+Скрипт `scripts/fetch-exercises.mjs` идемпотентен: тот же источник → тот же результат.
+Это «ручной импорт» из ТЗ (режим без Agent-Reach): публичный датасет читается напрямую с GitHub,
+поэтому не нужны ни установка скраперов, ни доступ к логинам браузера.
 
 ## Данные и приватность
 
