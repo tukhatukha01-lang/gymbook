@@ -57,3 +57,13 @@ export function bestRecords(log: LogEntry[]): { n: string; w: number; r: number 
 export function oneRepMax(w: number, r: number): number {
   return r > 0 ? rnd05(w * (1 + r / 30)) : 0;
 }
+
+/** Последние выполненные подходы упражнения (от новых к старым). */
+export function recentResults(log: LogEntry[], name: string, n = 3): { d: string; w: number; r: number }[] {
+  const out: { d: string; w: number; r: number }[] = [];
+  for (let i = log.length - 1; i >= 0 && out.length < n; i--) {
+    const it = (log[i].items || []).find((x) => x.n === name && x.done);
+    if (it) out.push({ d: log[i].d, w: +it.w, r: +it.r });
+  }
+  return out;
+}

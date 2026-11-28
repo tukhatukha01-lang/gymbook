@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'preact/hooks';
 import { useApp } from '../store';
 import { RestTimer } from '../components/RestTimer';
+import { BottomSheet } from '../components/BottomSheet';
+import { ExerciseSheet } from '../components/ExerciseSheet';
 import { todayKey } from '../../domain/dates';
 import { weekNo, workoutSlotKey, findItem } from '../../domain/workout';
 import { suggest } from '../../domain/progression';
@@ -10,6 +12,7 @@ import type { ExerciseSlot } from '../../types';
 export function Workout() {
   const { db, update } = useApp();
   const [restUntil, setRestUntil] = useState<number | null>(null);
+  const [sheetEx, setSheetEx] = useState<ExerciseSlot | null>(null);
   const [, setTick] = useState(0);
   const today = todayKey();
 
@@ -104,7 +107,9 @@ export function Workout() {
           return (
             <div class={`ex ${done ? 'done' : ''}`} key={k}>
               <div class="ex-top">
-                <span class="ex-name">{e.n}</span>
+                <button class="ex-name" onClick={() => setSheetEx(e)}>
+                  {e.n}
+                </button>
                 {done && <span class="ex-check">✓</span>}
               </div>
               <div class="ex-hint">{sg.why}</div>
@@ -164,6 +169,18 @@ export function Workout() {
         onAdd={() => setRestUntil((u) => (u ?? Date.now()) + 30000)}
         onStop={() => setRestUntil(null)}
       />
+
+      <BottomSheet open={sheetEx != null} onClose={() => setSheetEx(null)}>
+        {sheetEx && (
+          <ExerciseSheet
+            exercise={sheetEx}
+            log={db.log}
+            settings={db.settings}
+            week={week}
+            onClose={() => setSheetEx(null)}
+          />
+        )}
+      </BottomSheet>
     </section>
   );
 }
