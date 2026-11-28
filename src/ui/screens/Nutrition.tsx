@@ -4,7 +4,6 @@ import { Ring } from '../components/Ring';
 import { BottomSheet } from '../components/BottomSheet';
 import { FoodPicker } from '../components/FoodPicker';
 import { TextFoodSheet } from '../components/TextFoodSheet';
-import { ProductCatalog } from './ProductCatalog';
 import { fmt } from '../../format';
 import { todayKey } from '../../domain/dates';
 import { dayTotal, mealTotal } from '../../domain/diary';
@@ -15,13 +14,11 @@ import type { DiaryItem, Food, Meal } from '../../types';
 
 const MEAL_NAMES: Record<Meal, string> = { b: 'Завтрак', l: 'Обед', d: 'Ужин', s: 'Перекус' };
 const MEALS: Meal[] = ['b', 'l', 'd', 's'];
-type NutritionMode = 'diary' | 'products';
 
 export function Nutrition() {
   const { db, update } = useApp();
   const [addMeal, setAddMeal] = useState<Meal | null>(null);
   const [textOpen, setTextOpen] = useState(false);
-  const [mode, setMode] = useState<NutritionMode>('diary');
   const today = todayKey();
 
   const pace = defaultPace(db.profile.goal);
@@ -44,32 +41,10 @@ export function Nutrition() {
 
   const paceLabel = pace === 0 ? 'поддержание' : (pace > 0 ? '+' : '') + pace.toFixed(2) + ' кг/нед';
 
-  const nav = (
-    <div class="segmented" style="margin-bottom:16px">
-      <button class={mode === 'diary' ? 'on' : ''} onClick={() => setMode('diary')}>
-        Дневник
-      </button>
-      <button class={mode === 'products' ? 'on' : ''} onClick={() => setMode('products')}>
-        База продуктов
-      </button>
-    </div>
-  );
-
-  if (mode === 'products') {
-    return (
-      <section class="screen">
-        <div class="section-title">Питание</div>
-        {nav}
-        <ProductCatalog />
-      </section>
-    );
-  }
-
   return (
     <section class="screen">
       <div class="section-title">Питание</div>
       <div class="section-sub">норма и дневник еды</div>
-      {nav}
 
       <div class="card">
         <div class="headline" style="margin-bottom:10px">
