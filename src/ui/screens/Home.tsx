@@ -19,7 +19,7 @@ const RANGE_OPTIONS: { id: Range; label: string }[] = [
 ];
 
 export function Home() {
-  const { db, setTab, update } = useApp();
+  const { db, setTab, update, openSettings } = useApp();
   const [range, setRange] = useState<Range>('week');
 
   const today = todayKey();
@@ -35,6 +35,9 @@ export function Home() {
   const eaten = dayTotal(db.diary, today);
   const streak = weekStreak(db.log);
   const hasData = db.log.length > 0 || Object.keys(db.diary).length > 0;
+
+  const backupDays = db.lastBackupAt ? Math.floor((Date.now() - new Date(db.lastBackupAt + 'T12:00:00').getTime()) / 864e5) : null;
+  const needBackup = hasData && (backupDays == null || backupDays >= 30);
 
   const DL = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
   const strip = [];
@@ -86,9 +89,25 @@ export function Home() {
         </div>
       </div>
 
+      {needBackup && (
+        <div class="card">
+          <div class="headline" style="margin-bottom:4px">
+            🛡 Резервная копия
+          </div>
+          <div class="caption" style="margin-bottom:10px">
+            {backupDays == null ? 'Копии ещё не было. ' : backupDays + ' дн. без копии. '}
+            Данные хранятся только на этом устройстве.
+          </div>
+          <button class="btn sm" onClick={openSettings}>
+            Сделать копию
+          </button>
+        </div>
+      )}
+
       {!hasData && (
         <div class="card empty">
           <div class="big">💪</div>
+          <p>Твой дневник. Только на твоём устройстве. Без аккаунта.</p>
           <p>Здесь появятся твои тренировки и питание. Хочешь посмотреть, как выглядит GymBook с данными?</p>
           <button
             class="btn"

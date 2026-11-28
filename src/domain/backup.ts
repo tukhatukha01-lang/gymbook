@@ -3,6 +3,9 @@
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
+/** Версия схемы данных (для бэкапа/миграций). */
+export const SCHEMA_VERSION = 2;
+
 const isObj = (v: unknown): v is Record<string, any> =>
   v !== null && typeof v === 'object' && !Array.isArray(v);
 

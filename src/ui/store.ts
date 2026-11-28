@@ -12,6 +12,7 @@ export interface AppState {
   toggleTheme: () => void;
   /** Функциональное обновление из актуального состояния — не теряет быстрые правки. */
   update: (mutate: (db: DB) => DB) => void;
+  openSettings: () => void;
 }
 
 export const AppCtx = createContext<AppState>(null as unknown as AppState);

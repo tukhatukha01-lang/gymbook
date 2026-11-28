@@ -9,6 +9,7 @@ import { Workout } from './screens/Workout';
 import { Programs } from './screens/Programs';
 import { Nutrition } from './screens/Nutrition';
 import { Progress } from './screens/Progress';
+import { Settings } from './screens/Settings';
 
 function resolveTheme(mode?: 'auto' | 'light' | 'dark'): 'light' | 'dark' {
   if (mode === 'light') return 'light';
@@ -28,6 +29,7 @@ export function App() {
   const [db, setDb] = useState<DB>(loadDB);
   const [tab, setTabState] = useState<Tab>(tabFromHash);
   const [themeMode, setThemeMode] = useState<'auto' | 'light' | 'dark'>(db.settings.theme || 'auto');
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   // Актуальная копия состояния для функциональных обновлений без stale-замыканий.
   const dbRef = useRef(db);
@@ -67,9 +69,11 @@ export function App() {
 
   const update = (mutate: (d: DB) => DB) => setAndSave(mutate(dbRef.current));
 
+  const openSettings = () => setSettingsOpen(true);
+
   return (
-    <AppCtx.Provider value={{ db, tab, setTab, theme, toggleTheme, update }}>
-      <TopBar theme={theme} onToggleTheme={toggleTheme} />
+    <AppCtx.Provider value={{ db, tab, setTab, theme, toggleTheme, update, openSettings }}>
+      <TopBar theme={theme} onToggleTheme={toggleTheme} onOpenSettings={openSettings} />
       <main>
         {tab === 'home' && <Home />}
         {tab === 'work' && <Workout />}
@@ -78,6 +82,7 @@ export function App() {
         {tab === 'stat' && <Progress />}
       </main>
       <BottomNav tab={tab} setTab={setTab} />
+      <Settings open={settingsOpen} onClose={() => setSettingsOpen(false)} />
     </AppCtx.Provider>
   );
 }
