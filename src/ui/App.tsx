@@ -30,6 +30,7 @@ export function App() {
   const [tab, setTabState] = useState<Tab>(tabFromHash);
   const [themeMode, setThemeMode] = useState<'auto' | 'light' | 'dark'>(db.settings.theme || 'auto');
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [offline, setOffline] = useState(typeof navigator !== 'undefined' && !navigator.onLine);
 
   // Актуальная копия состояния для функциональных обновлений без stale-замыканий.
   const dbRef = useRef(db);
@@ -44,6 +45,17 @@ export function App() {
     const onHash = () => setTabState(tabFromHash());
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  useEffect(() => {
+    const on = () => setOffline(false);
+    const off = () => setOffline(true);
+    window.addEventListener('online', on);
+    window.addEventListener('offline', off);
+    return () => {
+      window.removeEventListener('online', on);
+      window.removeEventListener('offline', off);
+    };
   }, []);
 
   const setTab = (t: Tab) => {
@@ -74,6 +86,7 @@ export function App() {
   return (
     <AppCtx.Provider value={{ db, tab, setTab, theme, toggleTheme, update, openSettings }}>
       <TopBar theme={theme} onToggleTheme={toggleTheme} onOpenSettings={openSettings} />
+      {offline && <div class="offline-bar">📴 Офлайн · данные сохраняются на устройстве</div>}
       <main>
         {tab === 'home' && <Home />}
         {tab === 'work' && <Workout />}

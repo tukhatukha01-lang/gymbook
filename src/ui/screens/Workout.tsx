@@ -12,6 +12,7 @@ import type { ExerciseSlot } from '../../types';
 export function Workout() {
   const { db, update } = useApp();
   const [restUntil, setRestUntil] = useState<number | null>(null);
+  const [restDone, setRestDone] = useState(false);
   const [sheetEx, setSheetEx] = useState<ExerciseSlot | null>(null);
   const [, setTick] = useState(0);
   const today = todayKey();
@@ -26,8 +27,16 @@ export function Workout() {
   useEffect(() => {
     if (restUntil == null) return;
     const id = setInterval(() => {
-      if (Date.now() >= restUntil) setRestUntil(null);
-      else setTick((t) => t + 1);
+      if (Date.now() >= restUntil) {
+        setRestUntil(null);
+        setRestDone(true);
+        try {
+          if (navigator.vibrate) navigator.vibrate([150, 80, 150]);
+        } catch {
+          /* ignore */
+        }
+        setTimeout(() => setRestDone(false), 4000);
+      } else setTick((t) => t + 1);
     }, 250);
     return () => clearInterval(id);
   }, [restUntil]);
@@ -147,10 +156,10 @@ export function Workout() {
                     onInput={(ev) => onField(e, ei, 's', Number((ev.target as HTMLInputElement).value) || 1)}
                   />
                 </label>
-                <button class={`btn ${done ? 'ghost' : ''}`} onClick={() => onToggle(e, ei)}>
-                  {done ? 'Готово ✓' : 'Выполнено'}
-                </button>
               </div>
+              <button class={`btn block confirm ${done ? 'ghost' : ''}`} onClick={() => onToggle(e, ei)}>
+                {done ? 'Готово ✓' : '✓ Выполнено'}
+              </button>
             </div>
           );
         })}
@@ -169,6 +178,7 @@ export function Workout() {
         onAdd={() => setRestUntil((u) => (u ?? Date.now()) + 30000)}
         onStop={() => setRestUntil(null)}
       />
+      {restDone && <div class="restdone">✅ Отдых закончен — следующий подход</div>}
 
       <BottomSheet open={sheetEx != null} onClose={() => setSheetEx(null)}>
         {sheetEx && (

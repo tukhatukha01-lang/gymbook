@@ -924,3 +924,38 @@
 .ol li {
   margin-bottom: 6px;
 }
+
+/* --- офлайн-индикатор (блок E) --- */
+.offline-bar {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 10px;
+  background: color-mix(in srgb, var(--err) 12%, var(--bg));
+  color: var(--err);
+  border-bottom: 0.5px solid var(--sep);
+}
+
+/* --- крупная кнопка подтверждения подхода (блок A/E) --- */
+.btn.confirm {
+  min-height: 50px;
+  font-size: 15px;
+  margin-top: 10px;
+}
+
+/* --- сигнал окончания отдыха (блок E3) --- */
+.restdone {
+  position: fixed;
+  left: 50%;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 50;
+  background: var(--ok);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  animation: fade 0.25s ease;
+}
