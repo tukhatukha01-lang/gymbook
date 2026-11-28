@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
-const OUT = path.join(ROOT, 'app-public', 'exercises.json');
+const OUT = path.join(ROOT, 'src', 'data', 'exercises.json');
 const CACHE = path.join(process.env.TEMP || process.env.TMP || '.', 'opencode', 'gdear', 'exercises.json');
 const SRC = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/dist/exercises.json';
 const IMG_BASE = 'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/';

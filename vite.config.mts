@@ -45,7 +45,7 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
-            urlPattern: /exercises\.json$/,
+            urlPattern: /exercises.*\.json$/,
             handler: 'CacheFirst',
             options: {
               cacheName: 'gymbook-data',

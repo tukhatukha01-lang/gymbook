@@ -14,8 +14,6 @@ export interface CatalogExercise {
   img: string | null;
 }
 
-export const CATALOG_URL = 'exercises.json';
-
 /** Поиск: начало названия > вхождение > мышца/категория. */
 export function searchCatalog(query: string, catalog: CatalogExercise[], limit = 100): CatalogExercise[] {
   const q = query.trim().toLowerCase();

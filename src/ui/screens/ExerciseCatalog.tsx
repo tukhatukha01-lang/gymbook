@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
-import { searchCatalog, CATALOG_URL, type CatalogExercise } from '../../domain/exerciseCatalog';
+import { searchCatalog, type CatalogExercise } from '../../domain/exerciseCatalog';
+import exercisesUrl from '../../data/exercises.json?url';
 import { BottomSheet } from '../components/BottomSheet';
 
 export function ExerciseCatalog() {
@@ -9,7 +10,7 @@ export function ExerciseCatalog() {
   const [sel, setSel] = useState<CatalogExercise | null>(null);
 
   useEffect(() => {
-    fetch(CATALOG_URL)
+    fetch(exercisesUrl)
       .then((r) => {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
