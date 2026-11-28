@@ -1,8 +1,8 @@
 {
   "name": "gymbook",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "GymBook — офлайн-дневник тренировок и питания (PWA)",
+  "description": "GymBook — офлайн-дневник тренировок и питания (PWA, Vite + Preact)",
   "scripts": {
     "start": "node scripts/serve.js",
     "dev": "vite",
@@ -12,7 +12,7 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "zip": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/make-zip.ps1",
-    "deploy": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-pages.ps1"
+    "deploy": "npm run build && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-pages.ps1"
   },
   "engines": {
     "node": ">=18"
@@ -21,6 +21,7 @@
     "@preact/preset-vite": "^2.10.6",
     "typescript": "^7.0.2",
     "vite": "^8.4.0",
+    "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2"
   },
   "dependencies": {

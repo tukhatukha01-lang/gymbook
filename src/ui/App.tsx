@@ -16,9 +16,17 @@ function resolveTheme(mode?: 'auto' | 'light' | 'dark'): 'light' | 'dark' {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
+// Deep links: #home #work #prog #food #stat (совместимо с текущей версией).
+const HASH_TABS: Record<string, Tab> = { home: 'home', work: 'work', prog: 'prog', food: 'food', stat: 'stat' };
+
+function tabFromHash(): Tab {
+  const h = window.location.hash.replace(/^#/, '');
+  return HASH_TABS[h] || 'home';
+}
+
 export function App() {
   const [db, setDb] = useState<DB>(loadDB);
-  const [tab, setTab] = useState<Tab>('home');
+  const [tab, setTabState] = useState<Tab>(tabFromHash);
   const [themeMode, setThemeMode] = useState<'auto' | 'light' | 'dark'>(db.settings.theme || 'auto');
 
   // Актуальная копия состояния для функциональных обновлений без stale-замыканий.
@@ -29,6 +37,21 @@ export function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
+
+  useEffect(() => {
+    const onHash = () => setTabState(tabFromHash());
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  const setTab = (t: Tab) => {
+    setTabState(t);
+    try {
+      history.replaceState(null, '', '#' + t);
+    } catch {
+      /* ignore */
+    }
+  };
 
   const setAndSave = (next: DB) => {
     dbRef.current = next;
