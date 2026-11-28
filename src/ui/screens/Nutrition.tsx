@@ -3,6 +3,7 @@ import { useApp } from '../store';
 import { Ring } from '../components/Ring';
 import { BottomSheet } from '../components/BottomSheet';
 import { FoodPicker } from '../components/FoodPicker';
+import { TextFoodSheet } from '../components/TextFoodSheet';
 import { fmt } from '../../format';
 import { todayKey } from '../../domain/dates';
 import { dayTotal, mealTotal } from '../../domain/diary';
@@ -17,6 +18,7 @@ const MEALS: Meal[] = ['b', 'l', 'd', 's'];
 export function Nutrition() {
   const { db, update } = useApp();
   const [addMeal, setAddMeal] = useState<Meal | null>(null);
+  const [textOpen, setTextOpen] = useState(false);
   const today = todayKey();
 
   const pace = defaultPace(db.profile.goal);
@@ -71,8 +73,11 @@ export function Nutrition() {
       </div>
 
       <div class="card">
-        <div class="headline" style="margin-bottom:4px">
+        <div class="headline" style="margin-bottom:4px;display:flex;align-items:center;gap:8px">
           Дневник
+          <button class="link" style="margin-left:auto" onClick={() => setTextOpen(true)}>
+            ✍️ Текст
+          </button>
         </div>
         {MEALS.map((meal) => {
           const items: DiaryItem[] = entry[meal] || [];
@@ -115,6 +120,8 @@ export function Nutrition() {
           />
         )}
       </BottomSheet>
+
+      <TextFoodSheet open={textOpen} onClose={() => setTextOpen(false)} />
     </section>
   );
 }
