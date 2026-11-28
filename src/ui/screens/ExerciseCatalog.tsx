@@ -77,7 +77,6 @@ export function ExerciseCatalog() {
               <img
                 src={sel.img}
                 alt={sel.name}
-                loading="lazy"
                 style="width:100%;max-width:320px;display:block;margin:6px auto 12px;border-radius:16px;background:var(--section)"
               />
             )}
