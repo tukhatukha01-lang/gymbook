@@ -4,6 +4,7 @@ import { PROGRAMS, PROGRAM_FILTERS, CATEGORY_LABELS, seedProgram, type ProgramTe
 import { applyProgram } from '../../data/mutations';
 import { Quiz } from './Quiz';
 import { Builder } from './Builder';
+import { ExternalPrograms } from './ExternalPrograms';
 import { ExerciseCatalog } from './ExerciseCatalog';
 
 type BuilderMode = 'none' | 'new' | 'edit';
@@ -122,6 +123,13 @@ export function Programs() {
             </div>
           );
         })}
+      </div>
+
+      <div class="card">
+        <div class="headline" style="margin-bottom:12px">
+          🌍 Внешние программы
+        </div>
+        <ExternalPrograms />
       </div>
 
       <div class="card">

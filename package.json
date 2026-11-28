@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "enrich:exercises": "node scripts/fetch-exercises.mjs",
     "enrich:products": "node scripts/fetch-products.mjs",
+    "enrich:programs": "node scripts/fetch-programs.mjs",
     "zip": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/make-zip.ps1",
     "deploy": "npm run build && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-pages.ps1"
   },

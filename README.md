@@ -94,6 +94,20 @@ npm run enrich:products   # тянет несколько категорий OFF
 лимитирует, поэтому запросы идут с паузами и повторами. Каталог собирается в контент-хэшированный
 ассет `assets/products-<hash>.json` и грузится по требованию.
 
+### Библиотека программ (liftosaur)
+
+**Программы → «Внешние программы»** — 17 известных программ (Starting Strength, GZCLP, Reddit PPL,
+PHUL, PHAT, nSuns, Madcow, Texas Method, 5/3/1 BBB и др.) из открытого проекта
+[liftosaur](https://github.com/astashov/liftosaur) (MIT). Reddit r/Fitness закрыт антиботом (403),
+а liftosaur содержит те же программы. Упражнения переведены на русский, веса пересчитаны lb→кг;
+кнопка «Скопировать в мои» переносит программу в личные.
+
+```powershell
+npm run enrich:programs   # парсит DSL liftosaur → src/data/programs-external.json
+```
+
+Сборка аналогично отдаётся контент-хэшированным ассетом `assets/programs-external-<hash>.json`.
+
 ## Данные и приватность
 
 Всё хранится в `localStorage` браузера (`gymbook.v1`), на сервер ничего не уходит.
