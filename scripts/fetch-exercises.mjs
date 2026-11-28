@@ -33,6 +33,7 @@ const MUSCLE = {
   abdominals: 'Пресс',
   hamstrings: 'Бицепс бедра',
   quads: 'Квадрицепс',
+  quadriceps: 'Квадрицепс',
   glutes: 'Ягодицы',
   calves: 'Икры',
   chest: 'Грудь',
