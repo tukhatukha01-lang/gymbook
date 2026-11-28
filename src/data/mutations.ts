@@ -1,6 +1,7 @@
 // Мутации дневника питания: возвращают новую копию DB, не трогая исходник.
 
-import type { DB, DiaryEntry, DiaryItem, Meal } from '../types';
+import type { DB, DiaryEntry, DiaryItem, Meal, Program } from '../types';
+import { todayKey } from '../domain/dates';
 
 export function ensureDiaryEntry(db: DB, date: string): DiaryEntry {
   return db.diary[date] || { b: [], l: [], d: [], s: [] };
@@ -29,4 +30,15 @@ export function fromFood(name: string, grams: number, per100: { k: number; p: nu
   const f = (per100.f * g) / 100;
   const c = (per100.c * g) / 100;
   return { n: name, g, k, p, f, c };
+}
+
+/** Начать программу: ставим программу, обнуляем неделю и активный день. */
+export function applyProgram(db: DB, program: Program): DB {
+  return {
+    ...db,
+    program,
+    progStart: todayKey(),
+    activeDay: 0,
+    onb: { ...db.onb, prog: 1 },
+  };
 }

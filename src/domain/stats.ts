@@ -1,5 +1,5 @@
 import type { LogEntry } from '../types';
-import { tonnageOf, weekKey, weekTonnage } from './progression';
+import { tonnageOf, weekKey, weekTonnage, rnd05 } from './progression';
 import { dkey } from './dates';
 
 /** Тоннаж за конкретный день. */
@@ -25,4 +25,35 @@ export function weekStreak(log: LogEntry[]): number {
     else break;
   }
   return n;
+}
+
+/** Понедельники последних n недель (от старых к новым). */
+export function lastWeekMondays(n: number): Date[] {
+  const out: Date[] = [];
+  const now = new Date();
+  const dow = (now.getDay() + 6) % 7;
+  for (let i = n - 1; i >= 0; i--) {
+    out.push(new Date(now.getFullYear(), now.getMonth(), now.getDate() - dow - 7 * i));
+  }
+  return out;
+}
+
+/** Личные рекорды: лучший вес (а при равном весе — больше повторов) по упражнению. */
+export function bestRecords(log: LogEntry[]): { n: string; w: number; r: number }[] {
+  const best: Record<string, { w: number; r: number }> = {};
+  log.forEach((h) =>
+    (h.items || []).forEach((i) => {
+      if (!i.done || !(+i.w > 0)) return;
+      const b = best[i.n];
+      if (!b || +i.w > b.w || (+i.w === b.w && +i.r > b.r)) best[i.n] = { w: +i.w, r: +i.r };
+    }),
+  );
+  return Object.entries(best)
+    .map(([n, v]) => ({ n, w: v.w, r: v.r }))
+    .sort((a, b) => b.w - a.w);
+}
+
+/** Оценка 1ПМ по формуле Эппли (как в текущей версии). */
+export function oneRepMax(w: number, r: number): number {
+  return r > 0 ? rnd05(w * (1 + r / 30)) : 0;
 }

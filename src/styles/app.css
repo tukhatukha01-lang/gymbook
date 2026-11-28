@@ -609,3 +609,195 @@
   cursor: default;
   filter: none;
 }
+.btn.sm {
+  padding: 8px 14px;
+  font-size: 13px;
+  min-height: 36px;
+}
+
+/* --- чипы и теги --- */
+.chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.chip {
+  border: 1px solid var(--sep);
+  background: var(--card);
+  color: var(--mut);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.chip.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: var(--section);
+  color: var(--mut);
+}
+
+/* --- карточки программ --- */
+.pcard {
+  background: var(--card);
+  border: 0.5px solid var(--sep);
+  border-radius: var(--r-card);
+  padding: 18px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+.pcard.hot {
+  border-color: var(--accent);
+}
+.pcard-head {
+  cursor: pointer;
+}
+.pcard h3 {
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pcmeta {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.pcdesc {
+  font-size: 13px;
+  color: var(--mut);
+  line-height: 1.5;
+  margin-top: 8px;
+}
+.pcdays {
+  margin-top: 12px;
+  border-top: 0.5px solid var(--sep);
+  padding-top: 8px;
+}
+.pcday {
+  margin-bottom: 10px;
+}
+.pcday b {
+  font-size: 13px;
+}
+.why {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.pcard-acts {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+/* --- график объёма --- */
+.chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+.chart .wb {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.chart .track {
+  height: 100px;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+.chart .bar {
+  width: 100%;
+  border-radius: 6px 6px 3px 3px;
+  background: linear-gradient(180deg, var(--accent-2), var(--accent));
+  min-height: 3px;
+}
+.chart .wb.cur .bar {
+  background: linear-gradient(180deg, #4ade80, #16a34a);
+}
+.chart .lb {
+  font-size: 9px;
+  color: var(--mut);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.chart .vl {
+  font-size: 9px;
+  color: var(--tx);
+  font-weight: 800;
+}
+
+/* --- календарь --- */
+.mnav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.mnav span {
+  font-weight: 700;
+  font-size: 14.5px;
+  text-transform: capitalize;
+}
+.cal {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+.cal .ch {
+  font-size: 10px;
+  color: var(--mut);
+  font-weight: 800;
+  padding: 3px 0;
+}
+.cal .cd {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: var(--section);
+}
+.cal .cd.w {
+  background: rgba(52, 199, 89, 0.16);
+  color: var(--ok);
+}
+.cal .cd.t {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* --- история/рекорды --- */
+.vol {
+  margin-left: auto;
+  font-weight: 800;
+  color: var(--accent);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
