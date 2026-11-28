@@ -1,6 +1,6 @@
 // Мутации дневника питания: возвращают новую копию DB, не трогая исходник.
 
-import type { DB, DiaryEntry, DiaryItem, Meal, Program } from '../types';
+import type { DB, DiaryEntry, DiaryItem, Meal, Program, Profile } from '../types';
 import { todayKey } from '../domain/dates';
 
 export function ensureDiaryEntry(db: DB, date: string): DiaryEntry {
@@ -41,4 +41,9 @@ export function applyProgram(db: DB, program: Program): DB {
     activeDay: 0,
     onb: { ...db.onb, prog: 1 },
   };
+}
+
+/** Сохранить профиль из анкеты и сбросить ручную цель калорий. */
+export function applyQuiz(db: DB, profile: Profile): DB {
+  return { ...db, profile, kcalGoal: null, onb: { ...db.onb, quiz: 1 } };
 }

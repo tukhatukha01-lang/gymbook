@@ -6,7 +6,7 @@ import { FoodPicker } from '../components/FoodPicker';
 import { fmt } from '../../format';
 import { todayKey } from '../../domain/dates';
 import { dayTotal, mealTotal } from '../../domain/diary';
-import { kcalTargetByPace, defaultPace, macrosByPreset, PRESET_LABELS, type MacroPreset } from '../../domain/calories';
+import { dailyPlan, defaultPace, PRESET_LABELS } from '../../domain/calories';
 import { CURATED_FOODS } from '../../data/foods';
 import { addDiaryItem, removeDiaryItem, fromFood } from '../../data/mutations';
 import type { DiaryItem, Food, Meal } from '../../types';
@@ -19,10 +19,8 @@ export function Nutrition() {
   const [addMeal, setAddMeal] = useState<Meal | null>(null);
   const today = todayKey();
 
-  const preset: MacroPreset = 'balanced';
   const pace = defaultPace(db.profile.goal);
-  const targetKcal = kcalTargetByPace(db.profile, pace, db.kcalGoal);
-  const plan = macrosByPreset(targetKcal, db.profile.w, preset);
+  const plan = dailyPlan(db.profile, db.kcalGoal);
   const eaten = dayTotal(db.diary, today);
 
   const entry = db.diary[today] || { b: [], l: [], d: [], s: [] };
@@ -51,7 +49,7 @@ export function Nutrition() {
           Моя норма
         </div>
         <div class="norm">
-          <div class="norm-kcal">{fmt(targetKcal)} <span class="hero-unit" style="font-size:15px">ккал</span></div>
+          <div class="norm-kcal">{fmt(plan.k)} <span class="hero-unit" style="font-size:15px">ккал</span></div>
           <div class="norm-macros">
             <span>Белки <b>{fmt(plan.p)} г</b></span>
             <span>Жиры <b>{fmt(plan.f)} г</b></span>
@@ -59,7 +57,7 @@ export function Nutrition() {
           </div>
         </div>
         <div class="caption" style="margin-top:10px">
-          {PRESET_LABELS[preset]} · темп {paceLabel}
+          {PRESET_LABELS.balanced} · темп {paceLabel}
         </div>
       </div>
 

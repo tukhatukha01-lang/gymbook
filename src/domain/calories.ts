@@ -130,3 +130,8 @@ export function macrosByPreset(kcal: number, weight: number, preset: MacroPreset
 export function trainingDayKcal(kcal: number, isTraining: boolean, delta = 200): number {
   return isTraining ? kcal + delta : kcal;
 }
+
+/** Канонический план на день: темп по цели (кг/нед) + пресет макросов. */
+export function dailyPlan(p: Profile, kcalGoal?: number | null, preset: MacroPreset = 'balanced'): Macros {
+  return macrosByPreset(kcalTargetByPace(p, defaultPace(p.goal), kcalGoal), p.w, preset);
+}

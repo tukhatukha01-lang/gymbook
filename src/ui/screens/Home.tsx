@@ -6,7 +6,7 @@ import { fmt } from '../../format';
 import { dkey, todayKey, daysAgoKey } from '../../domain/dates';
 import { weekKey, weekTonnage } from '../../domain/progression';
 import { dayTotal } from '../../domain/diary';
-import { macros } from '../../domain/calories';
+import { dailyPlan } from '../../domain/calories';
 import { dayVolume, rangeVolume, weekStreak } from '../../domain/stats';
 import { makeDemoDB } from '../../data/demo';
 
@@ -31,7 +31,7 @@ export function Home() {
   const greeting = hour < 12 ? 'Доброе утро' : hour < 18 ? 'Добрый день' : 'Добрый вечер';
   const dateStr = new Date().toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' });
 
-  const goal = macros(db.profile, db.kcalGoal);
+  const goal = dailyPlan(db.profile, db.kcalGoal);
   const eaten = dayTotal(db.diary, today);
   const streak = weekStreak(db.log);
   const hasData = db.log.length > 0 || Object.keys(db.diary).length > 0;
