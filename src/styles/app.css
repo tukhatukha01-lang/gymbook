@@ -113,10 +113,10 @@
   color: var(--mut);
   font-weight: 600;
   font-size: 13px;
+  min-height: 44px;
   padding: 7px 0;
   border-radius: 8px;
   cursor: pointer;
-  min-height: 40px;
 }
 .segmented button.on {
   background: var(--card);
@@ -209,7 +209,7 @@
 }
 .wd.w {
   background: rgba(52, 199, 89, 0.14);
-  color: var(--ok);
+  color: var(--ok-text);
 }
 .wd.t {
   outline: 2px solid var(--accent);
@@ -427,7 +427,7 @@
   font-size: 13px;
   cursor: pointer;
   padding: 8px 4px;
-  min-height: 40px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
 }
@@ -440,15 +440,15 @@
   padding: 4px 6px;
   border-radius: 8px;
   line-height: 1;
-  min-width: 40px;
-  min-height: 40px;
+  min-width: 44px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 .x:hover {
   background: var(--section);
-  color: var(--err);
+  color: var(--err-text);
 }
 
 /* --- норма --- */
@@ -516,17 +516,18 @@
   font-size: 16px;
   background: none;
   border: none;
-  padding: 0;
+  padding: 10px 0;
   cursor: pointer;
   color: inherit;
   text-align: left;
+  min-height: 44px;
 }
 .ex-name:hover {
   color: var(--accent);
 }
 .ex-check {
   margin-left: auto;
-  color: var(--ok);
+  color: var(--ok-text);
   font-weight: 800;
   font-size: 15px;
 }
@@ -549,7 +550,7 @@
   font-size: 13px;
   padding: 6px 12px;
   border-radius: 999px;
-  min-height: 36px;
+  min-height: 44px;
   cursor: pointer;
   white-space: nowrap;
 }
@@ -649,7 +650,26 @@
 .btn.sm {
   padding: 8px 14px;
   font-size: 13px;
-  min-height: 36px;
+  min-height: 44px;
+}
+
+/* Разрушительные действия (удаление данных/замена импортом). */
+.btn.red {
+  background: var(--err-text);
+  color: #fff;
+}
+
+/* Информационная плашка (результат импорта и т. п.). */
+.note {
+  font-size: 13px;
+  line-height: 18px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--section);
+  color: var(--tx);
+}
+.note.b {
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg));
 }
 
 /* --- чипы и теги --- */
@@ -668,7 +688,7 @@
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  min-height: 40px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
 }
@@ -802,6 +822,10 @@
   font-size: 14.5px;
   text-transform: capitalize;
 }
+.mnav .btn {
+  min-width: 44px;
+  padding: 12px;
+}
 .cal {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -826,7 +850,7 @@
 }
 .cal .cd.w {
   background: rgba(52, 199, 89, 0.16);
-  color: var(--ok);
+  color: var(--ok-text);
 }
 .cal .cd.t {
   outline: 2px solid var(--accent);
@@ -871,6 +895,7 @@
   background: var(--section);
   color: var(--tx);
   outline: none;
+  min-height: 44px;
 }
 .fld input:focus,
 .fld select:focus {
@@ -963,7 +988,7 @@
   font-weight: 700;
   padding: 6px 10px;
   background: color-mix(in srgb, var(--err) 12%, var(--bg));
-  color: var(--err);
+  color: var(--err-text);
   border-bottom: 0.5px solid var(--sep);
 }
 
@@ -1013,7 +1038,7 @@
   transform: translateX(-50%);
   z-index: 50;
   pointer-events: none;
-  background: var(--ok);
+  background: var(--ok-text);
   color: #fff;
   padding: 10px 16px;
   border-radius: 14px;

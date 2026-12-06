@@ -134,7 +134,7 @@ export function Workout() {
               </div>
               {sg.why && !done && (
                 <div class="ex-hint">
-                  <span>{t(sg.why, sg.whyVars)}</span>
+                  <span title={t('why.ruleTip')}>{t(sg.why, sg.whyVars)}</span>
                   {canApply && (
                     <button
                       class="link"

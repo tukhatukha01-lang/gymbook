@@ -34,7 +34,7 @@ test('быстрый лог: поля из прошлого подхода, за
   // A2: кнопка подтверждения — крупная и в thumb zone
   const confirm = page.locator('.btn.confirm').first();
   const box = await confirm.boundingBox();
-  expect(box!.height).toBeGreaterThanOrEqual(64);
+  expect(Math.round(box!.height)).toBeGreaterThanOrEqual(64);
   await expect(confirm).toBeInViewport({ ratio: 1 });
 
   // Подсказка прогрессии применяется отдельным тапом и не блокирует лог

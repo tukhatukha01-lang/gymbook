@@ -10,6 +10,9 @@
   --accent-2: #2997ff;
   --ok: #34c759;
   --err: #ff3b30;
+  /* Текстовые варианты статусных цветов: WCAG AA ≥4.5 на фоне/карточке. */
+  --ok-text: #1a7f37;
+  --err-text: #c6281f;
   --sep: rgba(0, 0, 0, 0.08);
   --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
   --r-card: 20px;
@@ -28,6 +31,8 @@
   --accent-2: #0071e3;
   --ok: #34c759;
   --err: #ff3b30;
+  --ok-text: #30d158;
+  --err-text: #ff6961;
   --sep: rgba(255, 255, 255, 0.12);
   --shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
   color-scheme: dark;

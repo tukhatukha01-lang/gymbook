@@ -31,7 +31,8 @@ gymbook/
 │  ├─ data/                 #   данные и мутации: db, foods, programs, demo, mutations, workout
 │  ├─ ui/                   #   компоненты и экраны (App, Home, Workout, Programs, Nutrition, Progress)
 │  └─ styles/               #   tokens.css + app.css
-├─ tests/                   # 130+ юнит-тестов Vitest (лог, бэкап, схема, i18n, хранилище)
+├─ tests/                   # 140+ юнит-тестов Vitest (лог, бэкап, схема, i18n, хранилище)
+├─ e2e/                     # Playwright: быстрый лог, бэкап-восстановление, UX/офлайн, RU/EN
 ├─ scripts/                 # serve.js, check.js, make-zip.ps1, deploy-pages.ps1, fetch-exercises.mjs
 ├─ tsconfig.json, vitest.config.mts
 └─ docs/ci.yml              # готовый CI-конвейер (активируется вручную)
@@ -49,6 +50,8 @@ npm start             # собранный сайт: http://localhost:4173
 npm test              # юнит-тесты
 npm run typecheck     # проверка типов
 npm run check         # проверка собранного приложения (25 проверок)
+npm run test:e2e      # e2e: быстрый лог, бэкап, офлайн/таймер, RU/EN (Playwright)
+npm run audit:ux      # аудит размеров тапов и контраста WCAG AA (после build)
 ```
 
 ## Что умеет 2.0

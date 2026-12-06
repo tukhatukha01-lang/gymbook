@@ -11,6 +11,7 @@
     "check": "node scripts/check.js",
     "test": "vitest run",
     "test:e2e": "npm run build && playwright test",
+    "audit:ux": "node scripts/audit-ux.mjs",
     "typecheck": "tsc --noEmit",
     "enrich:exercises": "node scripts/fetch-exercises.mjs",
     "enrich:programs": "node scripts/fetch-programs.mjs",

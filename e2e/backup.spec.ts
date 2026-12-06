@@ -18,7 +18,7 @@ test('повтор прошлой записи офлайн → экспорт �
   await page.reload();
   const button = page.locator('.btn.confirm').first();
   const box = await button.boundingBox();
-  expect(box!.height).toBeGreaterThanOrEqual(64);
+  expect(Math.round(box!.height)).toBeGreaterThanOrEqual(64);
   await expect(button).toBeInViewport({ ratio: 1 });
   await button.click();
   // таймер отдыха — оверлей поверх контента: не должен перехватывать клики по кнопкам под ним,

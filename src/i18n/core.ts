@@ -41,6 +41,8 @@ export const coreRu: Record<string, string> = {
   'why.weightPlus': 'было {r} (максимум) → вес +{inc} кг, повторения сбрасываем',
   'why.plusRep': '+1 повторение: в прошлый раз {r}×{s} с {w} кг',
   'why.deload': 'неделя разгрузки: вес −10% для восстановления',
+  'why.ruleTip':
+    'Правило: все повторы диапазона выполнены → +вес; иначе +1 повтор. Считается на устройстве, без сети.',
 
   // --- ошибки импорта (домен) ---
   'backup.err.notJson': 'Файл не является JSON',
@@ -160,6 +162,8 @@ export const coreEn: Record<string, string> = {
   'why.weightPlus': 'hit {r} (max) → +{inc} kg, reps reset',
   'why.plusRep': '+1 rep: last time {r}×{s} at {w} kg',
   'why.deload': 'deload week: −10% weight to recover',
+  'why.ruleTip':
+    'Rule: all target reps completed → more weight; otherwise +1 rep. Computed on-device, offline.',
 
   // --- import errors ---
   'backup.err.notJson': 'The file is not valid JSON',
