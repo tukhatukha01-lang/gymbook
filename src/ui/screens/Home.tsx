@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useMemo, useState } from 'preact/hooks';
 import { useApp } from '../store';
 import { Segmented } from '../components/Segmented';
 import { Ring } from '../components/Ring';
@@ -26,8 +26,12 @@ export function Home() {
 
   const today = todayKey();
   const wk = weekKey(today);
-  const volume =
-    range === 'day' ? dayVolume(db.log, today) : range === 'week' ? weekTonnage(db.log, wk) : rangeVolume(db.log, daysAgoKey(30));
+  // Тяжёлые агрегаты по истории — мемоизируем (ТЗ 6.2: useMemo для вычислений).
+  const volume = useMemo(
+    () =>
+      range === 'day' ? dayVolume(db.log, today) : range === 'week' ? weekTonnage(db.log, wk) : rangeVolume(db.log, daysAgoKey(30)),
+    [range, db.log, today, wk],
+  );
 
   const hour = new Date().getHours();
   const greeting =
@@ -38,12 +42,12 @@ export function Home() {
         : t('home.greetingEvening');
   const dateStr = new Date().toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' });
 
-  const goal = dailyPlan(db.profile, db.kcalGoal);
-  const eaten = dayTotal(db.diary, today);
-  const streak = weekStreak(db.log);
+  const goal = useMemo(() => dailyPlan(db.profile, db.kcalGoal), [db.profile, db.kcalGoal]);
+  const eaten = useMemo(() => dayTotal(db.diary, today), [db.diary, today]);
+  const streak = useMemo(() => weekStreak(db.log), [db.log]);
   const hasData = db.log.length > 0 || Object.keys(db.diary).length > 0;
 
-  const reminder = evaluateBackup(db, today);
+  const reminder = useMemo(() => evaluateBackup(db, today), [db, today]);
 
   const DL = [
     t('home.weekday.sun'),

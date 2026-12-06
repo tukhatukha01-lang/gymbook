@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useMemo, useState } from 'preact/hooks';
 import { useApp } from '../store';
 import { fmt } from '../../format';
 import { todayKey, dkey } from '../../domain/dates';
@@ -11,16 +11,20 @@ export function Progress() {
   const [monthOffset, setMonthOffset] = useState(0);
   const today = todayKey();
 
-  const weeks = lastWeekMondays(8).map((d) => ({
-    label: d.toLocaleDateString(locale(), { day: 'numeric', month: 'numeric' }),
-    v: weekTonnage(db.log, weekKey(dkey(d))),
-    cur: false,
-  }));
-  weeks[weeks.length - 1].cur = true;
+  // Тяжёлые агрегаты по истории — мемоизируем (ТЗ 6.2: useMemo для графиков/агрегатов).
+  const weeks = useMemo(() => {
+    const list = lastWeekMondays(8).map((d) => ({
+      label: d.toLocaleDateString(locale(), { day: 'numeric', month: 'numeric' }),
+      v: weekTonnage(db.log, weekKey(dkey(d))),
+      cur: false,
+    }));
+    list[list.length - 1].cur = true;
+    return list;
+  }, [db.log]);
   const maxV = Math.max(1, ...weeks.map((w) => w.v));
 
-  const records = bestRecords(db.log).slice(0, 5);
-  const total = db.log.filter((h) => h.finished).length;
+  const records = useMemo(() => bestRecords(db.log).slice(0, 5), [db.log]);
+  const total = useMemo(() => db.log.filter((h) => h.finished).length, [db.log]);
 
   const base = new Date();
   base.setDate(1);
@@ -28,14 +32,20 @@ export function Progress() {
   const monthLabel = base.toLocaleDateString(locale(), { month: 'long', year: 'numeric' });
   const firstDow = (base.getDay() + 6) % 7;
   const dim = new Date(base.getFullYear(), base.getMonth() + 1, 0).getDate();
-  const cells: { d: number; w: boolean; t: boolean }[] = [];
-  for (let i = 0; i < firstDow; i++) cells.push({ d: 0, w: false, t: false });
-  for (let i = 1; i <= dim; i++) {
-    const k = base.getFullYear() + '-' + String(base.getMonth() + 1).padStart(2, '0') + '-' + String(i).padStart(2, '0');
-    cells.push({ d: i, w: db.log.some((h) => h.d === k && h.finished), t: k === today });
-  }
+  const cells = useMemo(() => {
+    const out: { d: number; w: boolean; t: boolean }[] = [];
+    for (let i = 0; i < firstDow; i++) out.push({ d: 0, w: false, t: false });
+    for (let i = 1; i <= dim; i++) {
+      const k = base.getFullYear() + '-' + String(base.getMonth() + 1).padStart(2, '0') + '-' + String(i).padStart(2, '0');
+      out.push({ d: i, w: db.log.some((h) => h.d === k && h.finished), t: k === today });
+    }
+    return out;
+  }, [db.log, monthOffset, today]);
 
-  const hist = db.log.filter((h) => h.finished || (h.items || []).some((i) => i.done)).slice(-14).reverse();
+  const hist = useMemo(
+    () => db.log.filter((h) => h.finished || (h.items || []).some((i) => i.done)).slice(-14).reverse(),
+    [db.log],
+  );
 
   return (
     <section class="screen">
