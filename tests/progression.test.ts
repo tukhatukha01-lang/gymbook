@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import {
   suggest,
+  prefill,
   lastPerf,
   tonOf,
   tonnageOf,
@@ -49,12 +50,20 @@ describe('lastPerf', () => {
     expect(lastPerf(log, 'Жим штанги лёжа')).toEqual({ w: 30, r: 7, s: 3, d: '2026-11-08' });
     expect(lastPerf(log, 'Приседания со штангой')).toBeNull();
   });
+
+  it('не зависит от порядка записей в логе', () => {
+    const log = [
+      entry('2026-11-20', 'Жим штанги лёжа', 40, 8, 3),
+      entry('2026-11-01', 'Жим штанги лёжа', 30, 6, 3),
+    ];
+    expect(lastPerf(log, 'Жим штанги лёжа')!.w).toBe(40);
+  });
 });
 
 describe('suggest: прогрессия', () => {
   it('первая тренировка с собственным весом — минимум диапазона', () => {
     const s = suggest(plank, [], settings, 1);
-    expect(s).toEqual({ w: 0, r: 30, s: 3, why: 'первая тренировка — начни с минимума диапазона' });
+    expect(s).toEqual({ w: 0, r: 30, s: 3, why: 'why.firstBw' });
   });
 
   it('авто-режим: +1 повторение, пока не достигнут максимум', () => {
@@ -83,7 +92,29 @@ describe('suggest: прогрессия', () => {
     const log = [entry('2026-11-20', 'Жим штанги лёжа', 30, 7, 3)];
     const s = suggest(bench, log, { ...settings, deload: 1 }, 6);
     expect(s.w).toBe(27); // 30 * 0.9
-    expect(s.why).toBe('неделя разгрузки: вес −10% для восстановления');
+    expect(s.why).toBe('why.deload');
+  });
+});
+
+describe('prefill: автоподстановка прошлых значений (ТЗ A1)', () => {
+  it('берёт последний выполненный подход, даже если он был давно', () => {
+    vi.setSystemTime(new Date('2026-12-01T12:00:00'));
+    const log = [entry('2026-08-01', 'Жим штанги лёжа', 47.5, 9, 4), entry('2026-07-01', 'Жим штанги лёжа', 45, 8, 3)];
+    expect(prefill(bench, log)).toEqual({ w: 47.5, r: 9, s: 4, fromHistory: true });
+  });
+
+  it('пропускает записи без отметки done', () => {
+    const log = [entry('2026-11-01', 'Жим штанги лёжа', 60, 5, 3, false), entry('2026-11-20', 'Жим штанги лёжа', 50, 8, 3)];
+    expect(prefill(bench, log)).toEqual({ w: 50, r: 8, s: 3, fromHistory: true });
+  });
+
+  it('новое упражнение — стартовые значения из программы', () => {
+    expect(prefill(bench, [])).toEqual({ w: 30, r: 6, s: 3, fromHistory: false });
+  });
+
+  it('собственный вес — w=0, повторы из истории', () => {
+    const log = [entry('2026-11-01', 'Планка', 0, 40, 3)];
+    expect(prefill(plank, log)).toEqual({ w: 0, r: 40, s: 3, fromHistory: true });
   });
 });
 

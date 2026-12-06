@@ -1,0 +1,47 @@
+// Версионирование схемы данных и миграции (ТЗ 6.1).
+// Каждая миграция — чистая функция «версия N → N+1»; неизвестная/будущая версия отвергается,
+// чтобы старая сборка не испортила данные, созданные новой.
+
+import { SCHEMA_VERSION } from './backup';
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+export type RawDB = Record<string, any>;
+
+/** Миграции по целевой версии: MIGRATIONS[2] переводит схему 1 → 2. */
+export const MIGRATIONS: Record<number, (db: RawDB) => RawDB> = {
+  // v1 → v2: появился schemaVersion и настройка подсказки прогрессии (по умолчанию включена).
+  2: (db) => ({
+    ...db,
+    schemaVersion: 2,
+    settings: { showHint: 1, ...(db.settings || {}) },
+  }),
+};
+
+/** Версия схемы у «сырых» данных: отсутствие поля означает первую версию. */
+export function schemaOf(db: RawDB): number {
+  const v = db.schemaVersion;
+  return Number.isInteger(v) && (v as number) >= 1 ? (v as number) : 1;
+}
+
+/**
+ * Последовательно применяет миграции до текущей версии.
+ * Возвращает null, если данные не объект, версия будущая или для шага нет миграции.
+ */
+export function migrateDB(raw: unknown): RawDB | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  let db = raw as RawDB;
+  let v = schemaOf(db);
+  if (v > SCHEMA_VERSION) return null;
+  while (v < SCHEMA_VERSION) {
+    const step = MIGRATIONS[v + 1];
+    if (!step) return null;
+    try {
+      db = step(db);
+    } catch {
+      return null;
+    }
+    const next = schemaOf(db);
+    v = next > v ? next : v + 1;
+  }
+  return db;
+}

@@ -2,6 +2,7 @@ import { useState } from 'preact/hooks';
 import type { Food } from '../../types';
 import { searchFoods } from '../../data/foods';
 import { fmt } from '../../format';
+import { t } from '../../i18n';
 
 interface FoodPickerProps {
   foods: Food[];
@@ -35,7 +36,7 @@ export function FoodPicker({ foods, mealLabel, onAdd, onClose }: FoodPickerProps
           <input
             class="search"
             type="search"
-            placeholder="Поиск продукта…"
+            placeholder={t('picker.searchPlaceholder')}
             value={query}
             autoFocus
             onInput={(e) => setQuery((e.target as HTMLInputElement).value)}
@@ -55,11 +56,11 @@ export function FoodPicker({ foods, mealLabel, onAdd, onClose }: FoodPickerProps
                   {f.verified ? ' ✓' : ''}
                 </span>
                 <span class="pv">
-                  {fmt(f.k)} ккал{f.cat ? ' · ' + f.cat : ''}
+                  {t('picker.kcal', { kcal: fmt(f.k) }) + (f.cat ? ' · ' + f.cat : '')}
                 </span>
               </div>
             ))}
-            {results.length === 0 && <div class="empty">Ничего не найдено</div>}
+            {results.length === 0 && <div class="empty">{t('picker.empty')}</div>}
           </div>
         </div>
       ) : (
@@ -68,7 +69,7 @@ export function FoodPicker({ foods, mealLabel, onAdd, onClose }: FoodPickerProps
             {selected.n}
           </div>
           <div class="caption" style="margin-bottom:14px">
-            {fmt(selected.k)} ккал на 100 г · {selected.cat || ''}
+            {t('picker.per100', { kcal: fmt(selected.k) }) + ' · ' + (selected.cat || '')}
           </div>
           <div style="display:flex;align-items:center;gap:10px">
             <input
@@ -81,13 +82,13 @@ export function FoodPicker({ foods, mealLabel, onAdd, onClose }: FoodPickerProps
               autoFocus
               onInput={(e) => setGrams((e.target as HTMLInputElement).value)}
             />
-            <span class="caption">грамм</span>
+            <span class="caption">{t('picker.grams')}</span>
           </div>
           <button class="btn block" style="margin-top:16px" onClick={commit}>
-            Добавить
+            {t('picker.add')}
           </button>
           <button class="btn ghost block" style="margin-top:8px" onClick={() => setSelected(null)}>
-            ← Другой продукт
+            {t('picker.other')}
           </button>
         </div>
       )}

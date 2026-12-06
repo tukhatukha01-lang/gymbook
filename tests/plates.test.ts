@@ -10,7 +10,7 @@ describe('warmupSets', () => {
     expect(sets[0]).toMatchObject({ pct: 40, reps: 10 });
     expect(sets[1]).toMatchObject({ pct: 60, reps: 6 });
     expect(sets[2]).toMatchObject({ pct: 80, reps: 3 });
-    expect(sets[3]).toMatchObject({ weight: 100, pct: 100, note: 'рабочий' });
+    expect(sets[3]).toMatchObject({ weight: 100, pct: 100, noteKey: 'plate.working' });
     // веса округлены к 2.5
     expect(sets[0].weight).toBe(52.5); // 20 + 80*0.4 = 52 → 52.5
     expect(sets[1].weight).toBe(67.5); // 68 → 67.5
@@ -18,7 +18,7 @@ describe('warmupSets', () => {
 
   it('лёгкий вес без разминки — сразу рабочий', () => {
     const sets = warmupSets(15, 20);
-    expect(sets).toEqual([{ weight: 15, reps: 5, pct: 100, note: 'рабочий' }]);
+    expect(sets).toEqual([{ weight: 15, reps: 5, pct: 100, noteKey: 'plate.working' }]);
   });
 });
 

@@ -4,6 +4,7 @@
 import type { DB } from '../types';
 import { todayKey } from '../domain/dates';
 import { validateBackup, SCHEMA_VERSION } from '../domain/backup';
+import { migrateDB } from '../domain/migrations';
 
 export const DBKEY = 'gymbook.v1';
 
@@ -11,7 +12,7 @@ export function defaultDB(): DB {
   return {
     schemaVersion: SCHEMA_VERSION,
     profile: { sex: 'm', age: 25, w: 75, h: 175, goal: 'gain', act: 1.375 },
-    settings: { mode: 'auto', maxR: 16, pct: 2, deload: 0, rest: 90, theme: 'auto' },
+    settings: { mode: 'auto', maxR: 16, pct: 2, deload: 0, rest: 90, theme: 'auto', showHint: 1 },
     kcalGoal: null,
     progStart: todayKey(),
     activeDay: 0,
@@ -32,29 +33,31 @@ export function loadDB(): DB {
     if (!raw) return defaultDB();
     const parsed = JSON.parse(raw);
     const base = defaultDB();
-    if (!validateBackup(parsed)) return base;
+    const migrated = migrateDB(parsed);
+    if (!migrated || !validateBackup(migrated)) return base;
 
     return {
       ...base,
-      ...parsed,
+      ...migrated,
       schemaVersion: SCHEMA_VERSION,
-      profile: { ...base.profile, ...parsed.profile },
-      settings: { ...base.settings, ...parsed.settings },
-      log: parsed.log ?? [],
-      foods: parsed.foods ?? [],
-      diary: parsed.diary ?? {},
-      bw: parsed.bw ?? [],
-      onb: { ...base.onb, ...(parsed.onb ?? {}) },
+      profile: { ...base.profile, ...migrated.profile },
+      settings: { ...base.settings, ...migrated.settings },
+      log: migrated.log ?? [],
+      foods: migrated.foods ?? [],
+      diary: migrated.diary ?? {},
+      bw: migrated.bw ?? [],
+      onb: { ...base.onb, ...(migrated.onb ?? {}) },
     } as DB;
   } catch {
     return defaultDB();
   }
 }
 
-export function saveDB(db: DB): void {
+export function saveDB(db: DB): boolean {
   try {
     localStorage.setItem(DBKEY, JSON.stringify(db));
+    return true;
   } catch {
-    /* переполнение квоты — игнорируем на этом слое */
+    return false;
   }
 }

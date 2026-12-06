@@ -116,7 +116,7 @@
   padding: 7px 0;
   border-radius: 8px;
   cursor: pointer;
-  min-height: 32px;
+  min-height: 40px;
 }
 .segmented button.on {
   background: var(--card);
@@ -426,7 +426,10 @@
   font-weight: 600;
   font-size: 13px;
   cursor: pointer;
-  padding: 4px;
+  padding: 8px 4px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
 }
 .x {
   border: none;
@@ -437,6 +440,11 @@
   padding: 4px 6px;
   border-radius: 8px;
   line-height: 1;
+  min-width: 40px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 .x:hover {
   background: var(--section);
@@ -525,8 +533,25 @@
 .ex-hint {
   margin-top: 6px;
   font-size: 13px;
-  line-height: 18px;
+  line-height: 20px;
   color: var(--mut);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+/* Подсказка прогрессии — тап «применить» (блок A: быстрый лог). */
+.ex-hint .link {
+  border: none;
+  background: var(--section);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  min-height: 36px;
+  cursor: pointer;
+  white-space: nowrap;
 }
 .ex-ctl {
   display: flex;
@@ -558,6 +583,7 @@
   background: var(--section);
   color: var(--tx);
   outline: none;
+  min-height: 44px;
 }
 .ex-ctl input:focus {
   border-color: var(--accent);
@@ -574,6 +600,7 @@
   bottom: calc(84px + env(safe-area-inset-bottom));
   transform: translateX(-50%);
   z-index: 50;
+  pointer-events: none;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -606,6 +633,7 @@
   padding: 7px 12px;
   border-radius: 999px;
   cursor: pointer;
+  pointer-events: auto;
 }
 .rtimer button:last-child {
   color: var(--mut);
@@ -636,10 +664,13 @@
   background: var(--card);
   color: var(--mut);
   border-radius: 999px;
-  padding: 7px 14px;
+  padding: 8px 14px;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
 }
 .chip.on {
   background: var(--accent);
@@ -938,18 +969,50 @@
 
 /* --- крупная кнопка подтверждения подхода (блок A/E) --- */
 .btn.confirm {
-  min-height: 50px;
+  min-height: 64px;
   font-size: 15px;
   margin-top: 10px;
 }
+.ex-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 6px;
+}
+.ex-actions .link {
+  font-size: 12px;
+  color: var(--mut);
+}
+.ex-actions .link:hover {
+  color: var(--accent);
+}
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 10px 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 40px;
+  cursor: pointer;
+}
+.toggle-row input[type='checkbox'] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent);
+}
 
 /* --- сигнал окончания отдыха (блок E3) --- */
+.rest-spacer {
+  height: calc(96px + env(safe-area-inset-bottom));
+}
 .restdone {
   position: fixed;
   left: 50%;
   bottom: calc(84px + env(safe-area-inset-bottom));
   transform: translateX(-50%);
   z-index: 50;
+  pointer-events: none;
   background: var(--ok);
   color: #fff;
   padding: 10px 16px;

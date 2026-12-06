@@ -1,3 +1,5 @@
+import { t } from '../../i18n';
+
 interface TopBarProps {
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
@@ -11,10 +13,10 @@ export function TopBar({ theme, onToggleTheme, onOpenSettings }: TopBarProps) {
         Gym<i>Book</i>
       </span>
       <div style="display:flex;gap:4px">
-        <button class="icon-btn" onClick={onToggleTheme} aria-label="Переключить тему" title="Тема оформления">
+        <button class="icon-btn" onClick={onToggleTheme} aria-label={t('top.toggleTheme')} title={t('top.themeTitle')}>
           {theme === 'light' ? '🌙' : '☀️'}
         </button>
-        <button class="icon-btn" onClick={onOpenSettings} aria-label="Настройки" title="Настройки и данные">
+        <button class="icon-btn" onClick={onOpenSettings} aria-label={t('top.settings')} title={t('top.settingsAndData')}>
           ⚙️
         </button>
       </div>

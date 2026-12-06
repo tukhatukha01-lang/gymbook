@@ -3,11 +3,21 @@ import { useApp } from '../store';
 import { BottomSheet } from '../components/BottomSheet';
 import { buildBackup, parseBackup, mergeDB } from '../../data/backup';
 import { defaultDB } from '../../data/db';
-import { SCHEMA_VERSION } from '../../domain/backup';
+import { SCHEMA_VERSION, type BackupError } from '../../domain/backup';
+import { storageReport, formatBytes } from '../../domain/storage';
 import { todayKey } from '../../domain/dates';
+import { t, locale, LANG_LABEL, getLang, type Lang, type TKey } from '../../i18n';
 import type { DB, Goal, Profile, Sex } from '../../types';
 
 const clamp = (v: number, min: number, max: number, dflt: number) => Math.max(min, Math.min(max, v || dflt));
+
+/** Ключи i18n для причин отказа импорта. */
+const ERROR_KEY: Record<BackupError, TKey> = {
+  notJson: 'backup.err.notJson',
+  notGymbook: 'backup.err.notGymbook',
+  badSchema: 'backup.err.badSchema',
+  newerSchema: 'backup.err.newerSchema',
+};
 
 interface Pending {
   db: DB;
@@ -49,7 +59,11 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
       act: Number(act) || 1.375,
     };
     update((d) => ({ ...d, profile: p }));
-    setMsg('Профиль сохранён');
+    setMsg(t('settings.profileSaved'));
+  };
+
+  const setLanguage = (lang: Lang) => {
+    update((d) => ({ ...d, settings: { ...d.settings, lang } }));
   };
 
   const exportData = () => {
@@ -61,7 +75,7 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     update((d) => ({ ...d, lastBackupAt: todayKey() }));
-    setMsg('Копия сохранена в файл');
+    setMsg(t('settings.backupSaved'));
   };
 
   const onFile = (e: Event) => {
@@ -70,7 +84,7 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
     input.value = '';
     if (!file) return;
     if (file.size > 10 * 1024 * 1024) {
-      setMsg('Файл слишком большой');
+      setMsg(t('settings.tooBig'));
       return;
     }
     const rd = new FileReader();
@@ -78,149 +92,175 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
       const res = parseBackup(String(rd.result));
       if (!res.ok) {
         setPending(null);
-        setMsg('⚠️ ' + res.error);
+        setMsg('⚠️ ' + t(ERROR_KEY[res.error]));
         return;
       }
       setMsg('');
       setPending({ db: res.value.db, stats: res.value.stats });
     };
-    rd.onerror = () => setMsg('Не удалось прочитать файл');
+    rd.onerror = () => setMsg(t('settings.readError'));
     rd.readAsText(file);
   };
 
   const doMerge = () => {
     if (!pending) return;
-    update((d) => mergeDB(d, pending.db));
+    if (!update((d) => mergeDB(d, pending.db))) return;
     setPending(null);
-    setMsg('Данные объединены');
+    setMsg(t('settings.mergeDone'));
   };
 
   const doReplace = () => {
     if (!pending) return;
-    if (!confirm('Заменить ВСЕ текущие данные импортом? Это необратимо.')) return;
+    if (!confirm(t('settings.replaceConfirm'))) return;
     const p = pending.db;
-    update(() => p);
+    if (!update(() => p)) return;
     setPending(null);
-    setMsg('Данные заменены');
+    setMsg(t('settings.replaceDone'));
   };
 
   const reset = () => {
-    if (!confirm('Удалить ВСЕ данные (тренировки, еду, настройки)?')) return;
-    if (!confirm('Точно? Сначала лучше сохранить резервную копию.')) return;
+    if (!confirm(t('settings.resetConfirm1'))) return;
+    if (!confirm(t('settings.resetConfirm2'))) return;
     update(() => defaultDB());
-    setMsg('Данные сброшены');
+    setMsg(t('settings.resetDone'));
   };
 
   const lastBackup = db.lastBackupAt
-    ? new Date(db.lastBackupAt + 'T12:00:00').toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })
-    : 'никогда';
+    ? new Date(db.lastBackupAt + 'T12:00:00').toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' })
+    : t('settings.never');
+
+  const storage = storageReport(db);
+  const lang: Lang = getLang();
 
   return (
     <BottomSheet open={open} onClose={onClose}>
       <div>
         <div class="sheet-handle" onClick={onClose} />
         <div class="headline" style="margin-bottom:4px">
-          ⚙️ Настройки
+          {t('settings.title')}
         </div>
         <div class="caption" style="margin-bottom:14px">
-          GymBook · данные только на этом устройстве
+          {t('settings.subtitle')}
         </div>
 
-        <div class="exs-title">Профиль</div>
+        <div class="exs-title">{t('settings.language')}</div>
+        <div class="segmented" style="margin-bottom:16px">
+          {(['ru', 'en'] as Lang[]).map((l) => (
+            <button key={l} class={lang === l ? 'on' : ''} onClick={() => setLanguage(l)}>
+              {LANG_LABEL[l]}
+            </button>
+          ))}
+        </div>
+
+        <div class="exs-title">{t('settings.profile')}</div>
         <div class="frow2">
           <div class="fld">
-            <label>Пол</label>
+            <label>{t('settings.sex')}</label>
             <select value={sex} onChange={(e) => setSex((e.target as HTMLSelectElement).value as Sex)}>
-              <option value="m">Мужской</option>
-              <option value="f">Женский</option>
+              <option value="m">{t('settings.sex.m')}</option>
+              <option value="f">{t('settings.sex.f')}</option>
             </select>
           </div>
           <div class="fld">
-            <label>Возраст</label>
+            <label>{t('settings.age')}</label>
             <input type="number" min="10" max="90" value={age} onInput={(e) => setAge((e.target as HTMLInputElement).value)} />
           </div>
           <div class="fld">
-            <label>Вес, кг</label>
+            <label>{t('settings.weight')}</label>
             <input type="number" min="30" max="250" value={w} onInput={(e) => setW((e.target as HTMLInputElement).value)} />
           </div>
           <div class="fld">
-            <label>Рост, см</label>
+            <label>{t('settings.height')}</label>
             <input type="number" min="120" max="220" value={h} onInput={(e) => setH((e.target as HTMLInputElement).value)} />
           </div>
         </div>
         <div class="frow2">
           <div class="fld">
-            <label>Цель</label>
+            <label>{t('settings.goal')}</label>
             <select value={goal} onChange={(e) => setGoal((e.target as HTMLSelectElement).value as Goal)}>
-              <option value="loss">Похудение</option>
-              <option value="gain">Набор массы</option>
-              <option value="maintain">Поддержание</option>
-              <option value="strength">Сила</option>
-              <option value="sport">Спорт</option>
+              <option value="loss">{t('settings.goal.loss')}</option>
+              <option value="gain">{t('settings.goal.gain')}</option>
+              <option value="maintain">{t('settings.goal.maintain')}</option>
+              <option value="strength">{t('settings.goal.strength')}</option>
+              <option value="sport">{t('settings.goal.sport')}</option>
             </select>
           </div>
           <div class="fld">
-            <label>Активность</label>
+            <label>{t('settings.activity')}</label>
             <select value={act} onChange={(e) => setAct((e.target as HTMLSelectElement).value)}>
-              <option value="1.2">Сидячая</option>
-              <option value="1.375">Лёгкая</option>
-              <option value="1.55">Средняя</option>
-              <option value="1.725">Высокая</option>
+              <option value="1.2">{t('settings.activity.1.2')}</option>
+              <option value="1.375">{t('settings.activity.1.375')}</option>
+              <option value="1.55">{t('settings.activity.1.55')}</option>
+              <option value="1.725">{t('settings.activity.1.725')}</option>
             </select>
           </div>
         </div>
+        <label class="toggle-row">
+          <span>{t('settings.showHint')}</span>
+          <input
+            type="checkbox"
+            checked={db.settings.showHint !== 0}
+            onChange={(e) => {
+              const v = (e.target as HTMLInputElement).checked;
+              update((d) => ({ ...d, settings: { ...d.settings, showHint: v ? 1 : 0 } }));
+            }}
+          />
+        </label>
         <button class="btn block" onClick={saveProfile}>
-          Сохранить профиль
+          {t('settings.saveProfile')}
         </button>
 
         <div class="exs-title" style="margin-top:20px">
-          Резервная копия
+          {t('settings.backup')}
         </div>
         <div class="caption" style="margin-bottom:8px">
-          Последняя копия: {lastBackup}
+          {t('settings.lastBackup', { date: lastBackup })}
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn sm" onClick={exportData}>
-            ⬇️ Экспортировать
+            {t('settings.export')}
           </button>
           <button
             class="btn ghost sm"
             onClick={() => (document.getElementById('settingsImport') as HTMLInputElement | null)?.click()}
           >
-            ⬆️ Импортировать
+            {t('settings.import')}
           </button>
           <input id="settingsImport" type="file" accept=".json,application/json" style="display:none" onChange={onFile} />
         </div>
 
         {pending && (
           <div class="note b" style="margin-top:10px">
-            Прочитано: {pending.stats.workouts} тренировок, {pending.stats.foods} продуктов, {pending.stats.days} дней дневника.
+            {t('settings.pending', { workouts: pending.stats.workouts, foods: pending.stats.foods, days: pending.stats.days })}
             <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
               <button class="btn sm" onClick={doMerge}>
-                Объединить
+                {t('settings.merge')}
               </button>
               <button class="btn red sm" onClick={doReplace}>
-                Заменить
+                {t('settings.replace')}
               </button>
               <button class="btn ghost sm" onClick={() => setPending(null)}>
-                Отмена
+                {t('settings.cancel')}
               </button>
             </div>
           </div>
         )}
 
         <div class="exs-title" style="margin-top:20px">
-          О приложении
+          {t('settings.about')}
         </div>
         <p class="caption" style="margin:0 0 6px">
-          Данные хранятся только на твоём устройстве. Без аккаунта, ленты и подписок. Резервная копия — вручную.
+          {t('settings.about.text')}
         </p>
+        <div class="caption" style="margin-bottom:6px">
+          {t('settings.about.version', { version: '2.0', schema: SCHEMA_VERSION })}
+        </div>
         <div class="caption" style="margin-bottom:12px">
-          GymBook 2.0 · схема v{SCHEMA_VERSION}
+          {t('settings.storage', { used: formatBytes(storage.bytes), limit: formatBytes(storage.limit) })}
         </div>
 
         <button class="btn red block" onClick={reset}>
-          Удалить все данные
+          {t('settings.reset')}
         </button>
 
         {msg && (

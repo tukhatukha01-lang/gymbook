@@ -2,6 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { searchCatalog, type CatalogExercise } from '../../domain/exerciseCatalog';
 import exercisesUrl from '../../data/exercises.json?url';
 import { BottomSheet } from '../components/BottomSheet';
+import { t } from '../../i18n';
 
 export function ExerciseCatalog() {
   const [catalog, setCatalog] = useState<CatalogExercise[] | null>(null);
@@ -20,10 +21,10 @@ export function ExerciseCatalog() {
   }, []);
 
   if (error) {
-    return <div class="card empty">Не удалось загрузить каталог упражнений. Проверь сеть.</div>;
+    return <div class="card empty">{t('catalog.error')}</div>;
   }
   if (!catalog) {
-    return <div class="card empty">Загружаю каталог…</div>;
+    return <div class="card empty">{t('catalog.loading')}</div>;
   }
 
   const results = searchCatalog(query, catalog, 100);
@@ -33,12 +34,12 @@ export function ExerciseCatalog() {
       <input
         class="search"
         type="search"
-        placeholder="Поиск упражнения…"
+        placeholder={t('catalog.searchPlaceholder')}
         value={query}
         onInput={(e) => setQuery((e.target as HTMLInputElement).value)}
       />
       <div class="caption" style="margin:0 2px 10px">
-        {catalog.length} упражнений · внешний каталог free-exercise-db (названия и техника на английском)
+        {t('catalog.caption', { n: catalog.length })}
       </div>
 
       {results.map((e) => (
@@ -50,8 +51,8 @@ export function ExerciseCatalog() {
           </span>
         </div>
       ))}
-      {results.length === 0 && <div class="empty">Ничего не найдено</div>}
-      {results.length >= 100 && <div class="caption" style="margin-top:8px">Показаны первые 100 — уточни запрос.</div>}
+      {results.length === 0 && <div class="empty">{t('catalog.empty')}</div>}
+      {results.length >= 100 && <div class="caption" style="margin-top:8px">{t('catalog.limit')}</div>}
 
       <BottomSheet open={sel != null} onClose={() => setSel(null)}>
         {sel && (
@@ -65,12 +66,12 @@ export function ExerciseCatalog() {
             </div>
             {sel.prim.length > 0 && (
               <div class="caption" style="margin-bottom:4px">
-                Основные мышцы: {sel.prim.join(', ')}
+                {t('catalog.primary', { list: sel.prim.join(', ') })}
               </div>
             )}
             {sel.sec.length > 0 && (
               <div class="caption" style="margin-bottom:10px">
-                Вспомогательные: {sel.sec.join(', ')}
+                {t('catalog.secondary', { list: sel.sec.join(', ') })}
               </div>
             )}
             {sel.img && (
@@ -81,7 +82,7 @@ export function ExerciseCatalog() {
               />
             )}
             <div class="exs-title" style="margin:12px 0 4px">
-              Техника (EN)
+              {t('catalog.steps')}
             </div>
             <ol class="ol">
               {sel.steps.map((s, i) => (
@@ -89,7 +90,7 @@ export function ExerciseCatalog() {
               ))}
             </ol>
             <button class="btn ghost block" style="margin-top:16px" onClick={() => setSel(null)}>
-              Закрыть
+              {t('catalog.close')}
             </button>
           </div>
         )}

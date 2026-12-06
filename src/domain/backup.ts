@@ -6,6 +6,9 @@
 /** Версия схемы данных (для бэкапа/миграций). */
 export const SCHEMA_VERSION = 2;
 
+/** Машиночитаемые причины отказа импорта — текст берётся из i18n по ключу `backup.err.<code>`. */
+export type BackupError = 'notJson' | 'notGymbook' | 'badSchema' | 'newerSchema';
+
 const isObj = (v: unknown): v is Record<string, any> =>
   v !== null && typeof v === 'object' && !Array.isArray(v);
 

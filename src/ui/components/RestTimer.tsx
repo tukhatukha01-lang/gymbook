@@ -1,3 +1,5 @@
+import { t } from '../../i18n';
+
 interface RestTimerProps {
   until: number | null;
   onAdd: () => void;
@@ -11,12 +13,12 @@ export function RestTimer({ until, onAdd, onStop }: RestTimerProps) {
   const s = left % 60;
   return (
     <div class="rtimer" role="timer">
-      <b>Отдых</b>
+      <b>{t('timer.rest')}</b>
       <span class="num">
         {m}:{String(s).padStart(2, '0')}
       </span>
-      <button onClick={onAdd}>+30 с</button>
-      <button onClick={onStop} aria-label="Остановить таймер">
+      <button onClick={onAdd}>{t('timer.add30')}</button>
+      <button onClick={onStop} aria-label={t('timer.stop')}>
         ✕
       </button>
     </div>

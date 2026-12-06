@@ -3,6 +3,7 @@
 // без глобального состояния и DOM, чтобы её можно было тестировать.
 
 import type { ExerciseSlot, LogEntry, LogItem, Settings } from '../types';
+import type { TKey } from '../i18n';
 
 export const STARTW: Record<string, number> = { bar: 30, db: 10, mach: 20, cable: 15, bw: 0 };
 export const INC: Record<string, number> = { bar: 2.5, db: 2, mach: 5, cable: 2.5, bw: 0 };
@@ -21,20 +22,49 @@ export interface LastPerf {
   d: string; // дата последней записи
 }
 
-/** Последняя выполненная запись упражнения (по всей истории, от новых к старым). */
+/** Последняя выполненная запись упражнения (по дате; порядок в логе не важен). */
 export function lastPerf(log: LogEntry[], name: string): LastPerf | null {
-  for (let i = log.length - 1; i >= 0; i--) {
-    const it = (log[i].items || []).find((x) => x.n === name && x.done);
-    if (it) return { w: +it.w, r: +it.r, s: +it.s, d: log[i].d };
+  let best: { w: number; r: number; s: number; d: string } | null = null;
+  for (const h of log) {
+    const it = (h.items || []).find((x) => x.n === name && x.done);
+    if (!it) continue;
+    if (!best || h.d > best.d) best = { w: +it.w, r: +it.r, s: +it.s, d: h.d };
   }
-  return null;
+  return best;
 }
 
 export interface Suggestion {
   w: number;
   r: number;
   s: number;
-  why: string;
+  /** Ключ i18n для короткого объяснения подсказки ('' — без подсказки). */
+  why: TKey | '';
+  /** Значения для подстановки в why. */
+  whyVars?: Record<string, string | number>;
+}
+
+export interface Prefill {
+  w: number;
+  r: number;
+  s: number;
+  /** true — значения взяты из последнего подхода в истории. */
+  fromHistory: boolean;
+}
+
+/**
+ * Предзаполнение полей подхода (ТЗ A1): значения последнего подхода этого упражнения,
+ * даже если он был N недель назад; для нового упражнения — стартовые из программы.
+ */
+export function prefill(e: ExerciseSlot, log: LogEntry[]): Prefill {
+  const lp = lastPerf(log, e.n);
+  const bodyweight = e.eq === 'bw';
+  if (lp) return { w: bodyweight ? 0 : lp.w, r: lp.r, s: lp.s, fromHistory: true };
+  return {
+    w: bodyweight ? 0 : Number(e.w) || 0,
+    r: Math.max(1, Math.min(e.minR || 1, e.maxR || e.minR || 1)),
+    s: Math.max(1, Number(e.sets) || 1),
+    fromHistory: false,
+  };
 }
 
 /**
@@ -48,60 +78,69 @@ export function suggest(
   week: number,
 ): Suggestion {
   const lp = lastPerf(log, e.n);
+  if (settings.showHint === 0) {
+    return { w: e.eq === 'bw' ? 0 : lp?.w ?? e.w, r: lp?.r ?? e.minR, s: lp?.s ?? e.sets, why: '' };
+  }
   const top = Math.min(e.maxR, capMax(settings.maxR));
   const timed = e.maxR > capMax(settings.maxR);
   let w: number;
   let r: number;
-  let why: string;
+  let why: TKey;
+  let whyVars: Record<string, string | number> | undefined;
 
   if (e.eq === 'bw') {
     w = 0;
     if (!lp) {
       r = Math.min(e.minR, e.maxR);
-      why = 'первая тренировка — начни с минимума диапазона';
+      why = 'why.firstBw';
     } else if (timed) {
       r = lp.r;
-      why = 'упражнение на время — держи результат или попробуй чуть дольше';
+      why = 'why.bwTimed';
     } else if (lp.r >= top) {
       r = top;
-      why = 'максимум повторений! Усложняй: рюкзак с весом, пауза, медленное опускание';
+      why = 'why.bwMax';
     } else {
       r = lp.r + 1;
-      why = '+1 повторение: в прошлый раз ' + lp.r + '×' + lp.s;
+      why = 'why.bwPlusRep';
+      whyVars = { r: lp.r, s: lp.s };
     }
   } else if (!lp) {
     w = Number(e.w) || 0;
     r = e.minR;
-    why = 'вес первой тренировки — поправь под себя';
+    why = 'why.firstWeight';
   } else if (timed) {
     w = lp.w;
     r = lp.r;
-    why = 'упражнение на время/минуты — по самочувствию';
+    why = 'why.timed';
   } else if (settings.mode === 'weight') {
     const weeks = Math.max(1, Math.floor((Date.now() - new Date(lp.d + 'T12:00:00').getTime()) / (7 * 864e5)));
     const pct = Number(settings.pct) || 2;
     w = rnd05(lp.w * (1 + (pct / 100) * weeks));
     r = Math.min(top, lp.r);
-    why = '+' + pct + '% к весу (' + weeks + ' нед. с прошлой тренировки)';
+    why = 'why.weightPct';
+    whyVars = { pct, weeks };
   } else {
     // авто: повторения до максимума, затем вес
     if (lp.r >= top) {
       w = rnd05((lp.w + INC[e.eq]) || (lp.w + 2.5));
       r = e.minR;
-      why = 'было ' + lp.r + ' (максимум) → вес +' + INC[e.eq] + ' кг, повторения сбрасываем';
+      why = 'why.weightPlus';
+      whyVars = { r: lp.r, inc: INC[e.eq] };
     } else {
       w = lp.w;
       r = lp.r + 1;
-      why = '+1 повторение: в прошлый раз ' + lp.r + '×' + lp.s + ' с ' + lp.w + ' кг';
+      why = 'why.plusRep';
+      whyVars = { r: lp.r, s: lp.s, w: lp.w };
     }
   }
 
   if (Number(settings.deload) && lp && !timed && week > 0 && week % 6 === 0) {
     w = rnd05((Number(w) || 0) * 0.9);
-    why = 'неделя разгрузки: вес −10% для восстановления';
+    why = 'why.deload';
+    whyVars = undefined;
   }
 
-  return { w, r, s: Number(e.sets), why };
+  return { w, r, s: Number(e.sets), why, whyVars };
 }
 
 export function tonOf(it: LogItem): number {

@@ -1,11 +1,13 @@
 // Инструменты тренировки: разминочные подходы и калькулятор блинов.
-// Чистая логика без DOM — удобно тестировать.
+// Чистая логика без DOM — удобно тестировать. Подписи подходов — ключи i18n.
+
+import type { TKey } from '../i18n';
 
 export interface WarmupSet {
   weight: number;
   reps: number;
   pct: number; // проценты от рабочего веса (0–100)
-  note: string;
+  noteKey: TKey;
 }
 
 const roundPlates = (w: number): number => Math.round(w / 2.5) * 2.5;
@@ -16,20 +18,20 @@ const roundPlates = (w: number): number => Math.round(w / 2.5) * 2.5;
  */
 export function warmupSets(working: number, barWeight = 20): WarmupSet[] {
   if (working <= barWeight) {
-    return [{ weight: working, reps: 5, pct: 100, note: 'рабочий' }];
+    return [{ weight: working, reps: 5, pct: 100, noteKey: 'plate.working' }];
   }
-  const steps: [number, number, string][] = [
-    [0.4, 10, 'разогрев'],
-    [0.6, 6, 'подводящий'],
-    [0.8, 3, 'подводящий'],
+  const steps: [number, number, TKey][] = [
+    [0.4, 10, 'plate.warmup'],
+    [0.6, 6, 'plate.leading'],
+    [0.8, 3, 'plate.leading'],
   ];
   const out: WarmupSet[] = [];
-  for (const [pct, reps, note] of steps) {
+  for (const [pct, reps, noteKey] of steps) {
     const w = roundPlates(barWeight + (working - barWeight) * pct);
     if (w < barWeight) continue;
-    out.push({ weight: w, reps, pct: Math.round(pct * 100), note });
+    out.push({ weight: w, reps, pct: Math.round(pct * 100), noteKey });
   }
-  out.push({ weight: working, reps: 5, pct: 100, note: 'рабочий' });
+  out.push({ weight: working, reps: 5, pct: 100, noteKey: 'plate.working' });
   return out;
 }
 

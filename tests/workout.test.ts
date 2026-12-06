@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { weekNo, workoutSlotKey, findItem } from '../src/domain/workout';
-import { setWorkoutField, toggleWorkoutDone, finishWorkout, setActiveDay } from '../src/data/workout';
+import { setWorkoutField, toggleWorkoutDone, finishWorkout, setActiveDay, removeWorkoutItem } from '../src/data/workout';
 import { defaultDB } from '../src/data/db';
 import type { DB } from '../src/types';
 
@@ -56,6 +56,13 @@ describe('мутации тренировки', () => {
     expect(e.finished).toBe(true);
     expect(e.day).toBe('День A');
     expect(db.onb.work).toBe(1);
+  });
+
+  it('removeWorkoutItem удаляет запись за сегодня', () => {
+    let db = toggleWorkoutDone(db0(), today, 'k', 'Жим', 'День A', { w: 30, r: 8, s: 3 });
+    expect(db.log.find((h) => h.d === today)!.items.length).toBe(1);
+    db = removeWorkoutItem(db, today, 'k', 'Жим', 'День A');
+    expect(db.log.find((h) => h.d === today)!.items.length).toBe(0);
   });
 
   it('setActiveDay меняет активный день', () => {

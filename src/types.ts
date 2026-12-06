@@ -25,6 +25,12 @@ export interface Settings {
   deload: number; // 0/1 — разгрузка каждые 6 недель
   rest: number; // отдых, сек (0 — выключен)
   theme?: 'auto' | 'light' | 'dark';
+  /** 1 — показывать подсказку прогрессии (вес/повторы), 0 — выкл (ТЗ D1). */
+  showHint?: number;
+  /** Отдых для конкретного упражнения, сек (ТЗ E3). Нет записи — общий settings.rest. */
+  restByExercise?: Record<string, number>;
+  /** Язык интерфейса (ТЗ, раздел 5). Не задан — берём язык браузера. */
+  lang?: 'ru' | 'en';
 }
 
 export interface ExerciseSlot {
@@ -72,8 +78,6 @@ export interface Food {
   f: number; // жиры
   c: number; // углеводы
   cat?: string;
-  /** 'curated' | 'user' | 'off' | 'fatsecret' (см. ТЗ 3.2). */
-  source?: string;
   /** Проверено модерацией/куратором — выше в выдаче. */
   verified?: boolean;
 }
@@ -114,6 +118,8 @@ export interface DB {
   progStart: string;
   activeDay: number;
   lastBackupAt: string | null;
+  /** Дата закрытия напоминания (не считается экспортом). */
+  backupDismissedAt?: string | null;
   program: Program;
   log: LogEntry[];
   foods: Food[];

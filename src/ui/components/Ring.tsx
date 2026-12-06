@@ -1,4 +1,5 @@
 import { fmt } from '../../format';
+import { t } from '../../i18n';
 
 interface RingProps {
   value: number;
@@ -36,7 +37,7 @@ export function Ring({ value, max, color, label, goal }: RingProps) {
         <span class="ring-val">{fmt(value)}</span>
       </div>
       <span class="lbl">{label}</span>
-      <span class="sub">цель {fmt(goal)}</span>
+      <span class="sub">{t('ring.goal', { goal: fmt(goal) })}</span>
     </div>
   );
 }

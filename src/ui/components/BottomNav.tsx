@@ -1,11 +1,12 @@
 import type { Tab } from '../store';
+import { t } from '../../i18n';
 
-const TABS: { id: Tab; label: string; ic: string }[] = [
-  { id: 'home', label: 'Главная', ic: '🏠' },
-  { id: 'work', label: 'Тренировка', ic: '🏋️' },
-  { id: 'prog', label: 'Программы', ic: '📚' },
-  { id: 'food', label: 'Питание', ic: '🍽' },
-  { id: 'stat', label: 'Прогресс', ic: '📈' },
+const TABS: { id: Tab; labelKey: string; ic: string }[] = [
+  { id: 'home', labelKey: 'nav.home', ic: '🏠' },
+  { id: 'work', labelKey: 'nav.work', ic: '🏋️' },
+  { id: 'prog', labelKey: 'nav.prog', ic: '📚' },
+  { id: 'food', labelKey: 'nav.food', ic: '🍽' },
+  { id: 'stat', labelKey: 'nav.stat', ic: '📈' },
 ];
 
 interface BottomNavProps {
@@ -15,20 +16,20 @@ interface BottomNavProps {
 
 export function BottomNav({ tab, setTab }: BottomNavProps) {
   return (
-    <nav class="bnav" role="tablist" aria-label="Разделы приложения">
-      {TABS.map((t) => (
+    <nav class="bnav" role="tablist" aria-label={t('nav.sections')}>
+      {TABS.map((item) => (
         <button
-          key={t.id}
+          key={item.id}
           role="tab"
-          aria-selected={t.id === tab}
-          aria-label={t.label}
-          class={t.id === tab ? 'on' : ''}
-          onClick={() => setTab(t.id)}
+          aria-selected={item.id === tab}
+          aria-label={t(item.labelKey)}
+          class={item.id === tab ? 'on' : ''}
+          onClick={() => setTab(item.id)}
         >
           <span class="ic" aria-hidden="true">
-            {t.ic}
+            {item.ic}
           </span>
-          {t.label}
+          {t(item.labelKey)}
         </button>
       ))}
     </nav>

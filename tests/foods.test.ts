@@ -6,8 +6,8 @@ describe('база продуктов', () => {
   it('все продукты помечены как проверенные кураторские', () => {
     expect(CURATED_FOODS.length).toBeGreaterThan(60);
     for (const f of CURATED_FOODS) {
-      expect(f.source).toBe('curated');
       expect(f.verified).toBe(true);
+      expect(f.k).toBeGreaterThanOrEqual(0);
     }
   });
 });

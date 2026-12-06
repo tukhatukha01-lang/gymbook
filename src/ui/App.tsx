@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { loadDB, saveDB } from '../data/db';
 import type { DB } from '../types';
+import { setLang, defaultLang, normalizeLang, t } from '../i18n';
 import { AppCtx, type Tab } from './store';
 import { TopBar } from './components/TopBar';
 import { BottomNav } from './components/BottomNav';
@@ -37,6 +38,15 @@ export function App() {
 
   const theme = useMemo(() => resolveTheme(themeMode), [themeMode]);
 
+  // Язык интерфейса (ТЗ, раздел 5): настройка → язык браузера. setLang синхронизирует
+  // модуль i18n до отрисовки дочерних экранов, поэтому переключение применяется сразу.
+  const lang = normalizeLang(db.settings.lang) ?? defaultLang();
+  setLang(lang);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
@@ -68,9 +78,13 @@ export function App() {
   };
 
   const setAndSave = (next: DB) => {
+    if (!saveDB(next)) {
+      window.alert(t('app.saveFailed'));
+      return false;
+    }
     dbRef.current = next;
     setDb(next);
-    saveDB(next);
+    return true;
   };
 
   const toggleTheme = () => {
@@ -86,7 +100,7 @@ export function App() {
   return (
     <AppCtx.Provider value={{ db, tab, setTab, theme, toggleTheme, update, openSettings }}>
       <TopBar theme={theme} onToggleTheme={toggleTheme} onOpenSettings={openSettings} />
-      {offline && <div class="offline-bar">📴 Офлайн · данные сохраняются на устройстве</div>}
+      {offline && <div class="offline-bar">{t('app.offline')}</div>}
       <main>
         {tab === 'home' && <Home />}
         {tab === 'work' && <Workout />}

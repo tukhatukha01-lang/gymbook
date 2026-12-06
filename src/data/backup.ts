@@ -1,7 +1,8 @@
 // Экспорт/импорт и слияние данных (Блок B ТЗ). Чистые функции — тестируются отдельно.
 
 import type { BodyWeight, DB, Diary, Food, LogEntry } from '../types';
-import { validateBackup, SCHEMA_VERSION } from '../domain/backup';
+import { validateBackup, SCHEMA_VERSION, type BackupError } from '../domain/backup';
+import { migrateDB } from '../domain/migrations';
 import { defaultDB } from './db';
 
 export interface ParsedBackup {
@@ -9,7 +10,7 @@ export interface ParsedBackup {
   stats: { workouts: number; foods: number; days: number };
 }
 
-export type ParseResult = { ok: true; value: ParsedBackup } | { ok: false; error: string };
+export type ParseResult = { ok: true; value: ParsedBackup } | { ok: false; error: BackupError };
 
 /** JSON резервной копии с версией схемы и датой. */
 export function buildBackup(db: DB): string {
@@ -22,12 +23,15 @@ export function parseBackup(text: string): ParseResult {
   try {
     parsed = JSON.parse(text);
   } catch {
-    return { ok: false, error: 'Файл не является JSON' };
+    return { ok: false, error: 'notJson' };
   }
-  if (!validateBackup(parsed)) return { ok: false, error: 'Это не резервная копия GymBook или структура повреждена' };
+  if (!validateBackup(parsed)) return { ok: false, error: 'notGymbook' };
   const sv = parsed.schemaVersion;
-  if (typeof sv === 'number' && sv > SCHEMA_VERSION) return { ok: false, error: 'Файл из более новой версии GymBook' };
-  const db = toDB(parsed);
+  if (sv !== undefined && (!Number.isInteger(sv) || sv < 1)) return { ok: false, error: 'badSchema' };
+  if (typeof sv === 'number' && sv > SCHEMA_VERSION) return { ok: false, error: 'newerSchema' };
+  const migrated = migrateDB(parsed);
+  if (!migrated) return { ok: false, error: 'badSchema' };
+  const db = toDB(migrated);
   return {
     ok: true,
     value: {
@@ -44,9 +48,10 @@ export function parseBackup(text: string): ParseResult {
 /** Нормализация импортированных данных в текущую схему (заполняет пропуски). */
 export function toDB(imported: any): DB {
   const base = defaultDB();
+  const { exportedAt: _exportedAt, ...data } = imported;
   return {
     ...base,
-    ...imported,
+    ...data,
     schemaVersion: SCHEMA_VERSION,
     profile: { ...base.profile, ...(imported.profile || {}) },
     settings: { ...base.settings, ...(imported.settings || {}) },

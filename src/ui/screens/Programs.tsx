@@ -1,11 +1,12 @@
 import { useState } from 'preact/hooks';
 import { useApp } from '../store';
-import { PROGRAMS, PROGRAM_FILTERS, CATEGORY_LABELS, seedProgram, type ProgramTemplate } from '../../data/programs';
+import { PROGRAMS, PROGRAM_FILTERS, seedProgram, type ProgramTemplate } from '../../data/programs';
 import { applyProgram } from '../../data/mutations';
 import { Quiz } from './Quiz';
 import { Builder } from './Builder';
 import { ExternalPrograms } from './ExternalPrograms';
 import { ExerciseCatalog } from './ExerciseCatalog';
+import { t, type TKey } from '../../i18n';
 
 type BuilderMode = 'none' | 'new' | 'edit';
 type ProgramMode = 'programs' | 'exercises';
@@ -19,8 +20,8 @@ export function Programs() {
 
   const list = PROGRAMS.filter((p) => filter === 'all' || p.cat.includes(filter));
 
-  const start = (t: ProgramTemplate) => {
-    const prog = seedProgram(t.id);
+  const start = (tpl: ProgramTemplate) => {
+    const prog = seedProgram(tpl.id);
     if (!prog) return;
     update((d) => applyProgram(d, prog));
   };
@@ -28,10 +29,10 @@ export function Programs() {
   const nav = (
     <div class="segmented" style="margin-bottom:16px">
       <button class={mode === 'programs' ? 'on' : ''} onClick={() => setMode('programs')}>
-        Программы
+        {t('prog.programs')}
       </button>
       <button class={mode === 'exercises' ? 'on' : ''} onClick={() => setMode('exercises')}>
-        База упражнений
+        {t('prog.exerciseBase')}
       </button>
     </div>
   );
@@ -39,7 +40,7 @@ export function Programs() {
   if (mode === 'exercises') {
     return (
       <section class="screen">
-        <div class="section-title">Программы</div>
+        <div class="section-title">{t('prog.title')}</div>
         {nav}
         <ExerciseCatalog />
       </section>
@@ -48,20 +49,20 @@ export function Programs() {
 
   return (
     <section class="screen">
-      <div class="section-title">Программы</div>
-      <div class="section-sub">анкета, готовые программы и конструктор</div>
+      <div class="section-title">{t('prog.title')}</div>
+      <div class="section-sub">{t('prog.subtitle')}</div>
       {nav}
 
       <Quiz />
 
       <div class="card">
         <div class="headline" style="margin-bottom:12px">
-          📚 Готовые программы
+          {t('prog.readyPrograms')}
         </div>
         <div class="chips">
-          {PROGRAM_FILTERS.map(([id, label]) => (
+          {PROGRAM_FILTERS.map(([id]) => (
             <button key={id} class={`chip ${filter === id ? 'on' : ''}`} onClick={() => setFilter(id)}>
-              {label}
+              {t(('cat.' + id) as TKey)}
             </button>
           ))}
         </div>
@@ -75,13 +76,13 @@ export function Programs() {
               <div class="pcard-head" onClick={() => setExpanded(open ? null : p.id)}>
                 <h3>
                   {p.name}
-                  {active && <span class="tag">✓ активная</span>}
+                  {active && <span class="tag">{t('prog.activeTag')}</span>}
                 </h3>
                 <div class="pcmeta">
-                  <span class="tag">{p.cat.map((c) => CATEGORY_LABELS[c]).join(' · ')}</span>
+                  <span class="tag">{p.cat.map((c) => t(('cat.' + c) as TKey)).join(' · ')}</span>
                   <span class="tag">{p.lv}</span>
-                  <span class="tag">{p.daysN} дн/нед</span>
-                  <span class="tag">{exCount} упр.</span>
+                  <span class="tag">{t('prog.daysPerWeek', { n: p.daysN })}</span>
+                  <span class="tag">{t('prog.exerciseCount', { n: exCount })}</span>
                 </div>
               </div>
               <p class="pcdesc">{p.desc}</p>
@@ -108,15 +109,15 @@ export function Programs() {
 
               <div class="pcard-acts">
                 <button class="btn ghost sm" onClick={() => setExpanded(open ? null : p.id)}>
-                  {open ? 'Скрыть' : 'Показать'}
+                  {open ? t('prog.hide') : t('prog.show')}
                 </button>
                 {active ? (
                   <span class="caption" style="align-self:center">
-                    активная программа
+                    {t('prog.activeProgram')}
                   </span>
                 ) : (
                   <button class="btn sm" onClick={() => start(p)}>
-                    🚀 Начать программу
+                    {t('prog.startProgram')}
                   </button>
                 )}
               </div>
@@ -127,22 +128,22 @@ export function Programs() {
 
       <div class="card">
         <div class="headline" style="margin-bottom:12px">
-          🌍 Внешние программы
+          {t('prog.externalPrograms')}
         </div>
         <ExternalPrograms />
       </div>
 
       <div class="card">
         <div class="headline" style="margin-bottom:12px">
-          🛠 Своя программа
+          {t('prog.customProgram')}
         </div>
         {builder === 'none' ? (
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button class="btn ghost sm" onClick={() => setBuilder('new')}>
-              ➕ Создать с нуля
+              {t('prog.createFromScratch')}
             </button>
             <button class="btn ghost sm" onClick={() => setBuilder('edit')}>
-              ✏️ Изменить текущую
+              {t('prog.editCurrent')}
             </button>
           </div>
         ) : (

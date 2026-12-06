@@ -4,6 +4,7 @@ import { BottomSheet } from '../components/BottomSheet';
 import { LIB } from '../../data/programs';
 import { STARTW } from '../../domain/progression';
 import { applyProgram } from '../../data/mutations';
+import { t } from '../../i18n';
 import type { ExerciseSlot, Program, ProgramDay } from '../../types';
 
 interface BuilderProps {
@@ -13,14 +14,14 @@ interface BuilderProps {
 
 function defaultDays(): ProgramDay[] {
   return [
-    { n: 'День A', ex: [] },
-    { n: 'День B', ex: [] },
+    { n: t('builder.dayN', { letter: 'A' }), ex: [] },
+    { n: t('builder.dayN', { letter: 'B' }), ex: [] },
   ];
 }
 
 export function Builder({ initial, onDone }: BuilderProps) {
   const { update } = useApp();
-  const [name, setName] = useState(initial?.name || 'Моя программа');
+  const [name, setName] = useState(initial?.name || t('builder.defaultName'));
   const [days, setDays] = useState<ProgramDay[]>(initial ? JSON.parse(JSON.stringify(initial.days)) : defaultDays());
   const [pickDay, setPickDay] = useState<number | null>(null);
   const [query, setQuery] = useState('');
@@ -33,7 +34,7 @@ export function Builder({ initial, onDone }: BuilderProps) {
 
   const save = () => {
     if (!days.some((d) => d.ex.length)) return;
-    const prog: Program = { name: name.trim() || 'Моя программа', id: 'custom', days };
+    const prog: Program = { name: name.trim() || t('builder.defaultName'), id: 'custom', days };
     update((d) => applyProgram(d, prog));
     onDone();
   };
@@ -49,7 +50,7 @@ export function Builder({ initial, onDone }: BuilderProps) {
   return (
     <div>
       <div class="fld" style="margin-bottom:12px">
-        <label>Название программы</label>
+        <label>{t('builder.programName')}</label>
         <input value={name} maxlength={40} onInput={(e) => setName((e.target as HTMLInputElement).value)} />
       </div>
 
@@ -62,12 +63,12 @@ export function Builder({ initial, onDone }: BuilderProps) {
               onInput={(e) => setDays((ds) => ds.map((x, i) => (i === di ? { ...x, n: (e.target as HTMLInputElement).value } : x)))}
             />
             {days.length > 1 && (
-              <button class="x" onClick={() => setDays((ds) => ds.filter((_, i) => i !== di))} aria-label="Удалить день">
+              <button class="x" onClick={() => setDays((ds) => ds.filter((_, i) => i !== di))} aria-label={t('builder.removeDay')}>
                 ✕
               </button>
             )}
             <button class="link" onClick={() => setPickDay(di)}>
-              + упр.
+              {t('builder.addExerciseShort')}
             </button>
           </div>
 
@@ -75,30 +76,30 @@ export function Builder({ initial, onDone }: BuilderProps) {
             d.ex.map((e, ei) => (
               <div class="bex" key={ei}>
                 <span class="bn">{e.n}</span>
-                <input type="number" min="1" max="10" value={e.sets} aria-label="Подходы" onInput={(ev) => setField(di, ei, 'sets', Number((ev.target as HTMLInputElement).value) || 1)} />
-                <input type="number" min="1" max="50" value={e.minR} aria-label="Повторы от" onInput={(ev) => setField(di, ei, 'minR', Number((ev.target as HTMLInputElement).value) || 1)} />
-                <input type="number" min="1" max="50" value={e.maxR} aria-label="Повторы до" onInput={(ev) => setField(di, ei, 'maxR', Number((ev.target as HTMLInputElement).value) || 1)} />
-                <input type="number" min="0" step="0.5" value={e.w} aria-label="Вес" onInput={(ev) => setField(di, ei, 'w', Number((ev.target as HTMLInputElement).value) || 0)} />
-                <button class="x" onClick={() => setDays((ds) => ds.map((x, i) => (i === di ? { ...x, ex: x.ex.filter((_, j) => j !== ei) } : x)))} aria-label="Удалить упражнение">
+                <input type="number" min="1" max="10" value={e.sets} aria-label={t('builder.sets')} onInput={(ev) => setField(di, ei, 'sets', Number((ev.target as HTMLInputElement).value) || 1)} />
+                <input type="number" min="1" max="50" value={e.minR} aria-label={t('builder.repsFrom')} onInput={(ev) => setField(di, ei, 'minR', Number((ev.target as HTMLInputElement).value) || 1)} />
+                <input type="number" min="1" max="50" value={e.maxR} aria-label={t('builder.repsTo')} onInput={(ev) => setField(di, ei, 'maxR', Number((ev.target as HTMLInputElement).value) || 1)} />
+                <input type="number" min="0" step="0.5" value={e.w} aria-label={t('builder.weight')} onInput={(ev) => setField(di, ei, 'w', Number((ev.target as HTMLInputElement).value) || 0)} />
+                <button class="x" onClick={() => setDays((ds) => ds.map((x, i) => (i === di ? { ...x, ex: x.ex.filter((_, j) => j !== ei) } : x)))} aria-label={t('builder.removeExercise')}>
                   ✕
                 </button>
               </div>
             ))
           ) : (
-            <div class="empty">Пока пусто — добавь упражнения</div>
+            <div class="empty">{t('builder.empty')}</div>
           )}
         </div>
       ))}
 
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
-        <button class="btn ghost sm" onClick={() => setDays((ds) => [...ds, { n: 'День ' + String.fromCharCode(65 + ds.length), ex: [] }])}>
-          ➕ Добавить день
+        <button class="btn ghost sm" onClick={() => setDays((ds) => [...ds, { n: t('builder.dayN', { letter: String.fromCharCode(65 + ds.length) }), ex: [] }])}>
+          {t('builder.addDay')}
         </button>
         <button class="btn sm" onClick={save} disabled={!days.some((d) => d.ex.length)}>
-          💾 Сохранить
+          {t('builder.save')}
         </button>
         <button class="btn ghost sm" onClick={onDone}>
-          Отмена
+          {t('builder.cancel')}
         </button>
       </div>
 
@@ -113,12 +114,12 @@ export function Builder({ initial, onDone }: BuilderProps) {
           <div>
             <div class="sheet-handle" />
             <div class="headline" style="margin-bottom:12px">
-              Добавить упражнение
+              {t('builder.addExercise')}
             </div>
             <input
               class="search"
               type="search"
-              placeholder="Поиск упражнения…"
+              placeholder={t('builder.searchPlaceholder')}
               value={query}
               autoFocus
               onInput={(e) => setQuery((e.target as HTMLInputElement).value)}

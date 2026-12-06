@@ -1,0 +1,48 @@
+import { describe, it, expect } from 'vitest';
+import { defaultDB } from '../src/data/db';
+import { setWorkoutValues, setWorkoutField, toggleWorkoutDone, removeWorkoutItem } from '../src/data/workout';
+
+const today = '2026-12-07';
+const key = 'p|0|A|Жим|0';
+
+function dbWithEntry() {
+  const db = defaultDB();
+  db.program.days = [{ n: 'A', ex: [{ n: 'Жим', eq: 'bar', sets: 3, minR: 8, maxR: 10, w: 30 }] }];
+  return db;
+}
+
+describe('setWorkoutValues (ТЗ A: применение подсказки)', () => {
+  it('создаёт запись с переданными значениями, не отмечая done', () => {
+    const db = setWorkoutValues(dbWithEntry(), today, key, 'Жим', 'A', { w: 57.5, r: 9, s: 4 });
+    const entry = db.log.find((h) => h.d === today)!;
+    expect(entry.items[0]).toMatchObject({ n: 'Жим', w: 57.5, r: 9, s: 4, done: false });
+  });
+
+  it('не перетирает уже отмеченную запись, а обновляет значения', () => {
+    let db = toggleWorkoutDone(dbWithEntry(), today, key, 'Жим', 'A', { w: 50, r: 8, s: 3 });
+    db = setWorkoutValues(db, today, key, 'Жим', 'A', { w: 52.5, r: 8, s: 3 });
+    const item = db.log.find((h) => h.d === today)!.items[0];
+    expect(item).toMatchObject({ w: 52.5, r: 8, s: 3, done: true });
+  });
+
+  it('отрицательные значения обрезаются', () => {
+    const db = setWorkoutValues(dbWithEntry(), today, key, 'Жим', 'A', { w: -10, r: -3, s: 0 });
+    const item = db.log.find((h) => h.d === today)!.items[0];
+    expect(item).toMatchObject({ w: 0, r: 0, s: 1 });
+  });
+});
+
+describe('ручное редактирование и удаление (ТЗ A3)', () => {
+  it('setWorkoutField меняет только переданное поле', () => {
+    let db = setWorkoutValues(dbWithEntry(), today, key, 'Жим', 'A', { w: 50, r: 8, s: 3 });
+    db = setWorkoutField(db, today, key, 'Жим', 'A', 3, 'r', 10, { w: 50, r: 8, s: 3 });
+    const item = db.log.find((h) => h.d === today)!.items[0];
+    expect(item).toMatchObject({ w: 50, r: 10, s: 3 });
+  });
+
+  it('удаление убирает запись из дня', () => {
+    let db = toggleWorkoutDone(dbWithEntry(), today, key, 'Жим', 'A', { w: 50, r: 8, s: 3 });
+    db = removeWorkoutItem(db, today, key, 'Жим', 'A');
+    expect(db.log.find((h) => h.d === today)!.items).toHaveLength(0);
+  });
+});

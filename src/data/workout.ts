@@ -54,12 +54,30 @@ export function setWorkoutField(
   sets: number,
   field: WorkoutField,
   value: number,
+  defaults: ItemDefaults = { w: 0, r: 0, s: sets },
 ): DB {
   return withTodayEntry(db, today, (entry) => {
-    const it = withItem(entry, key, name, dayName, { w: 0, r: 0, s: sets });
+    const it = withItem(entry, key, name, dayName, defaults);
     if (field === 'w') it.w = Math.max(0, value);
     else if (field === 'r') it.r = Math.max(0, value);
     else it.s = Math.max(1, value);
+  });
+}
+
+/** Записать вес/повторы/подходы разом (применение подсказки прогрессии). */
+export function setWorkoutValues(
+  db: DB,
+  today: string,
+  key: string,
+  name: string,
+  dayName: string,
+  values: ItemDefaults,
+): DB {
+  return withTodayEntry(db, today, (entry) => {
+    const it = withItem(entry, key, name, dayName, values);
+    it.w = Math.max(0, values.w);
+    it.r = Math.max(0, values.r);
+    it.s = Math.max(1, values.s);
   });
 }
 
@@ -77,6 +95,18 @@ export function toggleWorkoutDone(
     it.done = !it.done;
     it.day = it.done ? dayName : '';
   });
+}
+
+/** Удалить запись упражнения за сегодня (снять отметку и убрать из лога дня). */
+export function removeWorkoutItem(db: DB, today: string, key: string, name: string, dayName: string): DB {
+  const idx = db.log.findIndex((h) => h.d === today);
+  if (idx < 0) return db;
+  const entry = db.log[idx];
+  const it = findItem(entry, key, name, dayName);
+  if (!it) return db;
+  const log = db.log.slice();
+  log[idx] = { ...entry, items: (entry.items || []).filter((i) => i !== it) };
+  return { ...db, log };
 }
 
 /** Завершить тренировку за сегодня. */

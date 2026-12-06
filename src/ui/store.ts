@@ -11,7 +11,7 @@ export interface AppState {
   theme: 'light' | 'dark';
   toggleTheme: () => void;
   /** Функциональное обновление из актуального состояния — не теряет быстрые правки. */
-  update: (mutate: (db: DB) => DB) => void;
+  update: (mutate: (db: DB) => DB) => boolean;
   openSettings: () => void;
 }
 

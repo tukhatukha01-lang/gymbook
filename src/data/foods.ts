@@ -1,5 +1,6 @@
 // Кураторская база продуктов (на 100 г). Перенос FOODS из public/index.html,
-// помечены source='curated' и verified=true. База будет расти к целевым 500+.
+// помечены verified=true. База будет расти к целевым 500+.
+// Внешние каталоги (Open Food Facts и т. п.) — вне скоупа продукта (анти-цель ТЗ).
 
 import type { Food } from '../types';
 
@@ -81,7 +82,6 @@ export const CURATED_FOODS: Food[] = RAW.map(([n, k, p, f, c, cat]) => ({
   f,
   c,
   cat,
-  source: 'curated',
   verified: true,
 }));
 

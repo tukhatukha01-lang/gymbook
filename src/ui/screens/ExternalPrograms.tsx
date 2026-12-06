@@ -3,6 +3,7 @@ import { useApp } from '../store';
 import { externalToProgram, type ExternalProgram } from '../../domain/programsExternal';
 import programsUrl from '../../data/programs-external.json?url';
 import { applyProgram } from '../../data/mutations';
+import { t } from '../../i18n';
 
 export function ExternalPrograms() {
   const { update } = useApp();
@@ -21,8 +22,8 @@ export function ExternalPrograms() {
       .catch(() => setError(true));
   }, []);
 
-  if (error) return <div class="empty">Не удалось загрузить библиотеку программ.</div>;
-  if (!list) return <div class="empty">Загружаю библиотеку…</div>;
+  if (error) return <div class="empty">{t('ext.error')}</div>;
+  if (!list) return <div class="empty">{t('ext.loading')}</div>;
 
   const copy = (p: ExternalProgram) => {
     update((d) => applyProgram(d, externalToProgram(p)));
@@ -32,7 +33,7 @@ export function ExternalPrograms() {
   return (
     <div>
       <div class="caption" style="margin:0 2px 10px">
-        {list.length} программ из liftosaur · упражнения переведены, веса в кг
+        {t('ext.caption', { n: list.length })}
       </div>
       {list.map((p) => {
         const isOpen = open === p.id;
@@ -42,10 +43,10 @@ export function ExternalPrograms() {
             <div class="pcard-head" onClick={() => setOpen(isOpen ? null : p.id)}>
               <h3>{p.name}</h3>
               <div class="pcmeta">
-                {p.freq ? <span class="tag">{p.freq} дн/нед</span> : null}
+                {p.freq ? <span class="tag">{t('ext.daysPerWeek', { n: p.freq })}</span> : null}
                 {p.goal ? <span class="tag">{p.goal}</span> : null}
-                <span class="tag">{p.days.length} дней</span>
-                <span class="tag">{exCount} упр.</span>
+                <span class="tag">{t('ext.daysCount', { n: p.days.length })}</span>
+                <span class="tag">{t('ext.exCount', { n: exCount })}</span>
               </div>
             </div>
             {p.desc ? <p class="pcdesc">{p.desc}</p> : null}
@@ -60,7 +61,7 @@ export function ExternalPrograms() {
                         <span class="rv">
                           {e.sets} × {e.minR}
                           {e.maxR !== e.minR ? '–' + e.maxR : ''}
-                          {e.w > 0 ? ' · ' + e.w + ' кг' : ''}
+                          {e.w > 0 ? ' · ' + t('ext.weight', { w: e.w }) : ''}
                         </span>
                       </div>
                     ))}
@@ -69,7 +70,7 @@ export function ExternalPrograms() {
                 {p.url ? (
                   <div class="caption">
                     <a href={p.url} target="_blank" rel="noopener">
-                      Источник
+                      {t('ext.source')}
                     </a>
                   </div>
                 ) : null}
@@ -77,10 +78,10 @@ export function ExternalPrograms() {
             )}
             <div class="pcard-acts">
               <button class="btn ghost sm" onClick={() => setOpen(isOpen ? null : p.id)}>
-                {isOpen ? 'Скрыть' : 'Показать'}
+                {isOpen ? t('ext.hide') : t('ext.show')}
               </button>
               <button class="btn sm" onClick={() => copy(p)}>
-                {copied === p.id ? '✓ Скопировано' : 'Скопировать в мои'}
+                {copied === p.id ? t('ext.copied') : t('ext.copy')}
               </button>
             </div>
           </div>

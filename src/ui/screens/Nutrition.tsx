@@ -7,12 +7,12 @@ import { TextFoodSheet } from '../components/TextFoodSheet';
 import { fmt } from '../../format';
 import { todayKey } from '../../domain/dates';
 import { dayTotal, mealTotal } from '../../domain/diary';
-import { dailyPlan, defaultPace, PRESET_LABELS } from '../../domain/calories';
+import { dailyPlan, defaultPace } from '../../domain/calories';
 import { CURATED_FOODS } from '../../data/foods';
 import { addDiaryItem, removeDiaryItem, fromFood } from '../../data/mutations';
+import { t } from '../../i18n';
 import type { DiaryItem, Food, Meal } from '../../types';
 
-const MEAL_NAMES: Record<Meal, string> = { b: 'Завтрак', l: 'Обед', d: 'Ужин', s: 'Перекус' };
 const MEALS: Meal[] = ['b', 'l', 'd', 's'];
 
 export function Nutrition() {
@@ -20,6 +20,13 @@ export function Nutrition() {
   const [addMeal, setAddMeal] = useState<Meal | null>(null);
   const [textOpen, setTextOpen] = useState(false);
   const today = todayKey();
+
+  const MEAL_NAMES: Record<Meal, string> = {
+    b: t('nutrition.mealBreakfast'),
+    l: t('nutrition.mealLunch'),
+    d: t('nutrition.mealDinner'),
+    s: t('nutrition.mealSnack'),
+  };
 
   const pace = defaultPace(db.profile.goal);
   const plan = dailyPlan(db.profile, db.kcalGoal);
@@ -39,44 +46,47 @@ export function Nutrition() {
     update((d) => removeDiaryItem(d, today, meal, index));
   };
 
-  const paceLabel = pace === 0 ? 'поддержание' : (pace > 0 ? '+' : '') + pace.toFixed(2) + ' кг/нед';
+  const paceLabel =
+    pace === 0
+      ? t('nutrition.maintenance')
+      : t('nutrition.pacePerWeek', { pace: (pace > 0 ? '+' : '') + pace.toFixed(2) });
 
   return (
     <section class="screen">
-      <div class="section-title">Питание</div>
-      <div class="section-sub">норма и дневник еды</div>
+      <div class="section-title">{t('nutrition.title')}</div>
+      <div class="section-sub">{t('nutrition.subtitle')}</div>
 
       <div class="card">
         <div class="headline" style="margin-bottom:10px">
-          Моя норма
+          {t('nutrition.myNorm')}
         </div>
         <div class="norm">
-          <div class="norm-kcal">{fmt(plan.k)} <span class="hero-unit" style="font-size:15px">ккал</span></div>
+          <div class="norm-kcal">{fmt(plan.k)} <span class="hero-unit" style="font-size:15px">{t('stat.kcal')}</span></div>
           <div class="norm-macros">
-            <span>Белки <b>{fmt(plan.p)} г</b></span>
-            <span>Жиры <b>{fmt(plan.f)} г</b></span>
-            <span>Углеводы <b>{fmt(plan.c)} г</b></span>
+            <span>{t('nutrition.protein')} <b>{fmt(plan.p)} {t('stat.gram')}</b></span>
+            <span>{t('nutrition.fat')} <b>{fmt(plan.f)} {t('stat.gram')}</b></span>
+            <span>{t('nutrition.carbs')} <b>{fmt(plan.c)} {t('stat.gram')}</b></span>
           </div>
         </div>
         <div class="caption" style="margin-top:10px">
-          {PRESET_LABELS.balanced} · темп {paceLabel}
+          {t('nutrition.presetBalanced')} · {t('nutrition.tempo', { pace: paceLabel })}
         </div>
       </div>
 
       <div class="card">
         <div class="rings">
-          <Ring value={eaten.k} max={plan.k} color="#0071e3" label="ккал" goal={plan.k} />
-          <Ring value={eaten.p} max={plan.p} color="#34c759" label="белки" goal={plan.p} />
-          <Ring value={eaten.f} max={plan.f} color="#ff9f0a" label="жиры" goal={plan.f} />
-          <Ring value={eaten.c} max={plan.c} color="#bf5af2" label="углеводы" goal={plan.c} />
+          <Ring value={eaten.k} max={plan.k} color="#0071e3" label={t('stat.kcal')} goal={plan.k} />
+          <Ring value={eaten.p} max={plan.p} color="#34c759" label={t('stat.protein')} goal={plan.p} />
+          <Ring value={eaten.f} max={plan.f} color="#ff9f0a" label={t('stat.fat')} goal={plan.f} />
+          <Ring value={eaten.c} max={plan.c} color="#bf5af2" label={t('stat.carbs')} goal={plan.c} />
         </div>
       </div>
 
       <div class="card">
         <div class="headline" style="margin-bottom:4px;display:flex;align-items:center;gap:8px">
-          Дневник
+          {t('nutrition.diary')}
           <button class="link" style="margin-left:auto" onClick={() => setTextOpen(true)}>
-            ✍️ Текст
+            {t('nutrition.text')}
           </button>
         </div>
         {MEALS.map((meal) => {
@@ -85,21 +95,21 @@ export function Nutrition() {
             <div class="meal" key={meal}>
               <div class="meal-head">
                 <span class="meal-name">{MEAL_NAMES[meal]}</span>
-                <span class="meal-kcal">{fmt(mealTotal(items).k)} ккал</span>
+                <span class="meal-kcal">{fmt(mealTotal(items).k)} {t('stat.kcal')}</span>
                 <button class="link" onClick={() => setAddMeal(meal)}>
-                  + Добавить
+                  {t('nutrition.add')}
                 </button>
               </div>
               {items.length === 0 ? (
                 <div class="caption" style="padding:4px 0 8px">
-                  Пока пусто
+                  {t('nutrition.emptyMeal')}
                 </div>
               ) : (
                 items.map((it, i) => (
                   <div class="row" key={i}>
                     <span class="rn">{it.n}</span>
-                    <span class="rv">{it.g} г · {fmt(it.k)} ккал</span>
-                    <button class="x" aria-label="Удалить" onClick={() => onRemove(meal, i)}>
+                    <span class="rv">{it.g} {t('stat.gram')} · {fmt(it.k)} {t('stat.kcal')}</span>
+                    <button class="x" aria-label={t('nutrition.deleteItem')} onClick={() => onRemove(meal, i)}>
                       ✕
                     </button>
                   </div>
@@ -114,7 +124,7 @@ export function Nutrition() {
         {addMeal != null && (
           <FoodPicker
             foods={foods}
-            mealLabel={'Добавить · ' + MEAL_NAMES[addMeal]}
+            mealLabel={t('nutrition.addMeal', { meal: MEAL_NAMES[addMeal] })}
             onAdd={onAdd}
             onClose={() => setAddMeal(null)}
           />

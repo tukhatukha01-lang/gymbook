@@ -6,9 +6,10 @@ import { CURATED_FOODS } from '../../data/foods';
 import { addDiaryItem, fromFood } from '../../data/mutations';
 import { todayKey } from '../../domain/dates';
 import { fmt } from '../../format';
+import { t } from '../../i18n';
 import type { Meal } from '../../types';
 
-const MEAL_NAMES: Record<Meal, string> = { b: 'Завтрак', l: 'Обед', d: 'Ужин', s: 'Перекус' };
+const MEAL_KEYS: Record<Meal, string> = { b: 'textfood.breakfast', l: 'textfood.lunch', d: 'textfood.dinner', s: 'textfood.snack' };
 const MEALS: Meal[] = ['b', 'l', 'd', 's'];
 
 export function TextFoodSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -42,13 +43,13 @@ export function TextFoodSheet({ open, onClose }: { open: boolean; onClose: () =>
     <BottomSheet open={open} onClose={onClose}>
       <div class="sheet-handle" onClick={onClose} />
       <div class="headline" style="margin-bottom:12px">
-        ✍️ Быстрый ввод текстом
+        {t('textfood.title')}
       </div>
 
       <div class="segmented" style="margin-bottom:12px">
         {MEALS.map((m) => (
           <button key={m} class={m === meal ? 'on' : ''} onClick={() => setMeal(m)}>
-            {MEAL_NAMES[m]}
+            {t(MEAL_KEYS[m])}
           </button>
         ))}
       </div>
@@ -56,12 +57,12 @@ export function TextFoodSheet({ open, onClose }: { open: boolean; onClose: () =>
       <input
         class="search"
         type="text"
-        placeholder="Например: 2 яйца, 100г гречки и банан"
+        placeholder={t('textfood.placeholder')}
         value={text}
         onInput={(e) => setText((e.target as HTMLInputElement).value)}
       />
       <button class="btn block" onClick={parse}>
-        🔍 Разобрать
+        {t('textfood.parse')}
       </button>
 
       {items && (
@@ -70,15 +71,15 @@ export function TextFoodSheet({ open, onClose }: { open: boolean; onClose: () =>
             <div class="pick" key={i}>
               <span class="pn">{it.food ? it.food.n : it.raw}</span>
               <span class="pv">
-                {it.food ? fmt(it.grams) + ' г · ' + fmt((it.food.k * it.grams) / 100) + ' ккал' : 'не найдено'}
+                {it.food ? t('textfood.gramsKcal', { g: fmt(it.grams), kcal: fmt((it.food.k * it.grams) / 100) }) : t('textfood.notFound')}
               </span>
             </div>
           ))}
           <div class="caption" style="margin:10px 0">
-            Найдено: {matched} из {items.length}
+            {t('textfood.found', { matched, total: items.length })}
           </div>
           <button class="btn block" onClick={addAll} disabled={matched === 0}>
-            Добавить найденное ({matched})
+            {t('textfood.addMatched', { matched })}
           </button>
         </div>
       )}

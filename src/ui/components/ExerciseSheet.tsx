@@ -3,17 +3,27 @@ import { suggest } from '../../domain/progression';
 import { warmupSets, plateCalculator } from '../../domain/plates';
 import { recentResults, oneRepMax } from '../../domain/stats';
 import { fmt, fmtWeight } from '../../format';
-import { EQN } from '../../data/programs';
+import { locale, t, type TKey } from '../../i18n';
+
+/** Подписи снарядов: ключи i18n для известных eq, иначе — сырое значение. */
+const EQ_KEY: Record<string, TKey> = {
+  bar: 'eq.bar',
+  db: 'eq.db',
+  mach: 'eq.mach',
+  cable: 'eq.cable',
+  bw: 'eq.bw',
+};
 
 interface ExerciseSheetProps {
   exercise: ExerciseSlot;
   log: LogEntry[];
   settings: Settings;
   week: number;
+  onRest: (seconds: number | null) => void;
   onClose: () => void;
 }
 
-export function ExerciseSheet({ exercise, log, settings, week, onClose }: ExerciseSheetProps) {
+export function ExerciseSheet({ exercise, log, settings, week, onClose, onRest }: ExerciseSheetProps) {
   const sg = suggest(exercise, log, settings, week);
   const isBodyweight = exercise.eq === 'bw';
   const warmup = isBodyweight ? [] : warmupSets(sg.w);
@@ -28,17 +38,17 @@ export function ExerciseSheet({ exercise, log, settings, week, onClose }: Exerci
       </div>
       <div class="caption" style="margin-bottom:6px">
         {exercise.m ? exercise.m + ' · ' : ''}
-        {EQN[exercise.eq] || ''}
+        {EQ_KEY[exercise.eq] ? t(EQ_KEY[exercise.eq]) : exercise.eq}
       </div>
 
       {!isBodyweight && (
         <div class="exs-block">
-          <div class="exs-title">Разминка к {fmt(sg.w)} кг</div>
+          <div class="exs-title">{t('ex.warmup', { weight: fmt(sg.w) })}</div>
           {warmup.map((s, i) => (
             <div class="row" key={i}>
-              <span class="rn">{s.weight} кг</span>
+              <span class="rn">{s.weight + ' ' + t('ex.kg')}</span>
               <span class="rv">
-                {s.reps} повт · {s.note}
+                {s.reps + ' ' + t('ex.reps') + ' · ' + t(s.noteKey)}
               </span>
             </div>
           ))}
@@ -47,30 +57,36 @@ export function ExerciseSheet({ exercise, log, settings, week, onClose }: Exerci
 
       {!isBodyweight && plates && (
         <div class="exs-block">
-          <div class="exs-title">Блины</div>
+          <div class="exs-title">{t('ex.plates')}</div>
           <div class="caption">
-            {plates.perSide.length ? 'На сторону: ' + plates.perSide.join(' + ') + ' кг' : 'Только гриф'} · итого {fmtWeight(plates.total)} кг
+            {(plates.perSide.length ? t('ex.perSide', { list: plates.perSide.join(' + ') }) : t('ex.barOnly')) + ' · ' + t('ex.total', { weight: fmtWeight(plates.total) })}
           </div>
         </div>
       )}
 
       <div class="exs-block">
-        <div class="exs-title">Последние результаты</div>
+        <div class="exs-title">{t('ex.recentResults')}</div>
         {hist.length ? (
           hist.map((h, i) => (
             <div class="row" key={i}>
-              <span class="rn">{new Date(h.d + 'T12:00:00').toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' })}</span>
-              <span class="rv">{isBodyweight ? h.r + ' повт' : h.w + ' кг × ' + h.r}</span>
-              {!isBodyweight && h.r > 0 && <b class="vol">1ПМ ≈ {oneRepMax(h.w, h.r)} кг</b>}
+              <span class="rn">{new Date(h.d + 'T12:00:00').toLocaleDateString(locale(), { day: 'numeric', month: 'short' })}</span>
+              <span class="rv">{isBodyweight ? t('ex.repsCount', { n: h.r }) : h.w + ' ' + t('ex.kg') + ' × ' + h.r}</span>
+              {!isBodyweight && h.r > 0 && <b class="vol">{t('ex.oneRm', { value: oneRepMax(h.w, h.r) })}</b>}
             </div>
           ))
         ) : (
-          <div class="empty">Пока нет записей</div>
+          <div class="empty">{t('ex.noResults')}</div>
         )}
       </div>
 
+      <label class="fld">{t('ex.restAfter')}
+        <select value={settings.restByExercise?.[exercise.n] ?? ''} onChange={ev => onRest(ev.currentTarget.value === '' ? null : Number(ev.currentTarget.value))}>
+          <option value="">{t('ex.defaultRest', { rest: settings.rest })}</option>
+          {[0, 30, 45, 60, 90, 120, 180, 300].map(s => <option key={s} value={s}>{s ? t('ex.sec', { s }) : t('ex.noTimer')}</option>)}
+        </select>
+      </label>
       <button class="btn ghost block" style="margin-top:16px" onClick={onClose}>
-        Закрыть
+        {t('ex.close')}
       </button>
     </div>
   );

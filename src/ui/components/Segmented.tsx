@@ -1,3 +1,5 @@
+import { t } from '../../i18n';
+
 interface Option<T extends string> {
   id: T;
   label: string;
@@ -11,7 +13,7 @@ interface SegmentedProps<T extends string> {
 
 export function Segmented<T extends string>({ options, value, onChange }: SegmentedProps<T>) {
   return (
-    <div class="segmented" role="tablist" aria-label="Период">
+    <div class="segmented" role="tablist" aria-label={t('seg.period')}>
       {options.map((o) => (
         <button
           key={o.id}
