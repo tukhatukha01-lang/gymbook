@@ -196,7 +196,7 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
         <div class="frow2">
           <div class="fld">
             <label>{t('settings.sex')}</label>
-            <select value={sex} onChange={(e) => setSex((e.target as HTMLSelectElement).value as Sex)}>
+            <select aria-label={t('settings.sex')} value={sex} onChange={(e) => setSex((e.target as HTMLSelectElement).value as Sex)}>
               <option value="m">{t('settings.sex.m')}</option>
               <option value="f">{t('settings.sex.f')}</option>
             </select>
@@ -223,7 +223,7 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
         <div class="frow2">
           <div class="fld">
             <label>{t('settings.goal')}</label>
-            <select value={goal} onChange={(e) => setGoal((e.target as HTMLSelectElement).value as Goal)}>
+            <select aria-label={t('settings.goal')} value={goal} onChange={(e) => setGoal((e.target as HTMLSelectElement).value as Goal)}>
               <option value="loss">{t('settings.goal.loss')}</option>
               <option value="gain">{t('settings.goal.gain')}</option>
               <option value="maintain">{t('settings.goal.maintain')}</option>
@@ -233,7 +233,7 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
           </div>
           <div class="fld">
             <label>{t('settings.activity')}</label>
-            <select value={act} onChange={(e) => setAct((e.target as HTMLSelectElement).value)}>
+            <select aria-label={t('settings.activity')} value={act} onChange={(e) => setAct((e.target as HTMLSelectElement).value)}>
               <option value="1.2">{t('settings.activity.1.2')}</option>
               <option value="1.375">{t('settings.activity.1.375')}</option>
               <option value="1.55">{t('settings.activity.1.55')}</option>

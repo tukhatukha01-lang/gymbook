@@ -122,17 +122,20 @@ export function Progress() {
               c.d > 0
                 ? base.getFullYear() + '-' + String(base.getMonth() + 1).padStart(2, '0') + '-' + String(c.d).padStart(2, '0')
                 : '';
-            return (
+            return c.d > 0 ? (
               <button
                 type="button"
                 key={i}
                 class={`cd ${c.w ? 'w' : ''} ${c.t ? 't' : ''}`}
                 disabled={!c.w}
-                aria-label={c.w ? t('stat.dayOpen', { date: key }) : undefined}
+                aria-label={c.w ? t('stat.dayOpen', { date: key }) : t('stat.dayClosed', { date: key })}
                 onClick={() => c.w && key && setSelDay(key)}
               >
-                {c.d || ''}
+                {c.d}
               </button>
+            ) : (
+              // Пустые ячейки-заполнители — не кнопки (axe: button-name).
+              <span key={i} class="cd" aria-hidden="true" />
             );
           })}
         </div>

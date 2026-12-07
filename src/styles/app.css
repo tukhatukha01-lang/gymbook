@@ -256,7 +256,8 @@
 }
 .btn.ghost {
   background: var(--section);
-  color: var(--accent);
+  /* был var(--accent): на --section даёт 4.31 < 4.5 (axe color-contrast) */
+  color: var(--tx);
 }
 .btn.block {
   width: 100%;

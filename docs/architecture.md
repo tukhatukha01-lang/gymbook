@@ -53,6 +53,6 @@ img self/data/blob/jsdelivr, object/base/form — none; `frame-ancestors` в met
 - Unit: Vitest (node), 293 теста: домен, миграции, бэкапы/мердж, посерийный лог, i18n-паритет,
   данные, decimal, плюрализация.
 - Coverage: v8, пороги 85/75 (факт ~89.7/81.1).
-- E2E: Playwright, 36 сценариев (лог, бэкап, офлайн, recovery, a11y, RU/EN, программы, питание).
+- E2E: Playwright, 45 сценариев (лог, бэкап, офлайн, recovery, a11y, RU/EN, программы, питание).\n- A11y: axe-core (WCAG A/AA) на 5 экранах и 2 листах — `e2e/a11y-axe.spec.ts`, 0 нарушений; исправлены безымянные `select`, контраст ghost-кнопок, пустые ячейки календаря.
 - Аудит UX: `scripts/audit-ux.mjs` (тапы ≥44, контраст AA, бюджет DOM каталога).
 - Проверка прод-сборки: `scripts/check.js` (25 проверок), `scripts/smoke-prod.mjs`.

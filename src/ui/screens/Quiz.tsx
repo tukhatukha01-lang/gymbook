@@ -78,7 +78,7 @@ export function Quiz() {
       <div class="frow2">
         <div class="fld">
           <label>{t('quiz.sex')}</label>
-          <select value={sex} onChange={(e) => setSex((e.target as HTMLSelectElement).value)}>
+          <select aria-label={t('quiz.sex')} value={sex} onChange={(e) => setSex((e.target as HTMLSelectElement).value)}>
             <option value="m">{t('quiz.sex.m')}</option>
             <option value="f">{t('quiz.sex.f')}</option>
           </select>
@@ -106,7 +106,7 @@ export function Quiz() {
       <div class="frow2">
         <div class="fld">
           <label>{t('quiz.goal')}</label>
-          <select value={goal} onChange={(e) => setGoal((e.target as HTMLSelectElement).value)}>
+          <select aria-label={t('quiz.goal')} value={goal} onChange={(e) => setGoal((e.target as HTMLSelectElement).value)}>
             {GOALS.map(([id, l]) => (
               <option key={id} value={id}>
                 {l}
@@ -117,7 +117,7 @@ export function Quiz() {
         {goal === 'sport' && (
           <div class="fld">
             <label>{t('quiz.sport')}</label>
-            <select value={sport} onChange={(e) => setSport((e.target as HTMLSelectElement).value)}>
+            <select aria-label={t('quiz.sport')} value={sport} onChange={(e) => setSport((e.target as HTMLSelectElement).value)}>
               {SPORTS.map(([id, l]) => (
                 <option key={id} value={id}>
                   {l}
@@ -128,7 +128,7 @@ export function Quiz() {
         )}
         <div class="fld">
           <label>{t('quiz.experience')}</label>
-          <select value={lvl} onChange={(e) => setLvl((e.target as HTMLSelectElement).value)}>
+          <select aria-label={t('quiz.experience')} value={lvl} onChange={(e) => setLvl((e.target as HTMLSelectElement).value)}>
             {LVLS.map(([id, l]) => (
               <option key={id} value={id}>
                 {l}
@@ -138,7 +138,7 @@ export function Quiz() {
         </div>
         <div class="fld">
           <label>{t('quiz.days')}</label>
-          <select value={days} onChange={(e) => setDays((e.target as HTMLSelectElement).value)}>
+          <select aria-label={t('quiz.days')} value={days} onChange={(e) => setDays((e.target as HTMLSelectElement).value)}>
             {[2, 3, 4, 5, 6].map((n) => (
               <option key={n} value={n}>
                 {n}
@@ -148,14 +148,14 @@ export function Quiz() {
         </div>
         <div class="fld">
           <label>{t('quiz.place')}</label>
-          <select value={place} onChange={(e) => setPlace((e.target as HTMLSelectElement).value)}>
+          <select aria-label={t('quiz.place')} value={place} onChange={(e) => setPlace((e.target as HTMLSelectElement).value)}>
             <option value="gym">{t('quiz.place.gym')}</option>
             <option value="home">{t('quiz.place.home')}</option>
           </select>
         </div>
         <div class="fld">
           <label>{t('quiz.activity')}</label>
-          <select value={act} onChange={(e) => setAct((e.target as HTMLSelectElement).value)}>
+          <select aria-label={t('quiz.activity')} value={act} onChange={(e) => setAct((e.target as HTMLSelectElement).value)}>
             {ACTS.map(([id, l]) => (
               <option key={id} value={id}>
                 {l}
