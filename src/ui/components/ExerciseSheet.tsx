@@ -21,12 +21,31 @@ interface ExerciseSheetProps {
   week: number;
   /** Заметка пользователя к упражнению (локально). */
   note?: string;
+  /** Предложенные замены «на сегодня» (G8). */
+  alternatives?: { n: string; m: string; eq: string }[];
+  /** true — упражнение уже заменено на сегодня. */
+  swapped?: boolean;
   onNote: (text: string) => void;
+  onSwap: (name: string) => void;
+  onRevert: () => void;
   onRest: (seconds: number | null) => void;
   onClose: () => void;
 }
 
-export function ExerciseSheet({ exercise, log, settings, week, note, onNote, onClose, onRest }: ExerciseSheetProps) {
+export function ExerciseSheet({
+  exercise,
+  log,
+  settings,
+  week,
+  note,
+  alternatives: alts,
+  swapped,
+  onNote,
+  onSwap,
+  onRevert,
+  onClose,
+  onRest,
+}: ExerciseSheetProps) {
   const sg = suggest(exercise, log, settings, week);
   const isBodyweight = exercise.eq === 'bw';
   const warmup = isBodyweight ? [] : warmupSets(sg.w);
@@ -113,6 +132,30 @@ export function ExerciseSheet({ exercise, log, settings, week, note, onNote, onC
           ))}
         </div>
       )}
+
+      {/* G8: замена «на сегодня» — локальная библиотека, программа не меняется. */}
+      <div class="exs-block">
+        <div class="exs-title">{t('ex.swapTitle')}</div>
+        <div class="caption" style="margin-bottom:8px">
+          {t('ex.swapHint')}
+        </div>
+        {alts && alts.length > 0 ? (
+          <div class="chips">
+            {alts.map((a) => (
+              <button key={a.n} class="chip" onClick={() => onSwap(a.n)}>
+                {a.n}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div class="caption">{t('ex.swapNone')}</div>
+        )}
+        {swapped && (
+          <button class="link" style="margin-top:6px" onClick={onRevert}>
+            {t('ex.swapRevert')}
+          </button>
+        )}
+      </div>
 
       <label class="fld">{t('ex.note')}
         <textarea

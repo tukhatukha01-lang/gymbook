@@ -43,6 +43,17 @@ describe('migrateDB', () => {
     expect(db!.notes).toEqual({ Жим: 'локти' });
   });
 
+  it('v4→v5: замены упражнений «на сегодня»', () => {
+    const db = migrateDB({ schemaVersion: 4, settings: {} });
+    expect(db!.schemaVersion).toBe(SCHEMA_VERSION);
+    expect(db!.swaps).toEqual({});
+  });
+
+  it('v4→v5 сохраняет существующие замены', () => {
+    const db = migrateDB({ schemaVersion: 4, swaps: { k: 'Жим гантелей' } });
+    expect(db!.swaps).toEqual({ k: 'Жим гантелей' });
+  });
+
   it('v2→v3 не перетирает уже заданный hintLevel', () => {
     const db = migrateDB({ schemaVersion: 2, settings: { hintLevel: 'explain' } });
     expect(db!.settings.hintLevel).toBe('explain');

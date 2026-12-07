@@ -35,6 +35,10 @@ export const componentsRu: Record<string, string> = {
   'ex.close': 'Закрыть',
   'ex.note': 'Заметка к упражнению',
   'ex.notePlaceholder': 'Например: следить за поясницей, хват чуть шире',
+  'ex.swapTitle': 'Заменить на сегодня',
+  'ex.swapHint': 'Программа не меняется — замена только для этой тренировки.',
+  'ex.swapNone': 'Подходящих замен в библиотеке нет',
+  'ex.swapRevert': 'Вернуть исходное упражнение',
 
   // FoodPicker
   'picker.searchPlaceholder': 'Поиск продукта…',
@@ -108,6 +112,10 @@ export const componentsEn: Record<string, string> = {
   'ex.close': 'Close',
   'ex.note': 'Exercise note',
   'ex.notePlaceholder': 'For example: watch your lower back, grip a bit wider',
+  'ex.swapTitle': 'Swap for today',
+  'ex.swapHint': 'The program stays the same — this swap is for this workout only.',
+  'ex.swapNone': 'No suitable swaps in the library',
+  'ex.swapRevert': 'Restore the original exercise',
 
   // FoodPicker
   'picker.searchPlaceholder': 'Search food…',

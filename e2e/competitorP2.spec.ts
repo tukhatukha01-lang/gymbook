@@ -46,3 +46,43 @@ test('таймер отдыха: +15/+60 добавляют время', async (
   await page.getByRole('button', { name: 'Остановить таймер' }).click();
   await expect(page.locator('.rtimer')).toHaveCount(0);
 });
+
+test('замена упражнения «на сегодня»: программа не меняется, лог идёт на замену', async ({ page }) => {
+  const db = makeDB();
+  db.program.days[0].ex[0].m = 'Грудь';
+  await seed(page, db);
+
+  await page.locator('.ex-name').first().click();
+  await expect(page.getByText('Заменить на сегодня')).toBeVisible();
+  await page.locator('.sheet .chip').first().click();
+  await page.getByRole('button', { name: 'Закрыть' }).click();
+
+  const swappedName = await page.locator('.ex-name').first().innerText();
+  expect(swappedName).not.toBe('Жим');
+  await expect(page.locator('.swap-tag')).toBeVisible();
+
+  await page.locator('.btn.confirm').first().click();
+  const saved = await page.evaluate(() => {
+    const data = JSON.parse(localStorage.getItem('gymbook.v1')!);
+    const today = data.log.find((h: { d: string }) => h.d !== '2026-09-01');
+    return { name: today.items[0].n, program: data.program.days[0].ex[0].n };
+  });
+  expect(saved.name).toBe(swappedName);
+  expect(saved.program).toBe('Жим'); // программа не изменилась
+});
+
+test('замена сбрасывается кнопкой «Вернуть исходное»', async ({ page }) => {
+  const db = makeDB();
+  db.program.days[0].ex[0].m = 'Грудь';
+  await seed(page, db);
+
+  await page.locator('.ex-name').first().click();
+  await page.locator('.sheet .chip').first().click();
+  await page.getByRole('button', { name: 'Закрыть' }).click();
+  await expect(page.locator('.ex-name').first()).not.toHaveText('Жим');
+
+  await page.locator('.ex-name').first().click();
+  await page.getByRole('button', { name: 'Вернуть исходное упражнение' }).click();
+  await page.getByRole('button', { name: 'Закрыть' }).click();
+  await expect(page.locator('.ex-name').first()).toHaveText('Жим');
+});

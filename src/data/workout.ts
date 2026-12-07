@@ -64,6 +64,14 @@ export function setWorkoutField(
   });
 }
 
+/** Замена упражнения «на сегодня»: null — вернуть исходное. Программа не меняется. */
+export function setSwap(db: DB, baseKey: string, swapName: string | null): DB {
+  const swaps = { ...(db.swaps || {}) };
+  if (swapName) swaps[baseKey] = swapName;
+  else delete swaps[baseKey];
+  return { ...db, swaps };
+}
+
 /** Заметка к упражнению (локально): пустая строка удаляет заметку. */
 export function setExerciseNote(db: DB, name: string, text: string): DB {
   const notes = { ...(db.notes || {}) };

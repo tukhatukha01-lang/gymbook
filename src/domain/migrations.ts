@@ -38,6 +38,12 @@ export const MIGRATIONS: Record<number, (db: RawDB) => RawDB> = {
       notes: db.notes && typeof db.notes === 'object' ? db.notes : {},
     };
   },
+  // v4 → v5: замены упражнений «на сегодня» (G8).
+  5: (db) => ({
+    ...db,
+    schemaVersion: 5,
+    swaps: db.swaps && typeof db.swaps === 'object' ? db.swaps : {},
+  }),
 };
 
 /** Версия схемы у «сырых» данных: отсутствие поля означает первую версию. */

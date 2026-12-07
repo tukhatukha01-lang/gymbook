@@ -1113,6 +1113,17 @@
   accent-color: var(--accent);
 }
 
+/* Метка «заменено на сегодня» (G8). */
+.swap-tag {
+  margin-left: 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+  border-radius: 8px;
+  padding: 2px 8px;
+}
+
 /* Заметка к упражнению (локально). */
 .ex-note {
   margin-top: 4px;

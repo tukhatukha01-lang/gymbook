@@ -139,5 +139,7 @@ export interface DB {
   bw: BodyWeight[];
   /** Заметки к упражнениям: имя → текст (локально). */
   notes?: Record<string, string>;
+  /** Замены упражнений «на сегодня»: ключ слота → имя замены (программа не меняется). */
+  swaps?: Record<string, string>;
   onb: Onboarding;
 }
