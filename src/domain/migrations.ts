@@ -24,6 +24,7 @@ export const MIGRATIONS: Record<number, (db: RawDB) => RawDB> = {
     if (settings.smartStep == null) settings.smartStep = 1;
     if (settings.returnAfterBreak == null) settings.returnAfterBreak = 1;
     if (settings.microDeload == null) settings.microDeload = 1;
+    if (settings.beep == null) settings.beep = 1;
     return { ...db, schemaVersion: 3, settings };
   },
 };

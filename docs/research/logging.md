@@ -219,7 +219,7 @@
 **FitNotes**
 - «No bloat»: *«This app knows what it is and does it well, without the bloat of other apps»* (Google Play, 2019).
 - Prefill: *«it prefills what your prior weight and reps were so you have a quick reference»* (Google Play).
-- Бесплатно, без рекламы, без сбора данных: *«Kostenlos, keine Werbung, hat alles, was man braucht»* ([r/FitnessDE](https://www.reddit.com/r/FitnessDE/comments/1nien26/welche_fitness_apps_verwendet_ihr_für_gym_laufen/nei7wwg/)).
+- Бесплатно, без рекламы, без сбора данных: *«Kostenlos, keine Werbung, hat alles, was man braucht»* ([r/FitnessDE](https://www.reddit.com/r/FitnessDE/comments/1nien26/welche_fitness_apps_verwendet_ihr_f%C3%BCr_gym_laufen/nei7wwg/)).
 - Простота для «просто трекинга»: *«Fitnotes is extremely easy to use if you just want straight up tracking»* ([r/swoletariat](https://www.reddit.com/r/swoletariat/comments/1lfdwjz/does_anybody_have_a_suggestion_for_a_simple/mynpsor/)).
 
 **Gravitus**
@@ -642,9 +642,14 @@ Reddit:
 34. https://www.reddit.com/r/workout/comments/1s00go8/do_you_use_a_countdown_timer_to_time_rest_periods/obq2el4/
 35. https://www.reddit.com/r/workout/comments/1p4fy5g/question_for_lifters_who_log_their_workouts_i/nqboxue/
 36. https://www.reddit.com/r/PlanetFitnessMembers/comments/1s14597/hey_whats_some_good_totally_free_workout_apps_to/obyax7v/
-37. https://www.reddit.com/r/FitnessDE/comments/1nien26/welche_fitness_apps_verwendet_ihr_für_gym_laufen/nei7wwg/
+37. https://www.reddit.com/r/FitnessDE/comments/1nien26/welche_fitness_apps_verwendet_ihr_f%C3%BCr_gym_laufen/nei7wwg/
 38. https://www.reddit.com/r/swoletariat/comments/1lfdwjz/does_anybody_have_a_suggestion_for_a_simple/mynpsor/
+39. https://www.reddit.com/r/strongapp/comments/1qd3aof/macrofactor_workout_strong/nzote1o/
+40. https://www.reddit.com/r/strongapp/comments/1im2bn8/hevy_vs_strong/mc08zck/
+41. https://www.reddit.com/r/strongapp/comments/1t6o7yy/what_are_the_features_that_strong_has_over_hevy/ow2uune/
+42. https://www.reddit.com/r/strongapp/comments/rfvjh7/for_those_who_switched_come_join_us_over_on_rhevy/hogh9zt/
+43. https://www.reddit.com/r/Fitness/comments/s8fkjj/quarterly_apps_gadgets_and_gear_megathread/htgv9qq/
 
 Прочее:
-39. https://github.com/tukhatukha01-lang/gymbook
-40. https://apps.apple.com/us/app/id650113307
+44. https://github.com/tukhatukha01-lang/gymbook
+45. https://apps.apple.com/us/app/id650113307

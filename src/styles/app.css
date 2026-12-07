@@ -500,7 +500,7 @@
   transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .ex {
-  padding: 16px 0;
+  padding: 12px 0;
   border-top: 0.5px solid var(--sep);
 }
 .ex:first-of-type {
@@ -532,9 +532,9 @@
   font-size: 15px;
 }
 .ex-hint {
-  margin-top: 6px;
+  margin-top: 4px;
   font-size: 13px;
-  line-height: 20px;
+  line-height: 18px;
   color: var(--mut);
   display: flex;
   align-items: center;
@@ -581,22 +581,23 @@
 }
 .ex-ctl {
   display: flex;
-  align-items: flex-end;
-  gap: 8px;
-  margin-top: 12px;
-  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 6px;
+  margin-top: 8px;
+  flex-direction: column;
 }
+/* Каждый контрол — строка «подпись слева, степпер справа»: без переносов и лишней высоты. */
 .ex-ctl label {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 .ex-ctl label span {
-  font-size: 10.5px;
+  font-size: 13px;
   color: var(--mut);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
 }
 .ex-ctl input {
   width: 68px;
@@ -613,6 +614,57 @@
 }
 .ex-ctl input:focus {
   border-color: var(--accent);
+}
+/* Степперы −/+ вокруг поля: тапы в зале, перчатками, без клавиатуры. */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.stepper button {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 12px;
+  background: var(--section);
+  color: var(--accent);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.stepper button:active {
+  transform: scale(0.94);
+}
+.stepper input {
+  width: 56px;
+  min-height: 44px;
+  padding: 8px 4px;
+}
+/* Строка «прошлый раз» — muted, ноль тапов. */
+.ex-last {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--mut);
+}
+/* Live-PR бейдж. */
+.pr-badge {
+  margin-left: auto;
+  margin-right: 6px;
+  font-size: 15px;
+  line-height: 1;
+}
+.ex-top .pr-badge + .ex-check {
+  margin-left: 0;
+}
+/* Итоги тренировки (G16). */
+.card.summary {
+  margin-top: 12px;
+  background: color-mix(in srgb, var(--accent) 8%, var(--card));
 }
 .ex.done .ex-name {
   color: var(--mut);

@@ -136,7 +136,7 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
 
   const setHint = (level: 'off' | 'short' | 'explain') =>
     update((d) => ({ ...d, settings: { ...d.settings, hintLevel: level, showHint: level === 'off' ? 0 : 1 } }));
-  const toggleSetting = (key: 'smartStep' | 'returnAfterBreak' | 'microDeload') =>
+  const toggleSetting = (key: 'smartStep' | 'returnAfterBreak' | 'microDeload' | 'beep') =>
     update((d) => ({ ...d, settings: { ...d.settings, [key]: d.settings[key] === 0 ? 1 : 0 } }));
 
   return (
@@ -221,6 +221,10 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
         <label class="toggle-row">
           <span>{t('settings.microDeload')}</span>
           <input type="checkbox" checked={db.settings.microDeload !== 0} onChange={() => toggleSetting('microDeload')} />
+        </label>
+        <label class="toggle-row">
+          <span>{t('settings.beep')}</span>
+          <input type="checkbox" checked={db.settings.beep !== 0} onChange={() => toggleSetting('beep')} />
         </label>
         <button class="btn block" onClick={saveProfile}>
           {t('settings.saveProfile')}

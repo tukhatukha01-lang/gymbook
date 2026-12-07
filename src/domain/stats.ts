@@ -58,6 +58,44 @@ export function oneRepMax(w: number, r: number): number {
   return r > 0 ? rnd05(w * (1 + r / 30)) : 0;
 }
 
+/** Личный рекорд: подход побил лучший расчётный 1ПМ по этому упражнению (с учётом сегодняшней даты). */
+export function isRecord(log: LogEntry[], name: string, w: number, r: number, excludeDate?: string): boolean {
+  const e1 = oneRepMax(w, r);
+  if (!(e1 > 0)) return false;
+  return !log.some(
+    (h) =>
+      h.d !== excludeDate &&
+      (h.items || []).some((i) => i.done && i.n === name && +i.w > 0 && oneRepMax(+i.w, +i.r) >= e1),
+  );
+}
+
+export interface SessionSummary {
+  /** Объём текущей сессии, кг. */
+  volume: number;
+  /** Объём прошлой завершённой тренировки, кг (0 — если её нет). */
+  prevVolume: number;
+  /** Изменение объёма в % к прошлой (null — нет базы для сравнения). */
+  deltaPct: number | null;
+  /** Сколько личных рекордов в сессии. */
+  prs: number;
+}
+
+/** Короткий итог тренировки (G16): объём, динамика к прошлой, рекорды. */
+export function sessionSummary(log: LogEntry[], today: string): SessionSummary {
+  const cur = log.find((h) => h.d === today);
+  const volume = cur ? tonnageOf(cur) : 0;
+  const prev = log
+    .filter((h) => h.finished && h.d < today)
+    .sort((a, b) => a.d.localeCompare(b.d))
+    .pop();
+  const prevVolume = prev ? tonnageOf(prev) : 0;
+  const prs = cur
+    ? cur.items.filter((i) => i.done && +i.w > 0 && isRecord(log, i.n, +i.w, +i.r, today)).length
+    : 0;
+  const deltaPct = prevVolume > 0 ? Math.round(((volume - prevVolume) / prevVolume) * 100) : null;
+  return { volume, prevVolume, deltaPct, prs };
+}
+
 /** Последние выполненные подходы упражнения (от новых к старым). */
 export function recentResults(log: LogEntry[], name: string, n = 3): { d: string; w: number; r: number }[] {
   const out: { d: string; w: number; r: number }[] = [];

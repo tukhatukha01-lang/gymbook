@@ -5,8 +5,10 @@ import { BottomSheet } from '../components/BottomSheet';
 import { ExerciseSheet } from '../components/ExerciseSheet';
 import { todayKey } from '../../domain/dates';
 import { weekNo, workoutSlotKey, findItem } from '../../domain/workout';
-import { suggest, prefill } from '../../domain/progression';
+import { suggest, prefill, INC } from '../../domain/progression';
 import { restForExercise } from '../../domain/rest';
+import { isRecord, sessionSummary } from '../../domain/stats';
+import { primeAudio, beep } from '../feedback';
 import { fmt, parseNum } from '../../format';
 import { t, locale } from '../../i18n';
 import { setWorkoutField, toggleWorkoutDone, finishWorkout, setActiveDay, removeWorkoutItem, setWorkoutValues, type WorkoutField } from '../../data/workout';
@@ -69,6 +71,7 @@ export function Workout() {
         } catch {
           /* ignore */
         }
+        if (db.settings.beep !== 0) beep();
         setTimeout(() => setRestDone(false), 4000);
       } else setTick((t) => t + 1);
     }, 250);
@@ -97,8 +100,10 @@ export function Workout() {
   const total = day.ex.length;
   const pct = total ? Math.round((doneCount / total) * 100) : 0;
   const finished = !!(entry && entry.finished);
+  const summary = finished ? sessionSummary(db.log, today) : null;
 
   const onToggle = (e: ExerciseSlot, ei: number) => {
+    primeAudio(); // разрешаем звук после жеста пользователя
     const k = keyOf(e, ei);
     const it = findItem(entry, k, e.n, day.n);
     const wasDone = !!(it && it.done);
@@ -157,14 +162,28 @@ export function Workout() {
           const { w, r, s } = it ?? pre;
           const done = !!(it && it.done);
           const canApply = !done && (sg.w !== w || sg.r !== r);
+          const step = INC[e.eq] || 2.5;
+          const dateStr = pre.d ? new Date(pre.d + 'T12:00:00').toLocaleDateString(locale(), { day: 'numeric', month: 'short' }) : '';
           return (
             <div class={`ex ${done ? 'done' : ''}`} key={k}>
               <div class="ex-top">
                 <button class="ex-name" onClick={() => setSheetEx(e)}>
                   {e.n}
                 </button>
+                {done && isRecord(db.log, e.n, w, r, today) && (
+                  <span class="pr-badge" title={t('workout.pr')} aria-label={t('workout.pr')}>
+                    🏆
+                  </span>
+                )}
                 {done && <span class="ex-check">✓</span>}
               </div>
+              {!done && pre.fromHistory && pre.d && (
+                <div class="ex-last">
+                  {e.eq === 'bw'
+                    ? t('workout.lastBw', { r: pre.r, s: pre.s, date: dateStr })
+                    : t('workout.lastTime', { w: pre.w, r: pre.r, s: pre.s, date: dateStr })}
+                </div>
+              )}
               {sg.why && !done && (
                 <div class="ex-hint">
                   <span title={t('why.ruleTip')}>{t(sg.why, sg.whyVars)}</span>
@@ -215,33 +234,46 @@ export function Workout() {
                 {e.eq !== 'bw' && (
                   <label>
                     <span>{t('workout.weight')}</span>
-                    <input
-                      type="text"
-                      inputMode="decimal"
-                      value={w}
-                      onInput={(ev) => onField(e, ei, 'w', parseNum((ev.target as HTMLInputElement).value))}
-                    />
+                    <div class="stepper">
+                      <button type="button" aria-label={t('workout.decrease')} onClick={() => onField(e, ei, 'w', Math.max(0, Math.round((w - step) * 2) / 2))}>
+                        −
+                      </button>
+                      <input
+                        type="text"
+                        inputMode="decimal"
+                        aria-label={t('workout.weight')}
+                        value={w}
+                        onInput={(ev) => onField(e, ei, 'w', parseNum((ev.target as HTMLInputElement).value))}
+                      />
+                      <button type="button" aria-label={t('workout.increase')} onClick={() => onField(e, ei, 'w', Math.round((w + step) * 2) / 2)}>
+                        +
+                      </button>
+                    </div>
                   </label>
                 )}
                 <label>
                   <span>{t('workout.reps')}</span>
-                  <input
-                    type="number"
-                    inputMode="numeric"
-                    min="0"
-                    value={r}
-                    onInput={(ev) => onField(e, ei, 'r', parseNum((ev.target as HTMLInputElement).value))}
-                  />
+                  <div class="stepper">
+                    <button type="button" aria-label={t('workout.decrease')} onClick={() => onField(e, ei, 'r', Math.max(0, r - 1))}>
+                      −
+                    </button>
+                    <input type="number" inputMode="numeric" min="0" aria-label={t('workout.reps')} value={r} onInput={(ev) => onField(e, ei, 'r', parseNum((ev.target as HTMLInputElement).value))} />
+                    <button type="button" aria-label={t('workout.increase')} onClick={() => onField(e, ei, 'r', r + 1)}>
+                      +
+                    </button>
+                  </div>
                 </label>
                 <label>
                   <span>{t('workout.sets')}</span>
-                  <input
-                    type="number"
-                    inputMode="numeric"
-                    min="1"
-                    value={s}
-                    onInput={(ev) => onField(e, ei, 's', parseNum((ev.target as HTMLInputElement).value) || 1)}
-                  />
+                  <div class="stepper">
+                    <button type="button" aria-label={t('workout.decrease')} onClick={() => onField(e, ei, 's', Math.max(1, s - 1))}>
+                      −
+                    </button>
+                    <input type="number" inputMode="numeric" min="1" aria-label={t('workout.sets')} value={s} onInput={(ev) => onField(e, ei, 's', parseNum((ev.target as HTMLInputElement).value) || 1)} />
+                    <button type="button" aria-label={t('workout.increase')} onClick={() => onField(e, ei, 's', s + 1)}>
+                      +
+                    </button>
+                  </div>
                 </label>
               </div>
               <button class={`btn block confirm ${done ? 'ghost' : ''}`} onClick={() => onToggle(e, ei)}>
@@ -269,6 +301,24 @@ export function Workout() {
       >
         {finished ? t('workout.finished') : doneCount === 0 ? t('workout.markFirst') : t('workout.finish')}
       </button>
+
+      {finished && summary && (
+        <div class="card summary">
+          <div class="headline" style="margin-bottom:8px">
+            {t('workout.summaryTitle')}
+          </div>
+          <p class="caption">
+            {t('workout.summaryVolume', { v: fmt(summary.volume) })}
+            {summary.deltaPct != null &&
+              ' · ' + t('workout.summaryDelta', { sign: summary.deltaPct > 0 ? '+' : '', pct: summary.deltaPct })}
+          </p>
+          {summary.prs > 0 && (
+            <p class="caption" style="margin-top:4px">
+              🏆 {t('workout.summaryPrs', { n: summary.prs })}
+            </p>
+          )}
+        </div>
+      )}
 
       <RestTimer
         until={restUntil}

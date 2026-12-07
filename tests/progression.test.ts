@@ -209,21 +209,21 @@ describe('prefill: автоподстановка прошлых значени�
   it('берёт последний выполненный подход, даже если он был давно', () => {
     vi.setSystemTime(new Date('2026-12-01T12:00:00'));
     const log = [entry('2026-08-01', 'Жим штанги лёжа', 47.5, 9, 4), entry('2026-07-01', 'Жим штанги лёжа', 45, 8, 3)];
-    expect(prefill(bench, log)).toEqual({ w: 47.5, r: 9, s: 4, fromHistory: true });
+    expect(prefill(bench, log)).toMatchObject({ w: 47.5, r: 9, s: 4, fromHistory: true, d: '2026-08-01' });
   });
 
   it('пропускает записи без отметки done', () => {
     const log = [entry('2026-11-01', 'Жим штанги лёжа', 60, 5, 3, false), entry('2026-11-20', 'Жим штанги лёжа', 50, 8, 3)];
-    expect(prefill(bench, log)).toEqual({ w: 50, r: 8, s: 3, fromHistory: true });
+    expect(prefill(bench, log)).toMatchObject({ w: 50, r: 8, s: 3, fromHistory: true });
   });
 
   it('новое упражнение — стартовые значения из программы', () => {
-    expect(prefill(bench, [])).toEqual({ w: 30, r: 6, s: 3, fromHistory: false });
+    expect(prefill(bench, [])).toMatchObject({ w: 30, r: 6, s: 3, fromHistory: false });
   });
 
   it('собственный вес — w=0, повторы из истории', () => {
     const log = [entry('2026-11-01', 'Планка', 0, 40, 3)];
-    expect(prefill(plank, log)).toEqual({ w: 0, r: 40, s: 3, fromHistory: true });
+    expect(prefill(plank, log)).toMatchObject({ w: 0, r: 40, s: 3, fromHistory: true });
   });
 });
 

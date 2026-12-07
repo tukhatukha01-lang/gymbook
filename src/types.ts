@@ -35,6 +35,8 @@ export interface Settings {
   returnAfterBreak?: number;
   /** 1 — микро-разгрузка упражнения после серии провалов (G7). Дефолт 1. */
   microDeload?: number;
+  /** 1 — звуковой сигнал окончания отдыха (WebAudio, без сети). Дефолт 1. */
+  beep?: number;
   /** Отдых для конкретного упражнения, сек (ТЗ E3). Нет записи — общий settings.rest. */
   restByExercise?: Record<string, number>;
   /** Язык интерфейса (ТЗ, раздел 5). Не задан — берём язык браузера. */

@@ -74,6 +74,8 @@ export interface Prefill {
   s: number;
   /** true — значения взяты из последнего подхода в истории. */
   fromHistory: boolean;
+  /** Дата последнего подхода (для строки «прошлый раз»). */
+  d?: string;
 }
 
 /**
@@ -83,7 +85,7 @@ export interface Prefill {
 export function prefill(e: ExerciseSlot, log: LogEntry[]): Prefill {
   const lp = lastPerf(log, e.n);
   const bodyweight = e.eq === 'bw';
-  if (lp) return { w: bodyweight ? 0 : lp.w, r: lp.r, s: lp.s, fromHistory: true };
+  if (lp) return { w: bodyweight ? 0 : lp.w, r: lp.r, s: lp.s, fromHistory: true, d: lp.d };
   return {
     w: bodyweight ? 0 : Number(e.w) || 0,
     r: Math.max(1, Math.min(e.minR || 1, e.maxR || e.minR || 1)),

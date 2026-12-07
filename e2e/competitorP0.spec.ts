@@ -7,6 +7,7 @@ function makeDB(rest = 60) {
   db.log = [{ d: '2026-09-01', day: 'А', finished: true, items: [{ n: 'Жим', w: 55, r: 9, s: 4, done: true }] }];
   db.settings.rest = rest;
   db.settings.hintLevel = 'explain';
+  db.settings.returnAfterBreak = 0;
   db.onb = { quiz: 1, prog: 1, food: 1, work: 1 };
   return db;
 }
@@ -71,4 +72,31 @@ test('удаление записи без confirm, с undo-тостом', async
     return today?.items?.length ?? 0;
   });
   expect(restored).toBe(1);
+});
+
+test('степперы ±шаг снаряда меняют вес без клавиатуры', async ({ page }) => {
+  await seed(page, makeDB(0));
+  const weight = page.getByRole('textbox', { name: 'Вес, кг' });
+  await expect(weight).toHaveValue('55');
+  const stepper = page.locator('.stepper').first();
+  await stepper.getByRole('button', { name: 'Увеличить' }).click();
+  await expect(weight).toHaveValue('57.5'); // шаг штанги 2,5 кг
+  await stepper.getByRole('button', { name: 'Уменьшить' }).click();
+  await expect(weight).toHaveValue('55');
+});
+
+test('live-PR: рекорд показывается бейджем, итоги — после финиша', async ({ page }) => {
+  await seed(page, makeDB(0));
+  await page.locator('.btn.confirm').first().click();
+  // Поднимаем вес: 57,5×9 выше прошлого 55×9 по расчётному 1ПМ → рекорд.
+  await page.getByRole('button', { name: 'Готово ✓' }).click();
+  await page.locator('.stepper').first().getByRole('button', { name: 'Увеличить' }).click();
+  await page.locator('.btn.confirm').first().click();
+  await expect(page.locator('.pr-badge').first()).toBeVisible();
+
+  await page.getByRole('button', { name: '✅ Завершить тренировку' }).click();
+  const summary = page.locator('.card.summary');
+  await expect(summary).toBeVisible();
+  await expect(summary).toContainText('Итог тренировки');
+  await expect(summary).toContainText('Объём');
 });
