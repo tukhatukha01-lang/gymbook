@@ -74,8 +74,9 @@ export function clampDBNumbers(migrated: RawDB): RawDB {
       for (const ex of day.ex as RawDB[]) {
         ex.w = clamp(ex.w, 0, 1000, 0);
         ex.sets = Math.round(clamp(ex.sets, 1, 20, 3));
-        ex.minR = Math.round(clamp(ex.minR, 1, 90, 8));
-        ex.maxR = Math.round(clamp(ex.maxR, ex.minR as number, 90, ex.minR as number));
+        const minR = Math.round(clamp(ex.minR, 1, 90, 8));
+        ex.minR = minR;
+        ex.maxR = Math.round(clamp(ex.maxR, minR, 90, minR));
       }
     }
   }

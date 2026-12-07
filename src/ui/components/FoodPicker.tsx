@@ -44,24 +44,35 @@ export function FoodPicker({ foods, mealLabel, onAdd, onClose }: FoodPickerProps
             onInput={(e) => setQuery((e.target as HTMLInputElement).value)}
           />
           <div class="flist">
-            {results.map((f) => (
-              <div
-                class="pick"
-                key={f.n}
-                onClick={() => {
-                  setSelected(f);
-                  setGrams('100');
-                }}
-              >
-                <span class="pn">
-                  {f.n}
-                  {f.verified ? ' ✓' : ''}
-                </span>
-                <span class="pv">
-                  {t('picker.kcal', { kcal: fmt(f.k) }) + (f.cat ? ' · ' + f.cat : '')}
-                </span>
-              </div>
-            ))}
+            {results.map((f) => {
+              const pick = () => {
+                setSelected(f);
+                setGrams('100');
+              };
+              return (
+                <div
+                  class="pick"
+                  key={f.n}
+                  role="button"
+                  tabIndex={0}
+                  onClick={pick}
+                  onKeyDown={(ev) => {
+                    if (ev.key === 'Enter' || ev.key === ' ') {
+                      ev.preventDefault();
+                      pick();
+                    }
+                  }}
+                >
+                  <span class="pn">
+                    {f.n}
+                    {f.verified ? ' ✓' : ''}
+                  </span>
+                  <span class="pv">
+                    {t('picker.kcal', { kcal: fmt(f.k) }) + (f.cat ? ' · ' + f.cat : '')}
+                  </span>
+                </div>
+              );
+            })}
             {results.length === 0 && <div class="empty">{t('picker.empty')}</div>}
           </div>
         </div>

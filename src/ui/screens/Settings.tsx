@@ -10,7 +10,7 @@ import { storageReport, formatBytes } from '../../domain/storage';
 import { logToCsv } from '../../domain/csv';
 import { todayKey } from '../../domain/dates';
 import { t, locale, LANG_LABEL, getLang, type Lang, type TKey } from '../../i18n';
-import { parseNum } from '../../format';
+import { parseNum, parseNumOr } from '../../format';
 import { sanitizeDecimal } from '../decimal';
 import type { DB, Goal, Profile, Sex } from '../../types';
 
@@ -31,7 +31,7 @@ interface Pending {
 }
 
 export function Settings({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { db, update } = useApp();
+  const { db, update, dismissRecovery } = useApp();
   const [sex, setSex] = useState<Sex>(db.profile.sex);
   const [age, setAge] = useState(String(db.profile.age));
   const [w, setW] = useState(String(db.profile.w));
@@ -60,9 +60,9 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
   const saveProfile = () => {
     const p: Profile = {
       sex,
-      age: clamp(parseNum(age), 10, 90, 25),
-      w: clamp(parseNum(w), 30, 250, 75),
-      h: clamp(parseNum(h), 120, 220, 175),
+      age: clamp(parseNumOr(age, 25), 10, 90, 25),
+      w: clamp(parseNumOr(w, 75), 30, 250, 75),
+      h: clamp(parseNumOr(h, 175), 120, 220, 175),
       goal,
       act: parseNum(act) || 1.375,
     };
@@ -134,6 +134,7 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
     autoSnapshot(db, undefined, true); // DATA-7: принудительный снимок перед перезаписью
     const p = pending.db;
     if (!update(() => p)) return;
+    dismissRecovery(); // A-1: данные заменены — recovery больше не нужен
     setPending(null);
     setSnaps(listSnapshots());
     setMsg(t('settings.replaceDone'));
@@ -144,6 +145,7 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
     if (!confirm(t('settings.resetConfirm2'))) return;
     autoSnapshot(db, undefined, true); // DATA-7: страховка перед сбросом
     update(() => defaultDB());
+    dismissRecovery(); // A-1: данные заменены осознанно — recovery больше не нужен
     setSnaps(listSnapshots());
     setMsg(t('settings.resetDone'));
   };
@@ -152,6 +154,7 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
     if (!confirm(t('settings.restoreConfirm'))) return;
     autoSnapshot(db, undefined, true); // DATA-7: сохранить текущее перед восстановлением
     if (!update(() => s.db)) return;
+    dismissRecovery(); // A-1: пользователь выбрал снимок — баннер больше не нужен
     setSnaps(listSnapshots());
     setMsg(t('settings.snapshotRestored'));
   };

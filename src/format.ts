@@ -19,6 +19,13 @@ export function parseNum(value: string | number | null | undefined): number {
   return Number.isFinite(v) ? v : 0;
 }
 
+/** A-3: пустое поле = дефолт, а не минимум (0 — валидное число для parseNum). */
+export function parseNumOr(value: string | number | null | undefined, fallback: number): number {
+  if (typeof value === 'string' && value.trim() === '') return fallback;
+  if (value == null) return fallback;
+  return parseNum(value);
+}
+
 /** Русская плюрализация: 1 тренировка / 2 тренировки / 5 тренировок. */
 export function pluralRu(n: number, one: string, few: string, many: string): string {
   const abs = Math.abs(Math.round(n));

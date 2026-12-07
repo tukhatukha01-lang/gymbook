@@ -59,3 +59,22 @@ test('N-1: recovery-баннер сохраняется после переза�
   await page.reload();
   await expect(page.getByRole('alert')).toHaveCount(0);
 });
+
+test('A-1: восстановление из снимка убирает recovery-баннер навсегда', async ({ page }) => {
+  // валидные данные + авто-снимок дня
+  await seed(page, makeDB(), '/#home');
+  await page.waitForFunction(() => !!localStorage.getItem('gymbook.snaps.v1'));
+  // ломаем основную базу
+  await page.evaluate(() => localStorage.setItem('gymbook.v1', '{"profile": "broken"'));
+  await page.reload();
+  await expect(page.getByRole('alert')).toContainText('Данные не удалось прочитать');
+
+  // восстанавливаем из снимка и подтверждаем
+  await page.getByRole('button', { name: 'Восстановить из снимка' }).click();
+  page.once('dialog', (d) => d.accept());
+  await page.getByRole('button', { name: 'Восстановить', exact: true }).click();
+  await expect(page.getByRole('alert')).toHaveCount(0);
+
+  await page.reload();
+  await expect(page.getByRole('alert')).toHaveCount(0);
+});

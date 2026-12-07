@@ -44,7 +44,20 @@ export function ExerciseCatalog() {
       </div>
 
       {results.map((e) => (
-        <div class="row" key={e.id} style="cursor:pointer" onClick={() => setSel(e)}>
+        <div
+          class="row"
+          key={e.id}
+          role="button"
+          tabIndex={0}
+          style="cursor:pointer"
+          onClick={() => setSel(e)}
+          onKeyDown={(ev) => {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              setSel(e);
+            }
+          }}
+        >
           <span class="rn">{e.name}</span>
           <span class="rv">
             {e.eqRu}

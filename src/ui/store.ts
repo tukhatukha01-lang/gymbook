@@ -13,6 +13,8 @@ export interface AppState {
   /** Функциональное обновление из актуального состояния — не теряет быстрые правки. */
   update: (mutate: (db: DB) => DB) => boolean;
   openSettings: () => void;
+  /** A-1: после восстановления из снимка/замены/сброса убрать recovery-баннер и копию. */
+  dismissRecovery: () => void;
 }
 
 export const AppCtx = createContext<AppState>(null as unknown as AppState);

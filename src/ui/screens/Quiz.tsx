@@ -4,7 +4,7 @@ import { PROGRAMS, seedProgram } from '../../data/programs';
 import { recommendProgramId } from '../../domain/programs';
 import { applyQuiz, applyProgram } from '../../data/mutations';
 import { dailyPlan } from '../../domain/calories';
-import { fmt, parseNum } from '../../format';
+import { fmt, parseNum, parseNumOr } from '../../format';
 import { sanitizeDecimal } from '../decimal';
 import { t, type TKey } from '../../i18n';
 import type { Profile } from '../../types';
@@ -55,9 +55,9 @@ export function Quiz() {
   const submit = () => {
     const profile: Profile = {
       sex: sex as Profile['sex'],
-      age: clamp(parseNum(age), 10, 90, 25),
-      w: clamp(parseNum(w), 30, 250, 75),
-      h: clamp(parseNum(h), 120, 220, 175),
+      age: clamp(parseNumOr(age, 25), 10, 90, 25),
+      w: clamp(parseNumOr(w, 75), 30, 250, 75),
+      h: clamp(parseNumOr(h, 175), 120, 220, 175),
       goal: goal === 'sport' ? 'maintain' : (goal as Profile['goal']),
       act: parseNum(act) || 1.375,
     };

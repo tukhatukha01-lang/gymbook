@@ -261,7 +261,12 @@ export function Workout() {
                     </button>
                   )}
                   {canApplySg && (
-                    <button class="link" aria-label={t('workout.applyHint')} onClick={() => addSetTo(ex, k, sg.w, sg.r)}>
+                    <button
+                      class="link"
+                      disabled={finished}
+                      aria-label={t('workout.applyHint')}
+                      onClick={() => addSetTo(ex, k, sg.w, sg.r)}
+                    >
                       → {ex.eq === 'bw' ? '' : fmtWeight(sg.w) + ' ' + t('workout.kg') + ' × '}
                       {sg.r}
                     </button>

@@ -183,7 +183,7 @@ export function App() {
   };
 
   return (
-    <AppCtx.Provider value={{ db, tab, setTab, theme, toggleTheme, update, openSettings }}>
+    <AppCtx.Provider value={{ db, tab, setTab, theme, toggleTheme, update, openSettings, dismissRecovery: forgetRecovery }}>
       <TopBar theme={theme} onToggleTheme={toggleTheme} onOpenSettings={openSettings} />
       {recovery && (
         <div class="recovery-bar" role="alert">
