@@ -20,3 +20,13 @@ typecheck ✅ · 291 юнит-тест ✅ · coverage ✅ · build+check 25/25 
 - CI: включить после получения scope `workflow` (или через веб-интерфейс GitHub Actions —
   перенести `docs/ci.yml` в `.github/workflows/ci.yml` вручную).
 - Деплой Stage 1 уже выполнен: `main b0c4147`, gh-pages `722f79f`, smoke-prod OK, asset match.
+
+## Итог Stage 1 (проверено 07.12.2026)
+- Все пункты, не зависящие от внешних прав, выполнены и **опубликованы**: gh-pages `722f79f`,
+  live asset `index-CZN9Ha6J.js` (совпадает с локальным), smoke-prod OK.
+- Гейты: typecheck ✅ · 291 юнит ✅ · coverage 89.64/80.93/91.87/91.81 ✅ · build+check 25/25 ✅ ·
+  audit OK ✅ · 34 e2e ✅.
+- **CI**: активация невозможна этим токеном — scopes `gist, read:org, repo`, нет `workflow`.
+  Требуется интерактивный `gh auth refresh -h github.com -s workflow` (владелец аккаунта), после
+  чего достаточно скопировать `docs/ci.yml` в `.github/workflows/ci.yml` и запушить.
+  Это единственное, что осталось вне возможностей агента.
