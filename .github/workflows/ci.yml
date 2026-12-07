@@ -1,0 +1,54 @@
+# CI-конвейер GymBook (GitHub Actions).
+# Проверки: типы → юнит → покрытие → i18n → сборка+check → e2e → UX/a11y.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm test
+
+      - name: i18n unused keys
+        run: npm run audit:i18n
+
+      - name: Coverage gate
+        run: npm run test:coverage
+
+      - name: Build and static checks
+        run: npm run build && npm run check
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: E2E
+        run: npx playwright test
+
+      - name: UX / a11y audit
+        run: npm run audit:ux
