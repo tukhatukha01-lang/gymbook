@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { commitDecimal, displayDecimal, sanitizeDecimal, type DecimalOptions } from '../decimal';
 import { getLang } from '../../i18n';
 
@@ -21,9 +21,13 @@ interface DecimalInputProps {
 export function DecimalInput({ value, onCommit, ariaLabel, class: cls, integer, min, max, fallback, disabled }: DecimalInputProps) {
   const opts: DecimalOptions = { integer, min, max, fallback };
   const lang = getLang();
+  const inputRef = useRef<HTMLInputElement>(null);
   const [text, setText] = useState(() => displayDecimal(value, integer));
 
+  // Синхронизация с внешним значением — только когда поле не в фокусе.
+  // Иначе эффект может затереть черновик между вводом и Enter (флейк в CI).
   useEffect(() => {
+    if (document.activeElement === inputRef.current) return;
     setText(displayDecimal(value, integer));
   }, [value, integer, lang]);
 
@@ -35,6 +39,7 @@ export function DecimalInput({ value, onCommit, ariaLabel, class: cls, integer, 
 
   return (
     <input
+      ref={inputRef}
       class={cls}
       type="text"
       inputMode={integer ? 'numeric' : 'decimal'}

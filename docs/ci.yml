@@ -1,9 +1,5 @@
 # CI-конвейер GymBook (GitHub Actions).
-#
-# Активация: перенесите этот файл в `.github/workflows/ci.yml` и запушьте.
-# Внимание: создание файлов в `.github/workflows/` требует у токена scope `workflow`.
-# Если GitHub CLI отдаёт ошибку «refusing to allow an OAuth App ... without workflow
-# scope», выполните `gh auth refresh -h github.com -s workflow` и повторите push.
+# Проверки: типы → юнит → покрытие → i18n → сборка+check → e2e → UX/a11y.
 name: CI
 
 on:
@@ -14,22 +10,24 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
         run: npm ci
-
-      - name: Static build checks
-        run: npm run check
 
       - name: Type check
         run: npm run typecheck
@@ -37,14 +35,28 @@ jobs:
       - name: Unit tests
         run: npm test
 
-      - name: i18n unused keys\n        run: npm run audit:i18n\n\n      - name: Unit tests with coverage gate
+      - name: i18n unused keys
+        run: npm run audit:i18n
+
+      - name: Coverage gate
         run: npm run test:coverage
+
+      - name: Build and static checks
+        run: npm run build && npm run check
 
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
 
       - name: E2E
-        run: npm run test:e2e
+        run: npx playwright test
 
       - name: UX / a11y audit
         run: npm run audit:ux
+
+      - name: Upload Playwright artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results
+          path: test-results
+          retention-days: 7

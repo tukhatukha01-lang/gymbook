@@ -54,10 +54,12 @@ test('посерийный лог: прошлый результат, подхо
   await expect(page.locator('.set-row')).toHaveCount(2);
   const secondW = page.getByRole('textbox', { name: 'Вес подхода 2, кг' });
   await secondW.fill('57,5');
+  await expect(secondW).toHaveValue('57,5');
   await secondW.press('Enter');
   await expect(secondW).toHaveValue('57,5');
   const secondR = page.getByRole('textbox', { name: 'Повторы подхода 2' });
   await secondR.fill('7');
+  await expect(secondR).toHaveValue('7');
   await secondR.press('Enter');
 
   await expect
