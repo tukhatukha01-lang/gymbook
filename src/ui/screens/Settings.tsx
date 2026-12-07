@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useState } from 'preact/hooks';
 import { useApp } from '../store';
 import { BottomSheet } from '../components/BottomSheet';
 import { SheetHandle } from '../components/SheetHandle';
@@ -40,22 +40,8 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
   const [act, setAct] = useState(String(db.profile.act));
   const [msg, setMsg] = useState('');
   const [pending, setPending] = useState<Pending | null>(null);
-  const [snaps, setSnaps] = useState<Snapshot[]>([]);
+  const [snaps, setSnaps] = useState<Snapshot[]>(() => listSnapshots());
 
-  // При открытии синхронизируем форму с актуальным профилем.
-  useEffect(() => {
-    if (!open) return;
-    setSex(db.profile.sex);
-    setAge(String(db.profile.age));
-    setW(String(db.profile.w));
-    setH(String(db.profile.h));
-    setGoal(db.profile.goal);
-    setAct(String(db.profile.act));
-    setMsg('');
-    setPending(null);
-    setSnaps(listSnapshots());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
 
   const saveProfile = () => {
     const p: Profile = {

@@ -214,7 +214,7 @@ export function App() {
         {tab === 'stat' && <Progress />}
       </main>
       <BottomNav tab={tab} setTab={setTab} />
-      <Settings open={settingsOpen} onClose={() => setSettingsOpen(false)} />
+      {settingsOpen && <Settings open onClose={() => setSettingsOpen(false)} />}
     </AppCtx.Provider>
   );
 }
