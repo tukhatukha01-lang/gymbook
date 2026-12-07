@@ -8,3 +8,4 @@
 | 07.12.2026 | `579847b` | `index-C1Auj37d.js` | ✅ Stage 3 (i18n-чистка, docs) — smoke OK |
 | 08.12.2026 | `bb8397e` | `index-tB7D71xx.js` | ✅ P3 (minor QA, бюджеты, enable-ci) — smoke OK |
 | 08.12.2026 | `0347fe0` | `index-tB7D71xx.js` | ✅ SEC-1 (CSP meta на GH Pages) — smoke OK |
+| 08.12.2026 | `db42266` | `index-CTO2U29v.js` | ✅ финальный аудит (A-1/A-2/A-3/A-5/A-8) — smoke OK |
