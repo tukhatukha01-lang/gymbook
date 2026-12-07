@@ -33,6 +33,16 @@ function loadRestUntil(): number | null {
 export function Workout() {
   const { db, update } = useApp();
   const [restUntil, setRestUntil] = useState<number | null>(loadRestUntil);
+  // Синхронно сохраняем таймер: если сразу перезагрузить страницу, useEffect может не успеть.
+  const persistRest = (until: number | null) => {
+    setRestUntil(until);
+    try {
+      if (until == null) localStorage.removeItem(REST_KEY);
+      else localStorage.setItem(REST_KEY, String(until));
+    } catch {
+      /* ignore */
+    }
+  };
   const [restDone, setRestDone] = useState(false);
   const [sheetEx, setSheetEx] = useState<ExerciseSlot | null>(null);
   const [sheetBaseKey, setSheetBaseKey] = useState<string | null>(null);
@@ -100,7 +110,7 @@ export function Workout() {
     if (restUntil == null) return;
     const ms = Math.max(0, restUntil - Date.now());
     const id = setTimeout(() => {
-      setRestUntil(null);
+      persistRest(null);
       setRestDone(true);
       try {
         if (navigator.vibrate) navigator.vibrate([150, 80, 150]);
@@ -166,7 +176,7 @@ export function Workout() {
     update((d) => addWorkoutSet(d, today, k, ex.n, day.n, { w, r }));
     const rest = restForExercise(db.settings, ex.n);
     setRestDone(false);
-    setRestUntil(rest > 0 ? Date.now() + rest * 1000 : null);
+    persistRest(rest > 0 ? Date.now() + rest * 1000 : null);
   };
 
   const editSet = (ex: ExerciseSlot, k: string, index: number, patch: { w?: number; r?: number }) => {
@@ -404,8 +414,8 @@ export function Workout() {
 
       <RestTimer
         until={restUntil}
-        onAdd={(sec) => setRestUntil((u) => (u ?? Date.now()) + sec * 1000)}
-        onStop={() => setRestUntil(null)}
+        onAdd={(sec) => persistRest((restUntil ?? Date.now()) + sec * 1000)}
+        onStop={() => persistRest(null)}
       />
       {restDone && (
         <div class="restdone" role="status" aria-live="assertive">
