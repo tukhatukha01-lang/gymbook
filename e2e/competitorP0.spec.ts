@@ -56,6 +56,18 @@ test('таймер отдыха переживает перезагрузку с
   }
 });
 
+test('авто-снимок базы создаётся и восстанавливается из настроек', async ({ page }) => {
+  await seed(page, makeDB(0));
+  // снимок создаётся при старте приложения
+  const hasSnap = await page.evaluate(() => !!localStorage.getItem('gymbook.snaps.v1'));
+  expect(hasSnap).toBe(true);
+
+  await page.getByRole('button', { name: 'Настройки', exact: true }).click();
+  await expect(page.getByText('Авто-снимки')).toBeVisible();
+  const restore = page.getByRole('button', { name: 'Восстановить' }).first();
+  await expect(restore).toBeVisible();
+});
+
 test('удаление записи без confirm, с undo-тостом', async ({ page }) => {
   await seed(page, makeDB(0));
   await page.locator('.btn.confirm').first().click();

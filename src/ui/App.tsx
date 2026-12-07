@@ -1,5 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+﻿import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { loadDB, saveDB } from '../data/db';
+import { autoSnapshot, listSnapshots } from '../data/snapshots';
+import { todayKey } from '../domain/dates';
 import type { DB } from '../types';
 import { setLang, defaultLang, normalizeLang, t } from '../i18n';
 import { AppCtx, type Tab } from './store';
@@ -46,6 +48,16 @@ export function App() {
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
+
+  // Авто-снимок базы раз в день: страховка от случайной потери данных (боль конкурентов).
+  useEffect(() => {
+    try {
+      const today = todayKey();
+      if (!listSnapshots().some((s) => s.at.slice(0, 10) === today)) autoSnapshot(db);
+    } catch {
+      /* снимки не критичны */
+    }
+  }, [db]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -113,3 +125,4 @@ export function App() {
     </AppCtx.Provider>
   );
 }
+

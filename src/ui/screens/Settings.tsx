@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'preact/hooks';
+﻿import { useEffect, useState } from 'preact/hooks';
 import { useApp } from '../store';
 import { BottomSheet } from '../components/BottomSheet';
 import { buildBackup, parseBackup, mergeDB } from '../../data/backup';
 import { defaultDB } from '../../data/db';
+import { autoSnapshot, listSnapshots, type Snapshot } from '../../data/snapshots';
 import { SCHEMA_VERSION, type BackupError } from '../../domain/backup';
 import { storageReport, formatBytes } from '../../domain/storage';
 import { todayKey } from '../../domain/dates';
@@ -35,6 +36,7 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
   const [act, setAct] = useState(String(db.profile.act));
   const [msg, setMsg] = useState('');
   const [pending, setPending] = useState<Pending | null>(null);
+  const [snaps, setSnaps] = useState<Snapshot[]>([]);
 
   // При открытии синхронизируем форму с актуальным профилем.
   useEffect(() => {
@@ -47,6 +49,7 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
     setAct(String(db.profile.act));
     setMsg('');
     setPending(null);
+    setSnaps(listSnapshots());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
@@ -113,17 +116,27 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
   const doReplace = () => {
     if (!pending) return;
     if (!confirm(t('settings.replaceConfirm'))) return;
+    autoSnapshot(db); // страховка перед перезаписью
     const p = pending.db;
     if (!update(() => p)) return;
     setPending(null);
+    setSnaps(listSnapshots());
     setMsg(t('settings.replaceDone'));
   };
 
   const reset = () => {
     if (!confirm(t('settings.resetConfirm1'))) return;
     if (!confirm(t('settings.resetConfirm2'))) return;
+    autoSnapshot(db);
     update(() => defaultDB());
+    setSnaps(listSnapshots());
     setMsg(t('settings.resetDone'));
+  };
+
+  const restoreSnapshot = (s: Snapshot) => {
+    if (!confirm(t('settings.restoreConfirm'))) return;
+    if (!update(() => s.db)) return;
+    setMsg(t('settings.snapshotRestored'));
   };
 
   const lastBackup = db.lastBackupAt
@@ -267,6 +280,27 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
         )}
 
         <div class="exs-title" style="margin-top:20px">
+          {t('settings.snapshots')}
+        </div>
+        <div class="caption" style="margin-bottom:6px">
+          {t('settings.snapshotsHint')}
+        </div>
+        {snaps.length ? (
+          [...snaps].reverse().map((s) => (
+            <div class="row" key={s.at}>
+              <span class="rn">
+                {new Date(s.at).toLocaleDateString(locale(), { day: 'numeric', month: 'long' })}
+              </span>
+              <button class="link" onClick={() => restoreSnapshot(s)}>
+                {t('settings.restore')}
+              </button>
+            </div>
+          ))
+        ) : (
+          <div class="caption">{t('settings.noSnapshots')}</div>
+        )}
+
+        <div class="exs-title" style="margin-top:20px">
           {t('settings.about')}
         </div>
         <p class="caption" style="margin:0 0 6px">
@@ -292,3 +326,4 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
     </BottomSheet>
   );
 }
+
