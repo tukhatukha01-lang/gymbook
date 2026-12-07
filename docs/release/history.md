@@ -7,3 +7,4 @@
 | 07.12.2026 | `7f150ce` | `index-BEcKWEBc.js` | ✅ Stage 2 (perf/a11y/i18n) — smoke OK |
 | 07.12.2026 | `579847b` | `index-C1Auj37d.js` | ✅ Stage 3 (i18n-чистка, docs) — smoke OK |
 | 08.12.2026 | `bb8397e` | `index-tB7D71xx.js` | ✅ P3 (minor QA, бюджеты, enable-ci) — smoke OK |
+| 08.12.2026 | `0347fe0` | `index-tB7D71xx.js` | ✅ SEC-1 (CSP meta на GH Pages) — smoke OK |
