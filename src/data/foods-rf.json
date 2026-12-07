@@ -1,1 +1,1582 @@
-[]
+[
+  {
+    "n": "Кефир 2,5%",
+    "k": 50.0,
+    "p": 2.8,
+    "f": 2.5,
+    "c": 3.9,
+    "cat": "Молочное/яйца",
+    "src": "https://calorizator.ru/product/milk/kefir-4",
+    "confidence": "medium"
+  },
+  {
+    "n": "Кефир обезжиренный",
+    "k": 30.0,
+    "p": 3.0,
+    "f": 0.1,
+    "c": 3.8,
+    "cat": "Молочное/яйца",
+    "src": "https://calorizator.ru/product/milk/kefir-0",
+    "confidence": "medium"
+  },
+  {
+    "n": "Ряженка 4%",
+    "k": 67.0,
+    "p": 2.8,
+    "f": 4.0,
+    "c": 4.2,
+    "cat": "Молочное/яйца",
+    "src": "https://calorizator.ru/product/milk/ryazhenka-3",
+    "confidence": "medium"
+  },
+  {
+    "n": "Ряженка 6%",
+    "k": 84.0,
+    "p": 5.0,
+    "f": 6.0,
+    "c": 4.1,
+    "cat": "Молочное/яйца",
+    "src": "https://calorizator.ru/product/milk/ryazhenka-4",
+    "confidence": "medium"
+  },
+  {
+    "n": "Простокваша 2,5%",
+    "k": 53.0,
+    "p": 2.9,
+    "f": 2.5,
+    "c": 4.1,
+    "cat": "Молочное/яйца",
+    "src": "https://calorizator.ru/product/milk/sour-clotted-milk-3",
+    "confidence": "medium"
+  },
+  {
+    "n": "Творог 9%",
+    "k": 159.0,
+    "p": 16.7,
+    "f": 9.0,
+    "c": 2.0,
+    "cat": "Молочное/яйца",
+    "src": "https://calorizator.ru/product/cheese/tvorog-2",
+    "confidence": "medium"
+  },
+  {
+    "n": "Творог 2%",
+    "k": 103.0,
+    "p": 18.0,
+    "f": 2.0,
+    "c": 3.3,
+    "cat": "Молочное/яйца",
+    "src": "https://calorizator.ru/product/cheese/tvorog-20",
+    "confidence": "medium"
+  },
+  {
+    "n": "Сыр гауда",
+    "k": 356.0,
+    "p": 24.9,
+    "f": 27.4,
+    "c": 2.2,
+    "cat": "Молочное/яйца",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171241/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Сыр моцарелла",
+    "k": 299.0,
+    "p": 22.2,
+    "f": 22.1,
+    "c": 2.4,
+    "cat": "Молочное/яйца",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170845/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Сыр пармезан",
+    "k": 392.0,
+    "p": 35.8,
+    "f": 25.0,
+    "c": 3.2,
+    "cat": "Молочное/яйца",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170848/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Сыр сулугуни",
+    "k": 290.0,
+    "p": 20.0,
+    "f": 24.0,
+    "c": 0.0,
+    "cat": "Молочное/яйца",
+    "src": "https://calorizator.ru/product/cheese/cheese-16",
+    "confidence": "medium"
+  },
+  {
+    "n": "Сыр адыгейский",
+    "k": 240.0,
+    "p": 18.5,
+    "f": 15.4,
+    "c": 0.5,
+    "cat": "Молочное/яйца",
+    "src": "https://calorizator.ru/product/cheese/cheese-43",
+    "confidence": "medium"
+  },
+  {
+    "n": "Брынза",
+    "k": 260.0,
+    "p": 17.9,
+    "f": 20.1,
+    "c": 0.0,
+    "cat": "Молочное/яйца",
+    "src": "https://calorizator.ru/product/cheese/cheese-15",
+    "confidence": "medium"
+  },
+  {
+    "n": "Сметана 10%",
+    "k": 115.0,
+    "p": 3.0,
+    "f": 10.0,
+    "c": 2.9,
+    "cat": "Молочное/яйца",
+    "src": "https://calorizator.ru/product/milk/sourcream-1",
+    "confidence": "medium"
+  },
+  {
+    "n": "Сметана 30%",
+    "k": 294.0,
+    "p": 2.4,
+    "f": 30.0,
+    "c": 3.1,
+    "cat": "Молочное/яйца",
+    "src": "https://calorizator.ru/product/milk/sourcream-3",
+    "confidence": "medium"
+  },
+  {
+    "n": "Молоко 3,2%",
+    "k": 59.0,
+    "p": 2.9,
+    "f": 3.2,
+    "c": 4.7,
+    "cat": "Молочное/яйца",
+    "src": "https://calorizator.ru/product/milk/milk-10",
+    "confidence": "medium"
+  },
+  {
+    "n": "Сливки 10%",
+    "k": 118.0,
+    "p": 3.0,
+    "f": 10.0,
+    "c": 4.0,
+    "cat": "Молочное/яйца",
+    "src": "https://calorizator.ru/product/milk/cream-1",
+    "confidence": "medium"
+  },
+  {
+    "n": "Сгущённое молоко",
+    "k": 321.0,
+    "p": 7.9,
+    "f": 8.7,
+    "c": 54.4,
+    "cat": "Молочное/яйца",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171275/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Йогурт натуральный",
+    "k": 61.0,
+    "p": 3.5,
+    "f": 3.2,
+    "c": 4.7,
+    "cat": "Молочное/яйца",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171284/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Яйцо перепелиное",
+    "k": 158.0,
+    "p": 13.0,
+    "f": 11.1,
+    "c": 0.4,
+    "cat": "Молочное/яйца",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/172191/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Яичный белок",
+    "k": 52.0,
+    "p": 10.9,
+    "f": 0.2,
+    "c": 0.7,
+    "cat": "Молочное/яйца",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/172183/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Хлеб бородинский",
+    "k": 208.0,
+    "p": 6.9,
+    "f": 1.3,
+    "c": 40.9,
+    "cat": "Хлеб/выпечка",
+    "src": "https://calorizator.ru/product/bread/bread-4",
+    "confidence": "medium"
+  },
+  {
+    "n": "Хлеб ржаной",
+    "k": 217.0,
+    "p": 5.9,
+    "f": 1.1,
+    "c": 44.5,
+    "cat": "Хлеб/выпечка",
+    "src": "https://calorizator.ru/product/bread/bread-3",
+    "confidence": "medium"
+  },
+  {
+    "n": "Хлеб цельнозерновой",
+    "k": 252.0,
+    "p": 12.4,
+    "f": 3.5,
+    "c": 42.7,
+    "cat": "Хлеб/выпечка",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/172688/nutrients",
+    "confidence": "medium"
+  },
+  {
+    "n": "Батон нарезной",
+    "k": 264.0,
+    "p": 7.5,
+    "f": 2.9,
+    "c": 50.9,
+    "cat": "Хлеб/выпечка",
+    "src": "https://calorizator.ru/product/bread/bread-10",
+    "confidence": "medium"
+  },
+  {
+    "n": "Багет",
+    "k": 272.0,
+    "p": 10.8,
+    "f": 2.4,
+    "c": 51.9,
+    "cat": "Хлеб/выпечка",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/172675/nutrients",
+    "confidence": "medium"
+  },
+  {
+    "n": "Баранки",
+    "k": 336.0,
+    "p": 16.0,
+    "f": 1.0,
+    "c": 70.0,
+    "cat": "Хлеб/выпечка",
+    "src": "https://calorizator.ru/product/bread/bread-ring",
+    "confidence": "medium"
+  },
+  {
+    "n": "Сушки маковые",
+    "k": 372.0,
+    "p": 11.3,
+    "f": 4.4,
+    "c": 70.5,
+    "cat": "Хлеб/выпечка",
+    "src": "https://calorizator.ru/product/bread/bread-ring-2",
+    "confidence": "medium"
+  },
+  {
+    "n": "Пряники",
+    "k": 353.0,
+    "p": 5.9,
+    "f": 6.5,
+    "c": 70.5,
+    "cat": "Хлеб/выпечка",
+    "src": "https://calorizator.ru/product/cake/gingerbread",
+    "confidence": "medium"
+  },
+  {
+    "n": "Вафли с начинкой",
+    "k": 539.0,
+    "p": 3.4,
+    "f": 30.2,
+    "c": 64.7,
+    "cat": "Хлеб/выпечка",
+    "src": "https://calorizator.ru/product/cake/waffle-2",
+    "confidence": "medium"
+  },
+  {
+    "n": "Печенье песочное",
+    "k": 417.0,
+    "p": 7.5,
+    "f": 11.8,
+    "c": 74.9,
+    "cat": "Хлеб/выпечка",
+    "src": "https://calorizator.ru/product/cake/cookies-1",
+    "confidence": "medium"
+  },
+  {
+    "n": "Крекеры",
+    "k": 352.0,
+    "p": 11.3,
+    "f": 13.4,
+    "c": 46.5,
+    "cat": "Хлеб/выпечка",
+    "src": "https://calorizator.ru/product/cake/cookies-11",
+    "confidence": "medium"
+  },
+  {
+    "n": "Хлебцы ржаные",
+    "k": 310.0,
+    "p": 11.0,
+    "f": 2.7,
+    "c": 58.0,
+    "cat": "Хлеб/выпечка",
+    "src": "https://calorizator.ru/product/bread/bread-22",
+    "confidence": "medium"
+  },
+  {
+    "n": "Круассан",
+    "k": 406.0,
+    "p": 8.2,
+    "f": 21.0,
+    "c": 45.8,
+    "cat": "Хлеб/выпечка",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/174987/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Булочка для гамбургеров",
+    "k": 272.0,
+    "p": 7.0,
+    "f": 4.0,
+    "c": 52.0,
+    "cat": "Хлеб/выпечка",
+    "src": "https://calorizator.ru/product/bread/roll-11",
+    "confidence": "medium"
+  },
+  {
+    "n": "Хлеб боярский",
+    "k": 232.0,
+    "p": 6.9,
+    "f": 1.3,
+    "c": 48.3,
+    "cat": "Хлеб/выпечка",
+    "src": "https://calorizator.ru/product/bread/bread-31",
+    "confidence": "medium"
+  },
+  {
+    "n": "Пшено отварное",
+    "k": 119.0,
+    "p": 3.5,
+    "f": 1.0,
+    "c": 23.7,
+    "cat": "Крупы/гарниры",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/168871/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Булгур отварной",
+    "k": 83.0,
+    "p": 3.1,
+    "f": 0.2,
+    "c": 18.6,
+    "cat": "Крупы/гарниры",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170287/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Перловка отварная",
+    "k": 123.0,
+    "p": 2.3,
+    "f": 0.4,
+    "c": 28.2,
+    "cat": "Крупы/гарниры",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170285/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Манная каша на молоке",
+    "k": 98.0,
+    "p": 3.0,
+    "f": 3.2,
+    "c": 15.3,
+    "cat": "Крупы/гарниры",
+    "src": "https://calorizator.ru/product/cereals/manna-3",
+    "confidence": "medium"
+  },
+  {
+    "n": "Кускус отварной",
+    "k": 112.0,
+    "p": 3.8,
+    "f": 0.2,
+    "c": 23.2,
+    "cat": "Крупы/гарниры",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169700/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Горох отварной",
+    "k": 118.0,
+    "p": 8.3,
+    "f": 0.4,
+    "c": 21.1,
+    "cat": "Крупы/гарниры",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/172429/nutrients",
+    "confidence": "medium"
+  },
+  {
+    "n": "Картофель запечённый",
+    "k": 93.0,
+    "p": 2.5,
+    "f": 0.1,
+    "c": 21.2,
+    "cat": "Крупы/гарниры",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170093/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Овсяная каша на молоке",
+    "k": 102.0,
+    "p": 3.2,
+    "f": 4.1,
+    "c": 14.2,
+    "cat": "Крупы/гарниры",
+    "src": "https://calorizator.ru/product/cereals/grits-3",
+    "confidence": "medium"
+  },
+  {
+    "n": "Рисовая каша на молоке",
+    "k": 97.0,
+    "p": 2.5,
+    "f": 3.1,
+    "c": 16.0,
+    "cat": "Крупы/гарниры",
+    "src": "https://calorizator.ru/product/cereals/rice-6",
+    "confidence": "medium"
+  },
+  {
+    "n": "Ячневая каша на молоке",
+    "k": 111.0,
+    "p": 3.6,
+    "f": 2.0,
+    "c": 19.8,
+    "cat": "Крупы/гарниры",
+    "src": "https://calorizator.ru/product/cereals/barley-4",
+    "confidence": "medium"
+  },
+  {
+    "n": "Киноа отварная",
+    "k": 120.0,
+    "p": 4.4,
+    "f": 1.9,
+    "c": 21.3,
+    "cat": "Крупы/гарниры",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/168917/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Макароны сухие",
+    "k": 344.0,
+    "p": 10.0,
+    "f": 1.1,
+    "c": 71.5,
+    "cat": "Крупы/гарниры",
+    "src": "https://calorizator.ru/product/meal/pasta-1",
+    "confidence": "medium"
+  },
+  {
+    "n": "Куриные крылышки запечённые",
+    "k": 254.0,
+    "p": 23.8,
+    "f": 16.9,
+    "c": 0.0,
+    "cat": "Мясо/рыба",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/173630/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Куриная печень тушёная",
+    "k": 167.0,
+    "p": 24.5,
+    "f": 6.5,
+    "c": 0.9,
+    "cat": "Мясо/рыба",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171061/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Говяжий фарш",
+    "k": 270.0,
+    "p": 25.8,
+    "f": 17.8,
+    "c": 0.0,
+    "cat": "Мясо/рыба",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171797/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Свиной фарш",
+    "k": 297.0,
+    "p": 25.7,
+    "f": 20.8,
+    "c": 0.0,
+    "cat": "Мясо/рыба",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/167903/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Баранина тушёная",
+    "k": 268.0,
+    "p": 20.0,
+    "f": 20.9,
+    "c": 0.0,
+    "cat": "Мясо/рыба",
+    "src": "https://calorizator.ru/product/beef/lamb-9",
+    "confidence": "medium"
+  },
+  {
+    "n": "Сосиски молочные",
+    "k": 266.0,
+    "p": 11.0,
+    "f": 23.9,
+    "c": 1.6,
+    "cat": "Мясо/рыба",
+    "src": "https://calorizator.ru/product/sausage/sausage-16",
+    "confidence": "medium"
+  },
+  {
+    "n": "Сардельки",
+    "k": 332.0,
+    "p": 10.1,
+    "f": 31.6,
+    "c": 1.9,
+    "cat": "Мясо/рыба",
+    "src": "https://calorizator.ru/product/sausage/sausage-19",
+    "confidence": "medium"
+  },
+  {
+    "n": "Колбаса сырокопчёная",
+    "k": 568.0,
+    "p": 13.0,
+    "f": 57.3,
+    "c": 0.2,
+    "cat": "Мясо/рыба",
+    "src": "https://calorizator.ru/product/sausage/sausage-33",
+    "confidence": "medium"
+  },
+  {
+    "n": "Колбаса полукопчёная",
+    "k": 287.0,
+    "p": 17.4,
+    "f": 23.0,
+    "c": 2.7,
+    "cat": "Мясо/рыба",
+    "src": "https://calorizator.ru/product/sausage/sausage-27",
+    "confidence": "medium"
+  },
+  {
+    "n": "Ветчина варёная",
+    "k": 130.0,
+    "p": 18.0,
+    "f": 6.0,
+    "c": 0.0,
+    "cat": "Мясо/рыба",
+    "src": "https://calorizator.ru/product/beef/ham-11",
+    "confidence": "medium"
+  },
+  {
+    "n": "Бекон",
+    "k": 500.0,
+    "p": 23.0,
+    "f": 45.0,
+    "c": 0.0,
+    "cat": "Мясо/рыба",
+    "src": "https://calorizator.ru/product/beef/bacon",
+    "confidence": "medium"
+  },
+  {
+    "n": "Котлеты домашние",
+    "k": 213.0,
+    "p": 14.2,
+    "f": 11.4,
+    "c": 13.0,
+    "cat": "Мясо/рыба",
+    "src": "https://calorizator.ru/product/beef/cutlet-beef-2",
+    "confidence": "medium"
+  },
+  {
+    "n": "Наггетсы куриные",
+    "k": 251.0,
+    "p": 12.5,
+    "f": 12.5,
+    "c": 22.2,
+    "cat": "Мясо/рыба",
+    "src": "https://calorizator.ru/product/beef/nuggets-grand-menu-1",
+    "confidence": "medium"
+  },
+  {
+    "n": "Сельдь солёная",
+    "k": 217.0,
+    "p": 19.8,
+    "f": 15.4,
+    "c": 0.0,
+    "cat": "Мясо/рыба",
+    "src": "https://calorizator.ru/product/sea/herring-2",
+    "confidence": "medium"
+  },
+  {
+    "n": "Скумбрия копчёная",
+    "k": 221.0,
+    "p": 20.7,
+    "f": 15.5,
+    "c": 0.0,
+    "cat": "Мясо/рыба",
+    "src": "https://calorizator.ru/product/sea/mackerel-3",
+    "confidence": "medium"
+  },
+  {
+    "n": "Горбуша запечённая",
+    "k": 153.0,
+    "p": 24.6,
+    "f": 5.3,
+    "c": 0.0,
+    "cat": "Мясо/рыба",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/172001/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Треска отварная",
+    "k": 105.0,
+    "p": 22.8,
+    "f": 0.9,
+    "c": 0.0,
+    "cat": "Мясо/рыба",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171956/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Щука отварная",
+    "k": 113.0,
+    "p": 24.7,
+    "f": 0.9,
+    "c": 0.0,
+    "cat": "Мясо/рыба",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/175127/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Икра красная",
+    "k": 263.0,
+    "p": 32.0,
+    "f": 15.0,
+    "c": 0.0,
+    "cat": "Мясо/рыба",
+    "src": "https://calorizator.ru/product/sea/caviar-9",
+    "confidence": "medium"
+  },
+  {
+    "n": "Кальмар отварной",
+    "k": 98.0,
+    "p": 19.0,
+    "f": 2.5,
+    "c": 1.8,
+    "cat": "Мясо/рыба",
+    "src": "https://calorizator.ru/product/sea/quid-2",
+    "confidence": "medium"
+  },
+  {
+    "n": "Морская капуста",
+    "k": 49.0,
+    "p": 0.8,
+    "f": 5.1,
+    "c": 0.0,
+    "cat": "Мясо/рыба",
+    "src": "https://calorizator.ru/product/sea/laminaria",
+    "confidence": "medium"
+  },
+  {
+    "n": "Шпроты в масле",
+    "k": 363.0,
+    "p": 17.4,
+    "f": 32.4,
+    "c": 0.4,
+    "cat": "Мясо/рыба",
+    "src": "https://calorizator.ru/product/sea/sprats",
+    "confidence": "medium"
+  },
+  {
+    "n": "Хек отварной",
+    "k": 82.0,
+    "p": 16.5,
+    "f": 1.8,
+    "c": 0.0,
+    "cat": "Мясо/рыба",
+    "src": "https://calorizator.ru/product/sea/hake-4",
+    "confidence": "medium"
+  },
+  {
+    "n": "Свёкла отварная",
+    "k": 44.0,
+    "p": 1.7,
+    "f": 0.2,
+    "c": 10.0,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169146/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Капуста цветная",
+    "k": 23.0,
+    "p": 1.8,
+    "f": 0.5,
+    "c": 2.8,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170397/nutrients",
+    "confidence": "medium"
+  },
+  {
+    "n": "Капуста пекинская",
+    "k": 16.0,
+    "p": 1.2,
+    "f": 0.2,
+    "c": 2.3,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169979/nutrients",
+    "confidence": "medium"
+  },
+  {
+    "n": "Капуста квашеная",
+    "k": 19.0,
+    "p": 0.9,
+    "f": 0.1,
+    "c": 4.3,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169279/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Редис",
+    "k": 16.0,
+    "p": 0.7,
+    "f": 0.1,
+    "c": 3.4,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169276/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Репа",
+    "k": 22.0,
+    "p": 0.7,
+    "f": 0.1,
+    "c": 5.1,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170058/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Лук репчатый",
+    "k": 40.0,
+    "p": 1.1,
+    "f": 0.1,
+    "c": 9.3,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170000/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Чеснок",
+    "k": 149.0,
+    "p": 6.4,
+    "f": 0.5,
+    "c": 33.1,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169230/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Перец болгарский",
+    "k": 26.0,
+    "p": 1.0,
+    "f": 0.3,
+    "c": 4.8,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170108/nutrients",
+    "confidence": "medium"
+  },
+  {
+    "n": "Кабачок",
+    "k": 17.0,
+    "p": 1.2,
+    "f": 0.3,
+    "c": 3.1,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169291/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Баклажан",
+    "k": 35.0,
+    "p": 0.8,
+    "f": 0.2,
+    "c": 8.7,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169229/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Тыква запечённая",
+    "k": 20.0,
+    "p": 0.7,
+    "f": 0.1,
+    "c": 4.9,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/168449/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Шпинат",
+    "k": 23.0,
+    "p": 2.9,
+    "f": 0.4,
+    "c": 2.0,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/168462/nutrients",
+    "confidence": "medium"
+  },
+  {
+    "n": "Салат листовой",
+    "k": 17.0,
+    "p": 1.2,
+    "f": 0.3,
+    "c": 2.4,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169247/nutrients",
+    "confidence": "medium"
+  },
+  {
+    "n": "Укроп",
+    "k": 43.0,
+    "p": 3.5,
+    "f": 1.1,
+    "c": 4.8,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/172233/nutrients",
+    "confidence": "medium"
+  },
+  {
+    "n": "Петрушка",
+    "k": 36.0,
+    "p": 3.0,
+    "f": 0.8,
+    "c": 4.2,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170416/nutrients",
+    "confidence": "medium"
+  },
+  {
+    "n": "Кукуруза отварная",
+    "k": 96.0,
+    "p": 3.4,
+    "f": 1.5,
+    "c": 21.0,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169999/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Зелёный горошек",
+    "k": 58.0,
+    "p": 3.0,
+    "f": 0.5,
+    "c": 10.6,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170421/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Фасоль стручковая",
+    "k": 35.0,
+    "p": 1.9,
+    "f": 0.3,
+    "c": 6.2,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169141/nutrients",
+    "confidence": "medium"
+  },
+  {
+    "n": "Шампиньоны",
+    "k": 22.0,
+    "p": 3.1,
+    "f": 0.3,
+    "c": 1.7,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169251/nutrients",
+    "confidence": "medium"
+  },
+  {
+    "n": "Груша",
+    "k": 57.0,
+    "p": 0.4,
+    "f": 0.1,
+    "c": 15.2,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169118/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Слива",
+    "k": 46.0,
+    "p": 0.7,
+    "f": 0.3,
+    "c": 11.4,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169949/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Абрикос",
+    "k": 48.0,
+    "p": 1.4,
+    "f": 0.4,
+    "c": 11.1,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171697/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Киви",
+    "k": 61.0,
+    "p": 1.1,
+    "f": 0.5,
+    "c": 14.7,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/168153/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Мандарин",
+    "k": 53.0,
+    "p": 0.8,
+    "f": 0.3,
+    "c": 13.3,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169105/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Лимон",
+    "k": 29.0,
+    "p": 1.1,
+    "f": 0.3,
+    "c": 5.5,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/167746/nutrients",
+    "confidence": "medium"
+  },
+  {
+    "n": "Гранат",
+    "k": 83.0,
+    "p": 1.7,
+    "f": 1.2,
+    "c": 18.7,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169134/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Арбуз",
+    "k": 30.0,
+    "p": 0.6,
+    "f": 0.1,
+    "c": 7.5,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/167765/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Дыня",
+    "k": 34.0,
+    "p": 0.8,
+    "f": 0.2,
+    "c": 8.2,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169092/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Хурма",
+    "k": 70.0,
+    "p": 0.6,
+    "f": 0.2,
+    "c": 18.6,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169941/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Вишня",
+    "k": 50.0,
+    "p": 1.0,
+    "f": 0.3,
+    "c": 12.2,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/173954/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Смородина чёрная",
+    "k": 63.0,
+    "p": 1.4,
+    "f": 0.4,
+    "c": 15.4,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/173963/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Черника",
+    "k": 57.0,
+    "p": 0.7,
+    "f": 0.3,
+    "c": 14.5,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171711/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Малина",
+    "k": 52.0,
+    "p": 1.2,
+    "f": 0.7,
+    "c": 11.9,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/167755/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Клубника",
+    "k": 32.0,
+    "p": 0.7,
+    "f": 0.3,
+    "c": 7.7,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/167762/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Клюква",
+    "k": 46.0,
+    "p": 0.5,
+    "f": 0.1,
+    "c": 12.0,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171722/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Изюм",
+    "k": 299.0,
+    "p": 3.3,
+    "f": 0.2,
+    "c": 79.3,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/168165/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Курага",
+    "k": 241.0,
+    "p": 3.4,
+    "f": 0.5,
+    "c": 62.6,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/173941/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Чернослив",
+    "k": 240.0,
+    "p": 2.2,
+    "f": 0.4,
+    "c": 63.9,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/168162/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Финики",
+    "k": 282.0,
+    "p": 2.5,
+    "f": 0.4,
+    "c": 75.0,
+    "cat": "Овощи/фрукты",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171726/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Масло топлёное",
+    "k": 900.0,
+    "p": 0.0,
+    "f": 100.0,
+    "c": 0.0,
+    "cat": "Масло/орехи/сладкое",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171314/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Кешью",
+    "k": 553.0,
+    "p": 18.2,
+    "f": 43.8,
+    "c": 30.2,
+    "cat": "Масло/орехи/сладкое",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170162/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Фундук",
+    "k": 628.0,
+    "p": 15.0,
+    "f": 60.8,
+    "c": 16.7,
+    "cat": "Масло/орехи/сладкое",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170581/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Кедровые орехи",
+    "k": 673.0,
+    "p": 13.7,
+    "f": 68.4,
+    "c": 13.1,
+    "cat": "Масло/орехи/сладкое",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170591/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Семечки подсолнечника",
+    "k": 584.0,
+    "p": 20.8,
+    "f": 51.5,
+    "c": 20.0,
+    "cat": "Масло/орехи/сладкое",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170562/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Тыквенные семечки",
+    "k": 559.0,
+    "p": 30.2,
+    "f": 49.0,
+    "c": 10.7,
+    "cat": "Масло/орехи/сладкое",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170556/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Арахис",
+    "k": 567.0,
+    "p": 25.8,
+    "f": 49.2,
+    "c": 16.1,
+    "cat": "Масло/орехи/сладкое",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/172430/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Семена льна",
+    "k": 534.0,
+    "p": 18.3,
+    "f": 42.2,
+    "c": 28.9,
+    "cat": "Масло/орехи/сладкое",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169414/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Халва",
+    "k": 516.0,
+    "p": 12.7,
+    "f": 29.9,
+    "c": 50.6,
+    "cat": "Масло/орехи/сладкое",
+    "src": "https://calorizator.ru/product/cake/halva-2",
+    "confidence": "medium"
+  },
+  {
+    "n": "Зефир",
+    "k": 304.0,
+    "p": 0.8,
+    "f": 0.0,
+    "c": 78.5,
+    "cat": "Масло/орехи/сладкое",
+    "src": "https://calorizator.ru/product/cake/marshmallow",
+    "confidence": "medium"
+  },
+  {
+    "n": "Мармелад",
+    "k": 318.0,
+    "p": 0.0,
+    "f": 0.0,
+    "c": 86.6,
+    "cat": "Масло/орехи/сладкое",
+    "src": "https://calorizator.ru/product/cake/fruit-jelly-2",
+    "confidence": "medium"
+  },
+  {
+    "n": "Варенье",
+    "k": 273.0,
+    "p": 0.4,
+    "f": 0.2,
+    "c": 70.6,
+    "cat": "Масло/орехи/сладкое",
+    "src": "https://calorizator.ru/product/cake/jam-quince",
+    "confidence": "medium"
+  },
+  {
+    "n": "Сухарики (снек)",
+    "k": 445.0,
+    "p": 10.5,
+    "f": 15.7,
+    "c": 66.0,
+    "cat": "Масло/орехи/сладкое",
+    "src": "https://calorizator.ru/product/snack/rusk-hrusteam-baguette-cheese",
+    "confidence": "medium"
+  },
+  {
+    "n": "Чипсы",
+    "k": 532.0,
+    "p": 6.4,
+    "f": 34.0,
+    "c": 53.8,
+    "cat": "Масло/орехи/сладкое",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169677/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Попкорн",
+    "k": 387.0,
+    "p": 12.9,
+    "f": 4.5,
+    "c": 77.8,
+    "cat": "Масло/орехи/сладкое",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/167959/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Квас",
+    "k": 27.0,
+    "p": 0.2,
+    "f": 0.0,
+    "c": 6.5,
+    "cat": "Напитки/фастфуд",
+    "src": "https://calorizator.ru/product/drink/kvass",
+    "confidence": "medium"
+  },
+  {
+    "n": "Морс брусничный",
+    "k": 41.0,
+    "p": 0.1,
+    "f": 0.0,
+    "c": 10.7,
+    "cat": "Напитки/фастфуд",
+    "src": "https://calorizator.ru/product/drink/mors",
+    "confidence": "medium"
+  },
+  {
+    "n": "Компот из сухофруктов",
+    "k": 60.0,
+    "p": 0.8,
+    "f": 0.0,
+    "c": 14.2,
+    "cat": "Напитки/фастфуд",
+    "src": "https://calorizator.ru/product/juice/compote-13",
+    "confidence": "medium"
+  },
+  {
+    "n": "Сок яблочный",
+    "k": 46.0,
+    "p": 0.1,
+    "f": 0.1,
+    "c": 11.3,
+    "cat": "Напитки/фастфуд",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/173933/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Сок томатный",
+    "k": 17.0,
+    "p": 0.8,
+    "f": 0.3,
+    "c": 3.5,
+    "cat": "Напитки/фастфуд",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170458/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Сок виноградный",
+    "k": 60.0,
+    "p": 0.4,
+    "f": 0.1,
+    "c": 14.8,
+    "cat": "Напитки/фастфуд",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/173042/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Лимонад",
+    "k": 26.0,
+    "p": 0.0,
+    "f": 0.0,
+    "c": 6.4,
+    "cat": "Напитки/фастфуд",
+    "src": "https://calorizator.ru/product/drink/lemonade-1",
+    "confidence": "medium"
+  },
+  {
+    "n": "Энергетик",
+    "k": 45.0,
+    "p": 0.0,
+    "f": 0.0,
+    "c": 11.3,
+    "cat": "Напитки/фастфуд",
+    "src": "https://calorizator.ru/product/drink/red-bull",
+    "confidence": "medium"
+  },
+  {
+    "n": "Кофе латте",
+    "k": 40.0,
+    "p": 2.0,
+    "f": 2.1,
+    "c": 3.2,
+    "cat": "Напитки/фастфуд",
+    "src": "https://calorizator.ru/product/drink/coffee-18",
+    "confidence": "medium"
+  },
+  {
+    "n": "Пицца Маргарита",
+    "k": 262.0,
+    "p": 10.5,
+    "f": 13.6,
+    "c": 24.3,
+    "cat": "Напитки/фастфуд",
+    "src": "https://calorizator.ru/product/bread/pizza-ristorante-mozzarella",
+    "confidence": "medium"
+  },
+  {
+    "n": "Бургер",
+    "k": 255.0,
+    "p": 13.0,
+    "f": 9.0,
+    "c": 30.0,
+    "cat": "Напитки/фастфуд",
+    "src": "https://calorizator.ru/product/mcdonalds/hamburger",
+    "confidence": "medium"
+  },
+  {
+    "n": "Ролл с лососем",
+    "k": 128.0,
+    "p": 6.8,
+    "f": 2.7,
+    "c": 19.3,
+    "cat": "Напитки/фастфуд",
+    "src": "https://calorizator.ru/product/japan/syake",
+    "confidence": "medium"
+  },
+  {
+    "n": "Шаурма куриная",
+    "k": 184.0,
+    "p": 11.2,
+    "f": 6.8,
+    "c": 18.8,
+    "cat": "Напитки/фастфуд",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/2706962/nutrients",
+    "confidence": "medium"
+  },
+  {
+    "n": "Кетчуп",
+    "k": 103.0,
+    "p": 1.1,
+    "f": 0.6,
+    "c": 26.8,
+    "cat": "Соусы",
+    "src": "https://calorizator.ru/product/raw/ketchup",
+    "confidence": "medium"
+  },
+  {
+    "n": "Горчица",
+    "k": 162.0,
+    "p": 5.7,
+    "f": 6.4,
+    "c": 22.0,
+    "cat": "Соусы",
+    "src": "https://calorizator.ru/product/raw/mustard-1",
+    "confidence": "medium"
+  },
+  {
+    "n": "Соевый соус",
+    "k": 53.0,
+    "p": 8.1,
+    "f": 0.6,
+    "c": 4.9,
+    "cat": "Соусы",
+    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/174277/nutrients",
+    "confidence": "high"
+  },
+  {
+    "n": "Сметанный соус",
+    "k": 78.0,
+    "p": 1.9,
+    "f": 5.7,
+    "c": 5.2,
+    "cat": "Соусы",
+    "src": "https://calorizator.ru/product/raw/sauce-10",
+    "confidence": "medium"
+  },
+  {
+    "n": "Аджика",
+    "k": 59.0,
+    "p": 1.0,
+    "f": 3.7,
+    "c": 5.8,
+    "cat": "Соусы",
+    "src": "https://calorizator.ru/product/raw/adjika",
+    "confidence": "medium"
+  },
+  {
+    "n": "Ткемали",
+    "k": 65.0,
+    "p": 0.2,
+    "f": 0.3,
+    "c": 15.2,
+    "cat": "Соусы",
+    "src": "https://calorizator.ru/product/raw/tkemali",
+    "confidence": "medium"
+  },
+  {
+    "n": "Соус барбекю",
+    "k": 166.0,
+    "p": 0.6,
+    "f": 0.7,
+    "c": 39.4,
+    "cat": "Соусы",
+    "src": "https://calorizator.ru/product/raw/sauce-18",
+    "confidence": "medium"
+  },
+  {
+    "n": "Щи из свежей капусты",
+    "k": 31.0,
+    "p": 0.9,
+    "f": 2.1,
+    "c": 3.1,
+    "cat": "Блюда",
+    "src": "https://calorizator.ru/product/soup/soup-29",
+    "confidence": "medium"
+  },
+  {
+    "n": "Окрошка",
+    "k": 47.0,
+    "p": 3.1,
+    "f": 1.9,
+    "c": 4.3,
+    "cat": "Блюда",
+    "src": "https://calorizator.ru/product/soup/okroshka-1",
+    "confidence": "medium"
+  },
+  {
+    "n": "Оливье",
+    "k": 115.0,
+    "p": 4.6,
+    "f": 8.0,
+    "c": 5.9,
+    "cat": "Блюда",
+    "src": "https://calorizator.ru/product/salad/salad-19",
+    "confidence": "medium"
+  },
+  {
+    "n": "Винегрет",
+    "k": 75.0,
+    "p": 1.8,
+    "f": 3.7,
+    "c": 8.8,
+    "cat": "Блюда",
+    "src": "https://calorizator.ru/product/salad/salad-41",
+    "confidence": "medium"
+  },
+  {
+    "n": "Плов",
+    "k": 150.0,
+    "p": 4.2,
+    "f": 6.0,
+    "c": 19.8,
+    "cat": "Блюда",
+    "src": "https://calorizator.ru/product/beef/ethnic-cuisine-4sezona-7",
+    "confidence": "medium"
+  },
+  {
+    "n": "Солянка",
+    "k": 69.0,
+    "p": 5.2,
+    "f": 4.6,
+    "c": 1.7,
+    "cat": "Блюда",
+    "src": "https://calorizator.ru/product/soup/solyanka-4",
+    "confidence": "medium"
+  },
+  {
+    "n": "Рассольник",
+    "k": 42.0,
+    "p": 1.4,
+    "f": 2.0,
+    "c": 5.0,
+    "cat": "Блюда",
+    "src": "https://calorizator.ru/product/soup/rassolnik",
+    "confidence": "medium"
+  },
+  {
+    "n": "Уха",
+    "k": 46.0,
+    "p": 3.4,
+    "f": 1.0,
+    "c": 5.5,
+    "cat": "Блюда",
+    "src": "https://calorizator.ru/product/soup/fish-soup",
+    "confidence": "medium"
+  },
+  {
+    "n": "Голубцы",
+    "k": 130.0,
+    "p": 5.0,
+    "f": 9.0,
+    "c": 6.0,
+    "cat": "Блюда",
+    "src": "https://calorizator.ru/product/beef/cabbage-rolls-1",
+    "confidence": "medium"
+  },
+  {
+    "n": "Драники замороженные",
+    "k": 79.0,
+    "p": 1.9,
+    "f": 0.4,
+    "c": 16.9,
+    "cat": "Блюда",
+    "src": "https://calorizator.ru/product/vegetable/draniki-1",
+    "confidence": "medium"
+  },
+  {
+    "n": "Салат Цезарь",
+    "k": 190.0,
+    "p": 15.0,
+    "f": 10.0,
+    "c": 9.0,
+    "cat": "Блюда",
+    "src": "https://calorizator.ru/product/mcdonalds/mcsalad-2",
+    "confidence": "medium"
+  },
+  {
+    "n": "Крабовый салат",
+    "k": 128.0,
+    "p": 9.2,
+    "f": 7.4,
+    "c": 5.9,
+    "cat": "Блюда",
+    "src": "https://calorizator.ru/product/salad/salad-31",
+    "confidence": "medium"
+  }
+]

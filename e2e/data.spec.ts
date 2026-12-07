@@ -35,10 +35,12 @@ test('готовые рационы собираются в дневник од�
   await page.reload();
 
   await page.getByRole('button', { name: 'Показать' }).click();
-  const plan = MEAL_PLANS[0];
-  await page.getByText(plan.name).first().scrollIntoViewIfNeeded();
-  await page.getByRole('button', { name: 'В дневник' }).first().click();
-  await expect(page.getByText(`Рацион «${plan.name}» добавлен в дневник`)).toBeVisible();
+  // Рационы отсортированы по близости к норме — берём первый в списке и его имя из DOM.
+  const firstRow = page.locator('.plan-row').first();
+  await firstRow.scrollIntoViewIfNeeded();
+  const planName = await firstRow.locator('b').innerText();
+  await firstRow.getByRole('button', { name: 'В дневник' }).click();
+  await expect(page.getByText(`Рацион «${planName}» добавлен в дневник`)).toBeVisible();
 
   // в дневнике появились позиции рациона
   const rows = page.locator('.meal .row');

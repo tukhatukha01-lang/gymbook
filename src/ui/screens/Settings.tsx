@@ -336,6 +336,9 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
         <div class="caption" style="margin-bottom:6px">
           {t('settings.about.version', { version: '2.0', schema: SCHEMA_VERSION })}
         </div>
+        <div class="caption" style="margin-bottom:6px">
+          {t('settings.dataSources')}
+        </div>
         <div class="caption" style="margin-bottom:12px">
           {t('settings.storage', { used: formatBytes(storage.bytes), limit: formatBytes(storage.limit) })}
         </div>

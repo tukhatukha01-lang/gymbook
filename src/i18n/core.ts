@@ -159,6 +159,8 @@ export const coreRu: Record<string, string> = {
   'settings.about.text':
     'Данные хранятся только на твоём устройстве. Без аккаунта, ленты и подписок. Резервная копия — вручную.',
   'settings.about.version': 'GymBook {version} · схема v{schema}',
+  'settings.dataSources':
+    'Данные: USDA FoodData Central (public domain) и открытые справочники; программы и рационы — открытые методики. Не медицинская рекомендация.',
   'settings.reset': 'Удалить все данные',
   'settings.resetConfirm1': 'Удалить ВСЕ данные (тренировки, еду, настройки)?',
   'settings.resetConfirm2': 'Точно? Сначала лучше сохранить резервную копию.',
@@ -342,6 +344,8 @@ export const coreEn: Record<string, string> = {
   'settings.about.text':
     'Your data lives only on this device. No account, no feed, no subscriptions. Backup is manual.',
   'settings.about.version': 'GymBook {version} · schema v{schema}',
+  'settings.dataSources':
+    'Data: USDA FoodData Central (public domain) and open reference tables; programs and meal plans follow open methods. Not medical advice.',
   'settings.reset': 'Delete all data',
   'settings.resetConfirm1': 'Delete ALL data (workouts, food, settings)?',
   'settings.resetConfirm2': 'Are you sure? Consider saving a backup first.',
