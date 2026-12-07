@@ -36,6 +36,14 @@ localStorage и i18n-текст (возвращает коды/ключи).
 `/assets/*.json`; `navigateFallback` на index.html. Пользовательские данные в SW не кэшируются.
 Обновление SW — autoUpdate, данные в localStorage не страдают.
 
+## Безопасность
+Полный набор заголовков (CSP, X-Frame-Options, Referrer-Policy, Permissions-Policy) задан в
+`deploy/default.conf.template`, `_headers` и `scripts/serve.js`. GitHub Pages не отдаёт
+HTTP-заголовки, поэтому в `index.html` добавлен CSP через `<meta>` (script/style self+inline,
+img self/data/blob/jsdelivr, object/base/form — none; `frame-ancestors` в meta не поддерживается —
+на хостингах с заголовками он действует). E2E `security.spec.ts` проверяет meta и блокировку
+внешнего скрипта.
+
 ## i18n
 Словари `src/i18n/frag-*.ts` (RU/EN, паритет ключей проверяется тестом), доступ к строкам только
 через `t(key, vars)`. Динамические ключи: `settings.hint.*`, `cat.*`, `eq.*`, `settings.activity.*`.
