@@ -49,25 +49,24 @@ test('посерийный лог: прошлый результат, подхо
   });
   expect(saved1.setsLog).toEqual([{ w: 55, r: 9 }]);
   expect(saved1).toMatchObject({ w: 55, r: 9, s: 1, done: true });
-
   // Добавляем второй подход и правим в нём вес и повторы
   await page.locator('.btn.confirm').first().click();
   await expect(page.locator('.set-row')).toHaveCount(2);
   const secondW = page.getByRole('textbox', { name: 'Вес подхода 2, кг' });
   await secondW.fill('57,5');
   await secondW.press('Enter');
+  await expect(secondW).toHaveValue('57,5');
   const secondR = page.getByRole('textbox', { name: 'Повторы подхода 2' });
   await secondR.fill('7');
   await secondR.press('Enter');
 
-  const saved2 = await page.evaluate(() => {
-    const data = JSON.parse(localStorage.getItem('gymbook.v1')!);
-    const today = data.log.find((h: { d: string }) => h.d !== '2026-09-01');
-    return today.items[0];
-  });
-  expect(saved2.setsLog).toEqual([
-    { w: 55, r: 9 },
-    { w: 57.5, r: 7 },
-  ]);
-  expect(saved2).toMatchObject({ w: 57.5, r: 7, s: 2 });
+  await expect
+    .poll(async () =>
+      page.evaluate(() => {
+        const data = JSON.parse(localStorage.getItem('gymbook.v1')!);
+        const today = data.log.find((h: { d: string }) => h.d !== '2026-09-01');
+        return today.items[0];
+      }),
+    )
+    .toMatchObject({ w: 57.5, r: 7, s: 2, setsLog: [{ w: 55, r: 9 }, { w: 57.5, r: 7 }] });
 });

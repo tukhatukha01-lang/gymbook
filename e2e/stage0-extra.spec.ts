@@ -34,11 +34,10 @@ test('DATA-4: после финиша нельзя добавлять подхо
 test('PWA-1: каталоги доступны при первом офлайн-заходе', async ({ page, context }) => {
   await seed(page, makeDB(), '/#home');
   await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller !== null);
-  await context.setOffline(true);
-  await page.reload();
-  await page.goto('/#prog');
-  await page.reload();
 
+  // Никогда не открывали каталог онлайн — уходим в офлайн и открываем впервые.
+  await context.setOffline(true);
+  await page.getByRole('tab', { name: 'Программы' }).click();
   await expect(page.getByRole('button', { name: 'База упражнений' })).toBeVisible();
   await page.getByRole('button', { name: 'База упражнений' }).click();
   // каталог из precache: без сети появились упражнения, а не ошибка загрузки
