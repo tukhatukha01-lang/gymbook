@@ -32,6 +32,21 @@ describe('pushSnapshot (авто-снимки)', () => {
     expect(list).toHaveLength(3);
     expect(list[0].at.slice(0, 10)).toBe('2026-12-05');
   });
+  it('force добавляет снимок даже в тот же день (DATA-7)', () => {
+    const first = pushSnapshot([], db, '2026-12-07T10:00:00.000Z');
+    const forced = pushSnapshot(first, db, '2026-12-07T12:00:00.000Z', true);
+    expect(forced).toHaveLength(2);
+    expect(forced[1].at).toBe('2026-12-07T12:00:00.000Z');
+  });
+
+  it('force соблюдает лимит 3', () => {
+    let list = pushSnapshot([], db, '2026-12-07T10:00:00.000Z');
+    list = pushSnapshot(list, db, '2026-12-07T11:00:00.000Z', true);
+    list = pushSnapshot(list, db, '2026-12-07T12:00:00.000Z', true);
+    list = pushSnapshot(list, db, '2026-12-07T13:00:00.000Z', true);
+    expect(list).toHaveLength(3);
+    expect(list[2].at).toBe('2026-12-07T13:00:00.000Z');
+  });
 });
 
 describe('latestSnapshot / размер', () => {

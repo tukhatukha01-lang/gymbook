@@ -22,9 +22,9 @@ export function removeDiaryItem(db: DB, date: string, meal: Meal, index: number)
   return { ...db, diary: { ...db.diary, [date]: { ...entry, [meal]: next } } };
 }
 
-/** Еда из Food + граммовка: пересчёт КБЖУ на указанный вес. */
+/** Еда из Food + граммовка: пересчёт КБЖУ на указанный вес (1..5000 г). */
 export function fromFood(name: string, grams: number, per100: { k: number; p: number; f: number; c: number }): DiaryItem {
-  const g = Math.max(1, grams);
+  const g = Math.max(1, Math.min(5000, Number.isFinite(grams) ? grams : 100));
   const k = (per100.k * g) / 100;
   const p = (per100.p * g) / 100;
   const f = (per100.f * g) / 100;

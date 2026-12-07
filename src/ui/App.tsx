@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { loadDB, saveDB } from '../data/db';
+import { loadDB, saveDB, defaultDB, DBKEY, type RecoveryInfo } from '../data/db';
 import { autoSnapshot, listSnapshots } from '../data/snapshots';
 import { initInstallPrompt } from './installPrompt';
 import { todayKey } from '../domain/dates';
@@ -30,7 +30,18 @@ function tabFromHash(): Tab {
 }
 
 export function App() {
-  const [db, setDb] = useState<DB>(loadDB);
+  const [loaded] = useState(loadDB);
+  const [db, setDb] = useState<DB>(loaded.db);
+  const [recovery, setRecovery] = useState<RecoveryInfo | null>(() => {
+    if (loaded.recovery) return loaded.recovery;
+    // N-1: баннер не должен исчезать после перезагрузки, пока пользователь не решил.
+    try {
+      const pending = localStorage.getItem('gymbook.recovery');
+      return pending ? { raw: pending, code: 'invalid' as const } : null;
+    } catch {
+      return null;
+    }
+  });
   const [tab, setTabState] = useState<Tab>(tabFromHash);
   const [themeMode, setThemeMode] = useState<'auto' | 'light' | 'dark'>(db.settings.theme || 'auto');
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -54,14 +65,27 @@ export function App() {
   useEffect(() => initInstallPrompt(), []);
 
   // Авто-снимок базы раз в день: страховка от случайной потери данных (боль конкурентов).
+  // При recovery не делаем снимок дефолтной базы — сначала пусть пользователь решит судьбу данных.
   useEffect(() => {
+    if (recovery) return;
     try {
       const today = todayKey();
       if (!listSnapshots().some((s) => s.at.slice(0, 10) === today)) autoSnapshot(db);
     } catch {
       /* снимки не критичны */
     }
-  }, [db]);
+  }, [db, recovery]);
+
+  // Пока пользователь не решил, что делать с нечитаемой базой, храним её копию отдельно:
+  // даже если основная запись будет перезаписана, сырые данные останутся доступны.
+  useEffect(() => {
+    if (!recovery) return;
+    try {
+      localStorage.setItem('gymbook.recovery', recovery.raw);
+    } catch {
+      /* нет места — остаётся оригинал в gymbook.v1 */
+    }
+  }, [recovery]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -113,9 +137,73 @@ export function App() {
 
   const openSettings = () => setSettingsOpen(true);
 
+  // Скачать нечитаемые данные, не трогая их.
+  const downloadRecovery = () => {
+    if (!recovery) return;
+    try {
+      const blob = new Blob([recovery.raw], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'gymbook-recovery-' + todayKey() + '.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    } catch {
+      /* ignore */
+    }
+  };
+
+  // N-1: продолжить работу с текущими данными, забыв про нечитаемый оригинал.
+  // Важно: чиним основную запись, иначе после reload снова будет recovery-баннер.
+  const forgetRecovery = () => {
+    try {
+      saveDB(dbRef.current);
+      localStorage.removeItem('gymbook.recovery');
+    } catch {
+      /* ignore */
+    }
+    setRecovery(null);
+  };
+
+  // Осознанно начать с пустой базы (оригинал лучше сначала скачать).
+  const discardRecovery = () => {
+    if (!recovery) return;
+    if (!window.confirm(t('app.recoveryDiscardConfirm'))) return;
+    try {
+      localStorage.removeItem(DBKEY);
+      localStorage.removeItem('gymbook.recovery');
+    } catch {
+      /* ignore */
+    }
+    const fresh = defaultDB();
+    setRecovery(null);
+    saveDB(fresh);
+    dbRef.current = fresh;
+    setDb(fresh);
+  };
+
   return (
     <AppCtx.Provider value={{ db, tab, setTab, theme, toggleTheme, update, openSettings }}>
       <TopBar theme={theme} onToggleTheme={toggleTheme} onOpenSettings={openSettings} />
+      {recovery && (
+        <div class="recovery-bar" role="alert">
+          <div class="recovery-title">{t('app.recoveryTitle')}</div>
+          <p class="caption">{t('app.recoveryText')}</p>
+          <div class="recovery-actions">
+            <button class="btn sm" onClick={downloadRecovery}>
+              {t('app.recoveryDownload')}
+            </button>
+            <button class="btn ghost sm" onClick={openSettings}>
+              {t('app.recoveryRestore')}
+            </button>
+            <button class="link" onClick={discardRecovery}>
+              {t('app.recoveryDiscard')}
+            </button>
+            <button class="link" onClick={forgetRecovery}>
+              {t('app.recoveryForget')}
+            </button>
+          </div>
+        </div>
+      )}
       {offline && <div class="offline-bar">{t('app.offline')}</div>}
       <main>
         {tab === 'home' && <Home />}

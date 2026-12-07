@@ -36,6 +36,7 @@ test('дробный вес «12,5» сохраняется как 12.5 в по�
   await page.locator('.btn.confirm').first().click();
   const weight = page.getByRole('textbox', { name: 'Вес подхода 1, кг' });
   await weight.fill('12,5');
+  await weight.press('Enter');
   const saved = await page.evaluate(() => {
     const data = JSON.parse(localStorage.getItem('gymbook.v1')!);
     return data.log.find((h: { d: string }) => h.d !== '2026-09-01');
@@ -91,8 +92,12 @@ test('правка подхода: вес и повторы меняются п�
   await seed(page, makeDB(0));
   await page.locator('.btn.confirm').first().click();
   await expect(page.locator('.set-row')).toHaveCount(1);
-  await page.getByRole('textbox', { name: 'Вес подхода 1, кг' }).fill('57.5');
-  await page.getByRole('spinbutton', { name: 'Повторы подхода 1' }).fill('12');
+  const weight = page.getByRole('textbox', { name: 'Вес подхода 1, кг' });
+  await weight.fill('57.5');
+  await weight.press('Enter');
+  const reps = page.getByRole('textbox', { name: 'Повторы подхода 1' });
+  await reps.fill('12');
+  await reps.press('Enter');
   const saved = await page.evaluate(() => {
     const data = JSON.parse(localStorage.getItem('gymbook.v1')!);
     return data.log.find((h: { d: string }) => h.d !== '2026-09-01');

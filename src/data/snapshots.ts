@@ -11,11 +11,11 @@ export interface Snapshot {
   db: DB;
 }
 
-/** Чистая функция: добавить снимок, если сегодняшнего ещё нет; держим последние MAX_SNAPS. */
-export function pushSnapshot(list: Snapshot[], db: DB, now: string): Snapshot[] {
+/** Чистая функция: добавить снимок; force=true добавляет даже внутри дня (для страховки). */
+export function pushSnapshot(list: Snapshot[], db: DB, now: string, force = false): Snapshot[] {
   const datePart = now.slice(0, 10);
   const hasToday = list.some((s) => s.at.slice(0, 10) === datePart);
-  const next = hasToday ? list : [...list, { at: now, db }];
+  const next = !force && hasToday ? list : [...list, { at: now, db }];
   return next.slice(-MAX_SNAPS);
 }
 
@@ -51,9 +51,9 @@ function write(list: Snapshot[]): void {
   }
 }
 
-/** Вызывается при старте приложения и после изменений. */
-export function autoSnapshot(db: DB, now: string = new Date().toISOString()): Snapshot[] {
-  const list = pushSnapshot(read(), db, now);
+/** Вызывается при старте приложения и после изменений; force — обязательный снимок. */
+export function autoSnapshot(db: DB, now: string = new Date().toISOString(), force = false): Snapshot[] {
+  const list = pushSnapshot(read(), db, now, force);
   write(list);
   return list;
 }

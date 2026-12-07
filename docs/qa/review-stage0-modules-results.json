@@ -1,0 +1,204 @@
+{
+  "generatedAt": "2026-12-07T15:17:00.279Z",
+  "pass": 48,
+  "fail": 1,
+  "results": [
+    {
+      "name": "valid DB → без recovery, данные на месте",
+      "ok": true
+    },
+    {
+      "name": "пустое хранилище → default без recovery",
+      "ok": true
+    },
+    {
+      "name": "битый JSON → recovery.error, raw сохранён",
+      "ok": true
+    },
+    {
+      "name": "future schema → recovery.future, raw сохранён",
+      "ok": true
+    },
+    {
+      "name": "структурно invalid → recovery.invalid",
+      "ok": true
+    },
+    {
+      "name": "JSON-массив → recovery.invalid (не молчаливый default)",
+      "ok": true
+    },
+    {
+      "name": "literal null → recovery.invalid, raw \"null\"",
+      "ok": true
+    },
+    {
+      "name": "старая схема v1 мигрирует до v6 без recovery",
+      "ok": true
+    },
+    {
+      "name": "старая схема v2 мигрирует до v6 без recovery",
+      "ok": true
+    },
+    {
+      "name": "старая схема v3 мигрирует до v6 без recovery",
+      "ok": true
+    },
+    {
+      "name": "старая схема v4 мигрирует до v6 без recovery",
+      "ok": true
+    },
+    {
+      "name": "старая схема v5 мигрирует до v6 без recovery",
+      "ok": true
+    },
+    {
+      "name": "v1 без полей новых версий: settings/onb/swaps/notes заполняются",
+      "ok": true
+    },
+    {
+      "name": "loadDB возвращает {db, recovery}",
+      "ok": true
+    },
+    {
+      "name": "saveDB/loadDB round-trip",
+      "ok": true
+    },
+    {
+      "name": "вес подхода 1200 кг (было допустимо) → recovery invalid",
+      "ok": true
+    },
+    {
+      "name": "повторы 1500 (было допустимо) → recovery invalid",
+      "ok": true
+    },
+    {
+      "name": "подходов 25 (было допустимо) → recovery invalid",
+      "ok": true
+    },
+    {
+      "name": "дневник 6000 г (было допустимо) → recovery invalid",
+      "ok": true
+    },
+    {
+      "name": "вес тела 600 кг (было допустимо) → recovery invalid",
+      "ok": true
+    },
+    {
+      "name": "validate: w=1000 ок, w=1000.5 нет",
+      "ok": true
+    },
+    {
+      "name": "validate: r=999 ок, r=1000 нет",
+      "ok": true
+    },
+    {
+      "name": "validate: s=20 ок, s=21 нет",
+      "ok": true
+    },
+    {
+      "name": "validate: setsLog вне границ отклоняется",
+      "ok": true
+    },
+    {
+      "name": "validate: diary g=5000 ок, g=5001 нет",
+      "ok": true
+    },
+    {
+      "name": "validate: bw kg=500 ок, 501 нет",
+      "ok": true
+    },
+    {
+      "name": "ГЭП: program.ex.w=99999 проходит валидацию импорта (не ограничен)",
+      "ok": true
+    },
+    {
+      "name": "ГЭП: program.ex.sets=99999 проходит валидацию импорта",
+      "ok": true
+    },
+    {
+      "name": "ГЭП: rir не проверяется валидатором (99 проходит)",
+      "ok": true
+    },
+    {
+      "name": "addSet: w=99999→1000, r=99999→999",
+      "ok": true
+    },
+    {
+      "name": "updateSet: w=-10→0, r=5000→999",
+      "ok": true
+    },
+    {
+      "name": "fromFood: граммы NaN→100, 0→1, 6000→5000, 150.5 без искажений",
+      "ok": true
+    },
+    {
+      "name": "sanitize: \"12,\"→\"12,\", \"12,5\"→\"12,5\", \"12.5\"→\"12,5\"",
+      "ok": true
+    },
+    {
+      "name": "sanitize: \",5\"→\",5\" (ведущий разделитель не съедается)",
+      "ok": true
+    },
+    {
+      "name": "sanitize: \"12,,5\"→\"12,5\"",
+      "ok": true
+    },
+    {
+      "name": "sanitize: \"12,5,6\"→\"12,56\"",
+      "ok": true
+    },
+    {
+      "name": "sanitize: \"-3\"→\"3\", \"abc\"→\"\"",
+      "ok": true
+    },
+    {
+      "name": "sanitize: вставка \"12,5\" одним событием → \"12,5\"",
+      "ok": true
+    },
+    {
+      "name": "sanitize integer: \"12,5\"→\"125\" (разделитель выкидывается)",
+      "ok": true
+    },
+    {
+      "name": "commit: \",5\"→0.5, \"12,5\"→12.5",
+      "ok": true
+    },
+    {
+      "name": "commit: пустое → fallback; \"99999\"→max",
+      "ok": true
+    },
+    {
+      "name": "displayDecimal: 12.5→\"12,5\", 12.5 integer→\"13\"",
+      "ok": true
+    },
+    {
+      "name": "EN-локаль: displayDecimal всё равно даёт запятую (потенциальный дефект)",
+      "ok": false,
+      "detail": "false"
+    },
+    {
+      "name": "parseNum(\"12,5\")=12.5, fmtWeight(12.5) ru=\"12,5\"",
+      "ok": true
+    },
+    {
+      "name": "обычный pushSnapshot: второй снимок в тот же день не добавляется",
+      "ok": true
+    },
+    {
+      "name": "force: снимок в тот же день добавляется",
+      "ok": true
+    },
+    {
+      "name": "force: лимит MAX_SNAPS=3 соблюдается",
+      "ok": true
+    },
+    {
+      "name": "autoSnapshot(force) пишет в localStorage (stub)",
+      "ok": true
+    },
+    {
+      "name": "autoSnapshot без force в тот же день повторно не добавляет",
+      "ok": true
+    }
+  ]
+}

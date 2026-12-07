@@ -5,6 +5,15 @@ export const coreRu: Record<string, string> = {
   'app.offline': '📴 Офлайн · данные сохраняются на устройстве',
   'app.saveFailed':
     'Не удалось сохранить изменения на устройстве. Проверь свободное место или экспортируй резервную копию. Прежние данные сохранены.',
+  'app.recoveryTitle': 'Данные не удалось прочитать',
+  'app.recoveryText':
+    'Сохранённая база повреждена или создана более новой версией. Данные не удалены: скачай их файлом или восстанови из авто-снимка в настройках.',
+  'app.recoveryDownload': '⬇️ Скачать данные',
+  'app.recoveryRestore': 'Восстановить из снимка',
+  'app.recoveryDiscard': 'Начать с пустой базой',
+  'app.recoveryForget': 'Продолжить с текущими данными',
+  'app.recoveryDiscardConfirm':
+    'Удалить нечитаемые данные и начать с пустой базы? Сначала лучше скачать файл.',
   'app.theme.toggle': 'Переключить тему',
   'app.settings.open': 'Настройки',
   'app.lang': 'Язык',
@@ -16,6 +25,7 @@ export const coreRu: Record<string, string> = {
   'workout.week': 'неделя {n}',
   'workout.progress': '{done} из {total} упражнений',
   'workout.weight': 'Вес, кг',
+  'workout.kg': 'кг',
   'workout.reps': 'Повт',
   'workout.sets': 'Подх',
   'workout.markDone': '✓ Выполнено',
@@ -197,6 +207,15 @@ export const coreEn: Record<string, string> = {
   'app.offline': '📴 Offline · data stays on this device',
   'app.saveFailed':
     'Could not save changes on this device. Check free space or export a backup. Your previous data is intact.',
+  'app.recoveryTitle': 'Stored data could not be read',
+  'app.recoveryText':
+    'The saved database is corrupted or was created by a newer version. Your data is not deleted: download it as a file or restore an auto-snapshot in Settings.',
+  'app.recoveryDownload': '⬇️ Download data',
+  'app.recoveryRestore': 'Restore from snapshot',
+  'app.recoveryDiscard': 'Start with an empty database',
+  'app.recoveryForget': 'Continue with current data',
+  'app.recoveryDiscardConfirm':
+    'Delete the unreadable data and start with an empty database? Download the file first.',
   'app.theme.toggle': 'Toggle theme',
   'app.settings.open': 'Settings',
   'app.lang': 'Language',
@@ -208,6 +227,7 @@ export const coreEn: Record<string, string> = {
   'workout.week': 'week {n}',
   'workout.progress': '{done} of {total} exercises',
   'workout.weight': 'Weight, kg',
+  'workout.kg': 'kg',
   'workout.reps': 'Reps',
   'workout.sets': 'Sets',
   'workout.markDone': '✓ Done',

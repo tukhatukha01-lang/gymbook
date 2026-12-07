@@ -10,9 +10,11 @@ import { logToCsv } from '../../domain/csv';
 import { todayKey } from '../../domain/dates';
 import { t, locale, LANG_LABEL, getLang, type Lang, type TKey } from '../../i18n';
 import { parseNum } from '../../format';
+import { sanitizeDecimal } from '../decimal';
 import type { DB, Goal, Profile, Sex } from '../../types';
 
-const clamp = (v: number, min: number, max: number, dflt: number) => Math.max(min, Math.min(max, v || dflt));
+const clamp = (v: number, min: number, max: number, dflt: number) =>
+  Math.max(min, Math.min(max, Number.isFinite(v) ? v : dflt));
 
 /** Ключи i18n для причин отказа импорта. */
 const ERROR_KEY: Record<BackupError, TKey> = {
@@ -128,7 +130,7 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
   const doReplace = () => {
     if (!pending) return;
     if (!confirm(t('settings.replaceConfirm'))) return;
-    autoSnapshot(db); // страховка перед перезаписью
+    autoSnapshot(db, undefined, true); // DATA-7: принудительный снимок перед перезаписью
     const p = pending.db;
     if (!update(() => p)) return;
     setPending(null);
@@ -139,7 +141,7 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
   const reset = () => {
     if (!confirm(t('settings.resetConfirm1'))) return;
     if (!confirm(t('settings.resetConfirm2'))) return;
-    autoSnapshot(db);
+    autoSnapshot(db, undefined, true); // DATA-7: страховка перед сбросом
     update(() => defaultDB());
     setSnaps(listSnapshots());
     setMsg(t('settings.resetDone'));
@@ -147,7 +149,9 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
 
   const restoreSnapshot = (s: Snapshot) => {
     if (!confirm(t('settings.restoreConfirm'))) return;
+    autoSnapshot(db, undefined, true); // DATA-7: сохранить текущее перед восстановлением
     if (!update(() => s.db)) return;
+    setSnaps(listSnapshots());
     setMsg(t('settings.snapshotRestored'));
   };
 
@@ -195,15 +199,21 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
           </div>
           <div class="fld">
             <label>{t('settings.age')}</label>
-            <input type="number" min="10" max="90" value={age} onInput={(e) => setAge((e.target as HTMLInputElement).value)} />
+            <input type="number" aria-label={t('settings.age')} min="10" max="90" value={age} onInput={(e) => setAge((e.target as HTMLInputElement).value)} />
           </div>
           <div class="fld">
             <label>{t('settings.weight')}</label>
-            <input type="number" min="30" max="250" value={w} onInput={(e) => setW((e.target as HTMLInputElement).value)} />
+            <input
+              type="text"
+              inputMode="decimal"
+              aria-label={t('settings.weight')}
+              value={w}
+              onInput={(e) => setW(sanitizeDecimal((e.target as HTMLInputElement).value))}
+            />
           </div>
           <div class="fld">
             <label>{t('settings.height')}</label>
-            <input type="number" min="120" max="220" value={h} onInput={(e) => setH((e.target as HTMLInputElement).value)} />
+            <input type="number" aria-label={t('settings.height')} min="120" max="220" value={h} onInput={(e) => setH((e.target as HTMLInputElement).value)} />
           </div>
         </div>
         <div class="frow2">

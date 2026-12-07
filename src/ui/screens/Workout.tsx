@@ -6,11 +6,12 @@ import { ExerciseSheet } from '../components/ExerciseSheet';
 import { todayKey } from '../../domain/dates';
 import { weekNo, workoutSlotKey, findItem } from '../../domain/workout';
 import { suggest, prefill } from '../../domain/progression';
-import { itemSets } from '../../domain/sets';
+import { itemSets, MAX_WEIGHT, MAX_REPS } from '../../domain/sets';
+import { DecimalInput } from '../components/DecimalInput';
 import { restForExercise } from '../../domain/rest';
 import { isRecord, sessionSummary } from '../../domain/stats';
 import { primeAudio, beep } from '../feedback';
-import { fmt, parseNum } from '../../format';
+import { fmt, fmtWeight } from '../../format';
 import { t, locale } from '../../i18n';
 import { finishWorkout, setActiveDay, removeWorkoutItem, setExerciseNote, setSwap, setRir, addWorkoutSet, updateWorkoutSet, removeWorkoutSet } from '../../data/workout';
 import { applySwap, swapKey, alternatives } from '../../domain/swap';
@@ -161,6 +162,7 @@ export function Workout() {
 
   // Записать подход (посерийно) и запустить отдых.
   const addSetTo = (ex: ExerciseSlot, k: string, w: number, r: number) => {
+    if (finished) return; // DATA-4: завершённую тренировку не меняем
     primeAudio(); // разрешаем звук после жеста пользователя
     update((d) => addWorkoutSet(d, today, k, ex.n, day.n, { w, r }));
     const rest = restForExercise(db.settings, ex.n);
@@ -169,10 +171,12 @@ export function Workout() {
   };
 
   const editSet = (ex: ExerciseSlot, k: string, index: number, patch: { w?: number; r?: number }) => {
+    if (finished) return;
     update((d) => updateWorkoutSet(d, today, k, ex.n, day.n, index, patch));
   };
 
   const deleteSet = (ex: ExerciseSlot, k: string, index: number) => {
+    if (finished) return;
     update((d) => removeWorkoutSet(d, today, k, ex.n, day.n, index));
   };
 
@@ -294,28 +298,33 @@ export function Workout() {
                     <div class="set-row" key={i}>
                       <span class="set-no">{t('workout.setN', { n: i + 1 })}</span>
                       {ex.eq !== 'bw' && (
-                        <input
+                        <DecimalInput
                           class="set-input"
-                          type="text"
-                          inputMode="decimal"
-                          aria-label={t('workout.weightSet', { n: i + 1 })}
                           value={+set.w}
-                          onInput={(ev) => editSet(ex, k, i, { w: parseNum((ev.target as HTMLInputElement).value) })}
+                          min={0}
+                          max={MAX_WEIGHT}
+                          fallback={0}
+                          disabled={finished}
+                          ariaLabel={t('workout.weightSet', { n: i + 1 })}
+                          onCommit={(w) => editSet(ex, k, i, { w })}
                         />
                       )}
                       <span class="set-x">×</span>
-                      <input
+                      <DecimalInput
                         class="set-input"
-                        type="number"
-                        inputMode="numeric"
-                        min="0"
-                        aria-label={t('workout.repsSet', { n: i + 1 })}
+                        integer
                         value={+set.r}
-                        onInput={(ev) => editSet(ex, k, i, { r: parseNum((ev.target as HTMLInputElement).value) })}
+                        min={0}
+                        max={MAX_REPS}
+                        fallback={0}
+                        disabled={finished}
+                        ariaLabel={t('workout.repsSet', { n: i + 1 })}
+                        onCommit={(r) => editSet(ex, k, i, { r })}
                       />
                       <button
                         type="button"
                         class="x"
+                        disabled={finished}
                         aria-label={t('workout.removeSet', { n: i + 1 })}
                         onClick={() => deleteSet(ex, k, i)}
                       >
@@ -326,9 +335,9 @@ export function Workout() {
                 </div>
               )}
 
-              <button class="btn block confirm" onClick={() => addSetTo(ex, k, curW, curR)}>
+              <button class="btn block confirm" disabled={finished} onClick={() => addSetTo(ex, k, curW, curR)}>
                 ＋ {t('workout.addSet')}
-                {last ? ` · ${ex.eq === 'bw' ? '' : fmt(curW) + ' кг × '}${curR}` : ''}
+                {last && !finished ? ` · ${ex.eq === 'bw' ? '' : fmtWeight(curW) + ' ' + t('workout.kg') + ' × '}${curR}` : ''}
               </button>
 
               {db.settings.rir === 1 && done && (
@@ -340,6 +349,7 @@ export function Workout() {
                       key={v}
                       class={`rir-chip ${it?.rir === v ? 'on' : ''}`}
                       aria-pressed={it?.rir === v}
+                      disabled={finished}
                       onClick={() => update((d) => setRir(d, today, k, ex.n, day.n, v))}
                     >
                       {v === 3 ? '3+' : v}
@@ -349,7 +359,7 @@ export function Workout() {
               )}
               {sets.length > 0 && (
                 <div class="ex-actions">
-                  <button class="link" onClick={() => onRemove(ex, k)}>
+                  <button class="link" disabled={finished} onClick={() => onRemove(ex, k)}>
                     {t('workout.remove')}
                   </button>
                   <button class="link" onClick={() => openSheet(ex, baseK)}>

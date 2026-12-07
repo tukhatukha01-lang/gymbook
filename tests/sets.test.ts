@@ -68,6 +68,18 @@ describe('мутации подходов', () => {
   });
 });
 
+describe('границы чисел (DATA-3)', () => {
+  it('addSet обрезает вес до 1000 и повторы до 999', () => {
+    const it = addSet(item({ setsLog: [] }), { w: 99999, r: 99999 });
+    expect(it.setsLog![0]).toEqual({ w: 1000, r: 999 });
+  });
+
+  it('updateSet обрезает значения по границам', () => {
+    const it = updateSet(item({ setsLog: [{ w: 50, r: 8 }] }), 0, { w: -10, r: 5000 });
+    expect(it.setsLog![0]).toEqual({ w: 0, r: 999 });
+  });
+});
+
 describe('lastPerf с посерийным логом', () => {
   const log: LogEntry[] = [
     {

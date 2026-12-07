@@ -59,3 +59,17 @@
 1) S0-1, S0-2, S0-3 (блокеры/данные) → 2) S0-4, S0-7 → 3) S0-5, S0-6.
 Ворота: `typecheck`, `test`, `check`, `audit:ux`, e2e — зелёные; 0 blocker; README обновлён;
 независимое ревью; деплой — только после отдельного разрешения.
+
+## Статус реализации (07.12.2026)
+| Пункт | Статус | Доказательство |
+|---|---|---|
+| S0-1 DATA-1 | ✅ | `parseStoredDB` + recovery-баннер; e2e `recovery.spec.ts` |
+| S0-2 DATA-2/2b/2c | ✅ | `decimal.ts`, `DecimalInput`; e2e `inputs.spec.ts` (посимвольно) |
+| S0-3 DATA-3 | ✅ | границы в `sets.ts` и `validateBackup`; `tests/backupBounds.test.ts` |
+| S0-4 DATA-4 | ✅ | после финиша поля/кнопки disabled, guard в мутациях |
+| S0-5 DATA-7 | ✅ | `force`-снимок перед replace/reset/restore; тесты snapshots |
+| S0-6 DATA-5 | 🟡 частично | высокочастотные поля сохраняются по blur/Enter (меньше записей); глобальный дебаунс отложен как P2 |
+| S0-7 PWA-1 | ✅ | `json` в precache: `public/sw.js` содержит exercises/programs JSON |
+
+Ворота: typecheck ✅, vitest 268 ✅, build+check 25/25 ✅, audit:ux ✅, e2e 31 ✅.
+Деплой не выполнялся (по указанию — только пункты 1–2). Независимое ревью: `docs/qa/review-stage0.md`.

@@ -1067,6 +1067,25 @@
   margin-bottom: 6px;
 }
 
+/* --- восстановление нечитаемой базы (DATA-1) --- */
+.recovery-bar {
+  background: color-mix(in srgb, var(--err) 14%, var(--bg));
+  border-bottom: 0.5px solid var(--sep);
+  padding: 12px var(--pad);
+}
+.recovery-bar .recovery-title {
+  font-weight: 800;
+  color: var(--err-text);
+  margin-bottom: 4px;
+}
+.recovery-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 10px;
+}
+
 /* --- офлайн-индикатор (блок E) --- */
 .offline-bar {
   text-align: center;

@@ -6,6 +6,10 @@
 import type { LogItem, SetEntry } from '../types';
 
 export const MAX_SETS = 20;
+/** DATA-3: границы, чтобы в базу не попадали абсурдные значения. */
+export const MAX_WEIGHT = 1000;
+export const MAX_REPS = 999;
+export const MAX_GRAMS = 5000;
 
 /** Подходы записи: новый формат или развёрнутый старый (s одинаковых подходов). */
 export function itemSets(item: Pick<LogItem, 'setsLog' | 'w' | 'r' | 's'> | null | undefined): SetEntry[] {
@@ -35,17 +39,28 @@ export function lastSet(item: Pick<LogItem, 'setsLog' | 'w' | 'r' | 's'> | null 
   return sets.length ? sets[sets.length - 1] : null;
 }
 
-/** Добавить подход (с ограничением MAX_SETS). */
+/** Добавить подход (с ограничением MAX_SETS и границами веса/повторов). */
 export function addSet(item: LogItem, set: SetEntry): LogItem {
   const sets = itemSets(item).slice(0, MAX_SETS - 1);
-  const next = [...sets, { w: Math.max(0, +set.w || 0), r: Math.max(0, +set.r || 0) }];
+  const next = [
+    ...sets,
+    {
+      w: Math.max(0, Math.min(MAX_WEIGHT, +set.w || 0)),
+      r: Math.max(0, Math.min(MAX_REPS, +set.r || 0)),
+    },
+  ];
   return syncAggregates({ ...item, setsLog: next });
 }
 
-/** Изменить подход по индексу. */
+/** Изменить подход по индексу (с границами). */
 export function updateSet(item: LogItem, index: number, patch: Partial<SetEntry>): LogItem {
   const sets = itemSets(item).map((s, i) =>
-    i === index ? { w: Math.max(0, +(patch.w ?? s.w) || 0), r: Math.max(0, +(patch.r ?? s.r) || 0) } : s,
+    i === index
+      ? {
+          w: Math.max(0, Math.min(MAX_WEIGHT, +(patch.w ?? s.w) || 0)),
+          r: Math.max(0, Math.min(MAX_REPS, +(patch.r ?? s.r) || 0)),
+        }
+      : s,
   );
   return syncAggregates({ ...item, setsLog: sets });
 }

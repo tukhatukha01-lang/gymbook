@@ -1,7 +1,8 @@
 import { useState } from 'preact/hooks';
 import type { Food } from '../../types';
 import { searchFoods } from '../../data/foods';
-import { fmt } from '../../format';
+import { fmt, parseNum } from '../../format';
+import { sanitizeDecimal } from '../decimal';
 import { t } from '../../i18n';
 
 interface FoodPickerProps {
@@ -20,7 +21,7 @@ export function FoodPicker({ foods, mealLabel, onAdd, onClose }: FoodPickerProps
 
   const commit = () => {
     if (!selected) return;
-    const g = Math.max(1, Math.min(5000, Number(grams) || 100));
+    const g = Math.max(1, Math.min(5000, parseNum(grams) || 100));
     onAdd(selected, g);
   };
 
@@ -74,13 +75,12 @@ export function FoodPicker({ foods, mealLabel, onAdd, onClose }: FoodPickerProps
           <div style="display:flex;align-items:center;gap:10px">
             <input
               class="ginput"
-              type="number"
+              type="text"
               inputMode="decimal"
-              min="1"
-              max="5000"
+              aria-label={t('picker.grams')}
               value={grams}
               autoFocus
-              onInput={(e) => setGrams((e.target as HTMLInputElement).value)}
+              onInput={(e) => setGrams(sanitizeDecimal((e.target as HTMLInputElement).value))}
             />
             <span class="caption">{t('picker.grams')}</span>
           </div>

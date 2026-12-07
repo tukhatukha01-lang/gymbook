@@ -1,10 +1,12 @@
 // Слой данных: загрузка/сохранение той же localStorage-модели, что и у
 // текущей версии (ключ gymbook.v1), чтобы данные не терялись при миграции.
+// ПОВАЖНО: невалидные/будущие данные не затираются — возвращаем recovery-информацию,
+// чтобы UI предложил скачать сырой JSON или восстановить снимок.
 
 import type { DB } from '../types';
 import { todayKey } from '../domain/dates';
-import { validateBackup, SCHEMA_VERSION } from '../domain/backup';
-import { migrateDB } from '../domain/migrations';
+import { validateBackupShape, SCHEMA_VERSION } from '../domain/backup';
+import { migrateDB, type RawDB } from '../domain/migrations';
 
 export const DBKEY = 'gymbook.v1';
 
@@ -28,30 +30,123 @@ export function defaultDB(): DB {
   };
 }
 
-/** Загрузка с мягкой нормализацией: невалидные/устаревшие поля не роняют приложение. */
-export function loadDB(): DB {
-  try {
-    const raw = localStorage.getItem(DBKEY);
-    if (!raw) return defaultDB();
-    const parsed = JSON.parse(raw);
-    const base = defaultDB();
-    const migrated = migrateDB(parsed);
-    if (!migrated || !validateBackup(migrated)) return base;
+/** Причина, по которой данные не прочитаны (для баннера восстановления). */
+export type RecoveryCode = 'invalid' | 'future' | 'error';
 
-    return {
-      ...base,
-      ...migrated,
-      schemaVersion: SCHEMA_VERSION,
-      profile: { ...base.profile, ...migrated.profile },
-      settings: { ...base.settings, ...migrated.settings },
-      log: migrated.log ?? [],
-      foods: migrated.foods ?? [],
-      diary: migrated.diary ?? {},
-      bw: migrated.bw ?? [],
-      onb: { ...base.onb, ...(migrated.onb ?? {}) },
-    } as DB;
+export interface RecoveryInfo {
+  /** Сырые данные из localStorage — не теряем, даём скачать. */
+  raw: string;
+  code: RecoveryCode;
+}
+
+export interface LoadResult {
+  db: DB;
+  recovery: RecoveryInfo | null;
+}
+
+/** Нормализация провалидированных данных в текущую модель (заполняет пропуски). */
+export function normalizeDB(migrated: RawDB): DB {
+  const base = defaultDB();
+  return {
+    ...base,
+    ...migrated,
+    schemaVersion: SCHEMA_VERSION,
+    profile: { ...base.profile, ...(migrated.profile || {}) },
+    settings: { ...base.settings, ...(migrated.settings || {}) },
+    log: migrated.log ?? [],
+    foods: migrated.foods ?? [],
+    diary: migrated.diary ?? {},
+    bw: migrated.bw ?? [],
+    onb: { ...base.onb, ...(migrated.onb ?? {}) },
+  } as DB;
+}
+
+/** Мягкая загрузка: старые/вышедшие за границы значения обрезаются, а не теряют всю базу. */
+export function clampDBNumbers(migrated: RawDB): RawDB {
+  const clamp = (v: unknown, min: number, max: number, dflt: number) => {
+    const n = typeof v === 'number' && Number.isFinite(v) ? v : dflt;
+    return Math.max(min, Math.min(max, n));
+  };
+  const program = migrated.program as RawDB | undefined;
+  if (program && Array.isArray(program.days)) {
+    for (const day of program.days as RawDB[]) {
+      if (!Array.isArray(day.ex)) continue;
+      for (const ex of day.ex as RawDB[]) {
+        ex.w = clamp(ex.w, 0, 1000, 0);
+        ex.sets = Math.round(clamp(ex.sets, 1, 20, 3));
+        ex.minR = Math.round(clamp(ex.minR, 1, 90, 8));
+        ex.maxR = Math.round(clamp(ex.maxR, ex.minR as number, 90, ex.minR as number));
+      }
+    }
+  }
+  if (Array.isArray(migrated.log)) {
+    for (const entry of migrated.log as RawDB[]) {
+      if (!Array.isArray(entry.items)) continue;
+      for (const it of entry.items as RawDB[]) {
+        it.w = clamp(it.w, 0, 1000, 0);
+        it.r = Math.round(clamp(it.r, 0, 999, 0));
+        it.s = Math.round(clamp(it.s, 0, 20, 0));
+        if (it.rir != null) it.rir = Math.round(clamp(it.rir, 0, 5, 0));
+        if (Array.isArray(it.setsLog)) {
+          for (const set of it.setsLog as RawDB[]) {
+            set.w = clamp(set.w, 0, 1000, 0);
+            set.r = Math.round(clamp(set.r, 0, 999, 0));
+          }
+        }
+      }
+    }
+  }
+  if (migrated.diary && typeof migrated.diary === 'object') {
+    for (const day of Object.values(migrated.diary as Record<string, RawDB>)) {
+      if (!day || typeof day !== 'object') continue;
+      for (const m of ['b', 'l', 'd', 's'] as const) {
+        if (!Array.isArray(day[m])) continue;
+        for (const item of day[m] as RawDB[]) item.g = clamp(item.g, 1, 5000, 100);
+      }
+    }
+  }
+  const profile = migrated.profile as RawDB | undefined;
+  if (profile) {
+    profile.age = Math.round(clamp(profile.age, 1, 120, 25));
+    profile.w = clamp(profile.w, 1, 500, 75);
+    profile.h = clamp(profile.h, 1, 300, 175);
+  }
+  if (Array.isArray(migrated.bw)) {
+    for (const x of migrated.bw as RawDB[]) x.kg = clamp(x.kg, 1, 500, 75);
+  }
+  return migrated;
+}
+
+/**
+ * Разобрать сырую строку без побочных эффектов.
+ * Возвращает recovery-информацию вместо молчаливой подмены данных.
+ * Валидные данные с «выпавшими за границы» старыми значениями мягко обрезаются.
+ */
+export function parseStoredDB(raw: string | null): LoadResult {
+  if (!raw) return { db: defaultDB(), recovery: null };
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
   } catch {
-    return defaultDB();
+    return { db: defaultDB(), recovery: { raw, code: 'error' } };
+  }
+  const rawObj = parsed as RawDB | null;
+  const migrated = migrateDB(parsed);
+  if (!migrated) {
+    const version = rawObj && typeof rawObj.schemaVersion === 'number' ? rawObj.schemaVersion : 0;
+    return { db: defaultDB(), recovery: { raw, code: version > SCHEMA_VERSION ? 'future' : 'invalid' } };
+  }
+  if (!validateBackupShape(migrated)) return { db: defaultDB(), recovery: { raw, code: 'invalid' } };
+  // Структура корректна: строгие границы не должны «убивать» всю базу — обрезаем и грузим.
+  return { db: normalizeDB(clampDBNumbers(migrated)), recovery: null };
+}
+
+/** Загрузка из localStorage с recovery-информацией (не затирает сырые данные). */
+export function loadDB(): LoadResult {
+  try {
+    return parseStoredDB(localStorage.getItem(DBKEY));
+  } catch {
+    return { db: defaultDB(), recovery: null };
   }
 }
 

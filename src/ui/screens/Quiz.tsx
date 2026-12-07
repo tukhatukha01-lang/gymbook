@@ -5,10 +5,12 @@ import { recommendProgramId } from '../../domain/programs';
 import { applyQuiz, applyProgram } from '../../data/mutations';
 import { dailyPlan } from '../../domain/calories';
 import { fmt, parseNum } from '../../format';
+import { sanitizeDecimal } from '../decimal';
 import { t, type TKey } from '../../i18n';
 import type { Profile } from '../../types';
 
-const clamp = (v: number, min: number, max: number, dflt: number) => Math.max(min, Math.min(max, v || dflt));
+const clamp = (v: number, min: number, max: number, dflt: number) =>
+  Math.max(min, Math.min(max, Number.isFinite(v) ? v : dflt));
 
 export function Quiz() {
   const { db, update } = useApp();
@@ -83,15 +85,21 @@ export function Quiz() {
         </div>
         <div class="fld">
           <label>{t('quiz.age')}</label>
-          <input type="number" min="10" max="90" value={age} onInput={(e) => setAge((e.target as HTMLInputElement).value)} />
+          <input type="number" aria-label={t('quiz.age')} min="10" max="90" value={age} onInput={(e) => setAge((e.target as HTMLInputElement).value)} />
         </div>
         <div class="fld">
           <label>{t('quiz.weight')}</label>
-          <input type="number" min="30" max="250" value={w} onInput={(e) => setW((e.target as HTMLInputElement).value)} />
+          <input
+            type="text"
+            inputMode="decimal"
+            aria-label={t('quiz.weight')}
+            value={w}
+            onInput={(e) => setW(sanitizeDecimal((e.target as HTMLInputElement).value))}
+          />
         </div>
         <div class="fld">
           <label>{t('quiz.height')}</label>
-          <input type="number" min="120" max="220" value={h} onInput={(e) => setH((e.target as HTMLInputElement).value)} />
+          <input type="number" aria-label={t('quiz.height')} min="120" max="220" value={h} onInput={(e) => setH((e.target as HTMLInputElement).value)} />
         </div>
       </div>
 

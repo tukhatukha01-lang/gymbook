@@ -6,6 +6,7 @@ import { STARTW } from '../../domain/progression';
 import { applyProgram } from '../../data/mutations';
 import { t } from '../../i18n';
 import { parseNum } from '../../format';
+import { DecimalInput } from '../components/DecimalInput';
 import type { ExerciseSlot, Program, ProgramDay } from '../../types';
 
 interface BuilderProps {
@@ -77,10 +78,10 @@ export function Builder({ initial, onDone }: BuilderProps) {
             d.ex.map((e, ei) => (
               <div class="bex" key={ei}>
                 <span class="bn">{e.n}</span>
-                <input type="number" min="1" max="10" value={e.sets} aria-label={t('builder.sets')} onInput={(ev) => setField(di, ei, 'sets', parseNum((ev.target as HTMLInputElement).value) || 1)} />
-                <input type="number" min="1" max="50" value={e.minR} aria-label={t('builder.repsFrom')} onInput={(ev) => setField(di, ei, 'minR', parseNum((ev.target as HTMLInputElement).value) || 1)} />
-                <input type="number" min="1" max="50" value={e.maxR} aria-label={t('builder.repsTo')} onInput={(ev) => setField(di, ei, 'maxR', parseNum((ev.target as HTMLInputElement).value) || 1)} />
-                <input type="text" inputMode="decimal" value={e.w} aria-label={t('builder.weight')} onInput={(ev) => setField(di, ei, 'w', parseNum((ev.target as HTMLInputElement).value))} />
+                <input type="number" min="1" max="20" value={e.sets} aria-label={t('builder.sets')} onInput={(ev) => setField(di, ei, 'sets', Math.max(1, Math.min(20, parseNum((ev.target as HTMLInputElement).value) || 1)))} />
+                <input type="number" min="1" max="90" value={e.minR} aria-label={t('builder.repsFrom')} onInput={(ev) => setField(di, ei, 'minR', Math.max(1, Math.min(90, parseNum((ev.target as HTMLInputElement).value) || 1)))} />
+                <input type="number" min="1" max="90" value={e.maxR} aria-label={t('builder.repsTo')} onInput={(ev) => setField(di, ei, 'maxR', Math.max(1, Math.min(90, parseNum((ev.target as HTMLInputElement).value) || 1)))} />
+                <DecimalInput class="set-input" value={e.w} min={0} max={1000} fallback={0} ariaLabel={t('builder.weight')} onCommit={(w) => setField(di, ei, 'w', w)} />
                 <button class="x" onClick={() => setDays((ds) => ds.map((x, i) => (i === di ? { ...x, ex: x.ex.filter((_, j) => j !== ei) } : x)))} aria-label={t('builder.removeExercise')}>
                   ✕
                 </button>
