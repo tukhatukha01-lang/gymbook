@@ -3,6 +3,7 @@
 import type { BodyWeight, DB, Diary, Food, LogEntry } from '../types';
 import { validateBackup, SCHEMA_VERSION, type BackupError } from '../domain/backup';
 import { migrateDB } from '../domain/migrations';
+import { itemSets } from '../domain/sets';
 import { defaultDB } from './db';
 
 export interface ParsedBackup {
@@ -68,7 +69,7 @@ export function toDB(imported: any): DB {
   };
 }
 
-/** Слияние: объединяем историю, продукты, дневник и вес; профиль/настройки остаются текущими. */
+/** Слияние: история, продукты, дневник, вес, заметки и замены; профиль/настройки — текущие. */
 export function mergeDB(current: DB, imported: DB): DB {
   return {
     ...current,
@@ -77,17 +78,30 @@ export function mergeDB(current: DB, imported: DB): DB {
     foods: mergeFoods(current.foods, imported.foods),
     diary: mergeDiary(current.diary, imported.diary),
     bw: mergeBw(current.bw, imported.bw),
+    // Слияние заметок/замен: текущие значения приоритетнее, недостающие добавляются.
+    notes: { ...(imported.notes || {}), ...(current.notes || {}) },
+    swaps: { ...(imported.swaps || {}), ...(current.swaps || {}) },
   };
 }
 
 const doneCount = (h: LogEntry): number => (h.items || []).filter((i) => i.done).length;
+
+/** Объём за тренировку (с учётом посерийной записи) — для выбора более полной версии дня. */
+const entryVolume = (h: LogEntry): number =>
+  (h.items || []).reduce((sum, it) => sum + itemSets(it).reduce((a, s) => a + (+s.w || 0) * (+s.r || 0), 0), 0);
 
 export function mergeLog(a: LogEntry[], b: LogEntry[]): LogEntry[] {
   const byDate = new Map<string, LogEntry>();
   for (const h of a) byDate.set(h.d, h);
   for (const h of b) {
     const cur = byDate.get(h.d);
-    if (!cur || doneCount(h) > doneCount(cur)) byDate.set(h.d, h);
+    if (!cur) {
+      byDate.set(h.d, h);
+      continue;
+    }
+    // Больше отмеченных упражнений — полнее; при равенстве сравниваем объём подходов.
+    const better = doneCount(h) > doneCount(cur) || (doneCount(h) === doneCount(cur) && entryVolume(h) > entryVolume(cur));
+    if (better) byDate.set(h.d, h);
   }
   return [...byDate.values()].sort((x, y) => x.d.localeCompare(y.d));
 }
