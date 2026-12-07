@@ -112,6 +112,14 @@ export function Programs() {
                     <p class="caption">• {t('prog.ruleBreak')}</p>
                     <p class="caption rules-hint">{t('prog.rulesHint')}</p>
                   </div>
+                  {p.source && (
+                    <p class="caption" style="margin-top:8px">
+                      <a href={p.source} target="_blank" rel="noopener noreferrer">
+                        {t('prog.source')}
+                      </a>
+                      {p.license ? <span title={p.license}> · i</span> : null}
+                    </p>
+                  )}
                 </div>
               )}
 

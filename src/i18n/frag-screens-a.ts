@@ -124,6 +124,7 @@ export const screensARu: Record<string, string> = {
   'prog.ruleMiss': 'Не дотянул до минимума повторов — вес −5%, возвращаемся в диапазон.',
   'prog.ruleBreak': 'Пауза 10+ дней — вес −10% (21+ день — −15% и на подход меньше).',
   'prog.rulesHint': 'Правила считаются на устройстве. Подсказки можно отключить в настройках.',
+  'prog.source': 'Источник методики',
 };
 
 export const screensAEn: Record<string, string> = {
@@ -249,4 +250,5 @@ export const screensAEn: Record<string, string> = {
   'prog.ruleMiss': 'Missed the minimum reps — drop weight by 5% and get back into range.',
   'prog.ruleBreak': '10+ day break — −10% weight (21+ days — −15% and one set less).',
   'prog.rulesHint': 'Rules run on-device. Hints can be turned off in Settings.',
+  'prog.source': 'Method source',
 };

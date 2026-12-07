@@ -51,6 +51,10 @@ export interface ProgramTemplate {
   daysN: number;
   desc: string;
   why: string;
+  /** Источник методики (для атрибуции, если найден в открытых материалах). */
+  source?: string;
+  /** Комментарий о лицензии/происхождении. */
+  license?: string;
   days: { n: string; ex: ExTuple[] }[];
 }
 
@@ -188,6 +192,7 @@ export const PROGRAMS: ProgramTemplate[] = [
 ];
 
 // Дополнительные готовые программы (docs/research/programs-ru.md, открытые источники).
+// Формат JSON уже совпадает с моделью: ex = [название, подходы, повторов_мин, повторов_макс].
 PROGRAMS.push(...(RF_PROGRAMS as unknown as ProgramTemplate[]));
 
 export const PROGRAM_FILTERS: [string, string][] = [
