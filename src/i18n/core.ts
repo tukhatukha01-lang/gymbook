@@ -14,9 +14,6 @@ export const coreRu: Record<string, string> = {
   'app.recoveryForget': 'Продолжить с текущими данными',
   'app.recoveryDiscardConfirm':
     'Удалить нечитаемые данные и начать с пустой базы? Сначала лучше скачать файл.',
-  'app.theme.toggle': 'Переключить тему',
-  'app.settings.open': 'Настройки',
-  'app.lang': 'Язык',
 
   // --- экран тренировки ---
   'workout.title': 'Тренировка',
@@ -24,18 +21,10 @@ export const coreRu: Record<string, string> = {
   'workout.noProgram.text': 'Выбери программу во вкладке «Программы» — здесь появится тренировка на сегодня.',
   'workout.week': 'неделя {n}',
   'workout.progress': '{done} из {total} упражнений',
-  'workout.weight': 'Вес, кг',
   'workout.kg': 'кг',
-  'workout.reps': 'Повт',
-  'workout.sets': 'Подх',
-  'workout.markDone': '✓ Выполнено',
-  'workout.done': 'Готово ✓',
   'workout.remove': 'Удалить запись',
-  'workout.removeConfirm': 'Удалить запись «{name}»?',
   'workout.removed': 'Удалено: {name}',
   'workout.undo': 'Вернуть',
-  'workout.decrease': 'Уменьшить',
-  'workout.increase': 'Увеличить',
   'workout.pr': 'Личный рекорд',
   'workout.summaryTitle': 'Итог тренировки',
   'workout.summaryVolume': 'Объём: {v} кг',
@@ -59,7 +48,6 @@ export const coreRu: Record<string, string> = {
   'workout.markFirst': 'Отметь выполненные упражнения',
   'workout.finished': '✅ Тренировка завершена',
   'workout.restDone': '✅ Отдых закончен — следующий подход',
-  'workout.skipHint': 'Подсказка веса по истории',
   'workout.applyHint': 'Применить подсказку',
 
   // --- подсказки прогрессии (домен) ---
@@ -132,7 +120,6 @@ export const coreRu: Record<string, string> = {
   'settings.activity.1.375': 'Лёгкая',
   'settings.activity.1.55': 'Средняя',
   'settings.activity.1.725': 'Высокая',
-  'settings.showHint': 'Подсказка веса по истории',
   'settings.hints': 'Подсказки прогрессии',
   'settings.hint.off': 'Выкл',
   'settings.hint.short': 'Кратко',
@@ -216,9 +203,6 @@ export const coreEn: Record<string, string> = {
   'app.recoveryForget': 'Continue with current data',
   'app.recoveryDiscardConfirm':
     'Delete the unreadable data and start with an empty database? Download the file first.',
-  'app.theme.toggle': 'Toggle theme',
-  'app.settings.open': 'Settings',
-  'app.lang': 'Language',
 
   // --- workout ---
   'workout.title': 'Workout',
@@ -226,18 +210,10 @@ export const coreEn: Record<string, string> = {
   'workout.noProgram.text': 'Pick a program in the Programs tab — today\'s workout will appear here.',
   'workout.week': 'week {n}',
   'workout.progress': '{done} of {total} exercises',
-  'workout.weight': 'Weight, kg',
   'workout.kg': 'kg',
-  'workout.reps': 'Reps',
-  'workout.sets': 'Sets',
-  'workout.markDone': '✓ Done',
-  'workout.done': 'Done ✓',
   'workout.remove': 'Delete entry',
-  'workout.removeConfirm': 'Delete entry "{name}"?',
   'workout.removed': 'Deleted: {name}',
   'workout.undo': 'Undo',
-  'workout.decrease': 'Decrease',
-  'workout.increase': 'Increase',
   'workout.pr': 'Personal record',
   'workout.summaryTitle': 'Session summary',
   'workout.summaryVolume': 'Volume: {v} kg',
@@ -261,7 +237,6 @@ export const coreEn: Record<string, string> = {
   'workout.markFirst': 'Mark completed exercises',
   'workout.finished': '✅ Workout finished',
   'workout.restDone': '✅ Rest over — next set',
-  'workout.skipHint': 'Weight hint from history',
   'workout.applyHint': 'Apply suggestion',
 
   // --- progression hints ---
@@ -333,7 +308,6 @@ export const coreEn: Record<string, string> = {
   'settings.activity.1.375': 'Light',
   'settings.activity.1.55': 'Moderate',
   'settings.activity.1.725': 'High',
-  'settings.showHint': 'Weight hint from history',
   'settings.hints': 'Progression hints',
   'settings.hint.off': 'Off',
   'settings.hint.short': 'Short',

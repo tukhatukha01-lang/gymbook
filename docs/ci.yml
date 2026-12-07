@@ -37,7 +37,7 @@ jobs:
       - name: Unit tests
         run: npm test
 
-      - name: Unit tests with coverage gate
+      - name: i18n unused keys\n        run: npm run audit:i18n\n\n      - name: Unit tests with coverage gate
         run: npm run test:coverage
 
       - name: Install Playwright browser

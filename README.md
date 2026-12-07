@@ -84,6 +84,12 @@ npm run audit:ux      # аудит размеров тапов и контрас
   bottom sheet, iOS-списки, `prefers-reduced-motion`, deep links `/#work` и др.;
   тапы ≥44px и контраст WCAG AA проверяются аудитом.
 
+## Документация
+
+- Архитектура и слои: [docs/architecture.md](docs/architecture.md); решение local-first — [ADR 0001](docs/adr/0001-local-first-offline.md).
+- Роли агентов и правила ревью: [docs/agents/README.md](docs/agents/README.md).
+- Аудит i18n: `npm run audit:i18n` (неиспользуемые ключи — ошибка).
+
 ## Производительность и доступность (Stage 2 аудита 2.1)
 
 - Таймер отдыха тикает локально и не перерисовывает экран тренировки; каталог программ по
