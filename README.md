@@ -50,6 +50,7 @@ npm run build         # сборка в public/
 npm run preview       # предпросмотр сборки
 npm start             # собранный сайт: http://localhost:4173
 npm test              # юнит-тесты
+npm run test:coverage # юнит-тесты с покрытием (порог: statements 85%, branches 75%)
 npm run typecheck     # проверка типов
 npm run check         # проверка собранного приложения (25 проверок)
 npm run test:e2e      # e2e: быстрый лог, бэкап, офлайн/таймер, RU/EN (Playwright)

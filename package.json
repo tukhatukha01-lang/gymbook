@@ -16,7 +16,8 @@
     "enrich:exercises": "node scripts/fetch-exercises.mjs",
     "enrich:programs": "node scripts/fetch-programs.mjs",
     "zip": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/make-zip.ps1",
-    "deploy": "npm run build && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-pages.ps1"
+    "deploy": "npm run build && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-pages.ps1",
+    "test:coverage": "vitest run --coverage"
   },
   "engines": {
     "node": ">=18"
@@ -24,6 +25,7 @@
   "devDependencies": {
     "@playwright/test": "^1.65.2",
     "@preact/preset-vite": "^2.10.6",
+    "@vitest/coverage-v8": "^5.1.2",
     "typescript": "^7.0.2",
     "vite": "^8.4.0",
     "vite-plugin-pwa": "^2.0.0",

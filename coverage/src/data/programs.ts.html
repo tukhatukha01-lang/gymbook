@@ -1,0 +1,789 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for src/data/programs.ts</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../prettify.css" />
+    <link rel="stylesheet" href="../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../../theme.js"></script>
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        
+        <label class="theme-select quiet">
+            Theme
+            <select id="themeSelect" autocomplete="off">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="legacy">Legacy</option>
+            </select>
+        </label>
+
+        <h1><a href="../../index.html">All files</a> / <a href="index.html">src/data</a> programs.ts</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>17/17</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">62.5% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>5/8</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>7/7</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>14/14</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line high'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a>
+<a name='L83'></a><a href='#L83'>83</a>
+<a name='L84'></a><a href='#L84'>84</a>
+<a name='L85'></a><a href='#L85'>85</a>
+<a name='L86'></a><a href='#L86'>86</a>
+<a name='L87'></a><a href='#L87'>87</a>
+<a name='L88'></a><a href='#L88'>88</a>
+<a name='L89'></a><a href='#L89'>89</a>
+<a name='L90'></a><a href='#L90'>90</a>
+<a name='L91'></a><a href='#L91'>91</a>
+<a name='L92'></a><a href='#L92'>92</a>
+<a name='L93'></a><a href='#L93'>93</a>
+<a name='L94'></a><a href='#L94'>94</a>
+<a name='L95'></a><a href='#L95'>95</a>
+<a name='L96'></a><a href='#L96'>96</a>
+<a name='L97'></a><a href='#L97'>97</a>
+<a name='L98'></a><a href='#L98'>98</a>
+<a name='L99'></a><a href='#L99'>99</a>
+<a name='L100'></a><a href='#L100'>100</a>
+<a name='L101'></a><a href='#L101'>101</a>
+<a name='L102'></a><a href='#L102'>102</a>
+<a name='L103'></a><a href='#L103'>103</a>
+<a name='L104'></a><a href='#L104'>104</a>
+<a name='L105'></a><a href='#L105'>105</a>
+<a name='L106'></a><a href='#L106'>106</a>
+<a name='L107'></a><a href='#L107'>107</a>
+<a name='L108'></a><a href='#L108'>108</a>
+<a name='L109'></a><a href='#L109'>109</a>
+<a name='L110'></a><a href='#L110'>110</a>
+<a name='L111'></a><a href='#L111'>111</a>
+<a name='L112'></a><a href='#L112'>112</a>
+<a name='L113'></a><a href='#L113'>113</a>
+<a name='L114'></a><a href='#L114'>114</a>
+<a name='L115'></a><a href='#L115'>115</a>
+<a name='L116'></a><a href='#L116'>116</a>
+<a name='L117'></a><a href='#L117'>117</a>
+<a name='L118'></a><a href='#L118'>118</a>
+<a name='L119'></a><a href='#L119'>119</a>
+<a name='L120'></a><a href='#L120'>120</a>
+<a name='L121'></a><a href='#L121'>121</a>
+<a name='L122'></a><a href='#L122'>122</a>
+<a name='L123'></a><a href='#L123'>123</a>
+<a name='L124'></a><a href='#L124'>124</a>
+<a name='L125'></a><a href='#L125'>125</a>
+<a name='L126'></a><a href='#L126'>126</a>
+<a name='L127'></a><a href='#L127'>127</a>
+<a name='L128'></a><a href='#L128'>128</a>
+<a name='L129'></a><a href='#L129'>129</a>
+<a name='L130'></a><a href='#L130'>130</a>
+<a name='L131'></a><a href='#L131'>131</a>
+<a name='L132'></a><a href='#L132'>132</a>
+<a name='L133'></a><a href='#L133'>133</a>
+<a name='L134'></a><a href='#L134'>134</a>
+<a name='L135'></a><a href='#L135'>135</a>
+<a name='L136'></a><a href='#L136'>136</a>
+<a name='L137'></a><a href='#L137'>137</a>
+<a name='L138'></a><a href='#L138'>138</a>
+<a name='L139'></a><a href='#L139'>139</a>
+<a name='L140'></a><a href='#L140'>140</a>
+<a name='L141'></a><a href='#L141'>141</a>
+<a name='L142'></a><a href='#L142'>142</a>
+<a name='L143'></a><a href='#L143'>143</a>
+<a name='L144'></a><a href='#L144'>144</a>
+<a name='L145'></a><a href='#L145'>145</a>
+<a name='L146'></a><a href='#L146'>146</a>
+<a name='L147'></a><a href='#L147'>147</a>
+<a name='L148'></a><a href='#L148'>148</a>
+<a name='L149'></a><a href='#L149'>149</a>
+<a name='L150'></a><a href='#L150'>150</a>
+<a name='L151'></a><a href='#L151'>151</a>
+<a name='L152'></a><a href='#L152'>152</a>
+<a name='L153'></a><a href='#L153'>153</a>
+<a name='L154'></a><a href='#L154'>154</a>
+<a name='L155'></a><a href='#L155'>155</a>
+<a name='L156'></a><a href='#L156'>156</a>
+<a name='L157'></a><a href='#L157'>157</a>
+<a name='L158'></a><a href='#L158'>158</a>
+<a name='L159'></a><a href='#L159'>159</a>
+<a name='L160'></a><a href='#L160'>160</a>
+<a name='L161'></a><a href='#L161'>161</a>
+<a name='L162'></a><a href='#L162'>162</a>
+<a name='L163'></a><a href='#L163'>163</a>
+<a name='L164'></a><a href='#L164'>164</a>
+<a name='L165'></a><a href='#L165'>165</a>
+<a name='L166'></a><a href='#L166'>166</a>
+<a name='L167'></a><a href='#L167'>167</a>
+<a name='L168'></a><a href='#L168'>168</a>
+<a name='L169'></a><a href='#L169'>169</a>
+<a name='L170'></a><a href='#L170'>170</a>
+<a name='L171'></a><a href='#L171'>171</a>
+<a name='L172'></a><a href='#L172'>172</a>
+<a name='L173'></a><a href='#L173'>173</a>
+<a name='L174'></a><a href='#L174'>174</a>
+<a name='L175'></a><a href='#L175'>175</a>
+<a name='L176'></a><a href='#L176'>176</a>
+<a name='L177'></a><a href='#L177'>177</a>
+<a name='L178'></a><a href='#L178'>178</a>
+<a name='L179'></a><a href='#L179'>179</a>
+<a name='L180'></a><a href='#L180'>180</a>
+<a name='L181'></a><a href='#L181'>181</a>
+<a name='L182'></a><a href='#L182'>182</a>
+<a name='L183'></a><a href='#L183'>183</a>
+<a name='L184'></a><a href='#L184'>184</a>
+<a name='L185'></a><a href='#L185'>185</a>
+<a name='L186'></a><a href='#L186'>186</a>
+<a name='L187'></a><a href='#L187'>187</a>
+<a name='L188'></a><a href='#L188'>188</a>
+<a name='L189'></a><a href='#L189'>189</a>
+<a name='L190'></a><a href='#L190'>190</a>
+<a name='L191'></a><a href='#L191'>191</a>
+<a name='L192'></a><a href='#L192'>192</a>
+<a name='L193'></a><a href='#L193'>193</a>
+<a name='L194'></a><a href='#L194'>194</a>
+<a name='L195'></a><a href='#L195'>195</a>
+<a name='L196'></a><a href='#L196'>196</a>
+<a name='L197'></a><a href='#L197'>197</a>
+<a name='L198'></a><a href='#L198'>198</a>
+<a name='L199'></a><a href='#L199'>199</a>
+<a name='L200'></a><a href='#L200'>200</a>
+<a name='L201'></a><a href='#L201'>201</a>
+<a name='L202'></a><a href='#L202'>202</a>
+<a name='L203'></a><a href='#L203'>203</a>
+<a name='L204'></a><a href='#L204'>204</a>
+<a name='L205'></a><a href='#L205'>205</a>
+<a name='L206'></a><a href='#L206'>206</a>
+<a name='L207'></a><a href='#L207'>207</a>
+<a name='L208'></a><a href='#L208'>208</a>
+<a name='L209'></a><a href='#L209'>209</a>
+<a name='L210'></a><a href='#L210'>210</a>
+<a name='L211'></a><a href='#L211'>211</a>
+<a name='L212'></a><a href='#L212'>212</a>
+<a name='L213'></a><a href='#L213'>213</a>
+<a name='L214'></a><a href='#L214'>214</a>
+<a name='L215'></a><a href='#L215'>215</a>
+<a name='L216'></a><a href='#L216'>216</a>
+<a name='L217'></a><a href='#L217'>217</a>
+<a name='L218'></a><a href='#L218'>218</a>
+<a name='L219'></a><a href='#L219'>219</a>
+<a name='L220'></a><a href='#L220'>220</a>
+<a name='L221'></a><a href='#L221'>221</a>
+<a name='L222'></a><a href='#L222'>222</a>
+<a name='L223'></a><a href='#L223'>223</a>
+<a name='L224'></a><a href='#L224'>224</a>
+<a name='L225'></a><a href='#L225'>225</a>
+<a name='L226'></a><a href='#L226'>226</a>
+<a name='L227'></a><a href='#L227'>227</a>
+<a name='L228'></a><a href='#L228'>228</a>
+<a name='L229'></a><a href='#L229'>229</a>
+<a name='L230'></a><a href='#L230'>230</a>
+<a name='L231'></a><a href='#L231'>231</a>
+<a name='L232'></a><a href='#L232'>232</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">144x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">144x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">26x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-yes">8x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">// Готовые программы и библиотека упражнений. Перенос из public/index.html.
+// Шаблон программы: ex = [название, подходы, повт_мин, повт_макс].
+&nbsp;
+import type { Program } from '../types';
+import { STARTW } from '../domain/progression';
+import RF_PROGRAMS from './programs-ru.json';
+&nbsp;
+export const EQN: Record&lt;string, string&gt; = { bar: 'штанга', db: 'гантели', mach: 'тренажёр', cable: 'блок', bw: 'свой вес' };
+&nbsp;
+export interface LibItem {
+  n: string;
+  m: string;
+  eq: string;
+}
+&nbsp;
+export const LIB: LibItem[] = [
+  ['Жим штанги лёжа', 'Грудь', 'bar'], ['Жим гантелей на наклонной', 'Грудь', 'db'], ['Жим гантелей лёжа', 'Грудь', 'db'],
+  ['Отжимания', 'Грудь', 'bw'], ['Отжимания на брусьях', 'Грудь', 'bw'], ['Сведение в кроссовере', 'Грудь', 'cable'],
+  ['Жим в тренажёре', 'Грудь', 'mach'],
+  ['Тяга штанги в наклоне', 'Спина', 'bar'], ['Подтягивания', 'Спина', 'bw'], ['Тяга верхнего блока', 'Спина', 'cable'],
+  ['Тяга горизонтального блока', 'Спина', 'cable'], ['Тяга гантели в наклоне', 'Спина', 'db'],
+  ['Тяга двух гантелей в наклоне', 'Спина', 'db'], ['Становая тяга', 'Спина', 'bar'], ['Шраги с гантелями', 'Спина', 'db'],
+  ['Пуловер на блоке', 'Спина', 'cable'],
+  ['Приседания со штангой', 'Ноги', 'bar'], ['Приседания фронтальные', 'Ноги', 'bar'], ['Румынская тяга', 'Ноги', 'bar'],
+  ['Румынская тяга с гантелями', 'Ноги', 'db'], ['Жим ногами', 'Ноги', 'mach'], ['Выпады с гантелями', 'Ноги', 'db'],
+  ['Приседание гоблет', 'Ноги', 'db'], ['Болгарские выпады', 'Ноги', 'db'], ['Сгибания ног', 'Ноги', 'mach'],
+  ['Разгибания ног', 'Ноги', 'mach'], ['Подъёмы на носки стоя', 'Ноги', 'mach'], ['Подъёмы на носки сидя', 'Ноги', 'mach'],
+  ['Махи гирей (свинг)', 'Ягодицы', 'db'], ['Ягодичный мост со штангой', 'Ягодицы', 'bar'],
+  ['Жим штанги стоя', 'Плечи', 'bar'], ['Жим гантелей сидя', 'Плечи', 'db'], ['Махи гантелями в стороны', 'Плечи', 'db'],
+  ['Махи назад в наклоне', 'Плечи', 'db'],
+  ['Подъём штанги на бицепс', 'Руки', 'bar'], ['Подъём гантелей на бицепс', 'Руки', 'db'],
+  ['Молотковые сгибания', 'Руки', 'db'], ['Французский жим', 'Руки', 'bar'],
+  ['Разгибания на трицепс на блоке', 'Руки', 'cable'], ['Жим узким хватом', 'Руки', 'bar'],
+  ['Планка', 'Кор', 'bw'], ['Скручивания', 'Кор', 'bw'], ['Подъёмы ног в висе', 'Кор', 'bw'],
+  ['Боковая планка', 'Кор', 'bw'], ['Русский твист', 'Кор', 'bw'],
+  ['Бёрпи', 'Кардио', 'bw'], ['Прыжки на тумбу', 'Кардио', 'bw'],
+  ['Кардио: дорожка/велосипед (мин)', 'Кардио', 'bw'],
+].map((a) =&gt; ({ n: a[0], m: a[1], eq: a[2] }));
+&nbsp;
+export function libByName(name: string): LibItem | null {
+  return LIB.find((x) =&gt; x.n === name) || <span class="branch-1 cbranch-no" title="branch not covered" >null;</span>
+}
+&nbsp;
+export type ExTuple = [string, number, number, number];
+&nbsp;
+export interface ProgramTemplate {
+  id: string;
+  name: string;
+  cat: string[];
+  lv: string;
+  daysN: number;
+  desc: string;
+  why: string;
+  /** Источник методики (для атрибуции, если найден в открытых материалах). */
+  source?: string;
+  /** Комментарий о лицензии/происхождении. */
+  license?: string;
+  days: { n: string; ex: ExTuple[] }[];
+}
+&nbsp;
+export const PROGRAMS: ProgramTemplate[] = [
+  {
+    id: 'fb3', name: 'Полный корпус · База', cat: ['gain'], lv: 'Новичок', daysN: 3,
+    desc: 'Фулбади A/B через тренировку: все мышцы 2–3 раза в неделю. Лучший старт — исследования показывают, что для новичка частота важнее изоляции.',
+    why: 'Мышцы растут от частой стимуляции: фулбади 3×/нед даёт каждой группе 2–3 стимула в неделю — это консенсус современных мета-анализов.',
+    days: [
+      { n: 'День A', ex: [['Приседания со штангой', 3, 6, 8], ['Жим штанги лёжа', 3, 6, 8], ['Тяга штанги в наклоне', 3, 8, 10], ['Планка', 3, 30, 45]] },
+      { n: 'День B', ex: [['Приседания со штангой', 3, 6, 8], ['Жим штанги стоя', 3, 6, 8], ['Румынская тяга', 3, 8, 10], ['Подтягивания', 3, 8, 12]] },
+    ],
+  },
+  {
+    id: 'five5', name: 'Классика 5×5', cat: ['strength'], lv: 'Новичок', daysN: 3,
+    desc: 'Сильнейшая линейная программа для быстрого роста силы: присед, жим, тяга. A/B чередуются, вес растёт каждую тренировку.',
+    why: 'Схема 5×5 — стандарт линейной прогрессии десятилетиями: много подходов на базу, минимальная изоляция, быстрый рост 1ПМ у новичков.',
+    days: [
+      { n: 'День A', ex: [['Приседания со штангой', 5, 5, 5], ['Жим штанги лёжа', 5, 5, 5], ['Тяга штанги в наклоне', 5, 5, 5]] },
+      { n: 'День B', ex: [['Приседания со штангой', 5, 5, 5], ['Жим штанги стоя', 5, 5, 5], ['Становая тяга', 1, 5, 5]] },
+    ],
+  },
+  {
+    id: 'ul4', name: 'Верх/Низ · Масса (PHUL)', cat: ['gain'], lv: 'Средний', daysN: 4,
+    desc: '2 силовых дня (4–6 повт) + 2 дня объёма (10–12). Каждая мышца 2 раза в неделю — золотой стандарт для набора массы.',
+    why: 'PHUL совмещает силовую работу (нейральный рост) и объём (гипертрофия). Частота 2×/нед на мышцу подтверждена мета-анализами (Schoenfeld 2016).',
+    days: [
+      { n: 'Верх · сила', ex: [['Жим штанги лёжа', 4, 4, 6], ['Тяга штанги в наклоне', 4, 4, 6], ['Жим гантелей сидя', 3, 6, 8], ['Подъём штанги на бицепс', 3, 8, 10], ['Разгибания на трицепс на блоке', 3, 10, 12]] },
+      { n: 'Низ · сила', ex: [['Приседания со штангой', 4, 4, 6], ['Румынская тяга', 3, 6, 8], ['Жим ногами', 4, 5, 7], ['Подъёмы на носки стоя', 4, 8, 12]] },
+      { n: 'Верх · объём', ex: [['Жим гантелей на наклонной', 4, 10, 12], ['Тяга верхнего блока', 4, 10, 12], ['Тяга горизонтального блока', 3, 10, 12], ['Махи гантелями в стороны', 4, 12, 16], ['Подъём гантелей на бицепс', 3, 10, 12]] },
+      { n: 'Низ · объём', ex: [['Жим ногами', 4, 10, 12], ['Выпады с гантелями', 3, 10, 12], ['Сгибания ног', 3, 12, 15], ['Подъёмы на носки сидя', 4, 12, 16], ['Скручивания', 3, 12, 16]] },
+    ],
+  },
+  {
+    id: 'ppl6', name: 'Пуш/Пул/Ноги', cat: ['gain'], lv: 'Средний+', daysN: 6,
+    desc: 'Классический PPL: жимы, тяги, ноги — каждый блок 2 раза в неделю. Много объёма, подходит, когда есть время на 6 тренировок.',
+    why: 'PPL позволяет дать каждому мышечному блоку большой недельный объём при достаточном восстановлении — один из самых подтверждённых сплитов.',
+    days: [
+      { n: 'Пуш', ex: [['Жим штанги лёжа', 4, 6, 8], ['Жим гантелей на наклонной', 3, 8, 12], ['Жим штанги стоя', 3, 8, 10], ['Махи гантелями в стороны', 4, 12, 16], ['Разгибания на трицепс на блоке', 3, 10, 12]] },
+      { n: 'Пул', ex: [['Подтягивания', 4, 6, 10], ['Тяга штанги в наклоне', 4, 6, 8], ['Тяга верхнего блока', 3, 10, 12], ['Шраги с гантелями', 3, 10, 12], ['Подъём штанги на бицепс', 3, 8, 10], ['Молотковые сгибания', 3, 10, 12]] },
+      { n: 'Ноги', ex: [['Приседания со штангой', 4, 5, 7], ['Румынская тяга', 3, 8, 10], ['Жим ногами', 3, 10, 12], ['Сгибания ног', 3, 10, 12], ['Подъёмы на носки стоя', 4, 10, 14], ['Скручивания', 3, 12, 16]] },
+    ],
+  },
+  {
+    id: 'metab3', name: 'Жиросжигание · Метабол', cat: ['loss'], lv: 'Любой', daysN: 3,
+    desc: 'Круговые тренировки на всё тело: 12–16 повторений, отдых 30–45 сек, кардио-финишер. Максимум калорий за час + сохранение мышц.',
+    why: 'Силовые в дефиците калорий сохраняют мышцы и смещают похудение в жир (обзор PMC5946208). Круговой формат держит высокий расход калорий.',
+    days: [
+      { n: 'Круг A', ex: [['Приседание гоблет', 3, 12, 16], ['Жим гантелей лёжа', 3, 12, 15], ['Тяга гантели в наклоне', 3, 12, 15], ['Выпады с гантелями', 3, 12, 15], ['Планка', 3, 30, 45], ['Кардио: дорожка/велосипед (мин)', 1, 10, 20]] },
+      { n: 'Круг B', ex: [['Жим ногами', 3, 12, 16], ['Тяга горизонтального блока', 3, 12, 15], ['Жим гантелей сидя', 3, 12, 15], ['Отжимания', 3, 10, 16], ['Скручивания', 3, 12, 16], ['Кардио: дорожка/велосипед (мин)', 1, 10, 20]] },
+      { n: 'Круг C', ex: [['Румынская тяга', 3, 12, 16], ['Тяга верхнего блока', 3, 12, 15], ['Болгарские выпады', 3, 10, 12], ['Махи гантелями в стороны', 3, 12, 16], ['Бёрпи', 3, 8, 12], ['Планка', 3, 30, 45]] },
+    ],
+  },
+  {
+    id: 'maint2', name: 'Поддержание · Минимум', cat: ['maintain'], lv: 'Любой', daysN: 2,
+    desc: 'Минимальная эффективная доза: 2 фулбади по 5 упражнений. Сохраняет силу и мышцы при малых затратах времени.',
+    why: 'Исследования показывают: для удержания мышечной массы хватает ~1/3 от «строительного» объёма — главное не бросать совсем.',
+    days: [
+      { n: 'День A', ex: [['Приседания со штангой', 2, 8, 10], ['Жим штанги лёжа', 2, 8, 10], ['Тяга верхнего блока', 2, 10, 12], ['Жим гантелей сидя', 2, 10, 12], ['Планка', 2, 40, 60]] },
+      { n: 'День B', ex: [['Румынская тяга', 2, 8, 10], ['Отжимания на брусьях', 2, 8, 12], ['Тяга штанги в наклоне', 2, 8, 10], ['Выпады с гантелями', 2, 10, 12], ['Скручивания', 2, 12, 16]] },
+    ],
+  },
+  {
+    id: 'str4', name: 'Сила · Верх/Низ', cat: ['strength'], lv: 'Средний', daysN: 4,
+    desc: '2 тяжёлых дня (3–5 повт) + 2 объёмных. Рост силы без потери объёма для гипертрофии.',
+    why: 'Низкие повторения в тяжёлых подходах растут 1ПМ, объёмные дни поддерживают мышцы — гибрид, который используют силовики на «массе».',
+    days: [
+      { n: 'Верх · сила', ex: [['Жим штанги лёжа', 5, 3, 5], ['Тяга штанги в наклоне', 5, 3, 5], ['Жим гантелей сидя', 3, 6, 8], ['Подтягивания', 3, 6, 8]] },
+      { n: 'Низ · сила', ex: [['Приседания со штангой', 5, 3, 5], ['Становая тяга', 3, 3, 5], ['Жим ногами', 3, 6, 8], ['Подъёмы на носки стоя', 4, 8, 12]] },
+      { n: 'Верх · объём', ex: [['Жим гантелей на наклонной', 4, 8, 10], ['Тяга верхнего блока', 4, 8, 10], ['Махи гантелями в стороны', 3, 12, 16], ['Подъём штанги на бицепс', 3, 8, 10], ['Французский жим', 3, 8, 10]] },
+      { n: 'Низ · объём', ex: [['Жим ногами', 4, 8, 10], ['Выпады с гантелями', 3, 10, 12], ['Сгибания ног', 3, 10, 12], ['Скручивания', 3, 12, 16]] },
+    ],
+  },
+  {
+    id: 'home3', name: 'Дома · Гантели', cat: ['home', 'loss'], lv: 'Любой', daysN: 3,
+    desc: 'Всё, что нужно дома: пара гантелей и турник (по желанию). A/B чередование, можно делать в быстром темпе для жиросжигания.',
+    why: 'Гантели закрывают все основные движения: присед, тягу, жим. Прогрессия повторений до 16 отлично работает и без штанги.',
+    days: [
+      { n: 'День A', ex: [['Приседание гоблет', 3, 10, 14], ['Отжимания', 3, 10, 16], ['Тяга гантели в наклоне', 3, 10, 14], ['Жим гантелей сидя', 3, 8, 12], ['Планка', 3, 30, 60]] },
+      { n: 'День B', ex: [['Румынская тяга с гантелями', 3, 10, 12], ['Болгарские выпады', 3, 10, 12], ['Тяга двух гантелей в наклоне', 3, 10, 12], ['Подъём гантелей на бицепс', 3, 10, 14], ['Скручивания', 3, 12, 16]] },
+    ],
+  },
+  {
+    id: 'pl4', name: 'Пауэрлифтинг · СБД', cat: ['sport', 'strength'], lv: 'Опытный', daysN: 4,
+    desc: 'Специализация по соревновательным движениям: присед, жим, становая — тяжёлые топ-подходы + подводящие упражнения.',
+    why: 'Специфичность: соревновательное движение тренируется часто и тяжело, вспомогательные упражнения закрывают слабые точки амплитуды.',
+    days: [
+      { n: 'День 1 · Присед', ex: [['Приседания со штангой', 5, 3, 5], ['Приседания фронтальные', 3, 5, 7], ['Сгибания ног', 3, 8, 10], ['Скручивания', 3, 10, 12]] },
+      { n: 'День 2 · Жим', ex: [['Жим штанги лёжа', 5, 3, 5], ['Жим узким хватом', 3, 6, 8], ['Тяга штанги в наклоне', 4, 6, 8], ['Разгибания на трицепс на блоке', 3, 10, 12]] },
+      { n: 'День 3 · Тяга', ex: [['Становая тяга', 3, 3, 5], ['Подтягивания', 3, 6, 8], ['Румынская тяга', 3, 8, 10], ['Планка', 3, 40, 60]] },
+      { n: 'День 4 · Доп', ex: [['Жим штанги лёжа', 4, 6, 8], ['Тяга горизонтального блока', 4, 8, 10], ['Жим гантелей сидя', 3, 8, 10], ['Подъём штанги на бицепс', 3, 10, 12]] },
+    ],
+  },
+  {
+    id: 'bb5', name: 'Бодибилдинг · Сплит', cat: ['sport', 'gain'], lv: 'Средний+', daysN: 5,
+    desc: 'Бро-сплит по группам: 5 дней, каждая мышца раз в неделю, но с большим объёмом 8–12 повторений и изоляцией.',
+    why: 'Для опытных сплит даёт высокий объём за сессию — по данным о дозировке объёма (Schoenfeld 2017) это драйвер гипертрофии.',
+    days: [
+      { n: 'Грудь + трицепс', ex: [['Жим штанги лёжа', 4, 8, 10], ['Жим гантелей на наклонной', 4, 10, 12], ['Сведение в кроссовере', 3, 12, 15], ['Отжимания на брусьях', 3, 8, 12], ['Разгибания на трицепс на блоке', 4, 10, 12], ['Французский жим', 3, 10, 12]] },
+      { n: 'Спина + бицепс', ex: [['Подтягивания', 4, 8, 12], ['Тяга штанги в наклоне', 4, 8, 10], ['Тяга верхнего блока', 3, 10, 12], ['Пуловер на блоке', 3, 12, 15], ['Подъём штанги на бицепс', 4, 10, 12], ['Молотковые сгибания', 3, 12, 14]] },
+      { n: 'Ноги', ex: [['Приседания со штангой', 4, 8, 10], ['Румынская тяга', 4, 8, 10], ['Жим ногами', 3, 12, 15], ['Сгибания ног', 3, 12, 15], ['Разгибания ног', 3, 12, 15], ['Подъёмы на носки стоя', 5, 12, 16]] },
+      { n: 'Плечи + кор', ex: [['Жим гантелей сидя', 4, 8, 10], ['Махи гантелями в стороны', 4, 12, 16], ['Махи назад в наклоне', 4, 12, 15], ['Шраги с гантелями', 3, 10, 12], ['Скручивания', 3, 12, 16], ['Планка', 3, 40, 60]] },
+      { n: 'Руки', ex: [['Подъём гантелей на бицепс', 4, 10, 12], ['Молотковые сгибания', 3, 10, 12], ['Французский жим', 4, 10, 12], ['Разгибания на трицепс на блоке', 3, 12, 15], ['Жим узким хватом', 3, 8, 10]] },
+    ],
+  },
+  {
+    id: 'cf3', name: 'Функционал / Кроссфит', cat: ['sport'], lv: 'Средний', daysN: 3,
+    desc: 'Сила (3–5 повт) + взрывная и кондиционирующая работа: бёрпи, тумба, свинги, кардио-финишер.',
+    why: 'Силовая база + метаболические WOD-элементы развивают одновременно силу, мощность и выносливость — как в классических CF-программах.',
+    days: [
+      { n: 'День A', ex: [['Приседания со штангой', 5, 3, 5], ['Жим штанги стоя', 5, 3, 5], ['Подтягивания', 3, 8, 12], ['Бёрпи', 3, 10, 15], ['Кардио: дорожка/велосипед (мин)', 1, 10, 15]] },
+      { n: 'День B', ex: [['Становая тяга', 5, 3, 5], ['Отжимания на брусьях', 3, 8, 12], ['Тяга гантели в наклоне', 3, 10, 12], ['Прыжки на тумбу', 4, 5, 8], ['Планка', 3, 40, 60]] },
+      { n: 'День C', ex: [['Жим штанги лёжа', 5, 3, 5], ['Махи гирей (свинг)', 4, 12, 16], ['Выпады с гантелями', 3, 10, 12], ['Бёрпи', 3, 10, 15], ['Кардио: дорожка/велосипед (мин)', 1, 10, 15]] },
+    ],
+  },
+  {
+    id: 'run2', name: 'Бегунам · Сила', cat: ['sport'], lv: 'Любой', daysN: 2,
+    desc: 'Силовая поддержка для бега: присед, румынская тяга, выпады, кор. Редкие 2 дня, не мешают беговым объёмам.',
+    why: 'Силовые улучшают беговую экономичность и снижают риск травм (многочисленные обзоры по endurance-спортсменам).',
+    days: [
+      { n: 'День A', ex: [['Приседания со штангой', 3, 6, 8], ['Румынская тяга', 3, 8, 10], ['Выпады с гантелями', 3, 8, 10], ['Подъёмы на носки стоя', 3, 12, 15], ['Планка', 3, 40, 60]] },
+      { n: 'День B', ex: [['Ягодичный мост со штангой', 3, 10, 12], ['Жим ногами', 3, 8, 10], ['Болгарские выпады', 3, 8, 10], ['Боковая планка', 3, 30, 60], ['Прыжки на тумбу', 3, 5, 8]] },
+    ],
+  },
+  {
+    id: 'fight3', name: 'Единоборства · Взрыв', cat: ['sport'], lv: 'Средний', daysN: 3,
+    desc: 'Сила и взрывная мощность для бойцов: база 4–7 повт, плиометрика, кор. Ставить в дни без спаррингов.',
+    why: 'Взрывная работа (тумба, свинги) рядом с тяжёлой базой переносится в удар и клинч лучше, чем «качалка» в высоких повторениях.',
+    days: [
+      { n: 'День A', ex: [['Приседания со штангой', 4, 5, 7], ['Тяга штанги в наклоне', 4, 5, 7], ['Жим штанги стоя', 4, 5, 7], ['Прыжки на тумбу', 4, 4, 6], ['Планка', 3, 40, 60]] },
+      { n: 'День B', ex: [['Становая тяга', 4, 4, 6], ['Подтягивания', 4, 6, 10], ['Жим штанги лёжа', 4, 5, 7], ['Бёрпи', 3, 10, 15], ['Скручивания', 3, 12, 16]] },
+      { n: 'День C', ex: [['Болгарские выпады', 3, 8, 10], ['Жим гантелей сидя', 3, 8, 10], ['Махи гирей (свинг)', 4, 12, 16], ['Отжимания', 3, 12, 16], ['Кардио: дорожка/велосипед (мин)', 1, 15, 25]] },
+    ],
+  },
+];
+&nbsp;
+// Дополнительные готовые программы (docs/research/programs-ru.md, открытые источники).
+// Формат JSON уже совпадает с моделью: ex = [название, подходы, повторов_мин, повторов_макс].
+PROGRAMS.push(...(RF_PROGRAMS as unknown as ProgramTemplate[]));
+&nbsp;
+export const PROGRAM_FILTERS: [string, string][] = [
+  ['all', 'Все'],
+  ['loss', 'Похудение'],
+  ['gain', 'Масса'],
+  ['maintain', 'Поддержание'],
+  ['strength', 'Сила'],
+  ['sport', 'Спортсменам'],
+  ['home', 'Дома'],
+];
+&nbsp;
+export const CATEGORY_LABELS: Record&lt;string, string&gt; = {
+  loss: 'Похудение',
+  gain: 'Масса',
+  maintain: 'Поддержание',
+  strength: 'Сила',
+  sport: 'Спортсменам',
+  home: 'Дома',
+};
+&nbsp;
+/** Собрать программу для тренировок из шаблона (снаряды + стартовые веса). */export function seedProgram(pid: string): Program | null {
+  const p = PROGRAMS.find((x) =&gt; x.id === pid);
+  if (!p) return null;
+  return {
+    name: p.name,
+    id: p.id,
+    days: p.days.map((d) =&gt; ({
+      n: d.n,
+      ex: d.ex.map((a) =&gt; {
+        const L = libByName(a[0]) || <span class="branch-1 cbranch-no" title="branch not covered" >{ n: a[0], m: 'Своё', eq: 'bar' };</span>
+        return { n: a[0], m: L.m, eq: L.eq, sets: a[1], minR: a[2], maxR: a[3], w: STARTW[L.eq] ?? <span class="branch-1 cbranch-no" title="branch not covered" >0 }</span>;
+      }),
+    })),
+  };
+}
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
+                at 2026-12-07T16:37:37.277Z
+            </div>
+        <script src="../../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../../sorter.js"></script>
+        <script src="../../block-navigation.js"></script>
+    </body>
+</html>
+    
