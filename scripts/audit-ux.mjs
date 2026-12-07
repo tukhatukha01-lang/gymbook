@@ -165,6 +165,12 @@ function auditTokens() {
     for (const [hash, name] of [['work', 'Тренировка'], ['home', 'Главная'], ['food', 'Питание'], ['stat', 'Прогресс'], ['prog', 'Программы']]) {
       issues.push(...(await collect(page, hash, name)));
     }
+    // Бюджет DOM: ленивый каталог программ не должен раздувать документ.
+    await page.goto(BASE + '/#prog', { waitUntil: 'networkidle' });
+    await page.waitForTimeout(500);
+    const domNodes = await page.evaluate(() => document.querySelectorAll('*').length);
+    console.log('\nDOM на экране «Программы»: ' + domNodes + ' (бюджет 3500)');
+    if (domNodes > 3500) issues.push({ kind: 'dom-budget', tab: 'Программы', count: domNodes, budget: 3500 });
     // Офлайн-плашка (E1): включаем офлайн и проверяем.
     await page.goto(BASE + '/#work', { waitUntil: 'networkidle' });
     await context.setOffline(true);

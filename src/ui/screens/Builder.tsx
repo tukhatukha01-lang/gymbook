@@ -106,6 +106,7 @@ export function Builder({ initial, onDone }: BuilderProps) {
       </div>
 
       <BottomSheet
+        label={t('builder.addExercise')}
         open={pickDay != null}
         onClose={() => {
           setPickDay(null);

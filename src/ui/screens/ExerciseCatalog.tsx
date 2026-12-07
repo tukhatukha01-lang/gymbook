@@ -54,7 +54,7 @@ export function ExerciseCatalog() {
       {results.length === 0 && <div class="empty">{t('catalog.empty')}</div>}
       {results.length >= 100 && <div class="caption" style="margin-top:8px">{t('catalog.limit')}</div>}
 
-      <BottomSheet open={sel != null} onClose={() => setSel(null)}>
+      <BottomSheet open={sel != null} onClose={() => setSel(null)} label={sel?.name ?? t('prog.exerciseBase')}>
         {sel && (
           <div>
             <div class="sheet-handle" onClick={() => setSel(null)} />

@@ -169,7 +169,7 @@ export function Nutrition() {
         })}
       </div>
 
-      <BottomSheet open={addMeal != null} onClose={() => setAddMeal(null)}>
+      <BottomSheet open={addMeal != null} onClose={() => setAddMeal(null)} label={t('nutrition.diary')}>
         {addMeal != null && (
           <FoodPicker
             foods={foods}

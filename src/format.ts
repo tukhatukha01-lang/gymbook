@@ -18,3 +18,13 @@ export function parseNum(value: string | number | null | undefined): number {
   const v = Number(String(value).trim().replace(',', '.'));
   return Number.isFinite(v) ? v : 0;
 }
+
+/** Русская плюрализация: 1 тренировка / 2 тренировки / 5 тренировок. */
+export function pluralRu(n: number, one: string, few: string, many: string): string {
+  const abs = Math.abs(Math.round(n));
+  const n10 = abs % 10;
+  const n100 = abs % 100;
+  if (n10 === 1 && n100 !== 11) return one;
+  if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return few;
+  return many;
+}

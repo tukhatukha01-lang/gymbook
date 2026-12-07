@@ -18,7 +18,9 @@ test('готовые программы РФ подключены в катал�
   await page.goto('/#prog');
   await page.reload();
 
-  // каталог показывает встроенные программы, включая добавленные (плюс внешние карточки)
+  // каталог по умолчанию показывает 8 карточек; раскрываем все перед проверкой имён
+  const showAll = page.getByRole('button', { name: /Показать все/ });
+  if (await showAll.count()) await showAll.click();
   const cards = page.locator('.pcard');
   await expect.poll(async () => cards.count()).toBeGreaterThanOrEqual(PROGRAMS.length);
   for (const p of RF_PROGRAMS as { name: string }[]) {

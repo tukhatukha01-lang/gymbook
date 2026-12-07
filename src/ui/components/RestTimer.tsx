@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'preact/hooks';
 import { t } from '../../i18n';
 
 interface RestTimerProps {
@@ -6,7 +7,16 @@ interface RestTimerProps {
   onStop: () => void;
 }
 
+/** Таймер отдыха тикает сам (локальный state), чтобы не перерисовывать весь экран тренировки. */
 export function RestTimer({ until, onAdd, onStop }: RestTimerProps) {
+  const [, setNow] = useState(0);
+
+  useEffect(() => {
+    if (until == null) return;
+    const id = setInterval(() => setNow((n) => n + 1), 250);
+    return () => clearInterval(id);
+  }, [until]);
+
   if (until == null) return null;
   const left = Math.max(0, Math.ceil((until - Date.now()) / 1000));
   const m = Math.floor(left / 60);

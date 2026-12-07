@@ -65,6 +65,7 @@ export const screensARu: Record<string, string> = {
   'stat.weekday.sat': 'Сб',
   'stat.weekday.sun': 'Вс',
   'stat.totalWorkouts': '{n} тренировок всего',
+  'stat.totalWorkoutsLabel': '{n} {unit} всего',
   'stat.exercisesShort': '{n} упр.',
   'stat.emptyHistory': 'Пока нет тренировок',
   'stat.historyTitle': 'История',
@@ -125,6 +126,8 @@ export const screensARu: Record<string, string> = {
   'prog.ruleBreak': 'Пауза 10+ дней — вес −10% (21+ день — −15% и на подход меньше).',
   'prog.rulesHint': 'Правила считаются на устройстве. Подсказки можно отключить в настройках.',
   'prog.source': 'Источник методики',
+  'prog.showAll': 'Показать все ({n})',
+  'prog.showLess': 'Свернуть',
 };
 
 export const screensAEn: Record<string, string> = {
@@ -191,6 +194,7 @@ export const screensAEn: Record<string, string> = {
   'stat.weekday.sat': 'Sat',
   'stat.weekday.sun': 'Sun',
   'stat.totalWorkouts': 'Total workouts: {n}',
+  'stat.totalWorkoutsLabel': '{n} {unit} total',
   'stat.exercisesShort': '{n} ex.',
   'stat.emptyHistory': 'No workouts yet',
   'stat.historyTitle': 'History',
@@ -251,4 +255,6 @@ export const screensAEn: Record<string, string> = {
   'prog.ruleBreak': '10+ day break — −10% weight (21+ days — −15% and one set less).',
   'prog.rulesHint': 'Rules run on-device. Hints can be turned off in Settings.',
   'prog.source': 'Method source',
+  'prog.showAll': 'Show all ({n})',
+  'prog.showLess': 'Collapse',
 };

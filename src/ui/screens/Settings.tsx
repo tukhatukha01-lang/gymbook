@@ -169,7 +169,7 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
     update((d) => ({ ...d, settings: { ...d.settings, [key]: d.settings[key] === 0 ? 1 : 0 } }));
 
   return (
-    <BottomSheet open={open} onClose={onClose}>
+    <BottomSheet open={open} onClose={onClose} label={t('settings.title')}>
       <div>
         <div class="sheet-handle" onClick={onClose} />
         <div class="headline" style="margin-bottom:4px">

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseNum, fmt, fmtWeight } from '../src/format';
+import { parseNum, fmt, fmtWeight, pluralRu } from '../src/format';
 import { setLang } from '../src/i18n';
 
 describe('parseNum (дробный ввод)', () => {
@@ -23,6 +23,22 @@ describe('parseNum (дробный ввод)', () => {
   it('число проходит насквозь', () => {
     expect(parseNum(32.5)).toBe(32.5);
     expect(parseNum(NaN)).toBe(0);
+  });
+});
+
+describe('pluralRu (B-13)', () => {
+  it('1 тренировка / 2 тренировки / 5 тренировок', () => {
+    expect(pluralRu(1, 'тренировка', 'тренировки', 'тренировок')).toBe('тренировка');
+    expect(pluralRu(2, 'тренировка', 'тренировки', 'тренировок')).toBe('тренировки');
+    expect(pluralRu(4, 'тренировка', 'тренировки', 'тренировок')).toBe('тренировки');
+    expect(pluralRu(5, 'тренировка', 'тренировки', 'тренировок')).toBe('тренировок');
+  });
+
+  it('исключения 11–14 и 21', () => {
+    expect(pluralRu(11, 'тренировка', 'тренировки', 'тренировок')).toBe('тренировок');
+    expect(pluralRu(12, 'тренировка', 'тренировки', 'тренировок')).toBe('тренировок');
+    expect(pluralRu(21, 'тренировка', 'тренировки', 'тренировок')).toBe('тренировка');
+    expect(pluralRu(22, 'тренировка', 'тренировки', 'тренировок')).toBe('тренировки');
   });
 });
 

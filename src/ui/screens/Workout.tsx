@@ -38,7 +38,6 @@ export function Workout() {
   const [sheetBaseKey, setSheetBaseKey] = useState<string | null>(null);
   const [whyOpen, setWhyOpen] = useState<string | null>(null);
   const [undo, setUndo] = useState<{ db: DB; name: string } | null>(null);
-  const [, setTick] = useState(0);
   const today = todayKey();
 
   // Сохраняем/чистим таймер отдыха между перезагрузками.
@@ -96,23 +95,23 @@ export function Workout() {
   const entry = db.log.find((h) => h.d === today);
   const week = weekNo(db.progStart);
 
+  // Окончание отдыха — один timeout вместо интервала: Workout не перерисовывается каждые 250 мс.
   useEffect(() => {
     if (restUntil == null) return;
-    const id = setInterval(() => {
-      if (Date.now() >= restUntil) {
-        setRestUntil(null);
-        setRestDone(true);
-        try {
-          if (navigator.vibrate) navigator.vibrate([150, 80, 150]);
-        } catch {
-          /* ignore */
-        }
-        if (db.settings.beep !== 0) beep();
-        setTimeout(() => setRestDone(false), 4000);
-      } else setTick((t) => t + 1);
-    }, 250);
-    return () => clearInterval(id);
-  }, [restUntil]);
+    const ms = Math.max(0, restUntil - Date.now());
+    const id = setTimeout(() => {
+      setRestUntil(null);
+      setRestDone(true);
+      try {
+        if (navigator.vibrate) navigator.vibrate([150, 80, 150]);
+      } catch {
+        /* ignore */
+      }
+      if (db.settings.beep !== 0) beep();
+      setTimeout(() => setRestDone(false), 4000);
+    }, ms);
+    return () => clearTimeout(id);
+  }, [restUntil, db.settings.beep]);
 
   if (!days.length || !day) {
     return (
@@ -263,7 +262,7 @@ export function Workout() {
                   )}
                   {canApplySg && (
                     <button class="link" aria-label={t('workout.applyHint')} onClick={() => addSetTo(ex, k, sg.w, sg.r)}>
-                      → {ex.eq === 'bw' ? '' : fmt(sg.w) + ' кг × '}
+                      → {ex.eq === 'bw' ? '' : fmtWeight(sg.w) + ' ' + t('workout.kg') + ' × '}
                       {sg.r}
                     </button>
                   )}
@@ -426,6 +425,7 @@ export function Workout() {
       )}
 
       <BottomSheet
+        label={sheetEx?.n ?? t('workout.title')}
         open={sheetEx != null}
         onClose={() => {
           setSheetEx(null);

@@ -3,7 +3,7 @@ import type { ExerciseSlot, LogEntry, Settings } from '../../types';
 import { suggest } from '../../domain/progression';
 import { warmupSets, plateCalculator } from '../../domain/plates';
 import { recentResults, oneRepMax, exerciseSeries, rmTable } from '../../domain/stats';
-import { fmt, fmtWeight } from '../../format';
+import { fmtWeight } from '../../format';
 import { locale, t, type TKey } from '../../i18n';
 import { beep } from '../feedback';
 
@@ -86,10 +86,10 @@ export function ExerciseSheet({
 
       {!isBodyweight && (
         <div class="exs-block">
-          <div class="exs-title">{t('ex.warmup', { weight: fmt(sg.w) })}</div>
+          <div class="exs-title">{t('ex.warmup', { weight: fmtWeight(sg.w) })}</div>
           {warmup.map((s, i) => (
             <div class="row" key={i}>
-              <span class="rn">{s.weight + ' ' + t('ex.kg')}</span>
+              <span class="rn">{fmtWeight(s.weight) + ' ' + t('ex.kg')}</span>
               <span class="rv">
                 {s.reps + ' ' + t('ex.reps') + ' · ' + t(s.noteKey)}
               </span>
@@ -127,8 +127,8 @@ export function ExerciseSheet({
           hist.map((h, i) => (
             <div class="row" key={i}>
               <span class="rn">{new Date(h.d + 'T12:00:00').toLocaleDateString(locale(), { day: 'numeric', month: 'short' })}</span>
-              <span class="rv">{isBodyweight ? t('ex.repsCount', { n: h.r }) : h.w + ' ' + t('ex.kg') + ' × ' + h.r}</span>
-              {!isBodyweight && h.r > 0 && <b class="vol">{t('ex.oneRm', { value: oneRepMax(h.w, h.r) })}</b>}
+              <span class="rv">{isBodyweight ? t('ex.repsCount', { n: h.r }) : fmtWeight(h.w) + ' ' + t('ex.kg') + ' × ' + h.r}</span>
+              {!isBodyweight && h.r > 0 && <b class="vol">{t('ex.oneRm', { value: fmtWeight(oneRepMax(h.w, h.r)) })}</b>}
             </div>
           ))
         ) : (

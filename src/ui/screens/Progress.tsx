@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'preact/hooks';
 import { useApp } from '../store';
 import { BottomSheet } from '../components/BottomSheet';
-import { fmt } from '../../format';
+import { fmt, fmtWeight, pluralRu } from '../../format';
 import { todayKey, dkey } from '../../domain/dates';
 import { weekKey, weekTonnage, tonnageOf } from '../../domain/progression';
 import { lastWeekMondays, bestRecords, oneRepMax } from '../../domain/stats';
-import { t, locale } from '../../i18n';
+import { t, locale, getLang } from '../../i18n';
 
 export function Progress() {
   const { db } = useApp();
@@ -14,6 +14,7 @@ export function Progress() {
   const today = todayKey();
 
   // Тяжёлые агрегаты по истории — мемоизируем (ТЗ 6.2: useMemo для графиков/агрегатов).
+  const lang = getLang();
   const weeks = useMemo(() => {
     const list = lastWeekMondays(8).map((d) => ({
       label: d.toLocaleDateString(locale(), { day: 'numeric', month: 'numeric' }),
@@ -22,7 +23,8 @@ export function Progress() {
     }));
     list[list.length - 1].cur = true;
     return list;
-  }, [db.log]);
+    // locale() зависит от языка: подписи недель пересчитываются при смене RU/EN.
+  }, [db.log, lang]);
   const maxV = Math.max(1, ...weeks.map((w) => w.v));
 
   const records = useMemo(() => bestRecords(db.log).slice(0, 5), [db.log]);
@@ -80,8 +82,8 @@ export function Progress() {
             <div class="row" key={r.n}>
               <span class="rn">{r.n}</span>
               <span class="rv">
-                {r.w} {t('stat.kg')} × {r.r}
-                {r.r > 0 ? ' · ' + t('stat.oneRepMax', { kg: oneRepMax(r.w, r.r) }) : ''}
+                {fmtWeight(r.w)} {t('stat.kg')} × {r.r}
+                {r.r > 0 ? ' · ' + t('stat.oneRepMax', { kg: fmtWeight(oneRepMax(r.w, r.r)) }) : ''}
               </span>
             </div>
           ))
@@ -135,7 +137,7 @@ export function Progress() {
         </div>
       </div>
 
-      <BottomSheet open={selDay != null} onClose={() => setSelDay(null)}>
+      <BottomSheet open={selDay != null} onClose={() => setSelDay(null)} label={t('stat.historyTitle')}>
         {selDay && (
           <div>
             <div class="sheet-handle" onClick={() => setSelDay(null)} />
@@ -155,7 +157,7 @@ export function Progress() {
                     <div class="row" key={idx}>
                       <span class="rn">{it.n}</span>
                       <span class="rv">
-                        {+it.w > 0 ? it.w + ' ' + t('ex.kg') + ' × ' : ''}
+                        {+it.w > 0 ? fmtWeight(it.w) + ' ' + t('ex.kg') + ' × ' : ''}
                         {it.r} × {it.s}
                       </span>
                     </div>
@@ -175,7 +177,10 @@ export function Progress() {
           {t('stat.historyTitle')}
         </div>
         <div class="caption" style="margin-bottom:6px">
-          {t('stat.totalWorkouts', { n: total })}
+          {t('stat.totalWorkoutsLabel', {
+            n: total,
+            unit: getLang() === 'ru' ? pluralRu(total, 'тренировка', 'тренировки', 'тренировок') : total === 1 ? 'workout' : 'workouts',
+          })}
         </div>
         {hist.length ? (
           hist.map((h, i) => {

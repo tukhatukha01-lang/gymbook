@@ -17,8 +17,11 @@ export function Programs() {
   const [expanded, setExpanded] = useState<string | null>(null);
   const [builder, setBuilder] = useState<BuilderMode>('none');
   const [mode, setMode] = useState<ProgramMode>('programs');
+  const [showAll, setShowAll] = useState(false);
 
   const list = PROGRAMS.filter((p) => filter === 'all' || p.cat.includes(filter));
+  // P2: каталог по умолчанию показывает 8 карточек — меньше DOM и быстрее первый рендер.
+  const visible = showAll ? list : list.slice(0, 8);
 
   const start = (tpl: ProgramTemplate) => {
     const prog = seedProgram(tpl.id);
@@ -67,7 +70,7 @@ export function Programs() {
           ))}
         </div>
 
-        {list.map((p) => {
+        {visible.map((p) => {
           const active = db.program.id === p.id;
           const open = expanded === p.id;
           const exCount = p.days.reduce((a, d) => a + d.ex.length, 0);
@@ -140,6 +143,11 @@ export function Programs() {
             </div>
           );
         })}
+        {list.length > 8 && (
+          <button class="btn ghost sm" style="margin-top:12px" onClick={() => setShowAll((v) => !v)}>
+            {showAll ? t('prog.showLess') : t('prog.showAll', { n: list.length })}
+          </button>
+        )}
       </div>
 
       <div class="card">

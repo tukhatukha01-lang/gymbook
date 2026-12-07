@@ -40,7 +40,7 @@ export function TextFoodSheet({ open, onClose }: { open: boolean; onClose: () =>
   const matched = items ? items.filter((i) => i.food).length : 0;
 
   return (
-    <BottomSheet open={open} onClose={onClose}>
+    <BottomSheet open={open} onClose={onClose} label={t('textfood.title')}>
       <div class="sheet-handle" onClick={onClose} />
       <div class="headline" style="margin-bottom:12px">
         {t('textfood.title')}
