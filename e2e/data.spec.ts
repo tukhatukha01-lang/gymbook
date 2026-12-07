@@ -1,0 +1,52 @@
+import { expect, test } from '@playwright/test';
+import { defaultDB } from '../src/data/db';
+import { PROGRAMS } from '../src/data/programs';
+import RF_PROGRAMS from '../src/data/programs-ru.json';
+import { MEAL_PLANS } from '../src/data/mealPlans';
+
+async function seed(page: import('@playwright/test').Page, db: unknown) {
+  await page.goto('/');
+  await page.evaluate((value) => localStorage.setItem('gymbook.v1', JSON.stringify(value)), db);
+  await page.reload();
+}
+
+test('готовые программы РФ подключены в каталог', async ({ page }) => {
+  test.skip(RF_PROGRAMS.length === 0, 'данные программ ещё не подключены');
+  const db = defaultDB();
+  db.onb = { quiz: 1, prog: 1, food: 1, work: 1 };
+  await seed(page, db);
+  await page.goto('/#prog');
+  await page.reload();
+
+  // каталог показывает все встроенные программы, включая добавленные
+  const cards = page.locator('.pcard');
+  await expect(cards).toHaveCount(PROGRAMS.length);
+  for (const p of RF_PROGRAMS as { name: string }[]) {
+    await expect(page.getByText(p.name, { exact: false }).first()).toBeVisible();
+  }
+});
+
+test('готовые рационы собираются в дневник одним действием', async ({ page }) => {
+  test.skip(MEAL_PLANS.length === 0, 'данные рационов ещё не подключены');
+  const db = defaultDB();
+  db.onb = { quiz: 1, prog: 1, food: 1, work: 1 };
+  await seed(page, db);
+  await page.goto('/#food');
+  await page.reload();
+
+  await page.getByRole('button', { name: 'Показать' }).click();
+  const plan = MEAL_PLANS[0];
+  await page.getByText(plan.name).first().scrollIntoViewIfNeeded();
+  await page.getByRole('button', { name: 'В дневник' }).first().click();
+  await expect(page.getByText(`Рацион «${plan.name}» добавлен в дневник`)).toBeVisible();
+
+  // в дневнике появились позиции рациона
+  const rows = page.locator('.meal .row');
+  expect(await rows.count()).toBeGreaterThan(0);
+  const saved = await page.evaluate(() => {
+    const data = JSON.parse(localStorage.getItem('gymbook.v1')!);
+    const day = Object.values(data.diary)[0] as Record<string, unknown[]>;
+    return ['b', 'l', 'd', 's'].reduce((a, m) => a + (day[m]?.length || 0), 0);
+  });
+  expect(saved).toBeGreaterThan(0);
+});

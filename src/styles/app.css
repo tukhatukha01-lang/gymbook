@@ -1113,6 +1113,23 @@
   accent-color: var(--accent);
 }
 
+/* Готовые рационы. */
+.plan-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+  border-bottom: 0.5px solid var(--sep);
+}
+.plan-row:last-of-type {
+  border-bottom: none;
+}
+.plan-row .caption {
+  margin-top: 2px;
+}
+
 /* RIR (opt-in): чипы запаса повторов после подхода. */
 .rir-row {
   display: flex;

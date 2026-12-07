@@ -93,6 +93,12 @@ export const screensARu: Record<string, string> = {
   'nutrition.mealLunch': 'Обед',
   'nutrition.mealDinner': 'Ужин',
   'nutrition.mealSnack': 'Перекус',
+  'nutrition.plansTitle': 'Готовые рационы',
+  'nutrition.planShow': 'Показать',
+  'nutrition.planHide': 'Скрыть',
+  'nutrition.planAdd': 'В дневник',
+  'nutrition.plansEmpty': 'Шаблоны пока не подключены',
+  'nutrition.planAdded': 'Рацион «{name}» добавлен в дневник',
 
   // Программы
   'prog.title': 'Программы',
@@ -212,6 +218,12 @@ export const screensAEn: Record<string, string> = {
   'nutrition.mealLunch': 'Lunch',
   'nutrition.mealDinner': 'Dinner',
   'nutrition.mealSnack': 'Snack',
+  'nutrition.plansTitle': 'Ready meal plans',
+  'nutrition.planShow': 'Show',
+  'nutrition.planHide': 'Hide',
+  'nutrition.planAdd': 'To diary',
+  'nutrition.plansEmpty': 'No plans connected yet',
+  'nutrition.planAdded': 'Plan "{name}" added to the diary',
 
   // Programs
   'prog.title': 'Programs',

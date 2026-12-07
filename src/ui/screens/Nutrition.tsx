@@ -9,6 +9,8 @@ import { todayKey } from '../../domain/dates';
 import { dayTotal, mealTotal } from '../../domain/diary';
 import { dailyPlan, defaultPace } from '../../domain/calories';
 import { CURATED_FOODS } from '../../data/foods';
+import { MEAL_PLANS } from '../../data/mealPlans';
+import { planFitScore, planToDiary } from '../../domain/mealPlans';
 import { addDiaryItem, removeDiaryItem, fromFood } from '../../data/mutations';
 import { t } from '../../i18n';
 import type { DiaryItem, Food, Meal } from '../../types';
@@ -19,6 +21,8 @@ export function Nutrition() {
   const { db, update } = useApp();
   const [addMeal, setAddMeal] = useState<Meal | null>(null);
   const [textOpen, setTextOpen] = useState(false);
+  const [showPlans, setShowPlans] = useState(false);
+  const [planMsg, setPlanMsg] = useState('');
   const today = todayKey();
 
   const MEAL_NAMES: Record<Meal, string> = {
@@ -45,6 +49,17 @@ export function Nutrition() {
   const onRemove = (meal: Meal, index: number) => {
     update((d) => removeDiaryItem(d, today, meal, index));
   };
+
+  // Собрать готовый рацион в дневник: все позиции добавляются одним обновлением базы.
+  const addPlan = (planId: string) => {
+    const plan = MEAL_PLANS.find((p) => p.id === planId);
+    if (!plan) return;
+    const items = planToDiary(plan, foods);
+    if (!items.length) return;
+    update((d) => items.reduce((acc, { meal, item }) => addDiaryItem(acc, today, meal, item), d));
+    setPlanMsg(t('nutrition.planAdded', { name: plan.name }));
+  };
+  const sortedPlans = [...MEAL_PLANS].sort((a, b) => planFitScore(a, plan.k) - planFitScore(b, plan.k));
 
   const paceLabel =
     pace === 0
@@ -80,6 +95,40 @@ export function Nutrition() {
           <Ring value={eaten.f} max={plan.f} color="#ff9f0a" label={t('stat.fat')} goal={plan.f} />
           <Ring value={eaten.c} max={plan.c} color="#bf5af2" label={t('stat.carbs')} goal={plan.c} />
         </div>
+      </div>
+
+      {/* Готовые рационы: локальные шаблоны, свёрнуты по умолчанию (guardrail: без перегрузки). */}
+      <div class="card">
+        <div class="headline" style="display:flex;align-items:center;gap:8px">
+          <span>{t('nutrition.plansTitle')}</span>
+          <button class="link" style="margin-left:auto" onClick={() => setShowPlans((v) => !v)}>
+            {showPlans ? t('nutrition.planHide') : t('nutrition.planShow')}
+          </button>
+        </div>
+        {showPlans &&
+          (sortedPlans.length ? (
+            sortedPlans.map((p) => (
+              <div class="row plan-row" key={p.id}>
+                <div>
+                  <b>{p.name}</b>
+                  <div class="caption">
+                    {fmt(p.kcal)} {t('stat.kcal')} · {t('nutrition.protein')} {fmt(p.p)} · {t('nutrition.fat')} {fmt(p.f)} ·{' '}
+                    {t('nutrition.carbs')} {fmt(p.c)}
+                  </div>
+                </div>
+                <button class="btn sm" onClick={() => addPlan(p.id)}>
+                  {t('nutrition.planAdd')}
+                </button>
+              </div>
+            ))
+          ) : (
+            <div class="caption">{t('nutrition.plansEmpty')}</div>
+          ))}
+        {planMsg && (
+          <div class="caption" style="margin-top:8px">
+            {planMsg}
+          </div>
+        )}
       </div>
 
       <div class="card">

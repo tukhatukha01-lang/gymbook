@@ -3,6 +3,7 @@
 
 import type { Program } from '../types';
 import { STARTW } from '../domain/progression';
+import RF_PROGRAMS from './programs-ru.json';
 
 export const EQN: Record<string, string> = { bar: 'штанга', db: 'гантели', mach: 'тренажёр', cable: 'блок', bw: 'свой вес' };
 
@@ -186,6 +187,9 @@ export const PROGRAMS: ProgramTemplate[] = [
   },
 ];
 
+// Дополнительные готовые программы (docs/research/programs-ru.md, открытые источники).
+PROGRAMS.push(...(RF_PROGRAMS as unknown as ProgramTemplate[]));
+
 export const PROGRAM_FILTERS: [string, string][] = [
   ['all', 'Все'],
   ['loss', 'Похудение'],
@@ -205,8 +209,7 @@ export const CATEGORY_LABELS: Record<string, string> = {
   home: 'Дома',
 };
 
-/** Собрать программу для тренировок из шаблона (снаряды + стартовые веса). */
-export function seedProgram(pid: string): Program | null {
+/** Собрать программу для тренировок из шаблона (снаряды + стартовые веса). */export function seedProgram(pid: string): Program | null {
   const p = PROGRAMS.find((x) => x.id === pid);
   if (!p) return null;
   return {

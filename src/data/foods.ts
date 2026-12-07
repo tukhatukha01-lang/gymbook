@@ -3,6 +3,7 @@
 // Внешние каталоги (Open Food Facts и т. п.) — вне скоупа продукта (анти-цель ТЗ).
 
 import type { Food } from '../types';
+import RF from './foods-rf.json';
 
 const RAW: [string, number, number, number, number, string][] = [
   ['Куриная грудка (готовая)', 165, 31, 3.6, 0, 'Мясо/рыба'],
@@ -75,15 +76,27 @@ const RAW: [string, number, number, number, number, string][] = [
   ['Пицца пепперони', 298, 13, 11, 35, 'Напитки/фастфуд'],
 ];
 
-export const CURATED_FOODS: Food[] = RAW.map(([n, k, p, f, c, cat]) => ({
-  n,
-  k,
-  p,
-  f,
-  c,
-  cat,
-  verified: true,
-}));
+export const CURATED_FOODS: Food[] = [
+  ...RAW.map(([n, k, p, f, c, cat]) => ({
+    n,
+    k,
+    p,
+    f,
+    c,
+    cat,
+    verified: true,
+  })),
+  // Расширение базы продуктами РФ (docs/research/rf-foods.md, открытые источники).
+  ...(RF as { n: string; k: number; p: number; f: number; c: number; cat: string }[]).map(({ n, k, p, f, c, cat }) => ({
+    n,
+    k,
+    p,
+    f,
+    c,
+    cat,
+    verified: true,
+  })),
+];
 
 /** Поиск с приоритетом: начало названия > вхождение, проверенные выше. */
 export function searchFoods(query: string, foods: Food[], limit = 20): Food[] {
