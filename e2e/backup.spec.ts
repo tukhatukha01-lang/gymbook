@@ -38,7 +38,9 @@ test('повтор прошлой записи офлайн → экспорт �
   await (await download).saveAs(file);
   const snapshot = await page.evaluate(() => JSON.parse(localStorage.getItem('gymbook.v1')!));
   expect(snapshot.log).toHaveLength(101);
-  expect(snapshot.log.at(-1).items[0]).toMatchObject({ w: 50, r: 10, s: 2, done: true });
+  // Посерийная запись: один записанный подход, агрегаты w/r синхронизированы.
+  expect(snapshot.log.at(-1).items[0]).toMatchObject({ w: 50, r: 10, s: 1, done: true });
+  expect(snapshot.log.at(-1).items[0].setsLog).toEqual([{ w: 50, r: 10 }]);
 
   const clean = await browser.newContext();
   try {

@@ -68,8 +68,15 @@ export interface Program {
   days: ProgramDay[];
 }
 
+/** Один выполненный подход: свой вес и свои повторы. */
+export interface SetEntry {
+  w: number;
+  r: number;
+}
+
 export interface LogItem {
   n: string;
+  /** Агрегаты для совместимости: вес/повторы последнего подхода, число подходов. */
   w: number;
   r: number;
   s: number;
@@ -78,6 +85,8 @@ export interface LogItem {
   k?: string; // ключ слота
   /** Запас повторов после подхода (0 — отказ, 3 — легко). Опционально, opt-in. */
   rir?: number;
+  /** Посерийная запись (новый формат): каждый подход со своим весом и повторами. */
+  setsLog?: SetEntry[];
 }
 
 export interface LogEntry {

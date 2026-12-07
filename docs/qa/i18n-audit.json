@@ -1,0 +1,3640 @@
+{
+  "generatedAt": "2026-12-07T13:21:14.025Z",
+  "parity": {
+    "ruKeys": 412,
+    "enKeys": 412,
+    "onlyRu": [],
+    "onlyEn": [],
+    "empty": [],
+    "placeholderMismatch": [],
+    "cyrInEn": [],
+    "latInRu": [
+      "backup.err.notJson",
+      "backup.err.notGymbook",
+      "backup.err.badSchema",
+      "backup.err.newerSchema",
+      "settings.subtitle",
+      "settings.about.version",
+      "settings.dataSources",
+      "home.emptyBody",
+      "home.installTitle",
+      "home.installIos",
+      "catalog.caption",
+      "ext.caption"
+    ],
+    "identical": []
+  },
+  "keys": {
+    "used": 336,
+    "undeclared": [],
+    "unused": [
+      "app.theme.toggle",
+      "app.settings.open",
+      "app.lang",
+      "workout.weight",
+      "workout.reps",
+      "workout.sets",
+      "workout.markDone",
+      "workout.done",
+      "workout.removeConfirm",
+      "workout.decrease",
+      "workout.increase",
+      "why.rirEasy",
+      "why.rirHard",
+      "why.rule.rirEasy",
+      "why.rule.rirHard",
+      "workout.skipHint",
+      "why.firstBw",
+      "why.firstWeight",
+      "why.timed",
+      "why.bwTimed",
+      "why.bwMax",
+      "why.bwPlusRep",
+      "why.weightPct",
+      "why.weightPlus",
+      "why.plusRep",
+      "why.weightStep",
+      "why.bridgeReps",
+      "why.missed",
+      "why.afterBreak",
+      "why.microDeload",
+      "why.deload",
+      "why.rule.first",
+      "why.rule.timed",
+      "why.rule.bwMax",
+      "why.rule.plusRep",
+      "why.rule.weightStep",
+      "why.rule.bridge",
+      "why.rule.missed",
+      "why.rule.afterBreak",
+      "why.rule.microDeload",
+      "why.rule.weightPct",
+      "why.rule.deload",
+      "workout.whyMore",
+      "workout.whyHide",
+      "backup.err.notJson",
+      "backup.err.notGymbook",
+      "backup.err.badSchema",
+      "backup.err.newerSchema",
+      "settings.showHint",
+      "settings.hint.off",
+      "settings.hint.short",
+      "settings.hint.explain",
+      "eq.bar",
+      "eq.db",
+      "eq.mach",
+      "eq.cable",
+      "eq.bw",
+      "cat.all",
+      "cat.loss",
+      "cat.gain",
+      "cat.maintain",
+      "cat.strength",
+      "cat.sport",
+      "cat.home",
+      "plate.working",
+      "plate.warmup",
+      "plate.leading",
+      "nav.home",
+      "nav.work",
+      "nav.prog",
+      "nav.food",
+      "nav.stat",
+      "textfood.breakfast",
+      "textfood.lunch",
+      "textfood.dinner",
+      "textfood.snack"
+    ]
+  },
+  "hardcoded": [
+    {
+      "file": "src/data/demo.ts",
+      "line": 8,
+      "text": "Овсянка"
+    },
+    {
+      "file": "src/data/demo.ts",
+      "line": 9,
+      "text": "Яйцо куриное"
+    },
+    {
+      "file": "src/data/demo.ts",
+      "line": 10,
+      "text": "Куриная грудка"
+    },
+    {
+      "file": "src/data/demo.ts",
+      "line": 11,
+      "text": "Гречка"
+    },
+    {
+      "file": "src/data/demo.ts",
+      "line": 12,
+      "text": "Творог 5%"
+    },
+    {
+      "file": "src/data/demo.ts",
+      "line": 13,
+      "text": "Банан"
+    },
+    {
+      "file": "src/data/demo.ts",
+      "line": 14,
+      "text": "Лосось"
+    },
+    {
+      "file": "src/data/demo.ts",
+      "line": 15,
+      "text": "Рис"
+    },
+    {
+      "file": "src/data/demo.ts",
+      "line": 19,
+      "text": "Приседания со штангой"
+    },
+    {
+      "file": "src/data/demo.ts",
+      "line": 20,
+      "text": "Жим штанги лёжа"
+    },
+    {
+      "file": "src/data/demo.ts",
+      "line": 21,
+      "text": "Тяга штанги в наклоне"
+    },
+    {
+      "file": "src/data/demo.ts",
+      "line": 22,
+      "text": "Жим штанги стоя"
+    },
+    {
+      "file": "src/data/demo.ts",
+      "line": 35,
+      "text": "Полный корпус · База"
+    },
+    {
+      "file": "src/data/demo.ts",
+      "line": 38,
+      "text": "День A"
+    },
+    {
+      "file": "src/data/demo.ts",
+      "line": 39,
+      "text": "День B"
+    },
+    {
+      "file": "src/data/demo.ts",
+      "line": 69,
+      "text": "Овсянка"
+    },
+    {
+      "file": "src/data/demo.ts",
+      "line": 69,
+      "text": "Яйцо куриное"
+    },
+    {
+      "file": "src/data/demo.ts",
+      "line": 70,
+      "text": "Куриная грудка"
+    },
+    {
+      "file": "src/data/demo.ts",
+      "line": 70,
+      "text": "Гречка"
+    },
+    {
+      "file": "src/data/demo.ts",
+      "line": 71,
+      "text": "Лосось"
+    },
+    {
+      "file": "src/data/demo.ts",
+      "line": 71,
+      "text": "Рис"
+    },
+    {
+      "file": "src/data/demo.ts",
+      "line": 72,
+      "text": "Творог 5%"
+    },
+    {
+      "file": "src/data/demo.ts",
+      "line": 72,
+      "text": "Банан"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 9,
+      "text": "Куриная грудка (готовая)"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 9,
+      "text": "Мясо/рыба"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 10,
+      "text": "Куриное бедро без кожи"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 10,
+      "text": "Мясо/рыба"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 11,
+      "text": "Индейка, филе"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 11,
+      "text": "Мясо/рыба"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 12,
+      "text": "Говядина отварная, постная"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 12,
+      "text": "Мясо/рыба"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 13,
+      "text": "Свинина, вырезка"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 13,
+      "text": "Мясо/рыба"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 14,
+      "text": "Минтай отварной"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 14,
+      "text": "Мясо/рыба"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 15,
+      "text": "Лосось запечённый"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 15,
+      "text": "Мясо/рыба"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 16,
+      "text": "Тунец в собственном соку"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 16,
+      "text": "Мясо/рыба"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 17,
+      "text": "Креветки варёные"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 17,
+      "text": "Мясо/рыба"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 18,
+      "text": "Яйцо куриное"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 18,
+      "text": "Мясо/рыба"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 19,
+      "text": "Колбаса варёная"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 19,
+      "text": "Мясо/рыба"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 20,
+      "text": "Пельмени варёные"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 20,
+      "text": "Мясо/рыба"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 21,
+      "text": "Молоко 2,5%"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 21,
+      "text": "Молочное/яйца"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 22,
+      "text": "Кефир 1%"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 22,
+      "text": "Молочное/яйца"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 23,
+      "text": "Греческий йогурт 2%"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 23,
+      "text": "Молочное/яйца"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 24,
+      "text": "Творог 5%"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 24,
+      "text": "Молочное/яйца"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 25,
+      "text": "Творог обезжиренный"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 25,
+      "text": "Молочное/яйца"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 26,
+      "text": "Сыр российский"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 26,
+      "text": "Молочное/яйца"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 27,
+      "text": "Сыр плавленый"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 27,
+      "text": "Молочное/яйца"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 28,
+      "text": "Сметана 20%"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 28,
+      "text": "Молочное/яйца"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 29,
+      "text": "Протеиновый порошок"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 29,
+      "text": "Молочное/яйца"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 30,
+      "text": "Овсянка на воде"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 30,
+      "text": "Крупы/гарниры"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 31,
+      "text": "Овсяные хлопья (сухие)"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 31,
+      "text": "Крупы/гарниры"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 32,
+      "text": "Гречка отварная"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 32,
+      "text": "Крупы/гарниры"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 33,
+      "text": "Рис белый отварной"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 33,
+      "text": "Крупы/гарниры"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 34,
+      "text": "Рис бурый отварной"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 34,
+      "text": "Крупы/гарниры"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 35,
+      "text": "Макароны отварные"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 35,
+      "text": "Крупы/гарниры"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 36,
+      "text": "Картофель отварной"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 36,
+      "text": "Крупы/гарниры"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 37,
+      "text": "Пюре картофельное с молоком"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 37,
+      "text": "Крупы/гарниры"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 38,
+      "text": "Картофель фри"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 38,
+      "text": "Крупы/гарниры"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 39,
+      "text": "Фасоль отварная"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 39,
+      "text": "Крупы/гарниры"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 40,
+      "text": "Чечевица отварная"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 40,
+      "text": "Крупы/гарниры"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 41,
+      "text": "Кукурузные хлопья"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 41,
+      "text": "Крупы/гарниры"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 42,
+      "text": "Мюсли с орехами"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 42,
+      "text": "Крупы/гарниры"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 43,
+      "text": "Борщ"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 43,
+      "text": "Крупы/гарниры"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 44,
+      "text": "Куриный суп с вермишелью"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 44,
+      "text": "Крупы/гарниры"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 45,
+      "text": "Банан"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 45,
+      "text": "Овощи/фрукты"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 46,
+      "text": "Яблоко"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 46,
+      "text": "Овощи/фрукты"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 47,
+      "text": "Апельсин"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 47,
+      "text": "Овощи/фрукты"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 48,
+      "text": "Виноград"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 48,
+      "text": "Овощи/фрукты"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 49,
+      "text": "Огурец"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 49,
+      "text": "Овощи/фрукты"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 50,
+      "text": "Помидор"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 50,
+      "text": "Овощи/фрукты"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 51,
+      "text": "Капуста белокочанная"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 51,
+      "text": "Овощи/фрукты"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 52,
+      "text": "Брокколи варёная"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 52,
+      "text": "Овощи/фрукты"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 53,
+      "text": "Морковь"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 53,
+      "text": "Овощи/фрукты"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 54,
+      "text": "Авокадо"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 54,
+      "text": "Овощи/фрукты"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 55,
+      "text": "Хлеб чёрный"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 55,
+      "text": "Хлеб/выпечка"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 56,
+      "text": "Хлеб белый"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 56,
+      "text": "Хлеб/выпечка"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 57,
+      "text": "Лаваш"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 57,
+      "text": "Хлеб/выпечка"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 58,
+      "text": "Блины"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 58,
+      "text": "Хлеб/выпечка"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 59,
+      "text": "Овсяное печенье"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 59,
+      "text": "Хлеб/выпечка"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 60,
+      "text": "Сырники жареные"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 60,
+      "text": "Хлеб/выпечка"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 61,
+      "text": "Оливковое масло"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 61,
+      "text": "Масло/орехи/сладкое"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 62,
+      "text": "Сливочное масло"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 62,
+      "text": "Масло/орехи/сладкое"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 63,
+      "text": "Майонез"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 63,
+      "text": "Масло/орехи/сладкое"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 64,
+      "text": "Арахисовая паста"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 64,
+      "text": "Масло/орехи/сладкое"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 65,
+      "text": "Грецкие орехи"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 65,
+      "text": "Масло/орехи/сладкое"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 66,
+      "text": "Миндаль"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 66,
+      "text": "Масло/орехи/сладкое"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 67,
+      "text": "Шоколад молочный"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 67,
+      "text": "Масло/орехи/сладкое"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 68,
+      "text": "Шоколад горький"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 68,
+      "text": "Масло/орехи/сладкое"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 69,
+      "text": "Сахар"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 69,
+      "text": "Масло/орехи/сладкое"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 70,
+      "text": "Мёд"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 70,
+      "text": "Масло/орехи/сладкое"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 71,
+      "text": "Чай/кофе без сахара"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 71,
+      "text": "Напитки/фастфуд"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 72,
+      "text": "Кола"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 72,
+      "text": "Напитки/фастфуд"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 73,
+      "text": "Апельсиновый сок"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 73,
+      "text": "Напитки/фастфуд"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 74,
+      "text": "Пиво светлое"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 74,
+      "text": "Напитки/фастфуд"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 75,
+      "text": "Вино красное сухое"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 75,
+      "text": "Напитки/фастфуд"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 76,
+      "text": "Пицца пепперони"
+    },
+    {
+      "file": "src/data/foods.ts",
+      "line": 76,
+      "text": "Напитки/фастфуд"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 8,
+      "text": "штанга"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 8,
+      "text": "гантели"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 8,
+      "text": "тренажёр"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 8,
+      "text": "блок"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 8,
+      "text": "свой вес"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 17,
+      "text": "Жим штанги лёжа"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 17,
+      "text": "Грудь"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 17,
+      "text": "Жим гантелей на наклонной"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 17,
+      "text": "Грудь"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 17,
+      "text": "Жим гантелей лёжа"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 17,
+      "text": "Грудь"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 18,
+      "text": "Отжимания"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 18,
+      "text": "Грудь"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 18,
+      "text": "Отжимания на брусьях"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 18,
+      "text": "Грудь"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 18,
+      "text": "Сведение в кроссовере"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 18,
+      "text": "Грудь"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 19,
+      "text": "Жим в тренажёре"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 19,
+      "text": "Грудь"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 20,
+      "text": "Тяга штанги в наклоне"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 20,
+      "text": "Спина"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 20,
+      "text": "Подтягивания"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 20,
+      "text": "Спина"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 20,
+      "text": "Тяга верхнего блока"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 20,
+      "text": "Спина"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 21,
+      "text": "Тяга горизонтального блока"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 21,
+      "text": "Спина"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 21,
+      "text": "Тяга гантели в наклоне"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 21,
+      "text": "Спина"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 22,
+      "text": "Тяга двух гантелей в наклоне"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 22,
+      "text": "Спина"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 22,
+      "text": "Становая тяга"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 22,
+      "text": "Спина"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 22,
+      "text": "Шраги с гантелями"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 22,
+      "text": "Спина"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 23,
+      "text": "Пуловер на блоке"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 23,
+      "text": "Спина"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 24,
+      "text": "Приседания со штангой"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 24,
+      "text": "Ноги"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 24,
+      "text": "Приседания фронтальные"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 24,
+      "text": "Ноги"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 24,
+      "text": "Румынская тяга"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 24,
+      "text": "Ноги"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 25,
+      "text": "Румынская тяга с гантелями"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 25,
+      "text": "Ноги"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 25,
+      "text": "Жим ногами"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 25,
+      "text": "Ноги"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 25,
+      "text": "Выпады с гантелями"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 25,
+      "text": "Ноги"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 26,
+      "text": "Приседание гоблет"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 26,
+      "text": "Ноги"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 26,
+      "text": "Болгарские выпады"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 26,
+      "text": "Ноги"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 26,
+      "text": "Сгибания ног"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 26,
+      "text": "Ноги"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 27,
+      "text": "Разгибания ног"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 27,
+      "text": "Ноги"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 27,
+      "text": "Подъёмы на носки стоя"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 27,
+      "text": "Ноги"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 27,
+      "text": "Подъёмы на носки сидя"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 27,
+      "text": "Ноги"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 28,
+      "text": "Махи гирей (свинг)"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 28,
+      "text": "Ягодицы"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 28,
+      "text": "Ягодичный мост со штангой"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 28,
+      "text": "Ягодицы"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 29,
+      "text": "Жим штанги стоя"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 29,
+      "text": "Плечи"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 29,
+      "text": "Жим гантелей сидя"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 29,
+      "text": "Плечи"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 29,
+      "text": "Махи гантелями в стороны"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 29,
+      "text": "Плечи"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 30,
+      "text": "Махи назад в наклоне"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 30,
+      "text": "Плечи"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 31,
+      "text": "Подъём штанги на бицепс"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 31,
+      "text": "Руки"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 31,
+      "text": "Подъём гантелей на бицепс"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 31,
+      "text": "Руки"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 32,
+      "text": "Молотковые сгибания"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 32,
+      "text": "Руки"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 32,
+      "text": "Французский жим"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 32,
+      "text": "Руки"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 33,
+      "text": "Разгибания на трицепс на блоке"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 33,
+      "text": "Руки"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 33,
+      "text": "Жим узким хватом"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 33,
+      "text": "Руки"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 34,
+      "text": "Планка"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 34,
+      "text": "Кор"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 34,
+      "text": "Скручивания"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 34,
+      "text": "Кор"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 34,
+      "text": "Подъёмы ног в висе"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 34,
+      "text": "Кор"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 35,
+      "text": "Боковая планка"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 35,
+      "text": "Кор"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 35,
+      "text": "Русский твист"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 35,
+      "text": "Кор"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 36,
+      "text": "Бёрпи"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 36,
+      "text": "Кардио"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 36,
+      "text": "Прыжки на тумбу"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 36,
+      "text": "Кардио"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 37,
+      "text": "Кардио: дорожка/велосипед (мин)"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 37,
+      "text": "Кардио"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 63,
+      "text": "Полный корпус · База"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 63,
+      "text": "Новичок"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 64,
+      "text": "Фулбади A/B через тренировку: все мышцы 2–3 раза в неделю. Лучший старт — исследования показывают, ч"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 65,
+      "text": "Мышцы растут от частой стимуляции: фулбади 3×/нед даёт каждой группе 2–3 стимула в неделю — это конс"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 67,
+      "text": "День A"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 67,
+      "text": "Приседания со штангой"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 67,
+      "text": "Жим штанги лёжа"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 67,
+      "text": "Тяга штанги в наклоне"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 67,
+      "text": "Планка"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 68,
+      "text": "День B"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 68,
+      "text": "Приседания со штангой"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 68,
+      "text": "Жим штанги стоя"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 68,
+      "text": "Румынская тяга"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 68,
+      "text": "Подтягивания"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 72,
+      "text": "Классика 5×5"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 72,
+      "text": "Новичок"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 73,
+      "text": "Сильнейшая линейная программа для быстрого роста силы: присед, жим, тяга. A/B чередуются, вес растёт"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 74,
+      "text": "Схема 5×5 — стандарт линейной прогрессии десятилетиями: много подходов на базу, минимальная изоляция"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 76,
+      "text": "День A"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 76,
+      "text": "Приседания со штангой"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 76,
+      "text": "Жим штанги лёжа"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 76,
+      "text": "Тяга штанги в наклоне"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 77,
+      "text": "День B"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 77,
+      "text": "Приседания со штангой"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 77,
+      "text": "Жим штанги стоя"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 77,
+      "text": "Становая тяга"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 81,
+      "text": "Верх/Низ · Масса (PHUL)"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 81,
+      "text": "Средний"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 82,
+      "text": "2 силовых дня (4–6 повт) + 2 дня объёма (10–12). Каждая мышца 2 раза в неделю — золотой стандарт для"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 83,
+      "text": "PHUL совмещает силовую работу (нейральный рост) и объём (гипертрофия). Частота 2×/нед на мышцу подтв"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 85,
+      "text": "Верх · сила"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 85,
+      "text": "Жим штанги лёжа"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 85,
+      "text": "Тяга штанги в наклоне"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 85,
+      "text": "Жим гантелей сидя"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 85,
+      "text": "Подъём штанги на бицепс"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 85,
+      "text": "Разгибания на трицепс на блоке"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 86,
+      "text": "Низ · сила"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 86,
+      "text": "Приседания со штангой"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 86,
+      "text": "Румынская тяга"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 86,
+      "text": "Жим ногами"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 86,
+      "text": "Подъёмы на носки стоя"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 87,
+      "text": "Верх · объём"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 87,
+      "text": "Жим гантелей на наклонной"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 87,
+      "text": "Тяга верхнего блока"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 87,
+      "text": "Тяга горизонтального блока"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 87,
+      "text": "Махи гантелями в стороны"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 87,
+      "text": "Подъём гантелей на бицепс"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 88,
+      "text": "Низ · объём"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 88,
+      "text": "Жим ногами"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 88,
+      "text": "Выпады с гантелями"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 88,
+      "text": "Сгибания ног"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 88,
+      "text": "Подъёмы на носки сидя"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 88,
+      "text": "Скручивания"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 92,
+      "text": "Пуш/Пул/Ноги"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 92,
+      "text": "Средний+"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 93,
+      "text": "Классический PPL: жимы, тяги, ноги — каждый блок 2 раза в неделю. Много объёма, подходит, когда есть"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 94,
+      "text": "PPL позволяет дать каждому мышечному блоку большой недельный объём при достаточном восстановлении — "
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 96,
+      "text": "Пуш"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 96,
+      "text": "Жим штанги лёжа"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 96,
+      "text": "Жим гантелей на наклонной"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 96,
+      "text": "Жим штанги стоя"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 96,
+      "text": "Махи гантелями в стороны"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 96,
+      "text": "Разгибания на трицепс на блоке"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 97,
+      "text": "Пул"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 97,
+      "text": "Подтягивания"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 97,
+      "text": "Тяга штанги в наклоне"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 97,
+      "text": "Тяга верхнего блока"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 97,
+      "text": "Шраги с гантелями"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 97,
+      "text": "Подъём штанги на бицепс"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 97,
+      "text": "Молотковые сгибания"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 98,
+      "text": "Ноги"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 98,
+      "text": "Приседания со штангой"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 98,
+      "text": "Румынская тяга"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 98,
+      "text": "Жим ногами"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 98,
+      "text": "Сгибания ног"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 98,
+      "text": "Подъёмы на носки стоя"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 98,
+      "text": "Скручивания"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 102,
+      "text": "Жиросжигание · Метабол"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 102,
+      "text": "Любой"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 103,
+      "text": "Круговые тренировки на всё тело: 12–16 повторений, отдых 30–45 сек, кардио-финишер. Максимум калорий"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 104,
+      "text": "Силовые в дефиците калорий сохраняют мышцы и смещают похудение в жир (обзор PMC5946208). Круговой фо"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 106,
+      "text": "Круг A"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 106,
+      "text": "Приседание гоблет"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 106,
+      "text": "Жим гантелей лёжа"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 106,
+      "text": "Тяга гантели в наклоне"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 106,
+      "text": "Выпады с гантелями"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 106,
+      "text": "Планка"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 106,
+      "text": "Кардио: дорожка/велосипед (мин)"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 107,
+      "text": "Круг B"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 107,
+      "text": "Жим ногами"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 107,
+      "text": "Тяга горизонтального блока"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 107,
+      "text": "Жим гантелей сидя"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 107,
+      "text": "Отжимания"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 107,
+      "text": "Скручивания"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 107,
+      "text": "Кардио: дорожка/велосипед (мин)"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 108,
+      "text": "Круг C"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 108,
+      "text": "Румынская тяга"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 108,
+      "text": "Тяга верхнего блока"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 108,
+      "text": "Болгарские выпады"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 108,
+      "text": "Махи гантелями в стороны"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 108,
+      "text": "Бёрпи"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 108,
+      "text": "Планка"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 112,
+      "text": "Поддержание · Минимум"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 112,
+      "text": "Любой"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 113,
+      "text": "Минимальная эффективная доза: 2 фулбади по 5 упражнений. Сохраняет силу и мышцы при малых затратах в"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 114,
+      "text": "Исследования показывают: для удержания мышечной массы хватает ~1/3 от «строительного» объёма — главн"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 116,
+      "text": "День A"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 116,
+      "text": "Приседания со штангой"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 116,
+      "text": "Жим штанги лёжа"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 116,
+      "text": "Тяга верхнего блока"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 116,
+      "text": "Жим гантелей сидя"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 116,
+      "text": "Планка"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 117,
+      "text": "День B"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 117,
+      "text": "Румынская тяга"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 117,
+      "text": "Отжимания на брусьях"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 117,
+      "text": "Тяга штанги в наклоне"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 117,
+      "text": "Выпады с гантелями"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 117,
+      "text": "Скручивания"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 121,
+      "text": "Сила · Верх/Низ"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 121,
+      "text": "Средний"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 122,
+      "text": "2 тяжёлых дня (3–5 повт) + 2 объёмных. Рост силы без потери объёма для гипертрофии."
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 123,
+      "text": "Низкие повторения в тяжёлых подходах растут 1ПМ, объёмные дни поддерживают мышцы — гибрид, который и"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 125,
+      "text": "Верх · сила"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 125,
+      "text": "Жим штанги лёжа"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 125,
+      "text": "Тяга штанги в наклоне"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 125,
+      "text": "Жим гантелей сидя"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 125,
+      "text": "Подтягивания"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 126,
+      "text": "Низ · сила"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 126,
+      "text": "Приседания со штангой"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 126,
+      "text": "Становая тяга"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 126,
+      "text": "Жим ногами"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 126,
+      "text": "Подъёмы на носки стоя"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 127,
+      "text": "Верх · объём"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 127,
+      "text": "Жим гантелей на наклонной"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 127,
+      "text": "Тяга верхнего блока"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 127,
+      "text": "Махи гантелями в стороны"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 127,
+      "text": "Подъём штанги на бицепс"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 127,
+      "text": "Французский жим"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 128,
+      "text": "Низ · объём"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 128,
+      "text": "Жим ногами"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 128,
+      "text": "Выпады с гантелями"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 128,
+      "text": "Сгибания ног"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 128,
+      "text": "Скручивания"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 132,
+      "text": "Дома · Гантели"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 132,
+      "text": "Любой"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 133,
+      "text": "Всё, что нужно дома: пара гантелей и турник (по желанию). A/B чередование, можно делать в быстром те"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 134,
+      "text": "Гантели закрывают все основные движения: присед, тягу, жим. Прогрессия повторений до 16 отлично рабо"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 136,
+      "text": "День A"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 136,
+      "text": "Приседание гоблет"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 136,
+      "text": "Отжимания"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 136,
+      "text": "Тяга гантели в наклоне"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 136,
+      "text": "Жим гантелей сидя"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 136,
+      "text": "Планка"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 137,
+      "text": "День B"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 137,
+      "text": "Румынская тяга с гантелями"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 137,
+      "text": "Болгарские выпады"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 137,
+      "text": "Тяга двух гантелей в наклоне"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 137,
+      "text": "Подъём гантелей на бицепс"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 137,
+      "text": "Скручивания"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 141,
+      "text": "Пауэрлифтинг · СБД"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 141,
+      "text": "Опытный"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 142,
+      "text": "Специализация по соревновательным движениям: присед, жим, становая — тяжёлые топ-подходы + подводящи"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 143,
+      "text": "Специфичность: соревновательное движение тренируется часто и тяжело, вспомогательные упражнения закр"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 145,
+      "text": "День 1 · Присед"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 145,
+      "text": "Приседания со штангой"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 145,
+      "text": "Приседания фронтальные"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 145,
+      "text": "Сгибания ног"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 145,
+      "text": "Скручивания"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 146,
+      "text": "День 2 · Жим"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 146,
+      "text": "Жим штанги лёжа"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 146,
+      "text": "Жим узким хватом"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 146,
+      "text": "Тяга штанги в наклоне"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 146,
+      "text": "Разгибания на трицепс на блоке"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 147,
+      "text": "День 3 · Тяга"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 147,
+      "text": "Становая тяга"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 147,
+      "text": "Подтягивания"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 147,
+      "text": "Румынская тяга"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 147,
+      "text": "Планка"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 148,
+      "text": "День 4 · Доп"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 148,
+      "text": "Жим штанги лёжа"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 148,
+      "text": "Тяга горизонтального блока"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 148,
+      "text": "Жим гантелей сидя"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 148,
+      "text": "Подъём штанги на бицепс"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 152,
+      "text": "Бодибилдинг · Сплит"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 152,
+      "text": "Средний+"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 153,
+      "text": "Бро-сплит по группам: 5 дней, каждая мышца раз в неделю, но с большим объёмом 8–12 повторений и изол"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 154,
+      "text": "Для опытных сплит даёт высокий объём за сессию — по данным о дозировке объёма (Schoenfeld 2017) это "
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 156,
+      "text": "Грудь + трицепс"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 156,
+      "text": "Жим штанги лёжа"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 156,
+      "text": "Жим гантелей на наклонной"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 156,
+      "text": "Сведение в кроссовере"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 156,
+      "text": "Отжимания на брусьях"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 156,
+      "text": "Разгибания на трицепс на блоке"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 156,
+      "text": "Французский жим"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 157,
+      "text": "Спина + бицепс"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 157,
+      "text": "Подтягивания"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 157,
+      "text": "Тяга штанги в наклоне"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 157,
+      "text": "Тяга верхнего блока"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 157,
+      "text": "Пуловер на блоке"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 157,
+      "text": "Подъём штанги на бицепс"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 157,
+      "text": "Молотковые сгибания"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 158,
+      "text": "Ноги"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 158,
+      "text": "Приседания со штангой"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 158,
+      "text": "Румынская тяга"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 158,
+      "text": "Жим ногами"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 158,
+      "text": "Сгибания ног"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 158,
+      "text": "Разгибания ног"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 158,
+      "text": "Подъёмы на носки стоя"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 159,
+      "text": "Плечи + кор"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 159,
+      "text": "Жим гантелей сидя"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 159,
+      "text": "Махи гантелями в стороны"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 159,
+      "text": "Махи назад в наклоне"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 159,
+      "text": "Шраги с гантелями"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 159,
+      "text": "Скручивания"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 159,
+      "text": "Планка"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 160,
+      "text": "Руки"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 160,
+      "text": "Подъём гантелей на бицепс"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 160,
+      "text": "Молотковые сгибания"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 160,
+      "text": "Французский жим"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 160,
+      "text": "Разгибания на трицепс на блоке"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 160,
+      "text": "Жим узким хватом"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 164,
+      "text": "Функционал / Кроссфит"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 164,
+      "text": "Средний"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 165,
+      "text": "Сила (3–5 повт) + взрывная и кондиционирующая работа: бёрпи, тумба, свинги, кардио-финишер."
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 166,
+      "text": "Силовая база + метаболические WOD-элементы развивают одновременно силу, мощность и выносливость — ка"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 168,
+      "text": "День A"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 168,
+      "text": "Приседания со штангой"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 168,
+      "text": "Жим штанги стоя"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 168,
+      "text": "Подтягивания"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 168,
+      "text": "Бёрпи"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 168,
+      "text": "Кардио: дорожка/велосипед (мин)"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 169,
+      "text": "День B"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 169,
+      "text": "Становая тяга"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 169,
+      "text": "Отжимания на брусьях"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 169,
+      "text": "Тяга гантели в наклоне"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 169,
+      "text": "Прыжки на тумбу"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 169,
+      "text": "Планка"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 170,
+      "text": "День C"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 170,
+      "text": "Жим штанги лёжа"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 170,
+      "text": "Махи гирей (свинг)"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 170,
+      "text": "Выпады с гантелями"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 170,
+      "text": "Бёрпи"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 170,
+      "text": "Кардио: дорожка/велосипед (мин)"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 174,
+      "text": "Бегунам · Сила"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 174,
+      "text": "Любой"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 175,
+      "text": "Силовая поддержка для бега: присед, румынская тяга, выпады, кор. Редкие 2 дня, не мешают беговым объ"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 176,
+      "text": "Силовые улучшают беговую экономичность и снижают риск травм (многочисленные обзоры по endurance-спор"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 178,
+      "text": "День A"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 178,
+      "text": "Приседания со штангой"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 178,
+      "text": "Румынская тяга"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 178,
+      "text": "Выпады с гантелями"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 178,
+      "text": "Подъёмы на носки стоя"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 178,
+      "text": "Планка"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 179,
+      "text": "День B"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 179,
+      "text": "Ягодичный мост со штангой"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 179,
+      "text": "Жим ногами"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 179,
+      "text": "Болгарские выпады"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 179,
+      "text": "Боковая планка"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 179,
+      "text": "Прыжки на тумбу"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 183,
+      "text": "Единоборства · Взрыв"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 183,
+      "text": "Средний"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 184,
+      "text": "Сила и взрывная мощность для бойцов: база 4–7 повт, плиометрика, кор. Ставить в дни без спаррингов."
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 185,
+      "text": "Взрывная работа (тумба, свинги) рядом с тяжёлой базой переносится в удар и клинч лучше, чем «качалка"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 187,
+      "text": "День A"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 187,
+      "text": "Приседания со штангой"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 187,
+      "text": "Тяга штанги в наклоне"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 187,
+      "text": "Жим штанги стоя"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 187,
+      "text": "Прыжки на тумбу"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 187,
+      "text": "Планка"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 188,
+      "text": "День B"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 188,
+      "text": "Становая тяга"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 188,
+      "text": "Подтягивания"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 188,
+      "text": "Жим штанги лёжа"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 188,
+      "text": "Бёрпи"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 188,
+      "text": "Скручивания"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 189,
+      "text": "День C"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 189,
+      "text": "Болгарские выпады"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 189,
+      "text": "Жим гантелей сидя"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 189,
+      "text": "Махи гирей (свинг)"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 189,
+      "text": "Отжимания"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 189,
+      "text": "Кардио: дорожка/велосипед (мин)"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 199,
+      "text": "Все"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 200,
+      "text": "Похудение"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 201,
+      "text": "Масса"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 202,
+      "text": "Поддержание"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 203,
+      "text": "Сила"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 204,
+      "text": "Спортсменам"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 205,
+      "text": "Дома"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 209,
+      "text": "Похудение"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 210,
+      "text": "Масса"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 211,
+      "text": "Поддержание"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 212,
+      "text": "Сила"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 213,
+      "text": "Спортсменам"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 214,
+      "text": "Дома"
+    },
+    {
+      "file": "src/data/programs.ts",
+      "line": 226,
+      "text": "Своё"
+    },
+    {
+      "file": "src/domain/calories.ts",
+      "line": 115,
+      "text": "Сбалансированно"
+    },
+    {
+      "file": "src/domain/calories.ts",
+      "line": 116,
+      "text": "Высокобелково"
+    },
+    {
+      "file": "src/domain/calories.ts",
+      "line": 117,
+      "text": "Низкоуглеводно"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 8,
+      "text": "яйцо куриное"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 9,
+      "text": "банан"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 10,
+      "text": "яблоко"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 11,
+      "text": "апельсин"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 12,
+      "text": "авокадо"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 13,
+      "text": "хлеб белый"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 14,
+      "text": "хлеб чёрный"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 15,
+      "text": "сыр российский"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 16,
+      "text": "сыр плавленый"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 17,
+      "text": "грецкие орехи"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 18,
+      "text": "миндаль"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 23,
+      "text": "Яйцо куриное"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 23,
+      "text": "Яйцо куриное"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 23,
+      "text": "Яйцо куриное"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 23,
+      "text": "Яйцо куриное"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 24,
+      "text": "Гречка отварная"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 24,
+      "text": "Гречка отварная"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 24,
+      "text": "Гречка отварная"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 25,
+      "text": "Рис белый отварной"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 25,
+      "text": "Рис белый отварной"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 26,
+      "text": "Молоко 2,5%"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 26,
+      "text": "Молоко 2,5%"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 27,
+      "text": "Творог 5%"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 27,
+      "text": "Творог 5%"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 28,
+      "text": "Овсянка на воде"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 28,
+      "text": "Овсянка на воде"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 28,
+      "text": "Овсянка на воде"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 29,
+      "text": "Банан"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 29,
+      "text": "Банан"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 30,
+      "text": "Яблоко"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 30,
+      "text": "Яблоко"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 31,
+      "text": "Апельсин"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 31,
+      "text": "Апельсин"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 32,
+      "text": "Куриная грудка (готовая)"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 32,
+      "text": "Куриная грудка (готовая)"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 32,
+      "text": "Куриная грудка (готовая)"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 33,
+      "text": "Индейка, филе"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 34,
+      "text": "Говядина отварная, постная"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 35,
+      "text": "Лосось запечённый"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 35,
+      "text": "Лосось запечённый"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 36,
+      "text": "Хлеб белый"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 36,
+      "text": "Хлеб белый"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 37,
+      "text": "Сливочное масло"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 37,
+      "text": "Сливочное масло"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 37,
+      "text": "Сливочное масло"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 38,
+      "text": "Сыр российский"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 38,
+      "text": "Сыр российский"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 39,
+      "text": "Кефир 1%"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 39,
+      "text": "Кефир 1%"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 40,
+      "text": "Греческий йогурт 2%"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 40,
+      "text": "Греческий йогурт 2%"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 41,
+      "text": "Картофель отварной"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 41,
+      "text": "Картофель отварной"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 41,
+      "text": "Картофель отварной"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 42,
+      "text": "Макароны отварные"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 42,
+      "text": "Макароны отварные"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 43,
+      "text": "Огурец"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 43,
+      "text": "Огурец"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 44,
+      "text": "Помидор"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 44,
+      "text": "Помидор"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 45,
+      "text": "Грецкие орехи"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 45,
+      "text": "Грецкие орехи"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 46,
+      "text": "Миндаль"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 46,
+      "text": "Миндаль"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 47,
+      "text": "Шоколад молочный"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 47,
+      "text": "Шоколад молочный"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 48,
+      "text": "Мёд"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 48,
+      "text": "Мёд"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 48,
+      "text": "Мёд"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 49,
+      "text": "Сахар"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 49,
+      "text": "Сахар"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 50,
+      "text": "Чай/кофе без сахара"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 50,
+      "text": "Чай/кофе без сахара"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 53,
+      "text": "е"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 56,
+      "text": "ями"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 56,
+      "text": "ами"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 56,
+      "text": "ов"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 56,
+      "text": "ев"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 56,
+      "text": "ей"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 56,
+      "text": "ом"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 56,
+      "text": "ем"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 56,
+      "text": "ой"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 56,
+      "text": "ия"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 56,
+      "text": "ая"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 56,
+      "text": "ое"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 56,
+      "text": "ую"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 56,
+      "text": "ю"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 56,
+      "text": "я"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 56,
+      "text": "а"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 56,
+      "text": "у"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 56,
+      "text": "е"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 56,
+      "text": "о"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 56,
+      "text": "ы"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 56,
+      "text": "и"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 81,
+      "text": "кг"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 81,
+      "text": "г"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 81,
+      "text": "л"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 81,
+      "text": "мл"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 82,
+      "text": "стакан"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 82,
+      "text": "стакана"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 82,
+      "text": "стаканов"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 83,
+      "text": "ст.л"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 83,
+      "text": "ст.л."
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 83,
+      "text": "ложка"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 83,
+      "text": "ложки"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 83,
+      "text": "ложек"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 84,
+      "text": "ч.л"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 84,
+      "text": "ч.л."
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 85,
+      "text": "зубчик"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 85,
+      "text": "зубчика"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 87,
+      "text": "шт"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 87,
+      "text": "штук"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 87,
+      "text": "штуки"
+    },
+    {
+      "file": "src/domain/foodText.ts",
+      "line": 87,
+      "text": "ед"
+    },
+    {
+      "file": "src/domain/storage.ts",
+      "line": 39,
+      "text": "Б"
+    },
+    {
+      "file": "src/domain/storage.ts",
+      "line": 40,
+      "text": "КБ"
+    },
+    {
+      "file": "src/domain/storage.ts",
+      "line": 42,
+      "text": "МБ"
+    },
+    {
+      "file": "src/ui/screens/Workout.tsx",
+      "line": 262,
+      "text": "кг ×"
+    },
+    {
+      "file": "src/ui/screens/Workout.tsx",
+      "line": 331,
+      "text": "кг ×"
+    }
+  ],
+  "format": {
+    "ru": {
+      "locale": "ru-RU",
+      "rows": [
+        {
+          "v": "0",
+          "fmt": "0",
+          "fmtWeight": "0"
+        },
+        {
+          "v": "0.5",
+          "fmt": "1",
+          "fmtWeight": "0,5"
+        },
+        {
+          "v": "12.5",
+          "fmt": "13",
+          "fmtWeight": "12,5"
+        },
+        {
+          "v": "12.25",
+          "fmt": "12",
+          "fmtWeight": "12,3"
+        },
+        {
+          "v": "1000",
+          "fmt": "1 000",
+          "fmtWeight": "1 000"
+        },
+        {
+          "v": "1234.56",
+          "fmt": "1 235",
+          "fmtWeight": "1 234,6"
+        },
+        {
+          "v": "999999",
+          "fmt": "999 999",
+          "fmtWeight": "999 999"
+        },
+        {
+          "v": "1000000000",
+          "fmt": "1 000 000 000",
+          "fmtWeight": "1 000 000 000"
+        },
+        {
+          "v": "-0.5",
+          "fmt": "-0",
+          "fmtWeight": "-0,5"
+        },
+        {
+          "v": "Infinity",
+          "fmt": "∞",
+          "fmtWeight": "∞"
+        },
+        {
+          "v": "NaN",
+          "fmt": "не число",
+          "fmtWeight": "не число"
+        }
+      ],
+      "parse": {
+        "0": 0,
+        "12,5": 12.5,
+        "12.5": 12.5,
+        "1 234": 0,
+        "": 0,
+        "abc": 0,
+        "-5": -5,
+        "1e3": 1000,
+        " 7 ": 7
+      }
+    },
+    "en": {
+      "locale": "en-GB",
+      "rows": [
+        {
+          "v": "0",
+          "fmt": "0",
+          "fmtWeight": "0"
+        },
+        {
+          "v": "0.5",
+          "fmt": "1",
+          "fmtWeight": "0.5"
+        },
+        {
+          "v": "12.5",
+          "fmt": "13",
+          "fmtWeight": "12.5"
+        },
+        {
+          "v": "12.25",
+          "fmt": "12",
+          "fmtWeight": "12.3"
+        },
+        {
+          "v": "1000",
+          "fmt": "1,000",
+          "fmtWeight": "1,000"
+        },
+        {
+          "v": "1234.56",
+          "fmt": "1,235",
+          "fmtWeight": "1,234.6"
+        },
+        {
+          "v": "999999",
+          "fmt": "999,999",
+          "fmtWeight": "999,999"
+        },
+        {
+          "v": "1000000000",
+          "fmt": "1,000,000,000",
+          "fmtWeight": "1,000,000,000"
+        },
+        {
+          "v": "-0.5",
+          "fmt": "-0",
+          "fmtWeight": "-0.5"
+        },
+        {
+          "v": "Infinity",
+          "fmt": "∞",
+          "fmtWeight": "∞"
+        },
+        {
+          "v": "NaN",
+          "fmt": "NaN",
+          "fmtWeight": "NaN"
+        }
+      ],
+      "parse": {
+        "0": 0,
+        "12,5": 12.5,
+        "12.5": 12.5,
+        "1 234": 0,
+        "": 0,
+        "abc": 0,
+        "-5": -5,
+        "1e3": 1000,
+        " 7 ": 7
+      }
+    }
+  }
+}

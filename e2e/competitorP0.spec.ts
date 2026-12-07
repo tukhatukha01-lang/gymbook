@@ -31,16 +31,17 @@ test('второй слой «почему» раскрывается по та�
   await expect(page.locator('.ex-why')).toContainText('Правило можно поменять');
 });
 
-test('дробный вес «12,5» сохраняется как 12.5', async ({ page }) => {
+test('дробный вес «12,5» сохраняется как 12.5 в подходе', async ({ page }) => {
   await seed(page, makeDB(0));
-  const weight = page.getByRole('textbox', { name: 'Вес, кг' });
-  await weight.fill('12,5');
   await page.locator('.btn.confirm').first().click();
+  const weight = page.getByRole('textbox', { name: 'Вес подхода 1, кг' });
+  await weight.fill('12,5');
   const saved = await page.evaluate(() => {
     const data = JSON.parse(localStorage.getItem('gymbook.v1')!);
     return data.log.find((h: { d: string }) => h.d !== '2026-09-01');
   });
-  expect(saved.items[0].w).toBe(12.5);
+  expect(saved.items[0].setsLog[0].w).toBe(12.5);
+  expect(saved.items[0].w).toBe(12.5); // агрегат синхронизирован
 });
 
 test('таймер отдыха переживает перезагрузку страницы', async ({ page }) => {
@@ -86,24 +87,25 @@ test('удаление записи без confirm, с undo-тостом', async
   expect(restored).toBe(1);
 });
 
-test('степперы ±шаг снаряда меняют вес без клавиатуры', async ({ page }) => {
+test('правка подхода: вес и повторы меняются прямо в списке', async ({ page }) => {
   await seed(page, makeDB(0));
-  const weight = page.getByRole('textbox', { name: 'Вес, кг' });
-  await expect(weight).toHaveValue('55');
-  const stepper = page.locator('.stepper').first();
-  await stepper.getByRole('button', { name: 'Увеличить' }).click();
-  await expect(weight).toHaveValue('57.5'); // шаг штанги 2,5 кг
-  await stepper.getByRole('button', { name: 'Уменьшить' }).click();
-  await expect(weight).toHaveValue('55');
+  await page.locator('.btn.confirm').first().click();
+  await expect(page.locator('.set-row')).toHaveCount(1);
+  await page.getByRole('textbox', { name: 'Вес подхода 1, кг' }).fill('57.5');
+  await page.getByRole('spinbutton', { name: 'Повторы подхода 1' }).fill('12');
+  const saved = await page.evaluate(() => {
+    const data = JSON.parse(localStorage.getItem('gymbook.v1')!);
+    return data.log.find((h: { d: string }) => h.d !== '2026-09-01');
+  });
+  expect(saved.items[0].setsLog).toEqual([{ w: 57.5, r: 12 }]);
+  expect(saved.items[0]).toMatchObject({ w: 57.5, r: 12, s: 1 });
 });
 
 test('live-PR: рекорд показывается бейджем, итоги — после финиша', async ({ page }) => {
   await seed(page, makeDB(0));
-  await page.locator('.btn.confirm').first().click();
-  // Поднимаем вес: 57,5×9 выше прошлого 55×9 по расчётному 1ПМ → рекорд.
-  await page.getByRole('button', { name: 'Готово ✓' }).click();
-  await page.locator('.stepper').first().getByRole('button', { name: 'Увеличить' }).click();
-  await page.locator('.btn.confirm').first().click();
+  // Подсказка предлагает 55 кг × 10 — это выше прошлого 55×9 по расчётному 1ПМ → рекорд.
+  await page.getByRole('button', { name: 'Применить подсказку' }).click();
+  await expect(page.locator('.set-row')).toHaveCount(1);
   await expect(page.locator('.pr-badge').first()).toBeVisible();
 
   await page.getByRole('button', { name: '✅ Завершить тренировку' }).click();

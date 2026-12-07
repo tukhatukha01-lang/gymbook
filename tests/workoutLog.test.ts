@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { defaultDB } from '../src/data/db';
-import { setWorkoutValues, setWorkoutField, toggleWorkoutDone, removeWorkoutItem, setExerciseNote, setSwap, setRir } from '../src/data/workout';
+import { setWorkoutValues, setWorkoutField, toggleWorkoutDone, removeWorkoutItem, setExerciseNote, setSwap, setRir, addWorkoutSet, updateWorkoutSet, removeWorkoutSet } from '../src/data/workout';
 
 const today = '2026-12-07';
 const key = 'p|0|A|Жим|0';
@@ -81,6 +81,44 @@ describe('setExerciseNote (заметки к упражнениям)', () => {
     const next = setExerciseNote(db, 'Жим', 'x');
     expect(db.notes).toEqual({});
     expect(next).not.toBe(db);
+  });
+});
+
+describe('посерийная запись: addWorkoutSet / updateWorkoutSet / removeWorkoutSet', () => {
+  it('добавляет подход, отмечает упражнение и синхронизирует агрегаты', () => {
+    let db = addWorkoutSet(dbWithEntry(), today, key, 'Жим', 'A', { w: 60, r: 8 });
+    db = addWorkoutSet(db, today, key, 'Жим', 'A', { w: 62.5, r: 6 });
+    const item = db.log.find((h) => h.d === today)!.items[0];
+    expect(item.setsLog).toEqual([
+      { w: 60, r: 8 },
+      { w: 62.5, r: 6 },
+    ]);
+    expect(item).toMatchObject({ w: 62.5, r: 6, s: 2, done: true });
+  });
+
+  it('меняет вес/повторы конкретного подхода', () => {
+    let db = addWorkoutSet(dbWithEntry(), today, key, 'Жим', 'A', { w: 60, r: 8 });
+    db = addWorkoutSet(db, today, key, 'Жим', 'A', { w: 60, r: 8 });
+    db = updateWorkoutSet(db, today, key, 'Жим', 'A', 0, { w: 55, r: 10 });
+    const item = db.log.find((h) => h.d === today)!.items[0];
+    expect(item.setsLog![0]).toEqual({ w: 55, r: 10 });
+    expect(item.setsLog![1]).toEqual({ w: 60, r: 8 });
+  });
+
+  it('удаляет подход; последний подход удаляет запись упражнения', () => {
+    let db = addWorkoutSet(dbWithEntry(), today, key, 'Жим', 'A', { w: 60, r: 8 });
+    db = addWorkoutSet(db, today, key, 'Жим', 'A', { w: 60, r: 8 });
+    db = removeWorkoutSet(db, today, key, 'Жим', 'A', 0);
+    expect(db.log.find((h) => h.d === today)!.items[0].setsLog).toEqual([{ w: 60, r: 8 }]);
+    db = removeWorkoutSet(db, today, key, 'Жим', 'A', 0);
+    expect(db.log.find((h) => h.d === today)!.items).toHaveLength(0);
+  });
+
+  it('toggleWorkoutDone для новой записи создаёт один подход', () => {
+    const db = toggleWorkoutDone(dbWithEntry(), today, key, 'Жим', 'A', { w: 50, r: 8, s: 3 });
+    const item = db.log.find((h) => h.d === today)!.items[0];
+    expect(item.setsLog).toEqual([{ w: 50, r: 8 }]);
+    expect(item).toMatchObject({ done: true, s: 1 });
   });
 });
 

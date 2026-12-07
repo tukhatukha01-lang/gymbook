@@ -3,6 +3,7 @@
 
 import type { DB, LogEntry, LogItem } from '../types';
 import { findItem } from '../domain/workout';
+import { addSet, updateSet, removeSet, syncAggregates } from '../domain/sets';
 
 export type WorkoutField = 'w' | 'r' | 's';
 
@@ -90,6 +91,77 @@ export function setExerciseNote(db: DB, name: string, text: string): DB {
   return { ...db, notes };
 }
 
+/** Добавить подход к упражнению (посерийная запись). Записанный подход отмечает упражнение. */
+export function addWorkoutSet(
+  db: DB,
+  today: string,
+  key: string,
+  name: string,
+  dayName: string,
+  set: { w: number; r: number },
+): DB {
+  return withTodayEntry(db, today, (entry) => {
+    const existed = !!findItem(entry, key, name, dayName);
+    const it = withItem(entry, key, name, dayName, { w: set.w, r: set.r, s: 1 });
+    if (!existed) it.setsLog = []; // новый формат: подходы добавляются по одному
+    const next = addSet(it, set);
+    it.setsLog = next.setsLog;
+    it.w = next.w;
+    it.r = next.r;
+    it.s = next.s;
+    it.done = true;
+    it.day = dayName;
+  });
+}
+
+/** Изменить вес/повторы конкретного подхода. */
+export function updateWorkoutSet(
+  db: DB,
+  today: string,
+  key: string,
+  name: string,
+  dayName: string,
+  index: number,
+  patch: { w?: number; r?: number },
+): DB {
+  return withTodayEntry(db, today, (entry) => {
+    const it = withItem(entry, key, name, dayName, { w: 0, r: 0, s: 1 });
+    const next = updateSet(it, index, patch);
+    it.setsLog = next.setsLog;
+    it.w = next.w;
+    it.r = next.r;
+    it.s = next.s;
+  });
+}
+
+/** Удалить подход; если подходов не осталось — убрать запись упражнения. */
+export function removeWorkoutSet(
+  db: DB,
+  today: string,
+  key: string,
+  name: string,
+  dayName: string,
+  index: number,
+): DB {
+  return withTodayEntry(db, today, (entry) => {
+    const it = withItem(entry, key, name, dayName, { w: 0, r: 0, s: 1 });
+    const next = removeSet(it, index);
+    if (!next.setsLog || !next.setsLog.length) {
+      entry.items = entry.items.filter((x) => x !== it);
+      return;
+    }
+    it.setsLog = next.setsLog;
+    syncToItem(it, next);
+  });
+}
+
+function syncToItem(target: LogItem, source: LogItem): void {
+  target.setsLog = source.setsLog;
+  target.w = source.w;
+  target.r = source.r;
+  target.s = source.s;
+}
+
 /** Записать вес/повторы/подходы разом (применение подсказки прогрессии). */
 export function setWorkoutValues(
   db: DB,
@@ -117,7 +189,16 @@ export function toggleWorkoutDone(
   defaults: ItemDefaults,
 ): DB {
   return withTodayEntry(db, today, (entry) => {
+    const existed = !!findItem(entry, key, name, dayName);
     const it = withItem(entry, key, name, dayName, defaults);
+    if (!existed && !it.setsLog?.length) {
+      // Совместимость: первое нажатие «выполнено» записывает один подход из подсказки.
+      it.setsLog = [{ w: Math.max(0, +defaults.w || 0), r: Math.max(0, +defaults.r || 0) }];
+      const synced = syncAggregates(it);
+      it.w = synced.w;
+      it.r = synced.r;
+      it.s = synced.s;
+    }
     it.done = !it.done;
     it.day = it.done ? dayName : '';
   });

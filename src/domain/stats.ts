@@ -1,6 +1,7 @@
 import type { LogEntry } from '../types';
 import { tonnageOf, weekKey, weekTonnage, rnd05 } from './progression';
 import { dkey } from './dates';
+import { bestSet, itemSets } from './sets';
 
 /** Тоннаж за конкретный день. */
 export function dayVolume(log: LogEntry[], ds: string): number {
@@ -38,14 +39,16 @@ export function lastWeekMondays(n: number): Date[] {
   return out;
 }
 
-/** Личные рекорды: лучший вес (а при равном весе — больше повторов) по упражнению. */
+/** Личные рекорды: лучший подход (по весу, при равенстве — по повторам) по упражнению. */
 export function bestRecords(log: LogEntry[]): { n: string; w: number; r: number }[] {
   const best: Record<string, { w: number; r: number }> = {};
   log.forEach((h) =>
     (h.items || []).forEach((i) => {
-      if (!i.done || !(+i.w > 0)) return;
-      const b = best[i.n];
-      if (!b || +i.w > b.w || (+i.w === b.w && +i.r > b.r)) best[i.n] = { w: +i.w, r: +i.r };
+      if (!i.done) return;
+      const b = bestSet(i);
+      if (!b || !(b.w > 0)) return;
+      const cur = best[i.n];
+      if (!cur || b.w > cur.w || (b.w === cur.w && b.r > cur.r)) best[i.n] = { w: +b.w, r: +b.r };
     }),
   );
   return Object.entries(best)
@@ -73,8 +76,10 @@ export function rmTable(e1rm: number, repsList: number[] = [1, 3, 5, 8, 10, 12])
 export function exerciseSeries(log: LogEntry[], name: string, n = 12): { d: string; e1rm: number }[] {
   const out: { d: string; e1rm: number }[] = [];
   for (const h of log) {
-    const it = (h.items || []).find((i) => i.n === name && i.done && +i.w > 0);
-    if (it) out.push({ d: h.d, e1rm: oneRepMax(+it.w, +it.r) });
+    const it = (h.items || []).find((i) => i.n === name && i.done);
+    if (!it) continue;
+    const b = bestSet(it);
+    if (b && +b.w > 0) out.push({ d: h.d, e1rm: oneRepMax(+b.w, +b.r) });
   }
   return out.slice(-n);
 }
@@ -86,7 +91,12 @@ export function isRecord(log: LogEntry[], name: string, w: number, r: number, ex
   return !log.some(
     (h) =>
       h.d !== excludeDate &&
-      (h.items || []).some((i) => i.done && i.n === name && +i.w > 0 && oneRepMax(+i.w, +i.r) >= e1),
+      (h.items || []).some(
+        (i) =>
+          i.done &&
+          i.n === name &&
+          itemSets(i).some((s) => +s.w > 0 && oneRepMax(+s.w, +s.r) >= e1),
+      ),
   );
 }
 
@@ -111,18 +121,23 @@ export function sessionSummary(log: LogEntry[], today: string): SessionSummary {
     .pop();
   const prevVolume = prev ? tonnageOf(prev) : 0;
   const prs = cur
-    ? cur.items.filter((i) => i.done && +i.w > 0 && isRecord(log, i.n, +i.w, +i.r, today)).length
+    ? cur.items.filter((i) => {
+        if (!i.done) return false;
+        return itemSets(i).some((s) => +s.w > 0 && isRecord(log, i.n, +s.w, +s.r, today));
+      }).length
     : 0;
   const deltaPct = prevVolume > 0 ? Math.round(((volume - prevVolume) / prevVolume) * 100) : null;
   return { volume, prevVolume, deltaPct, prs };
 }
 
-/** Последние выполненные подходы упражнения (от новых к старым). */
+/** Последние выполненные подходы упражнения (от новых к старым; лучший подход сессии). */
 export function recentResults(log: LogEntry[], name: string, n = 3): { d: string; w: number; r: number }[] {
   const out: { d: string; w: number; r: number }[] = [];
   for (let i = log.length - 1; i >= 0 && out.length < n; i--) {
     const it = (log[i].items || []).find((x) => x.n === name && x.done);
-    if (it) out.push({ d: log[i].d, w: +it.w, r: +it.r });
+    if (!it) continue;
+    const b = bestSet(it);
+    out.push({ d: log[i].d, w: b ? +b.w : +it.w, r: b ? +b.r : +it.r });
   }
   return out;
 }

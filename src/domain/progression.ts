@@ -4,6 +4,7 @@
 
 import type { ExerciseSlot, LogEntry, LogItem, Settings } from '../types';
 import type { TKey } from '../i18n';
+import { itemSets, lastSet, itemVolume } from './sets';
 
 export const STARTW: Record<string, number> = { bar: 30, db: 10, mach: 20, cable: 15, bw: 0 };
 export const INC: Record<string, number> = { bar: 2.5, db: 2, mach: 5, cable: 2.5, bw: 0 };
@@ -31,10 +32,12 @@ export function lastPerf(log: LogEntry[], name: string): LastPerf | null {
     const it = (h.items || []).find((x) => x.n === name && x.done);
     if (!it) continue;
     if (!best || h.d > best.d) {
+      // Новый формат: берём последний подход и число подходов; старый — агрегаты w/r/s.
+      const ls = lastSet(it);
       best = {
-        w: +it.w,
-        r: +it.r,
-        s: +it.s,
+        w: ls ? +ls.w : +it.w,
+        r: ls ? +ls.r : +it.r,
+        s: Math.max(1, itemSets(it).length),
         d: h.d,
         rir: typeof it.rir === 'number' ? it.rir : undefined,
       };
@@ -266,8 +269,9 @@ export function suggest(
   return { w, r, s, why, whyVars, whyDetail };
 }
 
+/** Объём подхода с учётом посерийной записи (сумма вес×повторы выполненных подходов). */
 export function tonOf(it: LogItem): number {
-  return +it.w > 0 && it.done ? +it.w * +it.r * +it.s : 0;
+  return itemVolume(it);
 }
 
 export function tonnageOf(rec: { items?: LogItem[] }): number {

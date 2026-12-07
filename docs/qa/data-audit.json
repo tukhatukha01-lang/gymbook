@@ -1,0 +1,854 @@
+{
+  "generatedAt": "2026-12-07T13:19:48.379Z",
+  "foods": {
+    "total": 226,
+    "curatedFromTs": 68,
+    "rfJson": 158,
+    "categories": [
+      "Блюда",
+      "Крупы/гарниры",
+      "Масло/орехи/сладкое",
+      "Молочное/яйца",
+      "Мясо/рыба",
+      "Напитки/фастфуд",
+      "Овощи/фрукты",
+      "Соусы",
+      "Хлеб/выпечка"
+    ],
+    "categoryCounts": {
+      "Мясо/рыба": 35,
+      "Молочное/яйца": 30,
+      "Крупы/гарниры": 27,
+      "Овощи/фрукты": 50,
+      "Хлеб/выпечка": 21,
+      "Масло/орехи/сладкое": 25,
+      "Напитки/фастфуд": 19,
+      "Соусы": 7,
+      "Блюда": 12
+    },
+    "dupExact": [],
+    "dupNorm": [],
+    "issues": [],
+    "overTolerance": [],
+    "top10WorstKcal": [
+      {
+        "food": "Брокколи варёная",
+        "kcal": 35,
+        "calc": 41.2,
+        "diff": 6.2,
+        "absDiff": 6.2,
+        "pct": 17.7,
+        "tol": 30,
+        "overTol": false
+      },
+      {
+        "food": "Кабачок",
+        "kcal": 17,
+        "calc": 19.9,
+        "diff": 2.9,
+        "absDiff": 2.9,
+        "pct": 17.1,
+        "tol": 30,
+        "overTol": false
+      },
+      {
+        "food": "Сок томатный",
+        "kcal": 17,
+        "calc": 19.9,
+        "diff": 2.9,
+        "absDiff": 2.9,
+        "pct": 17.1,
+        "tol": 30,
+        "overTol": false
+      },
+      {
+        "food": "Тыква запечённая",
+        "kcal": 20,
+        "calc": 23.3,
+        "diff": 3.3,
+        "absDiff": 3.3,
+        "pct": 16.5,
+        "tol": 30,
+        "overTol": false
+      },
+      {
+        "food": "Кукуруза отварная",
+        "kcal": 96,
+        "calc": 111.1,
+        "diff": 15.1,
+        "absDiff": 15.1,
+        "pct": 15.7,
+        "tol": 30,
+        "overTol": false
+      },
+      {
+        "food": "Хлеб чёрный",
+        "kcal": 210,
+        "calc": 179.7,
+        "diff": -30.3,
+        "absDiff": 30.3,
+        "pct": 14.4,
+        "tol": 42,
+        "overTol": false
+      },
+      {
+        "food": "Капуста квашеная",
+        "kcal": 19,
+        "calc": 21.7,
+        "diff": 2.7,
+        "absDiff": 2.7,
+        "pct": 14.2,
+        "tol": 30,
+        "overTol": false
+      },
+      {
+        "food": "Баклажан",
+        "kcal": 35,
+        "calc": 39.8,
+        "diff": 4.8,
+        "absDiff": 4.8,
+        "pct": 13.7,
+        "tol": 30,
+        "overTol": false
+      },
+      {
+        "food": "Кетчуп",
+        "kcal": 103,
+        "calc": 117,
+        "diff": 14,
+        "absDiff": 14,
+        "pct": 13.6,
+        "tol": 30,
+        "overTol": false
+      },
+      {
+        "food": "Творог обезжиренный",
+        "kcal": 79,
+        "calc": 89.7,
+        "diff": 10.7,
+        "absDiff": 10.7,
+        "pct": 13.5,
+        "tol": 30,
+        "overTol": false
+      }
+    ],
+    "top10ByAbs": [
+      {
+        "food": "Кедровые орехи",
+        "kcal": 673,
+        "calc": 722.8,
+        "diff": 49.8,
+        "absDiff": 49.8,
+        "pct": 7.4,
+        "tol": 134.6,
+        "overTol": false
+      },
+      {
+        "food": "Грецкие орехи",
+        "kcal": 654,
+        "calc": 701,
+        "diff": 47,
+        "absDiff": 47,
+        "pct": 7.2,
+        "tol": 130.8,
+        "overTol": false
+      },
+      {
+        "food": "Фундук",
+        "kcal": 628,
+        "calc": 674,
+        "diff": 46,
+        "absDiff": 46,
+        "pct": 7.3,
+        "tol": 125.6,
+        "overTol": false
+      },
+      {
+        "food": "Тыквенные семечки",
+        "kcal": 559,
+        "calc": 604.6,
+        "diff": 45.6,
+        "absDiff": 45.6,
+        "pct": 8.2,
+        "tol": 111.8,
+        "overTol": false
+      },
+      {
+        "food": "Арахис",
+        "kcal": 567,
+        "calc": 610.4,
+        "diff": 43.4,
+        "absDiff": 43.4,
+        "pct": 7.7,
+        "tol": 113.4,
+        "overTol": false
+      },
+      {
+        "food": "Семечки подсолнечника",
+        "kcal": 584,
+        "calc": 626.7,
+        "diff": 42.7,
+        "absDiff": 42.7,
+        "pct": 7.3,
+        "tol": 116.8,
+        "overTol": false
+      },
+      {
+        "food": "Арахисовая паста",
+        "kcal": 588,
+        "calc": 630,
+        "diff": 42,
+        "absDiff": 42,
+        "pct": 7.1,
+        "tol": 117.6,
+        "overTol": false
+      },
+      {
+        "food": "Кешью",
+        "kcal": 553,
+        "calc": 587.8,
+        "diff": 34.8,
+        "absDiff": 34.8,
+        "pct": 6.3,
+        "tol": 110.6,
+        "overTol": false
+      },
+      {
+        "food": "Семена льна",
+        "kcal": 534,
+        "calc": 568.6,
+        "diff": 34.6,
+        "absDiff": 34.6,
+        "pct": 6.5,
+        "tol": 106.8,
+        "overTol": false
+      },
+      {
+        "food": "Изюм",
+        "kcal": 299,
+        "calc": 332.2,
+        "diff": 33.2,
+        "absDiff": 33.2,
+        "pct": 11.1,
+        "tol": 59.8,
+        "overTol": false
+      }
+    ],
+    "skippedAlcoholOrLowKcal": [
+      "Виноград",
+      "Чай/кофе без сахара",
+      "Пиво светлое",
+      "Вино красное сухое",
+      "Свиной фарш",
+      "Сок виноградный"
+    ]
+  },
+  "programs": {
+    "total": 25,
+    "curated": 13,
+    "rf": 12,
+    "duplicateIds": [],
+    "issues": [],
+    "levels": [
+      "Любой",
+      "Начальный",
+      "Новичок",
+      "Опытный",
+      "Средний",
+      "Средний+"
+    ],
+    "daysNvsDays": [
+      {
+        "id": "fb3",
+        "daysN": 3,
+        "days": 2
+      },
+      {
+        "id": "five5",
+        "daysN": 3,
+        "days": 2
+      },
+      {
+        "id": "ppl6",
+        "daysN": 6,
+        "days": 3
+      },
+      {
+        "id": "home3",
+        "daysN": 3,
+        "days": 2
+      }
+    ],
+    "referencedByQuiz": [
+      "bb5",
+      "cf3",
+      "fb3",
+      "fight3",
+      "five5",
+      "home3",
+      "maint2",
+      "metab3",
+      "pl4",
+      "ppl6",
+      "run2",
+      "str4",
+      "ul4"
+    ],
+    "missingReferenced": [],
+    "librarySize": 48,
+    "usedExercises": 47
+  },
+  "mealPlans": {
+    "total": 8,
+    "issues": [],
+    "rows": [
+      {
+        "id": "balanced-2000",
+        "name": "Сбалансированный рацион, 2000 ккал",
+        "goal": "maintain",
+        "declared": {
+          "kcal": 2000,
+          "p": 125,
+          "f": 60,
+          "c": 240
+        },
+        "actual": {
+          "kcal": 2004,
+          "p": 125.6,
+          "f": 61.5,
+          "c": 236
+        },
+        "devPct": {
+          "kcal": 0.2,
+          "p": 0.5,
+          "f": 2.46,
+          "c": 1.66
+        },
+        "declaredKcalVsMacros": {
+          "calc": 2000,
+          "diffPct": 0
+        },
+        "exceed": {
+          "kcal": false,
+          "p": false,
+          "f": false,
+          "c": false
+        },
+        "items": 14
+      },
+      {
+        "id": "training-day-2500",
+        "name": "Тренировочный день, 2500 ккал",
+        "goal": "maintain",
+        "declared": {
+          "kcal": 2500,
+          "p": 150,
+          "f": 68,
+          "c": 322
+        },
+        "actual": {
+          "kcal": 2542.5,
+          "p": 153.7,
+          "f": 68.2,
+          "c": 316.8
+        },
+        "devPct": {
+          "kcal": 1.7,
+          "p": 2.45,
+          "f": 0.35,
+          "c": 1.61
+        },
+        "declaredKcalVsMacros": {
+          "calc": 2500,
+          "diffPct": 0
+        },
+        "exceed": {
+          "kcal": false,
+          "p": false,
+          "f": false,
+          "c": false
+        },
+        "items": 16
+      },
+      {
+        "id": "rest-day-1900",
+        "name": "День отдыха, 1900 ккал",
+        "goal": "maintain",
+        "declared": {
+          "kcal": 1900,
+          "p": 124,
+          "f": 60,
+          "c": 216
+        },
+        "actual": {
+          "kcal": 1886.8,
+          "p": 125.2,
+          "f": 61.4,
+          "c": 212.3
+        },
+        "devPct": {
+          "kcal": 0.7,
+          "p": 0.98,
+          "f": 2.37,
+          "c": 1.7
+        },
+        "declaredKcalVsMacros": {
+          "calc": 1900,
+          "diffPct": 0
+        },
+        "exceed": {
+          "kcal": false,
+          "p": false,
+          "f": false,
+          "c": false
+        },
+        "items": 14
+      },
+      {
+        "id": "slim-1500",
+        "name": "Похудение, 1500 ккал",
+        "goal": "loss",
+        "declared": {
+          "kcal": 1500,
+          "p": 120,
+          "f": 36,
+          "c": 174
+        },
+        "actual": {
+          "kcal": 1485.4,
+          "p": 119.1,
+          "f": 37.5,
+          "c": 171.9
+        },
+        "devPct": {
+          "kcal": 0.97,
+          "p": 0.72,
+          "f": 4.08,
+          "c": 1.18
+        },
+        "declaredKcalVsMacros": {
+          "calc": 1500,
+          "diffPct": 0
+        },
+        "exceed": {
+          "kcal": false,
+          "p": false,
+          "f": false,
+          "c": false
+        },
+        "items": 14
+      },
+      {
+        "id": "budget-1800",
+        "name": "Бюджетный рацион, 1800 ккал",
+        "goal": "loss",
+        "declared": {
+          "kcal": 1800,
+          "p": 110,
+          "f": 56,
+          "c": 214
+        },
+        "actual": {
+          "kcal": 1817.6,
+          "p": 112.2,
+          "f": 53.9,
+          "c": 213
+        },
+        "devPct": {
+          "kcal": 0.98,
+          "p": 2.02,
+          "f": 3.79,
+          "c": 0.47
+        },
+        "declaredKcalVsMacros": {
+          "calc": 1800,
+          "diffPct": 0
+        },
+        "exceed": {
+          "kcal": false,
+          "p": false,
+          "f": false,
+          "c": false
+        },
+        "items": 15
+      },
+      {
+        "id": "five-meals-2300",
+        "name": "Пять приёмов пищи, 2300 ккал",
+        "goal": "gain",
+        "declared": {
+          "kcal": 2300,
+          "p": 130,
+          "f": 64,
+          "c": 301
+        },
+        "actual": {
+          "kcal": 2306.5,
+          "p": 133.6,
+          "f": 64.1,
+          "c": 295.7
+        },
+        "devPct": {
+          "kcal": 0.28,
+          "p": 2.77,
+          "f": 0.17,
+          "c": 1.75
+        },
+        "declaredKcalVsMacros": {
+          "calc": 2300,
+          "diffPct": 0
+        },
+        "exceed": {
+          "kcal": false,
+          "p": false,
+          "f": false,
+          "c": false
+        },
+        "items": 15
+      },
+      {
+        "id": "vegetarian-2000",
+        "name": "Вегетарианский рацион, 2000 ккал",
+        "goal": "maintain",
+        "declared": {
+          "kcal": 2000,
+          "p": 95,
+          "f": 64,
+          "c": 261
+        },
+        "actual": {
+          "kcal": 2019.3,
+          "p": 96.2,
+          "f": 64,
+          "c": 261
+        },
+        "devPct": {
+          "kcal": 0.97,
+          "p": 1.22,
+          "f": 0.06,
+          "c": 0
+        },
+        "declaredKcalVsMacros": {
+          "calc": 2000,
+          "diffPct": 0
+        },
+        "exceed": {
+          "kcal": false,
+          "p": false,
+          "f": false,
+          "c": false
+        },
+        "items": 15
+      },
+      {
+        "id": "high-protein-gain-3000",
+        "name": "Высокобелковый набор, 3000 ккал",
+        "goal": "gain",
+        "declared": {
+          "kcal": 3000,
+          "p": 180,
+          "f": 80,
+          "c": 390
+        },
+        "actual": {
+          "kcal": 3072.8,
+          "p": 184.9,
+          "f": 78.8,
+          "c": 386
+        },
+        "devPct": {
+          "kcal": 2.43,
+          "p": 2.72,
+          "f": 1.53,
+          "c": 1.02
+        },
+        "declaredKcalVsMacros": {
+          "calc": 3000,
+          "diffPct": 0
+        },
+        "exceed": {
+          "kcal": false,
+          "p": false,
+          "f": false,
+          "c": false
+        },
+        "items": 15
+      }
+    ],
+    "worstKcal": [
+      {
+        "id": "high-protein-gain-3000",
+        "name": "Высокобелковый набор, 3000 ккал",
+        "goal": "gain",
+        "declared": {
+          "kcal": 3000,
+          "p": 180,
+          "f": 80,
+          "c": 390
+        },
+        "actual": {
+          "kcal": 3072.8,
+          "p": 184.9,
+          "f": 78.8,
+          "c": 386
+        },
+        "devPct": {
+          "kcal": 2.43,
+          "p": 2.72,
+          "f": 1.53,
+          "c": 1.02
+        },
+        "declaredKcalVsMacros": {
+          "calc": 3000,
+          "diffPct": 0
+        },
+        "exceed": {
+          "kcal": false,
+          "p": false,
+          "f": false,
+          "c": false
+        },
+        "items": 15
+      },
+      {
+        "id": "training-day-2500",
+        "name": "Тренировочный день, 2500 ккал",
+        "goal": "maintain",
+        "declared": {
+          "kcal": 2500,
+          "p": 150,
+          "f": 68,
+          "c": 322
+        },
+        "actual": {
+          "kcal": 2542.5,
+          "p": 153.7,
+          "f": 68.2,
+          "c": 316.8
+        },
+        "devPct": {
+          "kcal": 1.7,
+          "p": 2.45,
+          "f": 0.35,
+          "c": 1.61
+        },
+        "declaredKcalVsMacros": {
+          "calc": 2500,
+          "diffPct": 0
+        },
+        "exceed": {
+          "kcal": false,
+          "p": false,
+          "f": false,
+          "c": false
+        },
+        "items": 16
+      },
+      {
+        "id": "budget-1800",
+        "name": "Бюджетный рацион, 1800 ккал",
+        "goal": "loss",
+        "declared": {
+          "kcal": 1800,
+          "p": 110,
+          "f": 56,
+          "c": 214
+        },
+        "actual": {
+          "kcal": 1817.6,
+          "p": 112.2,
+          "f": 53.9,
+          "c": 213
+        },
+        "devPct": {
+          "kcal": 0.98,
+          "p": 2.02,
+          "f": 3.79,
+          "c": 0.47
+        },
+        "declaredKcalVsMacros": {
+          "calc": 1800,
+          "diffPct": 0
+        },
+        "exceed": {
+          "kcal": false,
+          "p": false,
+          "f": false,
+          "c": false
+        },
+        "items": 15
+      },
+      {
+        "id": "slim-1500",
+        "name": "Похудение, 1500 ккал",
+        "goal": "loss",
+        "declared": {
+          "kcal": 1500,
+          "p": 120,
+          "f": 36,
+          "c": 174
+        },
+        "actual": {
+          "kcal": 1485.4,
+          "p": 119.1,
+          "f": 37.5,
+          "c": 171.9
+        },
+        "devPct": {
+          "kcal": 0.97,
+          "p": 0.72,
+          "f": 4.08,
+          "c": 1.18
+        },
+        "declaredKcalVsMacros": {
+          "calc": 1500,
+          "diffPct": 0
+        },
+        "exceed": {
+          "kcal": false,
+          "p": false,
+          "f": false,
+          "c": false
+        },
+        "items": 14
+      },
+      {
+        "id": "vegetarian-2000",
+        "name": "Вегетарианский рацион, 2000 ккал",
+        "goal": "maintain",
+        "declared": {
+          "kcal": 2000,
+          "p": 95,
+          "f": 64,
+          "c": 261
+        },
+        "actual": {
+          "kcal": 2019.3,
+          "p": 96.2,
+          "f": 64,
+          "c": 261
+        },
+        "devPct": {
+          "kcal": 0.97,
+          "p": 1.22,
+          "f": 0.06,
+          "c": 0
+        },
+        "declaredKcalVsMacros": {
+          "calc": 2000,
+          "diffPct": 0
+        },
+        "exceed": {
+          "kcal": false,
+          "p": false,
+          "f": false,
+          "c": false
+        },
+        "items": 15
+      },
+      {
+        "id": "rest-day-1900",
+        "name": "День отдыха, 1900 ккал",
+        "goal": "maintain",
+        "declared": {
+          "kcal": 1900,
+          "p": 124,
+          "f": 60,
+          "c": 216
+        },
+        "actual": {
+          "kcal": 1886.8,
+          "p": 125.2,
+          "f": 61.4,
+          "c": 212.3
+        },
+        "devPct": {
+          "kcal": 0.7,
+          "p": 0.98,
+          "f": 2.37,
+          "c": 1.7
+        },
+        "declaredKcalVsMacros": {
+          "calc": 1900,
+          "diffPct": 0
+        },
+        "exceed": {
+          "kcal": false,
+          "p": false,
+          "f": false,
+          "c": false
+        },
+        "items": 14
+      },
+      {
+        "id": "five-meals-2300",
+        "name": "Пять приёмов пищи, 2300 ккал",
+        "goal": "gain",
+        "declared": {
+          "kcal": 2300,
+          "p": 130,
+          "f": 64,
+          "c": 301
+        },
+        "actual": {
+          "kcal": 2306.5,
+          "p": 133.6,
+          "f": 64.1,
+          "c": 295.7
+        },
+        "devPct": {
+          "kcal": 0.28,
+          "p": 2.77,
+          "f": 0.17,
+          "c": 1.75
+        },
+        "declaredKcalVsMacros": {
+          "calc": 2300,
+          "diffPct": 0
+        },
+        "exceed": {
+          "kcal": false,
+          "p": false,
+          "f": false,
+          "c": false
+        },
+        "items": 15
+      },
+      {
+        "id": "balanced-2000",
+        "name": "Сбалансированный рацион, 2000 ккал",
+        "goal": "maintain",
+        "declared": {
+          "kcal": 2000,
+          "p": 125,
+          "f": 60,
+          "c": 240
+        },
+        "actual": {
+          "kcal": 2004,
+          "p": 125.6,
+          "f": 61.5,
+          "c": 236
+        },
+        "devPct": {
+          "kcal": 0.2,
+          "p": 0.5,
+          "f": 2.46,
+          "c": 1.66
+        },
+        "declaredKcalVsMacros": {
+          "calc": 2000,
+          "diffPct": 0
+        },
+        "exceed": {
+          "kcal": false,
+          "p": false,
+          "f": false,
+          "c": false
+        },
+        "items": 14
+      }
+    ],
+    "exceed": []
+  }
+}

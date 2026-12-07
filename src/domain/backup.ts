@@ -43,7 +43,17 @@ export function validateBackup(d: unknown): boolean {
         Array.isArray(h.items) &&
         h.items.length <= 500 &&
         h.items.every(
-          (i: any) => isObj(i) && isStr(i.n) && isNum(i.w) && isNum(i.r) && isNum(i.s) && (i.done == null || typeof i.done === 'boolean'),
+          (i: any) =>
+            isObj(i) &&
+            isStr(i.n) &&
+            isNum(i.w) &&
+            isNum(i.r) &&
+            isNum(i.s) &&
+            (i.done == null || typeof i.done === 'boolean') &&
+            (i.setsLog == null ||
+              (Array.isArray(i.setsLog) &&
+                i.setsLog.length <= 30 &&
+                i.setsLog.every((s: any) => isObj(s) && isNum(s.w) && isNum(s.r)))),
         ),
     )
   ) {

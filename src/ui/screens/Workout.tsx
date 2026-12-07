@@ -5,13 +5,14 @@ import { BottomSheet } from '../components/BottomSheet';
 import { ExerciseSheet } from '../components/ExerciseSheet';
 import { todayKey } from '../../domain/dates';
 import { weekNo, workoutSlotKey, findItem } from '../../domain/workout';
-import { suggest, prefill, INC } from '../../domain/progression';
+import { suggest, prefill } from '../../domain/progression';
+import { itemSets } from '../../domain/sets';
 import { restForExercise } from '../../domain/rest';
 import { isRecord, sessionSummary } from '../../domain/stats';
 import { primeAudio, beep } from '../feedback';
 import { fmt, parseNum } from '../../format';
 import { t, locale } from '../../i18n';
-import { setWorkoutField, toggleWorkoutDone, finishWorkout, setActiveDay, removeWorkoutItem, setWorkoutValues, setExerciseNote, setSwap, setRir, type WorkoutField } from '../../data/workout';
+import { finishWorkout, setActiveDay, removeWorkoutItem, setExerciseNote, setSwap, setRir, addWorkoutSet, updateWorkoutSet, removeWorkoutSet } from '../../data/workout';
 import { applySwap, swapKey, alternatives } from '../../domain/swap';
 import { LIB } from '../../data/programs';
 import type { DB, ExerciseSlot } from '../../types';
@@ -158,19 +159,21 @@ export function Workout() {
     return idx >= 0 ? alternatives(day.ex[idx], LIB) : [];
   };
 
-  const onToggle = (ex: ExerciseSlot, k: string) => {
+  // Записать подход (посерийно) и запустить отдых.
+  const addSetTo = (ex: ExerciseSlot, k: string, w: number, r: number) => {
     primeAudio(); // разрешаем звук после жеста пользователя
-    const it = findItem(entry, k, ex.n, day.n);
-    const wasDone = !!(it && it.done);
-    const pre = prefill(ex, db.log);
-    update((d) => toggleWorkoutDone(d, today, k, ex.n, day.n, { w: pre.w, r: pre.r, s: pre.s }));
+    update((d) => addWorkoutSet(d, today, k, ex.n, day.n, { w, r }));
     const rest = restForExercise(db.settings, ex.n);
-    if (!wasDone) { setRestDone(false); setRestUntil(rest > 0 ? Date.now() + rest * 1000 : null); }
+    setRestDone(false);
+    setRestUntil(rest > 0 ? Date.now() + rest * 1000 : null);
   };
 
-  const onField = (ex: ExerciseSlot, k: string, field: WorkoutField, value: number) => {
-    const pre = prefill(ex, db.log);
-    update((d) => setWorkoutField(d, today, k, ex.n, day.n, ex.sets, field, value, { w: pre.w, r: pre.r, s: pre.s }));
+  const editSet = (ex: ExerciseSlot, k: string, index: number, patch: { w?: number; r?: number }) => {
+    update((d) => updateWorkoutSet(d, today, k, ex.n, day.n, index, patch));
+  };
+
+  const deleteSet = (ex: ExerciseSlot, k: string, index: number) => {
+    update((d) => removeWorkoutSet(d, today, k, ex.n, day.n, index));
   };
 
   const onRemove = (ex: ExerciseSlot, k: string) => {
@@ -208,15 +211,17 @@ export function Workout() {
           <i style={{ width: pct + '%' }} />
         </div>
 
-        {rows.map(({ ex, baseK, k, swapped }) => {
+                {rows.map(({ ex, baseK, k, swapped }) => {
           const it = findItem(entry, k, ex.n, day.n);
-          // A1: поля предзаполнены значениями последнего подхода; подсказка прогрессии — рядом.
           const pre = prefill(ex, db.log);
           const sg = suggest(ex, db.log, db.settings, week);
-          const { w, r, s } = it ?? pre;
+          const sets = itemSets(it);
+          const last = sets.length ? sets[sets.length - 1] : null;
+          const curW = last ? +last.w : pre.w;
+          const curR = last ? +last.r : pre.r;
           const done = !!(it && it.done);
-          const canApply = !done && (sg.w !== w || sg.r !== r);
-          const step = INC[ex.eq] || 2.5;
+          const hasPr = sets.some((set) => +set.w > 0 && isRecord(db.log, ex.n, +set.w, +set.r, today));
+          const canApplySg = sg.w !== curW || sg.r !== curR;
           const dateStr = pre.d ? new Date(pre.d + 'T12:00:00').toLocaleDateString(locale(), { day: 'numeric', month: 'short' }) : '';
           return (
             <div class={`ex ${done ? 'done' : ''}`} key={k}>
@@ -225,14 +230,14 @@ export function Workout() {
                   {ex.n}
                 </button>
                 {swapped && <span class="swap-tag">{t('workout.swapped')}</span>}
-                {done && isRecord(db.log, ex.n, w, r, today) && (
+                {hasPr && (
                   <span class="pr-badge" title={t('workout.pr')} aria-label={t('workout.pr')}>
                     🏆
                   </span>
                 )}
                 {done && <span class="ex-check">✓</span>}
               </div>
-              {!done && pre.fromHistory && pre.d && (
+              {sets.length === 0 && pre.fromHistory && pre.d && (
                 <div class="ex-last">
                   {ex.eq === 'bw'
                     ? t('workout.lastBw', { r: pre.r, s: pre.s, date: dateStr })
@@ -252,12 +257,8 @@ export function Workout() {
                       {t(whyOpen === k ? 'workout.whyHide' : 'workout.whyMore')}
                     </button>
                   )}
-                  {canApply && (
-                    <button
-                      class="link"
-                      aria-label={t('workout.applyHint')}
-                      onClick={() => update((d) => setWorkoutValues(d, today, k, ex.n, day.n, { w: sg.w, r: sg.r, s: sg.s }))}
-                    >
+                  {canApplySg && (
+                    <button class="link" aria-label={t('workout.applyHint')} onClick={() => addSetTo(ex, k, sg.w, sg.r)}>
                       → {ex.eq === 'bw' ? '' : fmt(sg.w) + ' кг × '}
                       {sg.r}
                     </button>
@@ -286,55 +287,50 @@ export function Workout() {
                   <p class="caption muted-small">{t('why.controls')}</p>
                 </div>
               )}
-              <div class="ex-ctl">
-                {ex.eq !== 'bw' && (
-                  <label>
-                    <span>{t('workout.weight')}</span>
-                    <div class="stepper">
-                      <button type="button" aria-label={t('workout.decrease')} onClick={() => onField(ex, k, 'w', Math.max(0, Math.round((w - step) * 2) / 2))}>
-                        −
-                      </button>
+
+              {sets.length > 0 && (
+                <div class="sets-list">
+                  {sets.map((set, i) => (
+                    <div class="set-row" key={i}>
+                      <span class="set-no">{t('workout.setN', { n: i + 1 })}</span>
+                      {ex.eq !== 'bw' && (
+                        <input
+                          class="set-input"
+                          type="text"
+                          inputMode="decimal"
+                          aria-label={t('workout.weightSet', { n: i + 1 })}
+                          value={+set.w}
+                          onInput={(ev) => editSet(ex, k, i, { w: parseNum((ev.target as HTMLInputElement).value) })}
+                        />
+                      )}
+                      <span class="set-x">×</span>
                       <input
-                        type="text"
-                        inputMode="decimal"
-                        aria-label={t('workout.weight')}
-                        value={w}
-                        onInput={(ev) => onField(ex, k, 'w', parseNum((ev.target as HTMLInputElement).value))}
+                        class="set-input"
+                        type="number"
+                        inputMode="numeric"
+                        min="0"
+                        aria-label={t('workout.repsSet', { n: i + 1 })}
+                        value={+set.r}
+                        onInput={(ev) => editSet(ex, k, i, { r: parseNum((ev.target as HTMLInputElement).value) })}
                       />
-                      <button type="button" aria-label={t('workout.increase')} onClick={() => onField(ex, k, 'w', Math.round((w + step) * 2) / 2)}>
-                        +
+                      <button
+                        type="button"
+                        class="x"
+                        aria-label={t('workout.removeSet', { n: i + 1 })}
+                        onClick={() => deleteSet(ex, k, i)}
+                      >
+                        ✕
                       </button>
                     </div>
-                  </label>
-                )}
-                <label>
-                  <span>{t('workout.reps')}</span>
-                  <div class="stepper">
-                    <button type="button" aria-label={t('workout.decrease')} onClick={() => onField(ex, k, 'r', Math.max(0, r - 1))}>
-                      −
-                    </button>
-                    <input type="number" inputMode="numeric" min="0" aria-label={t('workout.reps')} value={r} onInput={(ev) => onField(ex, k, 'r', parseNum((ev.target as HTMLInputElement).value))} />
-                    <button type="button" aria-label={t('workout.increase')} onClick={() => onField(ex, k, 'r', r + 1)}>
-                      +
-                    </button>
-                  </div>
-                </label>
-                <label>
-                  <span>{t('workout.sets')}</span>
-                  <div class="stepper">
-                    <button type="button" aria-label={t('workout.decrease')} onClick={() => onField(ex, k, 's', Math.max(1, s - 1))}>
-                      −
-                    </button>
-                    <input type="number" inputMode="numeric" min="1" aria-label={t('workout.sets')} value={s} onInput={(ev) => onField(ex, k, 's', parseNum((ev.target as HTMLInputElement).value) || 1)} />
-                    <button type="button" aria-label={t('workout.increase')} onClick={() => onField(ex, k, 's', s + 1)}>
-                      +
-                    </button>
-                  </div>
-                </label>
-              </div>
-              <button class={`btn block confirm ${done ? 'ghost' : ''}`} onClick={() => onToggle(ex, k)}>
-                {done ? t('workout.done') : t('workout.markDone')}
+                  ))}
+                </div>
+              )}
+
+              <button class="btn block confirm" onClick={() => addSetTo(ex, k, curW, curR)}>
+                ＋ {t('workout.addSet')}
+                {last ? ` · ${ex.eq === 'bw' ? '' : fmt(curW) + ' кг × '}${curR}` : ''}
               </button>
+
               {db.settings.rir === 1 && done && (
                 <div class="rir-row">
                   <span>{t('workout.rirTitle')}</span>
@@ -351,7 +347,7 @@ export function Workout() {
                   ))}
                 </div>
               )}
-              {done && (
+              {sets.length > 0 && (
                 <div class="ex-actions">
                   <button class="link" onClick={() => onRemove(ex, k)}>
                     {t('workout.remove')}

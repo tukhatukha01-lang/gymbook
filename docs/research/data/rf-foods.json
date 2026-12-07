@@ -76,7 +76,7 @@
     "f": 27.4,
     "c": 2.2,
     "cat": "Молочное/яйца",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171241/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Cheese%2C%20gouda&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -86,7 +86,7 @@
     "f": 22.1,
     "c": 2.4,
     "cat": "Молочное/яйца",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170845/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Cheese%2C%20mozzarella%2C%20whole%20milk&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -96,7 +96,7 @@
     "f": 25.0,
     "c": 3.2,
     "cat": "Молочное/яйца",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170848/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Cheese%2C%20parmesan%2C%20hard&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -176,7 +176,7 @@
     "f": 8.7,
     "c": 54.4,
     "cat": "Молочное/яйца",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171275/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Milk%2C%20canned%2C%20condensed%2C%20sweetened&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -186,7 +186,7 @@
     "f": 3.2,
     "c": 4.7,
     "cat": "Молочное/яйца",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171284/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Yogurt%2C%20plain%2C%20whole%20milk&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -196,7 +196,7 @@
     "f": 11.1,
     "c": 0.4,
     "cat": "Молочное/яйца",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/172191/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Egg%2C%20quail%2C%20whole%2C%20fresh%2C%20raw&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -206,7 +206,7 @@
     "f": 0.2,
     "c": 0.7,
     "cat": "Молочное/яйца",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/172183/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Egg%2C%20white%2C%20raw%2C%20fresh&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -236,7 +236,7 @@
     "f": 3.5,
     "c": 42.7,
     "cat": "Хлеб/выпечка",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/172688/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Bread%2C%20whole-wheat%2C%20commercially%20prepared&type=SR%20Legacy",
     "confidence": "medium"
   },
   {
@@ -256,7 +256,7 @@
     "f": 2.4,
     "c": 51.9,
     "cat": "Хлеб/выпечка",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/172675/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Bread%2C%20french%20or%20vienna%20%28includes%20sourdough%29&type=SR%20Legacy",
     "confidence": "medium"
   },
   {
@@ -336,7 +336,7 @@
     "f": 21.0,
     "c": 45.8,
     "cat": "Хлеб/выпечка",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/174987/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Croissants%2C%20butter&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -366,7 +366,7 @@
     "f": 1.0,
     "c": 23.7,
     "cat": "Крупы/гарниры",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/168871/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Millet%2C%20cooked&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -376,7 +376,7 @@
     "f": 0.2,
     "c": 18.6,
     "cat": "Крупы/гарниры",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170287/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Bulgur%2C%20cooked&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -386,7 +386,7 @@
     "f": 0.4,
     "c": 28.2,
     "cat": "Крупы/гарниры",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170285/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Barley%2C%20pearled%2C%20cooked&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -406,7 +406,7 @@
     "f": 0.2,
     "c": 23.2,
     "cat": "Крупы/гарниры",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169700/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Couscous%2C%20cooked&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -416,7 +416,7 @@
     "f": 0.4,
     "c": 21.1,
     "cat": "Крупы/гарниры",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/172429/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Peas%2C%20split%2C%20mature%20seeds%2C%20cooked%2C%20boiled%2C%20without%20salt&type=SR%20Legacy",
     "confidence": "medium"
   },
   {
@@ -426,7 +426,7 @@
     "f": 0.1,
     "c": 21.2,
     "cat": "Крупы/гарниры",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170093/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Potatoes%2C%20baked%2C%20flesh%20and%20skin%2C%20without%20salt&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -466,7 +466,7 @@
     "f": 1.9,
     "c": 21.3,
     "cat": "Крупы/гарниры",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/168917/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Quinoa%2C%20cooked&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -486,7 +486,7 @@
     "f": 16.9,
     "c": 0.0,
     "cat": "Мясо/рыба",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/173630/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Chicken%2C%20broilers%20or%20fryers%2C%20wing%2C%20meat%20and%20skin%2C%20cooked%2C%20roasted&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -496,7 +496,7 @@
     "f": 6.5,
     "c": 0.9,
     "cat": "Мясо/рыба",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171061/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Chicken%2C%20liver%2C%20all%20classes%2C%20cooked%2C%20simmered&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -506,7 +506,7 @@
     "f": 17.8,
     "c": 0.0,
     "cat": "Мясо/рыба",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171797/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Beef%2C%20ground%2C%2080%25%20lean%20meat%20/%2020%25%20fat%2C%20patty%2C%20cooked%2C%20broiled&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -516,7 +516,7 @@
     "f": 20.8,
     "c": 0.0,
     "cat": "Мясо/рыба",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/167903/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Pork%2C%20fresh%2C%20ground%2C%20cooked&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -636,7 +636,7 @@
     "f": 5.3,
     "c": 0.0,
     "cat": "Мясо/рыба",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/172001/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Fish%2C%20salmon%2C%20pink%2C%20cooked%2C%20dry%20heat&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -646,7 +646,7 @@
     "f": 0.9,
     "c": 0.0,
     "cat": "Мясо/рыба",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171956/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Fish%2C%20cod%2C%20Atlantic%2C%20cooked%2C%20dry%20heat&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -656,7 +656,7 @@
     "f": 0.9,
     "c": 0.0,
     "cat": "Мясо/рыба",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/175127/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Fish%2C%20pike%2C%20northern%2C%20cooked%2C%20dry%20heat&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -716,7 +716,7 @@
     "f": 0.2,
     "c": 10.0,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169146/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Beets%2C%20cooked%2C%20boiled%2C%20drained&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -726,7 +726,7 @@
     "f": 0.5,
     "c": 2.8,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170397/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Cauliflower%2C%20cooked%2C%20boiled%2C%20drained%2C%20without%20salt&type=SR%20Legacy",
     "confidence": "medium"
   },
   {
@@ -736,7 +736,7 @@
     "f": 0.2,
     "c": 2.3,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169979/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Cabbage%2C%20chinese%20%28pe-tsai%29%2C%20raw&type=SR%20Legacy",
     "confidence": "medium"
   },
   {
@@ -746,7 +746,7 @@
     "f": 0.1,
     "c": 4.3,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169279/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Sauerkraut%2C%20canned%2C%20solids%20and%20liquids&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -756,7 +756,7 @@
     "f": 0.1,
     "c": 3.4,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169276/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Radishes%2C%20raw&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -766,7 +766,7 @@
     "f": 0.1,
     "c": 5.1,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170058/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Turnips%2C%20cooked%2C%20boiled%2C%20drained%2C%20without%20salt&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -776,7 +776,7 @@
     "f": 0.1,
     "c": 9.3,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170000/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Onions%2C%20raw&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -786,7 +786,7 @@
     "f": 0.5,
     "c": 33.1,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169230/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Garlic%2C%20raw&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -796,7 +796,7 @@
     "f": 0.3,
     "c": 4.8,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170108/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Peppers%2C%20sweet%2C%20red%2C%20raw&type=SR%20Legacy",
     "confidence": "medium"
   },
   {
@@ -806,7 +806,7 @@
     "f": 0.3,
     "c": 3.1,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169291/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Squash%2C%20summer%2C%20zucchini%2C%20includes%20skin%2C%20raw&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -816,7 +816,7 @@
     "f": 0.2,
     "c": 8.7,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169229/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Eggplant%2C%20cooked%2C%20boiled%2C%20drained%2C%20without%20salt&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -826,7 +826,7 @@
     "f": 0.1,
     "c": 4.9,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/168449/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Pumpkin%2C%20cooked%2C%20boiled%2C%20drained%2C%20without%20salt&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -836,7 +836,7 @@
     "f": 0.4,
     "c": 2.0,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/168462/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Spinach%2C%20raw&type=SR%20Legacy",
     "confidence": "medium"
   },
   {
@@ -846,7 +846,7 @@
     "f": 0.3,
     "c": 2.4,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169247/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Lettuce%2C%20cos%20or%20romaine%2C%20raw&type=SR%20Legacy",
     "confidence": "medium"
   },
   {
@@ -856,7 +856,7 @@
     "f": 1.1,
     "c": 4.8,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/172233/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Dill%20weed%2C%20fresh&type=SR%20Legacy",
     "confidence": "medium"
   },
   {
@@ -866,7 +866,7 @@
     "f": 0.8,
     "c": 4.2,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170416/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Parsley%2C%20fresh&type=SR%20Legacy",
     "confidence": "medium"
   },
   {
@@ -876,7 +876,7 @@
     "f": 1.5,
     "c": 21.0,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169999/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Corn%2C%20sweet%2C%20yellow%2C%20cooked%2C%20boiled%2C%20drained%2C%20without%20salt&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -886,7 +886,7 @@
     "f": 0.5,
     "c": 10.6,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170421/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Peas%2C%20green%2C%20canned%2C%20regular%20pack%2C%20solids%20and%20liquids&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -896,7 +896,7 @@
     "f": 0.3,
     "c": 6.2,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169141/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Beans%2C%20snap%2C%20green%2C%20cooked%2C%20boiled%2C%20drained%2C%20without%20salt&type=SR%20Legacy",
     "confidence": "medium"
   },
   {
@@ -906,7 +906,7 @@
     "f": 0.3,
     "c": 1.7,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169251/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Mushrooms%2C%20white%2C%20raw&type=SR%20Legacy",
     "confidence": "medium"
   },
   {
@@ -916,7 +916,7 @@
     "f": 0.1,
     "c": 15.2,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169118/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Pears%2C%20raw&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -926,7 +926,7 @@
     "f": 0.3,
     "c": 11.4,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169949/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Plums%2C%20raw&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -936,7 +936,7 @@
     "f": 0.4,
     "c": 11.1,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171697/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Apricots%2C%20raw&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -946,7 +946,7 @@
     "f": 0.5,
     "c": 14.7,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/168153/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Kiwifruit%2C%20green%2C%20raw&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -956,7 +956,7 @@
     "f": 0.3,
     "c": 13.3,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169105/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Tangerines%2C%20%28mandarin%20oranges%29%2C%20raw&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -966,7 +966,7 @@
     "f": 0.3,
     "c": 5.5,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/167746/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Lemons%2C%20raw%2C%20without%20peel&type=SR%20Legacy",
     "confidence": "medium"
   },
   {
@@ -976,7 +976,7 @@
     "f": 1.2,
     "c": 18.7,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169134/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Pomegranates%2C%20raw&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -986,7 +986,7 @@
     "f": 0.1,
     "c": 7.5,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/167765/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Watermelon%2C%20raw&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -996,7 +996,7 @@
     "f": 0.2,
     "c": 8.2,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169092/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Melons%2C%20cantaloupe%2C%20raw&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -1006,7 +1006,7 @@
     "f": 0.2,
     "c": 18.6,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169941/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Persimmons%2C%20japanese%2C%20raw&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -1016,7 +1016,7 @@
     "f": 0.3,
     "c": 12.2,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/173954/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Cherries%2C%20sour%2C%20red%2C%20raw&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -1026,7 +1026,7 @@
     "f": 0.4,
     "c": 15.4,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/173963/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Currants%2C%20european%20black%2C%20raw&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -1036,7 +1036,7 @@
     "f": 0.3,
     "c": 14.5,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171711/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Blueberries%2C%20raw&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -1046,7 +1046,7 @@
     "f": 0.7,
     "c": 11.9,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/167755/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Raspberries%2C%20raw&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -1056,7 +1056,7 @@
     "f": 0.3,
     "c": 7.7,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/167762/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Strawberries%2C%20raw&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -1066,7 +1066,7 @@
     "f": 0.1,
     "c": 12.0,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171722/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Cranberries%2C%20raw&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -1076,7 +1076,7 @@
     "f": 0.2,
     "c": 79.3,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/168165/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Raisins%2C%20dark%2C%20seedless%20%28Includes%20foods%20for%20USDA%27s%20Food%20Distribution%20Program%29&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -1086,7 +1086,7 @@
     "f": 0.5,
     "c": 62.6,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/173941/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Apricots%2C%20dried%2C%20sulfured%2C%20uncooked&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -1096,7 +1096,7 @@
     "f": 0.4,
     "c": 63.9,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/168162/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Plums%2C%20dried%20%28prunes%29%2C%20uncooked&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -1106,7 +1106,7 @@
     "f": 0.4,
     "c": 75.0,
     "cat": "Овощи/фрукты",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171726/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Dates%2C%20deglet%20noor&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -1116,7 +1116,7 @@
     "f": 100.0,
     "c": 0.0,
     "cat": "Масло/орехи/сладкое",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171314/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Butter%2C%20Clarified%20butter%20%28ghee%29&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -1126,7 +1126,7 @@
     "f": 43.8,
     "c": 30.2,
     "cat": "Масло/орехи/сладкое",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170162/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Nuts%2C%20cashew%20nuts%2C%20raw&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -1136,7 +1136,7 @@
     "f": 60.8,
     "c": 16.7,
     "cat": "Масло/орехи/сладкое",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170581/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Nuts%2C%20hazelnuts%20or%20filberts&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -1146,7 +1146,7 @@
     "f": 68.4,
     "c": 13.1,
     "cat": "Масло/орехи/сладкое",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170591/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Nuts%2C%20pine%20nuts%2C%20dried&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -1156,7 +1156,7 @@
     "f": 51.5,
     "c": 20.0,
     "cat": "Масло/орехи/сладкое",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170562/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Seeds%2C%20sunflower%20seed%20kernels%2C%20dried&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -1166,7 +1166,7 @@
     "f": 49.0,
     "c": 10.7,
     "cat": "Масло/орехи/сладкое",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170556/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Seeds%2C%20pumpkin%20and%20squash%20seed%20kernels%2C%20dried&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -1176,7 +1176,7 @@
     "f": 49.2,
     "c": 16.1,
     "cat": "Масло/орехи/сладкое",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/172430/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Peanuts%2C%20all%20types%2C%20raw&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -1186,7 +1186,7 @@
     "f": 42.2,
     "c": 28.9,
     "cat": "Масло/орехи/сладкое",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169414/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Seeds%2C%20flaxseed&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -1246,7 +1246,7 @@
     "f": 34.0,
     "c": 53.8,
     "cat": "Масло/орехи/сладкое",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169677/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Snacks%2C%20potato%20chips%2C%20plain%2C%20salted&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -1256,7 +1256,7 @@
     "f": 4.5,
     "c": 77.8,
     "cat": "Масло/орехи/сладкое",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/167959/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Snacks%2C%20popcorn%2C%20air-popped&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -1296,7 +1296,7 @@
     "f": 0.1,
     "c": 11.3,
     "cat": "Напитки/фастфуд",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/173933/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Apple%20juice%2C%20canned%20or%20bottled%2C%20unsweetened%2C%20without%20added%20ascorbic%20acid&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -1306,7 +1306,7 @@
     "f": 0.3,
     "c": 3.5,
     "cat": "Напитки/фастфуд",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/170458/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Tomato%20juice%2C%20canned%2C%20with%20salt%20added&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -1316,7 +1316,7 @@
     "f": 0.1,
     "c": 14.8,
     "cat": "Напитки/фастфуд",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/173042/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Grape%20juice%2C%20canned%20or%20bottled%2C%20unsweetened%2C%20without%20added%20ascorbic%20acid&type=SR%20Legacy",
     "confidence": "high"
   },
   {
@@ -1386,7 +1386,7 @@
     "f": 6.8,
     "c": 18.8,
     "cat": "Напитки/фастфуд",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/2706962/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Gyro%20sandwich&type=Survey%20(FNDDS)",
     "confidence": "medium"
   },
   {
@@ -1416,7 +1416,7 @@
     "f": 0.6,
     "c": 4.9,
     "cat": "Соусы",
-    "src": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/174277/nutrients",
+    "src": "https://fdc.nal.usda.gov/food-search?query=Soy%20sauce%20made%20from%20soy%20and%20wheat%20%28shoyu%29&type=SR%20Legacy",
     "confidence": "high"
   },
   {

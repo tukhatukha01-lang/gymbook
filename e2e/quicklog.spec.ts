@@ -2,10 +2,10 @@ import { expect, test } from '@playwright/test';
 import { defaultDB } from '../src/data/db';
 
 /**
- * Блок A ТЗ: «подход за 2 тапа».
- * Поля предзаполнены прошлым подходом, подтверждение — один тап по крупной кнопке.
+ * Посерийная запись: каждый подход со своим весом и повторами.
+ * Поля не вводятся заранее — «＋ Подход» берёт прошлый результат, далее подход правится в списке.
  */
-test('быстрый лог: поля из прошлого подхода, запись одним тапом', async ({ page }) => {
+test('посерийный лог: прошлый результат, подход одним тапом, правка подхода', async ({ page }) => {
   const makeDB = () => {
     const db = defaultDB();
     db.program.days = [{ n: 'А', ex: [{ n: 'Жим', eq: 'bar', w: 30, sets: 3, minR: 8, maxR: 10 }] }];
@@ -18,7 +18,8 @@ test('быстрый лог: поля из прошлого подхода, за
       },
     ];
     db.settings.rest = 0; // без таймера отдыха — оверлей не мешает аудиту
-    db.settings.returnAfterBreak = 0; // сценарий без правила «возврат после перерыва»
+    db.settings.returnAfterBreak = 0;
+    db.onb = { quiz: 1, prog: 1, food: 1, work: 1 };
     return db;
   };
 
@@ -27,31 +28,44 @@ test('быстрый лог: поля из прошлого подхода, за
   await page.goto('/#work');
   await page.reload();
 
-  // A1: значения последнего подхода предзаполнены (он был > 2 месяцев назад)
-  await expect(page.getByRole('textbox', { name: 'Вес, кг' })).toHaveValue('55');
-  await expect(page.getByRole('spinbutton', { name: 'Повт' })).toHaveValue('9');
-  await expect(page.getByRole('spinbutton', { name: 'Подх' })).toHaveValue('4');
+  // «Прошлый раз» без тапов
+  await expect(page.locator('.ex-last')).toContainText('55 кг × 9');
 
-  // A2: кнопка подтверждения — крупная и в thumb zone
+  // A2: кнопка записи — крупная и в thumb zone
   const confirm = page.locator('.btn.confirm').first();
   const box = await confirm.boundingBox();
   expect(Math.round(box!.height)).toBeGreaterThanOrEqual(64);
   await expect(confirm).toBeInViewport({ ratio: 1 });
 
-  // Подсказка прогрессии применяется отдельным тапом и не блокирует лог
-  const hint = page.getByRole('button', { name: 'Применить подсказку' });
-  await expect(hint).toBeVisible();
-  await hint.click();
-  await expect(page.getByRole('spinbutton', { name: 'Повт' })).toHaveValue('10');
+  // 1 тап — подход записан с прошлым весом/повторами
+  await confirm.click();
+  await expect(page.locator('.set-row')).toHaveCount(1);
+  await expect(page.locator('.set-input').first()).toHaveValue('55');
 
-  // Чистый старт: 1 тап по кнопке записывает подход с предзаполненными значениями
-  await page.evaluate((value) => localStorage.setItem('gymbook.v1', JSON.stringify(value)), makeDB());
-  await page.reload();
-  await page.locator('.btn.confirm').first().click();
-
-  const saved = await page.evaluate(() => {
+  const saved1 = await page.evaluate(() => {
     const data = JSON.parse(localStorage.getItem('gymbook.v1')!);
-    return data.log.find((h: { d: string }) => h.d !== '2026-09-01');
+    const today = data.log.find((h: { d: string }) => h.d !== '2026-09-01');
+    return today.items[0];
   });
-  expect(saved.items[0]).toMatchObject({ n: 'Жим', w: 55, r: 9, s: 4, done: true });
+  expect(saved1.setsLog).toEqual([{ w: 55, r: 9 }]);
+  expect(saved1).toMatchObject({ w: 55, r: 9, s: 1, done: true });
+
+  // Добавляем второй подход и правим в нём вес и повторы
+  await page.locator('.btn.confirm').first().click();
+  await expect(page.locator('.set-row')).toHaveCount(2);
+  const secondW = page.getByRole('textbox', { name: 'Вес подхода 2, кг' });
+  await secondW.fill('57,5');
+  const secondR = page.getByRole('spinbutton', { name: 'Повторы подхода 2' });
+  await secondR.fill('7');
+
+  const saved2 = await page.evaluate(() => {
+    const data = JSON.parse(localStorage.getItem('gymbook.v1')!);
+    const today = data.log.find((h: { d: string }) => h.d !== '2026-09-01');
+    return today.items[0];
+  });
+  expect(saved2.setsLog).toEqual([
+    { w: 55, r: 9 },
+    { w: 57.5, r: 7 },
+  ]);
+  expect(saved2).toMatchObject({ w: 57.5, r: 7, s: 2 });
 });

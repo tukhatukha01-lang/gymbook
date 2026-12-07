@@ -9,8 +9,19 @@ const log: LogEntry[] = [
     day: 'A',
     finished: true,
     items: [
-      { n: 'Жим', w: 50, r: 8, s: 3, done: true },
-      { n: 'Тяга', w: 40, r: 10, s: 3, done: false },
+      {
+        n: 'Жим',
+        w: 50, // агрегаты старого формата: s одинаковых подходов
+        r: 8,
+        s: 3,
+        done: true,
+        setsLog: [
+          { w: 50, r: 8 },
+          { w: 52.5, r: 6 },
+          { w: 45, r: 10 },
+        ],
+      },
+      { n: 'Тяга', w: 40, r: 10, s: 2, done: false },
     ],
   },
   {
@@ -21,35 +32,38 @@ const log: LogEntry[] = [
   },
 ];
 
-describe('logToCsv', () => {
-  it('пишет заголовок и строки по подходам, сортируя по дате', () => {
+describe('logToCsv (посерийный формат)', () => {
+  it('пишет строку на каждый подход, сортируя по дате', () => {
     const csv = logToCsv(log);
     const lines = csv.trim().split('\r\n');
     expect(lines[0]).toBe(CSV_HEADER.join(','));
-    expect(lines[1]).toContain('2026-11-20,A,Жим,50,8,3,1200,1');
-    expect(lines[2]).toContain('Тяга,40,10,3,0,0'); // не выполнен — объём 0
-    expect(lines[3]).toContain('2026-11-27');
+    // 3 подхода жима + 2 подхода тяги (старый формат) + 3 подхода жима с паузой
+    expect(lines).toHaveLength(1 + 3 + 2 + 3);
+    expect(lines[1]).toContain('2026-11-20,A,Жим,1,50,8,400,1');
+    expect(lines[2]).toContain('Жим,2,52.5,6,315,1');
+    expect(lines[3]).toContain('Жим,3,45,10,450,1');
   });
 
   it('экранирует запятые и кавычки в названиях', () => {
-    const csv = logToCsv(log);
-    expect(csv).toContain('"Жим, с паузой"');
+    expect(logToCsv(log)).toContain('"Жим, с паузой"');
   });
 
   it('пустой лог даёт только заголовок', () => {
     expect(logToCsv([]).trim()).toBe(CSV_HEADER.join(','));
   });
 
-  it('totalVolume суммирует объём выполненного', () => {
-    expect(totalVolume(log)).toBe(1200 + 52.5 * 8 * 3);
+  it('totalVolume суммирует объём подходов выполненного', () => {
+    expect(totalVolume(log)).toBe(400 + 315 + 450 + 52.5 * 8 * 3);
   });
 });
 
 describe('серия и таблица RM', () => {
-  it('exerciseSeries собирает e1RM по истории', () => {
+  it('exerciseSeries собирает лучший e1RM за сессию', () => {
     const s = exerciseSeries(log, 'Жим');
     expect(s).toHaveLength(1);
-    expect(s[0]).toEqual({ d: '2026-11-20', e1rm: 63.5 }); // 50 * (1+8/30) = 63.3 → округление до 0,5
+    // лучший подход: 52.5×6 → 52.5*(1+6/30)=63.5 (округление до 0,5)
+    expect(s[0].d).toBe('2026-11-20');
+    expect(s[0].e1rm).toBe(63.5);
   });
 
   it('exerciseSeries игнорирует невыполненные и чужие упражнения', () => {
