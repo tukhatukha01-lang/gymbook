@@ -1,5 +1,8 @@
 # GymBook 2.0 — офлайн-дневник тренировок и питания
 
+![CI](https://github.com/tukhatukha01-lang/gymbook/actions/workflows/ci.yml/badge.svg)
+
+
 **Живой сайт:** https://tukhatukha01-lang.github.io/gymbook/
 **Репозиторий:** https://github.com/tukhatukha01-lang/gymbook
 

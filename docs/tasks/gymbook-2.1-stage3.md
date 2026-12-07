@@ -8,7 +8,7 @@
 | P3-4 Weekly Change Review | ✅ | расписание `schedule-a491f432…`, пт 10:00 Europe/Moscow |
 | P3-5 остатки minor QA | ✅ | B-11 (`role=status`), B-12 (локальная дата снимка, `isoDayKey`), B-15 (`SheetHandle`) |
 | P3-6 бюджеты старта/DOM | ✅ | `audit-ux.mjs`: DOM < 3500, DCL < 1500 мс (предупреждение) |
-| P3-7 CI | ⛔ ждёт scope `workflow` | `scripts/enable-ci.ps1` — запустить после `gh auth refresh -h github.com -s workflow` |
+| P3-7 CI | ✅ включён | `.github/workflows/ci.yml`; прогон `47944251170` — все шаги зелёные |
 
 ## Гейты (факт)
 typecheck ✅ · **296** юнит-тестов ✅ · coverage 89.73/81.1 ✅ · build+check 25/25 ✅ · audit OK ✅ ·
