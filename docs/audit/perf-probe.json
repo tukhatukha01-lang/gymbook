@@ -1,0 +1,31 @@
+{
+  "loadMs": 574,
+  "nav": {
+    "domContentLoaded": 87,
+    "load": 88,
+    "transfer": 1169
+  },
+  "tabSwitch": [
+    {
+      "tab": "work",
+      "ms": 118
+    },
+    {
+      "tab": "food",
+      "ms": 92
+    },
+    {
+      "tab": "stat",
+      "ms": 78
+    },
+    {
+      "tab": "prog",
+      "ms": 107
+    },
+    {
+      "tab": "home",
+      "ms": 77
+    }
+  ],
+  "storage1000WorkoutsKB": 165.4
+}

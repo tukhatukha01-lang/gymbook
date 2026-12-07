@@ -1,0 +1,411 @@
+{
+  "generatedAt": "2026-12-07T13:39:35.893Z",
+  "results": [
+    {
+      "scenario": "S4",
+      "kind": "scenario-crash",
+      "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('button[aria-label=\"Настройки\"]')\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"icon-btn\" aria-label=\"Настройки\" title=\"Настройки и данные\">⚙️</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2"
+    },
+    {
+      "scenario": "S8",
+      "kind": "scenario-crash",
+      "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.ex .ex-name').first()\u001b[22m\n"
+    }
+  ],
+  "facts": [
+    {
+      "scenario": "S1",
+      "home": {
+        "title": "Добрый день 👋",
+        "hasEmpty": true,
+        "nav": 5
+      }
+    },
+    {
+      "scenario": "S1",
+      "tab": "work",
+      "screenTitle": "Тренировка",
+      "scrollH": 312,
+      "docW": 360,
+      "vw": 360,
+      "layoutIssues": 0
+    },
+    {
+      "scenario": "S1",
+      "tab": "prog",
+      "screenTitle": "Программы",
+      "scrollH": 14923,
+      "docW": 360,
+      "vw": 360,
+      "layoutIssues": 0
+    },
+    {
+      "scenario": "S1",
+      "tab": "food",
+      "screenTitle": "Питание",
+      "scrollH": 1236,
+      "docW": 360,
+      "vw": 360,
+      "layoutIssues": 0
+    },
+    {
+      "scenario": "S1",
+      "tab": "stat",
+      "screenTitle": "Прогресс",
+      "scrollH": 1119,
+      "docW": 360,
+      "vw": 360,
+      "layoutIssues": 0
+    },
+    {
+      "scenario": "S1",
+      "noProgram": "Тренировка\nпрограмма не выбрана\n📚\n\nВыбери программу во вкладке «Программы» — здесь появится тренировка на сегодня."
+    },
+    {
+      "scenario": "S2",
+      "rec": "🎯 Твоя программа: Полный корпус · База\nМасса\nНовичок\n3 дн/нед\n\nФулбади A/B через тренировку: все мышцы 2–3 раза в неделю. Лучший старт — исследования показывают, что для новичка частота важнее изоляции.\n\nНорма калорий: 2 723 ккал · Б 144 · Ж 72 · У 375\n\n🚀 Начать программу"
+    },
+    {
+      "scenario": "S2",
+      "program": "Полный корпус · База",
+      "days": 2,
+      "quizOnb": {
+        "quiz": 1,
+        "prog": 1,
+        "food": 0,
+        "work": 0
+      }
+    },
+    {
+      "scenario": "S2",
+      "work": {
+        "sub": "Полный корпус · База · неделя 1",
+        "day": "День A",
+        "exs": [
+          "Приседания со штангой",
+          "Жим штанги лёжа",
+          "Тяга штанги в наклоне",
+          "Планка"
+        ],
+        "progress": "0 из 4 упражнений",
+        "btns": [
+          "＋ Подход",
+          "＋ Подход",
+          "＋ Подход",
+          "＋ Подход"
+        ]
+      }
+    },
+    {
+      "scenario": "S2",
+      "afterAddSet": {
+        "item": {
+          "k": "Полный корпус · База::0::День A::Приседания со штангой::0",
+          "n": "Приседания со штангой",
+          "day": "День A",
+          "w": 30,
+          "r": 6,
+          "s": 1,
+          "done": true,
+          "setsLog": [
+            {
+              "w": 30,
+              "r": 6
+            }
+          ]
+        },
+        "restTimer": 1,
+        "progress": "1 из 4 упражнений"
+      }
+    },
+    {
+      "scenario": "S2",
+      "timerBeforeReload": "ОТДЫХ\n1:30\n+15 с\n+30 с\n+60 с\n✕",
+      "afterReload": {
+        "timer": 1,
+        "text": "ОТДЫХ\n1:29\n+15 с\n+30 с\n+60 с\n✕",
+        "restKey": "1796650719507"
+      }
+    },
+    {
+      "scenario": "S2",
+      "commaInput": {
+        "shown": "125",
+        "stored": [
+          {
+            "w": 125,
+            "r": 6
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "S2",
+      "hugeWeight": {
+        "shownHuge": "999999999",
+        "stored": [
+          {
+            "w": 999999999,
+            "r": 6
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "S2",
+      "zeroReps": {
+        "shown": "0",
+        "stored": [
+          {
+            "w": 999999999,
+            "r": 0
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "S2",
+      "afterDeleteSet": {
+        "log": 1,
+        "items": 0
+      }
+    },
+    {
+      "scenario": "S2",
+      "finishDisabled": false,
+      "finishText": "✅ Завершить тренировку"
+    },
+    {
+      "scenario": "S2",
+      "finished": {
+        "finished": true,
+        "summary": "Итог тренировки\n\nОбъём: 180 кг\n\n🏆 Личных рекордов: 1"
+      }
+    },
+    {
+      "scenario": "S3",
+      "addFood": {
+        "firstText": "Банан ✓\n96 ккал · Овощи/фрукты",
+        "gramsTyped": "150,5",
+        "gramsShown": "1015050",
+        "diary": {
+          "b": [
+            {
+              "n": "Банан",
+              "g": 5000,
+              "k": 4800,
+              "p": 75,
+              "f": 10,
+              "c": 1050
+            }
+          ],
+          "l": [],
+          "d": [],
+          "s": []
+        }
+      }
+    },
+    {
+      "scenario": "S3",
+      "afterDelete": {
+        "items": 0
+      }
+    },
+    {
+      "scenario": "S3",
+      "plan": {
+        "msg": "",
+        "diaryItems": 8
+      }
+    },
+    {
+      "scenario": "S4",
+      "dialogInfo": {
+        "role": "dialog",
+        "ariaLabel": null,
+        "ariaLabelledby": null,
+        "ariaModal": "true",
+        "activeInside": true
+      }
+    },
+    {
+      "scenario": "S4",
+      "focus": {
+        "activeInsideOnOpen": true,
+        "focusablesOutsideSheet": 111
+      }
+    },
+    {
+      "scenario": "S4",
+      "escClosed": true
+    },
+    {
+      "scenario": "S4",
+      "en": {
+        "htmlLang": "en",
+        "nav": [
+          "🏠Home",
+          "🏋️Workout",
+          "📚Programs",
+          "🍽Nutrition",
+          "📈Progress"
+        ],
+        "sheetTitle": "⚙️ Settings",
+        "segmented": [
+          "Русский",
+          "English",
+          "Off",
+          "Short",
+          "With explanation"
+        ]
+      },
+      "enWorkout": {
+        "sample": "Workout\nПолный корпус · База · week 1\nДень A\nДень B\nДень A\n0 of 4 exercises\nПриседания со штангой\nstarting weight for the first session — adjust to taste\n＋ Set\nЖим штанги лёжа\nstarting weight for the first session — adjust to taste\n＋ Set\nТяга штанги в наклоне\nstarting weight for the first session — adjust to taste\n＋ Set\nПланка\nfirst session — start at the low end of the range\n＋ Set\nMark completed ",
+        "cyrillicChunks": [
+          "Полный корпус ",
+          "База ",
+          "День ",
+          "День ",
+          "День ",
+          "Приседания со штангой\n",
+          "Жим штанги лёжа\n",
+          "Тяга штанги в наклоне\n",
+          "Планка\n"
+        ]
+      },
+      "enAddSet": {
+        "addSetButtons": [
+          "＋ Set · 30 кг × 6",
+          "＋ Set",
+          "＋ Set"
+        ],
+        "applyHints": []
+      }
+    },
+    {
+      "scenario": "S4",
+      "profileClamp": {
+        "age": 25,
+        "w": 75,
+        "h": 220
+      }
+    },
+    {
+      "scenario": "S5",
+      "progressLocale": {
+        "before": {
+          "labels": [
+            "19.10",
+            "26.10",
+            "02.11",
+            "09.11",
+            "16.11",
+            "23.11",
+            "30.11",
+            "07.12"
+          ],
+          "month": "декабрь 2026 г."
+        },
+        "after": {
+          "labels": [
+            "19.10",
+            "26.10",
+            "02.11",
+            "09.11",
+            "16.11",
+            "23.11",
+            "30.11",
+            "07.12"
+          ],
+          "month": "December 2026",
+          "title": "Progress"
+        }
+      }
+    },
+    {
+      "scenario": "S6",
+      "sw": {
+        "supported": true,
+        "active": true,
+        "controller": true
+      },
+      "swAfter": {
+        "controller": true
+      },
+      "offline": {
+        "screen": true,
+        "title": "Тренировка",
+        "offlineBar": "📴 Офлайн · данные сохраняются на устройстве",
+        "nav": true
+      }
+    },
+    {
+      "scenario": "S6",
+      "offlineFood": {
+        "screen": true,
+        "plansBtn": 1
+      }
+    },
+    {
+      "scenario": "S6",
+      "offlineCatalog": {
+        "text": "Программы\nПрограммы\nБаза упражнений\nНе удалось загрузить каталог упражнений. Проверь сеть.",
+        "error": true
+      },
+      "cat": {
+        "segmented": [
+          "Программы",
+          "База упражнений"
+        ]
+      }
+    },
+    {
+      "scenario": "S7",
+      "firstVisitOffline": {
+        "failed": true,
+        "err": "Error: page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:4199/\nCall log:\n\u001b[2m  - navigating to \"http://127.0",
+        "state": {}
+      }
+    },
+    {
+      "scenario": "S8",
+      "a11y": {
+        "live": [],
+        "imgNoAlt": 0,
+        "btnNoName": 0,
+        "inputsNoLabel": 0,
+        "tabs": [
+          {
+            "label": "Главная",
+            "selected": "false"
+          },
+          {
+            "label": "Тренировка",
+            "selected": "true"
+          },
+          {
+            "label": "Программы",
+            "selected": "false"
+          },
+          {
+            "label": "Питание",
+            "selected": "false"
+          },
+          {
+            "label": "Прогресс",
+            "selected": "false"
+          }
+        ],
+        "tablistLabel": "Разделы приложения"
+      }
+    },
+    {
+      "scenario": "S9",
+      "sheetLayout": {
+        "bodyW": 360,
+        "vw": 360,
+        "wide": []
+      }
+    }
+  ]
+}

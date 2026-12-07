@@ -1,0 +1,253 @@
+{
+  "generatedAt": "2026-12-07T13:54:22.641Z",
+  "facts": [
+    {
+      "scenario": "C1",
+      "setInput": "12.5",
+      "addButton": "＋ Подход · 13 кг × 8",
+      "lastTime": ""
+    },
+    {
+      "scenario": "C2",
+      "exerciseSheet": {
+        "dialog": true,
+        "name": null,
+        "modal": "true",
+        "focusInside": true,
+        "focusTag": "DIV",
+        "focusCls": "sheet-body",
+        "heading": "Жим штанги лёжа",
+        "backgroundAriaHidden": [
+          {
+            "tag": "HEADER",
+            "hidden": null,
+            "inert": false
+          },
+          {
+            "tag": "MAIN",
+            "hidden": null,
+            "inert": false
+          },
+          {
+            "tag": "NAV",
+            "hidden": null,
+            "inert": false
+          }
+        ],
+        "focusablesOutside": 11
+      }
+    },
+    {
+      "scenario": "C2",
+      "tabEscapedAt": 9
+    },
+    {
+      "scenario": "C2",
+      "afterEsc": {
+        "sheet": false,
+        "active": "BUTTON."
+      }
+    },
+    {
+      "scenario": "C2",
+      "settingsSheet": {
+        "name": null,
+        "heading": "⚙️ Настройки",
+        "handleLabel": null,
+        "handleRole": null
+      }
+    },
+    {
+      "scenario": "C3",
+      "restTimer": {
+        "role": "timer",
+        "live": null,
+        "label": null,
+        "text": "Отдых0:01+15 с+30 с+60 с✕",
+        "buttons": [
+          "+15 с",
+          "+30 с",
+          "+60 с",
+          "Остановить таймер"
+        ]
+      }
+    },
+    {
+      "scenario": "C3",
+      "restDone": {
+        "role": "status",
+        "live": "assertive",
+        "text": "✅ Отдых закончен — следующий подход"
+      }
+    },
+    {
+      "scenario": "C3",
+      "undoToast": {
+        "role": "status",
+        "live": "polite",
+        "text": "Удалено: Жим штанги лёжаВернуть"
+      }
+    },
+    {
+      "scenario": "C3",
+      "consoleErrors": []
+    },
+    {
+      "scenario": "C4",
+      "negativeWeight": {
+        "shown": "0",
+        "db": {
+          "k": "Тест::0::А::Жим штанги лёжа::0",
+          "n": "Жим штанги лёжа",
+          "day": "А",
+          "w": 0,
+          "r": 9,
+          "s": 1,
+          "done": true,
+          "setsLog": [
+            {
+              "w": 0,
+              "r": 9
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario": "C4",
+      "hugeReps": {
+        "shown": "999999999",
+        "db": [
+          {
+            "w": 0,
+            "r": 999999999
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "C4",
+      "docW": 360,
+      "vw": 360
+    },
+    {
+      "scenario": "C4",
+      "summary": "Итог тренировки\n\nОбъём: 0 кг · -100% к прошлой тренировке"
+    },
+    {
+      "scenario": "C4",
+      "addSetAfterFinish": true
+    },
+    {
+      "scenario": "C5",
+      "corruptedJson": {
+        "screen": true,
+        "title": "Добрый день 👋",
+        "storage": "{\"profile\": \"broken\""
+      },
+      "errors": []
+    },
+    {
+      "scenario": "C5",
+      "structurallyInvalid": {
+        "screen": true,
+        "title": "Добрый день 👋"
+      },
+      "errors": []
+    },
+    {
+      "scenario": "C6",
+      "newerSchemaMsg": "⚠️ Файл из более новой версии GymBook"
+    },
+    {
+      "scenario": "C6",
+      "oldSchemaPending": "Прочитано: 1 тренировок, 0 продуктов, 0 дней дневника.\nОбъединить\nЗаменить\nОтмена"
+    },
+    {
+      "scenario": "C6",
+      "afterReplace": {
+        "schemaVersion": 6,
+        "profile": {
+          "sex": "f",
+          "age": 22,
+          "w": 60,
+          "h": 165,
+          "goal": "loss",
+          "act": 1.2
+        },
+        "notes": {},
+        "settingsHintLevel": "explain"
+      }
+    },
+    {
+      "scenario": "C7",
+      "localToday": "2026-12-08",
+      "snapAt": [
+        "2026-12-07T22:30:00.156Z"
+      ],
+      "snapshotRows": [
+        "8 декабря"
+      ]
+    },
+    {
+      "scenario": "C8",
+      "theme": {
+        "attr": "dark",
+        "stored": "dark",
+        "bg": "rgb(0, 0, 0)"
+      }
+    },
+    {
+      "scenario": "C9",
+      "swSize": 1757,
+      "jsonInSw": [],
+      "workbox": "workbox-dcde9eb3.js",
+      "hasExercisesJsonInPrecache": false
+    },
+    {
+      "scenario": "C10",
+      "catalog": {
+        "caption": "876 упражнений · внешний каталог free-exercise-db (названия и техника на английском)",
+        "rows": 100,
+        "error": false
+      },
+      "errors": []
+    }
+  ],
+  "problems": [
+    {
+      "scenario": "C1",
+      "kind": "decimal-dot-in-ru",
+      "value": "12.5"
+    },
+    {
+      "scenario": "C2",
+      "kind": "dialog-no-accessible-name",
+      "heading": "Жим штанги лёжа"
+    },
+    {
+      "scenario": "C2",
+      "kind": "modal-background-still-focusable",
+      "count": 11
+    },
+    {
+      "scenario": "C2",
+      "kind": "no-focus-trap",
+      "escapedAfterTabs": 9
+    },
+    {
+      "scenario": "C2",
+      "kind": "settings-dialog-no-name",
+      "name": null,
+      "heading": "⚙️ Настройки",
+      "handleLabel": null,
+      "handleRole": null
+    },
+    {
+      "scenario": "C7",
+      "kind": "snapshot-utc-vs-local-date",
+      "localToday": "2026-12-08",
+      "snapAt": "2026-12-07T22:30:00.156Z"
+    }
+  ]
+}

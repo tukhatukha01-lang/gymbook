@@ -1,0 +1,66 @@
+{
+  "generatedAt": "2026-12-07T14:04:19.078Z",
+  "facts": [
+    {
+      "scenario": "S1",
+      "snapshotsAfterStart": [
+        {
+          "at": "2026-12-07T14:04:11.959Z",
+          "logItems": 0,
+          "program": "Тест"
+        }
+      ]
+    },
+    {
+      "scenario": "S1",
+      "afterEditing": {
+        "logItems": 1,
+        "snapshotItems": [
+          0
+        ]
+      }
+    },
+    {
+      "scenario": "S1",
+      "afterReplace": {
+        "logItems": 0,
+        "snapshots": [
+          {
+            "at": "2026-12-07T14:04:11.959Z",
+            "items": 0
+          }
+        ]
+      },
+      "dialogs": [
+        {
+          "type": "confirm",
+          "message": "Заменить ВСЕ текущие данные импортом? Это необратимо."
+        }
+      ]
+    },
+    {
+      "kind": "PROBLEM",
+      "scenario": "S1",
+      "problem": "snapshot-not-created-before-replace",
+      "snapCount": 1
+    },
+    {
+      "scenario": "S2",
+      "dialog": "Восстановить данные из этого снимка? Текущее состояние будет заменено (оно тоже попадёт в снимок).",
+      "snapsBefore": 1,
+      "snapsAfter": 1,
+      "logItemsAfterRestore": 0
+    },
+    {
+      "kind": "PROBLEM",
+      "scenario": "S2",
+      "problem": "restore-message-promises-snapshot-but-none-created",
+      "dialog": "Восстановить данные из этого снимка? Текущее состояние будет заменено (оно тоже попадёт в снимок)."
+    },
+    {
+      "scenario": "S3",
+      "planMsg": "Рацион «Тренировочный день, 2500 ккал» добавлен в дневник",
+      "hasPlanRows": true
+    }
+  ]
+}
