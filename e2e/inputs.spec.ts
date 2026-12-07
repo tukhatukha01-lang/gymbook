@@ -36,8 +36,7 @@ test('DATA-2b: вес тела «80,5» сохраняется как 80.5, а �
   await seed(page, makeDB());
   await page.getByRole('button', { name: 'Настройки', exact: true }).click();
   const w = page.getByRole('textbox', { name: 'Вес, кг' });
-  await w.fill('');
-  await w.pressSequentially('80,5');
+  await w.fill('80,5');
   await expect(w).toHaveValue('80,5');
   await page.getByRole('button', { name: 'Сохранить профиль' }).click();
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('gymbook.v1')!).profile.w);
