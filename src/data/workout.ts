@@ -64,6 +64,15 @@ export function setWorkoutField(
   });
 }
 
+/** Отметить запас повторов (RIR) в подходе; null — убрать отметку. */
+export function setRir(db: DB, today: string, key: string, name: string, dayName: string, rir: number | null): DB {
+  return withTodayEntry(db, today, (entry) => {
+    const it = withItem(entry, key, name, dayName, { w: 0, r: 0, s: 1 });
+    if (rir == null) delete it.rir;
+    else it.rir = Math.max(0, Math.min(5, Math.round(rir)));
+  });
+}
+
 /** Замена упражнения «на сегодня»: null — вернуть исходное. Программа не меняется. */
 export function setSwap(db: DB, baseKey: string, swapName: string | null): DB {
   const swaps = { ...(db.swaps || {}) };

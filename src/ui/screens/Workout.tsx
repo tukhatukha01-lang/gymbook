@@ -11,7 +11,7 @@ import { isRecord, sessionSummary } from '../../domain/stats';
 import { primeAudio, beep } from '../feedback';
 import { fmt, parseNum } from '../../format';
 import { t, locale } from '../../i18n';
-import { setWorkoutField, toggleWorkoutDone, finishWorkout, setActiveDay, removeWorkoutItem, setWorkoutValues, setExerciseNote, setSwap, type WorkoutField } from '../../data/workout';
+import { setWorkoutField, toggleWorkoutDone, finishWorkout, setActiveDay, removeWorkoutItem, setWorkoutValues, setExerciseNote, setSwap, setRir, type WorkoutField } from '../../data/workout';
 import { applySwap, swapKey, alternatives } from '../../domain/swap';
 import { LIB } from '../../data/programs';
 import type { DB, ExerciseSlot } from '../../types';
@@ -335,6 +335,22 @@ export function Workout() {
               <button class={`btn block confirm ${done ? 'ghost' : ''}`} onClick={() => onToggle(ex, k)}>
                 {done ? t('workout.done') : t('workout.markDone')}
               </button>
+              {db.settings.rir === 1 && done && (
+                <div class="rir-row">
+                  <span>{t('workout.rirTitle')}</span>
+                  {[0, 1, 2, 3].map((v) => (
+                    <button
+                      type="button"
+                      key={v}
+                      class={`rir-chip ${it?.rir === v ? 'on' : ''}`}
+                      aria-pressed={it?.rir === v}
+                      onClick={() => update((d) => setRir(d, today, k, ex.n, day.n, v))}
+                    >
+                      {v === 3 ? '3+' : v}
+                    </button>
+                  ))}
+                </div>
+              )}
               {done && (
                 <div class="ex-actions">
                   <button class="link" onClick={() => onRemove(ex, k)}>

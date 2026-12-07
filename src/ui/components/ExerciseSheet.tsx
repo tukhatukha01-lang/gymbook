@@ -1,9 +1,11 @@
+import { useEffect, useState } from 'preact/hooks';
 import type { ExerciseSlot, LogEntry, Settings } from '../../types';
 import { suggest } from '../../domain/progression';
 import { warmupSets, plateCalculator } from '../../domain/plates';
 import { recentResults, oneRepMax, exerciseSeries, rmTable } from '../../domain/stats';
 import { fmt, fmtWeight } from '../../format';
 import { locale, t, type TKey } from '../../i18n';
+import { beep } from '../feedback';
 
 /** Подписи снарядов: ключи i18n для известных eq, иначе — сырое значение. */
 const EQ_KEY: Record<string, TKey> = {
@@ -54,6 +56,23 @@ export function ExerciseSheet({
   const series = exerciseSeries(log, exercise.n, 12);
   const bestE1rm = series.reduce((a, s) => Math.max(a, s.e1rm), 0);
 
+  // Отдельный таймер разминки: не смешивается с таймером отдыха рабочих подходов.
+  const [warmLeft, setWarmLeft] = useState<number | null>(null);
+  useEffect(() => {
+    if (warmLeft == null) return;
+    const id = setInterval(() => {
+      setWarmLeft((v) => {
+        if (v == null) return null;
+        if (v <= 1) {
+          beep();
+          return null;
+        }
+        return v - 1;
+      });
+    }, 1000);
+    return () => clearInterval(id);
+  }, [warmLeft]);
+
   return (
     <div>
       <div class="sheet-handle" onClick={onClose} />
@@ -76,6 +95,20 @@ export function ExerciseSheet({
               </span>
             </div>
           ))}
+          {/* Разминочный таймер: отдельно от отдыха между рабочими подходами. */}
+          <div class="warm-timer" role="group" aria-label={t('ex.warmupTimer')}>
+            <span class="num">{warmLeft != null ? `${Math.floor(warmLeft / 60)}:${String(warmLeft % 60).padStart(2, '0')}` : t('ex.warmupTimer')}</span>
+            {[45, 60, 90].map((sec) => (
+              <button key={sec} type="button" class="link" onClick={() => setWarmLeft(sec)} aria-label={t('ex.startWarm', { sec })}>
+                {sec} {t('ex.secShort')}
+              </button>
+            ))}
+            {warmLeft != null && (
+              <button type="button" class="link" onClick={() => setWarmLeft(null)}>
+                {t('ex.stopWarm')}
+              </button>
+            )}
+          </div>
         </div>
       )}
 

@@ -161,7 +161,7 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
 
   const setHint = (level: 'off' | 'short' | 'explain') =>
     update((d) => ({ ...d, settings: { ...d.settings, hintLevel: level, showHint: level === 'off' ? 0 : 1 } }));
-  const toggleSetting = (key: 'smartStep' | 'returnAfterBreak' | 'microDeload' | 'beep' | 'wakeLock') =>
+  const toggleSetting = (key: 'smartStep' | 'returnAfterBreak' | 'microDeload' | 'beep' | 'wakeLock' | 'rir') =>
     update((d) => ({ ...d, settings: { ...d.settings, [key]: d.settings[key] === 0 ? 1 : 0 } }));
 
   return (
@@ -250,6 +250,10 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
         <label class="toggle-row">
           <span>{t('settings.beep')}</span>
           <input type="checkbox" checked={db.settings.beep !== 0} onChange={() => toggleSetting('beep')} />
+        </label>
+        <label class="toggle-row">
+          <span>{t('settings.rir')}</span>
+          <input type="checkbox" checked={db.settings.rir === 1} onChange={() => toggleSetting('rir')} />
         </label>
         <label class="toggle-row">
           <span>{t('settings.wakeLock')}</span>

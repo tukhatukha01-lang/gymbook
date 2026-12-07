@@ -86,3 +86,33 @@ test('замена сбрасывается кнопкой «Вернуть ис
   await page.getByRole('button', { name: 'Закрыть' }).click();
   await expect(page.locator('.ex-name').first()).toHaveText('Жим');
 });
+
+test('разминочный таймер считается отдельно и останавливается', async ({ page }) => {
+  await seed(page, makeDB());
+  await page.locator('.ex-name').first().click();
+  await page.getByRole('button', { name: 'Запустить таймер разминки на 45 с' }).click();
+  await expect(page.locator('.warm-timer .num')).toHaveText(/^0:4\d$/);
+  await page.getByRole('button', { name: 'Стоп' }).click();
+  await expect(page.locator('.warm-timer .num')).toHaveText('Таймер разминки');
+});
+
+test('RIR: чипы появляются только с включённой настройкой и сохраняются', async ({ page }) => {
+  const db = makeDB();
+  db.settings.rir = 1;
+  // В прошлый раз было легко (запас 3) — подсказка должна учесть RIR.
+  db.log[0].items[0] = { ...db.log[0].items[0], rir: 3 };
+  await seed(page, db);
+
+  await expect(page.getByText('прогрессирую быстрее', { exact: false })).toBeVisible();
+
+  await page.locator('.btn.confirm').first().click();
+  const chips = page.locator('.rir-chip');
+  await expect(chips).toHaveCount(4);
+  await page.locator('.rir-chip').nth(3).click();
+  const saved = await page.evaluate(() => {
+    const data = JSON.parse(localStorage.getItem('gymbook.v1')!);
+    const today = data.log.find((h: { d: string }) => h.d !== '2026-09-01');
+    return today.items[0].rir;
+  });
+  expect(saved).toBe(3);
+});

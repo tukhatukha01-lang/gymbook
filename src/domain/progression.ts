@@ -20,15 +20,25 @@ export interface LastPerf {
   r: number;
   s: number;
   d: string; // дата последней записи
+  /** Запас повторов (RIR), если пользователь его отметил (opt-in). */
+  rir?: number;
 }
 
 /** Последняя выполненная запись упражнения (по дате; порядок в логе не важен). */
 export function lastPerf(log: LogEntry[], name: string): LastPerf | null {
-  let best: { w: number; r: number; s: number; d: string } | null = null;
+  let best: { w: number; r: number; s: number; d: string; rir?: number } | null = null;
   for (const h of log) {
     const it = (h.items || []).find((x) => x.n === name && x.done);
     if (!it) continue;
-    if (!best || h.d > best.d) best = { w: +it.w, r: +it.r, s: +it.s, d: h.d };
+    if (!best || h.d > best.d) {
+      best = {
+        w: +it.w,
+        r: +it.r,
+        s: +it.s,
+        d: h.d,
+        rir: typeof it.rir === 'number' ? it.rir : undefined,
+      };
+    }
   }
   return best;
 }
@@ -229,6 +239,28 @@ export function suggest(
     why = 'why.deload';
     whyVars = { w };
     whyDetail = { rule: 'why.rule.deload', prev: lp };
+  }
+
+  // RIR (opt-in): отметка запаса повторов корректирует шаг прогрессии.
+  if (settings.rir === 1 && lp && typeof lp.rir === 'number' && !timed && e.eq !== 'bw' && why !== 'why.deload') {
+    if (lp.rir >= 3) {
+      if (lp.r >= top) {
+        w = rnd05(lp.w + (INC[e.eq] || 2.5));
+        r = e.minR;
+      } else {
+        w = lp.w;
+        r = Math.min(top, lp.r + 1);
+      }
+      why = 'why.rirEasy';
+      whyVars = { rir: lp.rir };
+      whyDetail = { rule: 'why.rule.rirEasy', prev: lp };
+    } else if (lp.rir <= 1) {
+      w = lp.w;
+      r = Math.min(top, Math.max(e.minR, lp.r));
+      why = 'why.rirHard';
+      whyVars = { rir: lp.rir };
+      whyDetail = { rule: 'why.rule.rirHard', prev: lp };
+    }
   }
 
   return { w, r, s, why, whyVars, whyDetail };

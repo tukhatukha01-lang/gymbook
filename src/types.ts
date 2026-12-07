@@ -39,6 +39,8 @@ export interface Settings {
   beep?: number;
   /** 1 — держать экран включённым во время тренировки (Wake Lock). Дефолт 0. */
   wakeLock?: number;
+  /** 1 — спрашивать RIR (запас повторов) после подхода. Дефолт 0 (не грузим экран). */
+  rir?: number;
   /** Отдых для конкретного упражнения, сек (ТЗ E3). Нет записи — общий settings.rest. */
   restByExercise?: Record<string, number>;
   /** Язык интерфейса (ТЗ, раздел 5). Не задан — берём язык браузера. */
@@ -74,6 +76,8 @@ export interface LogItem {
   done?: boolean;
   day?: string;
   k?: string; // ключ слота
+  /** Запас повторов после подхода (0 — отказ, 3 — легко). Опционально, opt-in. */
+  rir?: number;
 }
 
 export interface LogEntry {

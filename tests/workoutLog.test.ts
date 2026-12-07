@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { defaultDB } from '../src/data/db';
-import { setWorkoutValues, setWorkoutField, toggleWorkoutDone, removeWorkoutItem, setExerciseNote, setSwap } from '../src/data/workout';
+import { setWorkoutValues, setWorkoutField, toggleWorkoutDone, removeWorkoutItem, setExerciseNote, setSwap, setRir } from '../src/data/workout';
 
 const today = '2026-12-07';
 const key = 'p|0|A|Жим|0';
@@ -29,6 +29,24 @@ describe('setWorkoutValues (ТЗ A: применение подсказки)', (
     const db = setWorkoutValues(dbWithEntry(), today, key, 'Жим', 'A', { w: -10, r: -3, s: 0 });
     const item = db.log.find((h) => h.d === today)!.items[0];
     expect(item).toMatchObject({ w: 0, r: 0, s: 1 });
+  });
+});
+
+describe('setRir (opt-in запас повторов)', () => {
+  it('сохраняет RIR в записи подхода', () => {
+    const db = setRir(defaultDB(), today, key, 'Жим', 'A', 3);
+    expect(db.log.find((h) => h.d === today)!.items[0].rir).toBe(3);
+  });
+
+  it('null удаляет отметку', () => {
+    let db = setRir(defaultDB(), today, key, 'Жим', 'A', 2);
+    db = setRir(db, today, key, 'Жим', 'A', null);
+    expect(db.log.find((h) => h.d === today)!.items[0].rir).toBeUndefined();
+  });
+
+  it('обрезает диапазон 0..5', () => {
+    const db = setRir(defaultDB(), today, key, 'Жим', 'A', 99);
+    expect(db.log.find((h) => h.d === today)!.items[0].rir).toBe(5);
   });
 });
 

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useState } from 'preact/hooks';
 import { useApp } from '../store';
 import { Segmented } from '../components/Segmented';
 import { Ring } from '../components/Ring';
@@ -10,6 +10,7 @@ import { dailyPlan } from '../../domain/calories';
 import { dayVolume, rangeVolume, weekStreak } from '../../domain/stats';
 import { makeDemoDB } from '../../data/demo';
 import { evaluateBackup } from '../../domain/backupReminder';
+import { canPromptInstall, dismissInstall, isIOS, onInstallChange, promptInstall, shouldShowInstallCard } from '../installPrompt';
 import { t, locale } from '../../i18n';
 
 type Range = 'day' | 'week' | 'month';
@@ -17,6 +18,10 @@ type Range = 'day' | 'week' | 'month';
 export function Home() {
   const { db, setTab, update, openSettings } = useApp();
   const [range, setRange] = useState<Range>('week');
+  const [, forceRender] = useState(0);
+
+  // Карточка установки PWA: обновляемся, когда браузер разрешил установку.
+  useEffect(() => onInstallChange(() => forceRender((v) => v + 1)), []);
 
   const RANGE_OPTIONS: { id: Range; label: string }[] = [
     { id: 'day', label: t('home.rangeDay') },
@@ -48,6 +53,10 @@ export function Home() {
   const hasData = db.log.length > 0 || Object.keys(db.diary).length > 0;
 
   const reminder = useMemo(() => evaluateBackup(db, today), [db, today]);
+  const finishedCount = db.log.filter((h) => h.finished).length;
+  const showInstall = shouldShowInstallCard(finishedCount);
+  const ios = isIOS();
+  const canInstall = canPromptInstall();
 
   const DL = [
     t('home.weekday.sun'),
@@ -127,6 +136,33 @@ export function Home() {
             {t('home.makeBackup')}
           </button>
           <button class="link" onClick={() => update(d => ({ ...d, backupDismissedAt: today }))}>{t('home.remindLater')}</button>
+        </div>
+      )}
+
+      {showInstall && (
+        <div class="card install">
+          <div class="headline" style="margin-bottom:6px">
+            📲 {t('home.installTitle')}
+          </div>
+          <p class="caption" style="margin-bottom:10px">
+            {ios ? t('home.installIos') : t('home.installText')}
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            {!ios && canInstall && (
+              <button class="btn sm" onClick={() => void promptInstall()}>
+                {t('home.installBtn')}
+              </button>
+            )}
+            <button
+              class="link"
+              onClick={() => {
+                dismissInstall();
+                forceRender((v) => v + 1);
+              }}
+            >
+              {t('home.installLater')}
+            </button>
+          </div>
         </div>
       )}
 

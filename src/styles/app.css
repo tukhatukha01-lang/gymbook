@@ -1113,6 +1113,52 @@
   accent-color: var(--accent);
 }
 
+/* RIR (opt-in): чипы запаса повторов после подхода. */
+.rir-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--mut);
+  font-weight: 600;
+}
+.rir-chip {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--sep);
+  background: var(--card);
+  color: var(--mut);
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+}
+.rir-chip.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* Разминочный таймер в листе упражнения. */
+.warm-timer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 0.5px solid var(--sep);
+}
+.warm-timer > .num {
+  min-width: 52px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mut);
+}
+
 /* Метка «заменено на сегодня» (G8). */
 .swap-tag {
   margin-left: 8px;

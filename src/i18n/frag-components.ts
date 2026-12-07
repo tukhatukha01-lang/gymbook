@@ -39,6 +39,10 @@ export const componentsRu: Record<string, string> = {
   'ex.swapHint': 'Программа не меняется — замена только для этой тренировки.',
   'ex.swapNone': 'Подходящих замен в библиотеке нет',
   'ex.swapRevert': 'Вернуть исходное упражнение',
+  'ex.warmupTimer': 'Таймер разминки',
+  'ex.startWarm': 'Запустить таймер разминки на {sec} с',
+  'ex.secShort': 'с',
+  'ex.stopWarm': 'Стоп',
 
   // FoodPicker
   'picker.searchPlaceholder': 'Поиск продукта…',
@@ -116,6 +120,10 @@ export const componentsEn: Record<string, string> = {
   'ex.swapHint': 'The program stays the same — this swap is for this workout only.',
   'ex.swapNone': 'No suitable swaps in the library',
   'ex.swapRevert': 'Restore the original exercise',
+  'ex.warmupTimer': 'Warm-up timer',
+  'ex.startWarm': 'Start a {sec} s warm-up timer',
+  'ex.secShort': 's',
+  'ex.stopWarm': 'Stop',
 
   // FoodPicker
   'picker.searchPlaceholder': 'Search food…',

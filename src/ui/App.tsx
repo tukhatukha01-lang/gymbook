@@ -1,6 +1,7 @@
-﻿import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { loadDB, saveDB } from '../data/db';
 import { autoSnapshot, listSnapshots } from '../data/snapshots';
+import { initInstallPrompt } from './installPrompt';
 import { todayKey } from '../domain/dates';
 import type { DB } from '../types';
 import { setLang, defaultLang, normalizeLang, t } from '../i18n';
@@ -48,6 +49,9 @@ export function App() {
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
+
+  // Перехват beforeinstallprompt для ненавязчивой карточки установки PWA.
+  useEffect(() => initInstallPrompt(), []);
 
   // Авто-снимок базы раз в день: страховка от случайной потери данных (боль конкурентов).
   useEffect(() => {

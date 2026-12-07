@@ -227,6 +227,47 @@ describe('prefill: автоподстановка прошлых значени�
   });
 });
 
+describe('RIR (opt-in корректировка прогрессии)', () => {
+  vi.setSystemTime(new Date('2026-12-07T12:00:00'));
+  const rirEntry = (rir: number): LogEntry => ({
+    d: '2026-12-05',
+    day: 'A',
+    finished: true,
+    items: [{ n: 'Жим штанги лёжа', w: 30, r: 10, s: 3, done: true, rir }],
+  });
+  const base: Settings = { ...settings, returnAfterBreak: 0, rir: 1 };
+
+  it('RIR ≥ 3: прогрессируем быстрее (вес на верхней границе)', () => {
+    const s = suggest(bench, [rirEntry(3)], base, 2);
+    expect(s.why).toBe('why.rirEasy');
+    expect(s.w).toBe(32.5);
+  });
+
+  it('RIR ≤ 1: закрепляем вес, не поднимаем', () => {
+    const s = suggest(bench, [rirEntry(0)], base, 2);
+    expect(s.why).toBe('why.rirHard');
+    expect(s.w).toBe(30);
+    expect(s.r).toBeLessThanOrEqual(bench.maxR);
+  });
+
+  it('RIR 2: обычное правило (без коррекции)', () => {
+    const s = suggest(bench, [rirEntry(2)], base, 2);
+    expect(s.why).not.toBe('why.rirEasy');
+    expect(s.why).not.toBe('why.rirHard');
+  });
+
+  it('без включённой настройки RIR игнорируется', () => {
+    const s = suggest(bench, [rirEntry(0)], { ...base, rir: 0 }, 2);
+    expect(s.why).not.toBe('why.rirHard');
+  });
+
+  it('нет отметки RIR — обычное правило', () => {
+    const log = [entry('2026-12-05', 'Жим штанги лёжа', 30, 10, 3)];
+    const s = suggest(bench, log, base, 2);
+    expect(s.why).not.toBe('why.rirEasy');
+  });
+});
+
 describe('тоннаж', () => {
   it('tonOf считает вес×повторы×подходы только для выполненных', () => {
     expect(tonOf({ n: 'x', w: 30, r: 10, s: 3, done: true })).toBe(900);

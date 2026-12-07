@@ -54,6 +54,12 @@ describe('migrateDB', () => {
     expect(db!.swaps).toEqual({ k: 'Жим гантелей' });
   });
 
+  it('v5→v6: RIR по умолчанию выключен', () => {
+    const db = migrateDB({ schemaVersion: 5, settings: {} });
+    expect(db!.schemaVersion).toBe(SCHEMA_VERSION);
+    expect(db!.settings.rir).toBe(0);
+  });
+
   it('v2→v3 не перетирает уже заданный hintLevel', () => {
     const db = migrateDB({ schemaVersion: 2, settings: { hintLevel: 'explain' } });
     expect(db!.settings.hintLevel).toBe('explain');

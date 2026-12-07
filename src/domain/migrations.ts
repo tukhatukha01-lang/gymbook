@@ -44,6 +44,12 @@ export const MIGRATIONS: Record<number, (db: RawDB) => RawDB> = {
     schemaVersion: 5,
     swaps: db.swaps && typeof db.swaps === 'object' ? db.swaps : {},
   }),
+  // v5 → v6: опциональный RIR (запас повторов), по умолчанию выключен.
+  6: (db) => {
+    const settings = { ...(db.settings || {}) };
+    if (settings.rir == null) settings.rir = 0;
+    return { ...db, schemaVersion: 6, settings };
+  },
 };
 
 /** Версия схемы у «сырых» данных: отсутствие поля означает первую версию. */
