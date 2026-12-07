@@ -17,6 +17,25 @@ describe('migrateDB', () => {
     expect(db!.settings.rest).toBe(90);
   });
 
+  it('v2→v3: трёхуровневое объяснение и правила прогрессии', () => {
+    const db = migrateDB({ schemaVersion: 2, settings: { showHint: 0 } });
+    expect(db!.schemaVersion).toBe(SCHEMA_VERSION);
+    expect(db!.settings.hintLevel).toBe('off');
+    expect(db!.settings.smartStep).toBe(1);
+    expect(db!.settings.returnAfterBreak).toBe(1);
+    expect(db!.settings.microDeload).toBe(1);
+  });
+
+  it('v2→v3: включённая подсказка становится краткой', () => {
+    const db = migrateDB({ schemaVersion: 2, settings: { showHint: 1 } });
+    expect(db!.settings.hintLevel).toBe('short');
+  });
+
+  it('v2→v3 не перетирает уже заданный hintLevel', () => {
+    const db = migrateDB({ schemaVersion: 2, settings: { hintLevel: 'explain' } });
+    expect(db!.settings.hintLevel).toBe('explain');
+  });
+
   it('не перетирает уже заданные настройки', () => {
     const db = migrateDB({ schemaVersion: 1, settings: { showHint: 0 } });
     expect(db!.settings.showHint).toBe(0);

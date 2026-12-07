@@ -1,0 +1,157 @@
+﻿ 
+Hevy App Feature List - #1 Workout Tracker & Gym Log App 
+Hevy – #1 Workout Tracker & Planner Gym Log App 
+Menu 
+Home 
+Product 
+Features 
+Use Cases 
+Comparisons 
+Community Updates 
+Articles 
+Blog 
+Guides 
+Exercise Library 
+Personal Training Blog​ 
+Workout Splits 
+Compound vs Isolation Exercises 
+Hevy Coach 
+About Us 
+Careers 
+Log in 
+Sign Up 
+Download 
+Features
+Hevy offers a wide range of features while retaining its core simplicity and focusing on three pillars: workout logging , progress tracking , and socializing . Browse through the list of features below and see how they can help you stay motivated and reach your fitness goals. 
+ As Hevy grows, we’ll continue to expand this page, so check back from time to time to stay up to date. 
+Hevy App Features by Category
+Progress Tracking
+Track Progress (Feature List) 
+Gym Performance Tracking 
+Monthly Report 
+Muscle Group Workout Chart 
+Sets Per Muscle Group Per Week 
+Muscle Distribution (Chart) 
+Body Measurements 
+Progress Photos 
+Track Exercise Performance 
+Workout Consistency & Streak 
+Best Way to Track Workouts 
+Year in Review 
+Workout Logging
+Log & Track Workouts (Feature List) 
+Start Empty Workout 
+Custom Exercise Notes 
+Automatic Rest Timer 
+Add and Remove Sets 
+Workout Set Types 
+Previous Workout Values 
+Warm Up Set Calculator 
+Weight Plate Calculator 
+RPE 
+Supersets 
+Saving a Workout 
+Live Personal Record Notification 
+Live Activity 
+Heart Rate Over Bluetooth 
+Social
+Hevy Social (Feature List) 
+Social Media Shareables 
+Leaderboards 
+Gyms 
+Social Feed 
+Athlete Workouts 
+Athlete & User Profiles 
+Compare Performance & Stats 
+Hevy's Discovery Feed 
+Share Folders & Routines 
+Upload Media (Photos & Videos) 
+Strava Integration 
+Coach
+Do Assigned Workouts & Chat With Your Coach 
+Are You a Coach? Get Your Clients on Hevy. 
+Settings & Extra Features
+12 Workout Settings 
+Hevy Trainer 
+Hevy Plugin for ChatGPT 
+Hevy Connector for Claude 
+Create Folders and Gym Routines 
+Hevy’s Routine Library 
+Exercise Library 
+Create Custom Exercises 
+Exercise Programming Options 
+Home Screen Widgets 
+Ready to get started?
+Hevy App
+For Personal Use
+Log your workouts and track your progress on Hevy while being part of an amazing community of 18+ million gym athletes.
+Hevy Coach
+For Personal Trainers and Coaches
+World class personal trainer software for you to build and assign workout programs for your clients, and track their progress.
+Learn About Hevy Coach 
+Instagram 
+Tiktok 
+Reddit 
+Strava 
+Product
+Features 
+ Reviews 
+ Affiliate Program 
+ Use Cases 
+ UK Students Discount 
+ Help Center 
+ Hevy Coach 
+Company
+About 
+ Contact Us 
+ Careers 
+ Press Center 
+ Partner With Us 
+Resources
+Blog 
+ Guides 
+ Exercise Library 
+ Workout Splits 
+ Public API 
+Guides
+3 Day Workout Splits 
+ 4 Day Workout Splits 
+ 5 Day Workout Splits 
+ Upper / Lower Split 
+ Push / Pull / Legs (PPL) 
+ Arnold Split Workout 
+Terms & Conditions 
+Privacy Policy 
+Cookie Policy 
+Status 
+Sitemap 
+Copyright © 2026 Hevy Studios, S.L. All rights reserved. Hevy® is a registered trademark of Hevy Studios, S.L. in the United States, Europe, and the United Kingdom, as well as certain other jurisdictions.
+Manage Consent
+To provide the best experiences, we use technologies like first-party and third-party cookies to store and/or access device information. Consenting to these technologies will allow us to process data such as browsing behavior or unique IDs on this site. Not consenting or withdrawing consent, may adversely affect certain features and functions. We do not use cookies to display personalized advertising or to build advertising profiles about you. Cookies categorized below as "Advertisement" relate to embedded third-party content (such as videos or social media posts) and are not used by us for targeted advertising or automated profiling. We do not carry out automated decision-making, including profiling, that produces legal or similarly significant effects concerning you.
+Necessary 
+Necessary 
+Always active 
+Necessary cookies are required to enable the basic features of this site, such as providing secure log-in, adjusting your consent preferences, or remembering details you voluntarily submit (such as a blog comment). These cookies are set by us (first-party). 
+Preferences 
+Preferences 
+The technical storage or access is necessary for the legitimate purpose of storing preferences that are not requested by the subscriber or user. 
+Analytics 
+Analytics 
+Analytical cookies are used to understand how visitors interact with the website. These cookies help provide information on metrics such as the number of visitors, bounce rate, and traffic source. These are third-party cookies (e.g. Google Analytics) and may be retained for up to 2 years. Some providers are located outside the EEA, including in the United States, and rely on appropriate safeguards such as Standard Contractual Clauses. 
+ The technical storage or access that is used exclusively for anonymous statistical purposes. Without a subpoena, voluntary compliance on the part of your Internet Service Provider, or additional records from a third party, information stored or retrieved for this purpose alone cannot usually be used to identify you. 
+Advertisement 
+Advertisement 
+Cookies in this category are placed by embedded third-party content (such as videos or social posts from YouTube, LinkedIn, or TikTok) and may be used by those providers for their own purposes, including ad delivery. We do not use these cookies to run advertising campaigns or to show you personalized ads. These providers are located outside the EEA, including in the United States, and rely on appropriate safeguards such as Standard Contractual Clauses. Retention varies by provider, from session-length to 2 years. 
+Manage options 
+Manage services 
+Manage {vendor_count} vendors 
+Read more about these purposes 
+Accept 
+ Reject 
+ Configure 
+ Save preferences 
+ Configure 
+{title} 
+{title} 
+{title} 
+Manage consent 

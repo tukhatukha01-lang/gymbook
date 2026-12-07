@@ -7,18 +7,49 @@ import { todayKey } from '../../domain/dates';
 import { weekNo, workoutSlotKey, findItem } from '../../domain/workout';
 import { suggest, prefill } from '../../domain/progression';
 import { restForExercise } from '../../domain/rest';
-import { fmt } from '../../format';
-import { t } from '../../i18n';
+import { fmt, parseNum } from '../../format';
+import { t, locale } from '../../i18n';
 import { setWorkoutField, toggleWorkoutDone, finishWorkout, setActiveDay, removeWorkoutItem, setWorkoutValues, type WorkoutField } from '../../data/workout';
-import type { ExerciseSlot } from '../../types';
+import type { DB, ExerciseSlot } from '../../types';
+
+const REST_KEY = 'gymbook.rest';
+
+/** Таймер отдыха переживает перезагрузку страницы (UX-отчёт: люди обновляют PWA в зале). */
+function loadRestUntil(): number | null {
+  try {
+    const v = Number(localStorage.getItem(REST_KEY));
+    return Number.isFinite(v) && v > Date.now() ? v : null;
+  } catch {
+    return null;
+  }
+}
 
 export function Workout() {
   const { db, update } = useApp();
-  const [restUntil, setRestUntil] = useState<number | null>(null);
+  const [restUntil, setRestUntil] = useState<number | null>(loadRestUntil);
   const [restDone, setRestDone] = useState(false);
   const [sheetEx, setSheetEx] = useState<ExerciseSlot | null>(null);
+  const [whyOpen, setWhyOpen] = useState<string | null>(null);
+  const [undo, setUndo] = useState<{ db: DB; name: string } | null>(null);
   const [, setTick] = useState(0);
   const today = todayKey();
+
+  // Сохраняем/чистим таймер отдыха между перезагрузками.
+  useEffect(() => {
+    try {
+      if (restUntil == null) localStorage.removeItem(REST_KEY);
+      else localStorage.setItem(REST_KEY, String(restUntil));
+    } catch {
+      /* ignore */
+    }
+  }, [restUntil]);
+
+  // Undo-тост живёт 6 секунд.
+  useEffect(() => {
+    if (!undo) return;
+    const id = setTimeout(() => setUndo(null), 6000);
+    return () => clearTimeout(id);
+  }, [undo]);
 
   const pr = db.program;
   const days = pr.days;
@@ -83,8 +114,10 @@ export function Workout() {
   };
 
   const onRemove = (e: ExerciseSlot, ei: number) => {
-    if (!confirm(t('workout.removeConfirm', { name: e.n }))) return;
+    // Без confirm(): удаляем сразу и даём 6 секунд на «Вернуть» (UX-отчёт: модалки рвут ритм).
+    const snapshot = db;
     update((d) => removeWorkoutItem(d, today, keyOf(e, ei), e.n, day.n));
+    setUndo({ db: snapshot, name: e.n });
   };
 
   return (
@@ -135,6 +168,15 @@ export function Workout() {
               {sg.why && !done && (
                 <div class="ex-hint">
                   <span title={t('why.ruleTip')}>{t(sg.why, sg.whyVars)}</span>
+                  {db.settings.hintLevel === 'explain' && sg.whyDetail && (
+                    <button
+                      class="link why-toggle"
+                      aria-expanded={whyOpen === k}
+                      onClick={() => setWhyOpen((cur) => (cur === k ? null : k))}
+                    >
+                      {t(whyOpen === k ? 'workout.whyHide' : 'workout.whyMore')}
+                    </button>
+                  )}
                   {canApply && (
                     <button
                       class="link"
@@ -147,17 +189,37 @@ export function Workout() {
                   )}
                 </div>
               )}
+              {whyOpen === k && sg.whyDetail && !done && (
+                <div class="ex-why">
+                  {sg.whyDetail.prev && (
+                    <p class="caption">
+                      {sg.whyDetail.prev.w > 0 && e.eq !== 'bw'
+                        ? t('why.factPrev', {
+                            w: sg.whyDetail.prev.w,
+                            r: sg.whyDetail.prev.r,
+                            s: sg.whyDetail.prev.s,
+                            date: new Date(sg.whyDetail.prev.d + 'T12:00:00').toLocaleDateString(locale(), { day: 'numeric', month: 'short' }),
+                          })
+                        : t('why.factPrevBw', {
+                            r: sg.whyDetail.prev.r,
+                            s: sg.whyDetail.prev.s,
+                            date: new Date(sg.whyDetail.prev.d + 'T12:00:00').toLocaleDateString(locale(), { day: 'numeric', month: 'short' }),
+                          })}
+                    </p>
+                  )}
+                  <p class="caption">{t(sg.whyDetail.rule, sg.whyDetail.ruleVars)}</p>
+                  <p class="caption muted-small">{t('why.controls')}</p>
+                </div>
+              )}
               <div class="ex-ctl">
                 {e.eq !== 'bw' && (
                   <label>
                     <span>{t('workout.weight')}</span>
                     <input
-                      type="number"
+                      type="text"
                       inputMode="decimal"
-                      step="0.5"
-                      min="0"
                       value={w}
-                      onInput={(ev) => onField(e, ei, 'w', Number((ev.target as HTMLInputElement).value) || 0)}
+                      onInput={(ev) => onField(e, ei, 'w', parseNum((ev.target as HTMLInputElement).value))}
                     />
                   </label>
                 )}
@@ -168,7 +230,7 @@ export function Workout() {
                     inputMode="numeric"
                     min="0"
                     value={r}
-                    onInput={(ev) => onField(e, ei, 'r', Number((ev.target as HTMLInputElement).value) || 0)}
+                    onInput={(ev) => onField(e, ei, 'r', parseNum((ev.target as HTMLInputElement).value))}
                   />
                 </label>
                 <label>
@@ -178,7 +240,7 @@ export function Workout() {
                     inputMode="numeric"
                     min="1"
                     value={s}
-                    onInput={(ev) => onField(e, ei, 's', Number((ev.target as HTMLInputElement).value) || 1)}
+                    onInput={(ev) => onField(e, ei, 's', parseNum((ev.target as HTMLInputElement).value) || 1)}
                   />
                 </label>
               </div>
@@ -213,8 +275,27 @@ export function Workout() {
         onAdd={() => setRestUntil((u) => (u ?? Date.now()) + 30000)}
         onStop={() => setRestUntil(null)}
       />
-      {restDone && <div class="restdone">{t('workout.restDone')}</div>}
+      {restDone && (
+        <div class="restdone" role="status" aria-live="assertive">
+          {t('workout.restDone')}
+        </div>
+      )}
       {(restUntil != null || restDone) && <div class="rest-spacer" aria-hidden="true" />}
+
+      {undo && (
+        <div class="undo-toast" role="status" aria-live="polite">
+          <span>{t('workout.removed', { name: undo.name })}</span>
+          <button
+            class="link"
+            onClick={() => {
+              update(() => undo.db);
+              setUndo(null);
+            }}
+          >
+            {t('workout.undo')}
+          </button>
+        </div>
+      )}
 
       <BottomSheet open={sheetEx != null} onClose={() => setSheetEx(null)}>
         {sheetEx && (

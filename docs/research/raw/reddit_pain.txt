@@ -1,0 +1,1195 @@
+﻿########## r/Hevy all (79) ##########
+[r/Hevy|46] Hey guys ! Long time Hevy user and data nerd here,
+
+
+
+I am re-releasing a website I made last year (see [old post](https://www.reddit.com/r/Hevy/comments/1jb899g/huge_news_hevy_ai_program_builder_website/)).
+
+
+
+This site is a central hub for workout programming. It combines arguably the world's best Program Builder with a Blind Spot Analysis dashboard for your Hevy exercise history.
+
+
+
+Over 15,000 of you guys and gals have already used my website, and I'm proud of the fact that over 1,000 programs have already been exported to Hevy from the site. I'm glad to have been a part of all of your fitness journeys, whether you are just starting out or if you already look like Chris Bumstead.
+
+
+
+I'm finally releasing a Pro tier to cover the costs of the site. As a special thank you to all those have been along for the ride, and all those who are only discovering this site just now, I am offering a lifetime 50% discount on the pro tier.  (CODE: HEVY50).
+
+
+
+Otherwise the free tier is available for those who just want to grab a program.
+
+
+
+Here's the link: [https://proximafitness.com](https://proximafitness.com)
+
+
+
+I hope you guys enjoy !
+
+
+
+Cheers,
+
+
+
+Jack
+URL: https://www.reddit.com/r/Hevy/comments/1r14ycw/huge_news_hevy_program_hub/o4mwccq/
+---
+[r/Hevy|23] Hey everyone, thanks for the feedback. I just want to let you know our reasoning for these generic release notes so you understand our thoughts on this, also an update on what improvements we've been working on.
+
+As the app gets bigger, a lot of the work we have to do is just about making sure Hevy continues working reliably for the thousands of users depending on Hevy to log their workouts. That means a lot of maintenance work, bug fixes, and edge cases. This isn't particularly very interesting topics, and perhaps I'm wrong, but I think the average Hevy user won't care to read about these maintenance tasks we've been doing, they just care that the app is running well and new features that come along.
+
+Perhaps we've gone too far in the other direction and should go a little deeper into \*what\* is being fixed, or \*what\* had a small improvement.
+
+To give you an update on what has been included in the "General App Improvements" updates that we've been releasing in the past couple months, these are some of the things we've worked on.
+
+* Fixing rest timer on Android (again and again)
+* Fixing routine updating with blank value edge cases
+* Fixing workout notifications being unreliable
+* Fixing slow re-order of exercises
+* Fixing custom exercise unit conversion bug
+* Small fixes in exercise library data
+* Made feed workout loading much faster
+* Increasing exercise note character limit from 200 -&gt; 1000
+* Adding newly created custom exercise is highlighted in exercise library
+* Added ability to change units for specific exercise
+* Added ability to export measurement data
+* Added RPE previous values
+* Dozens of backend maintenance tasks
+
+This is totally an open conversation. Now that you know what we've been working on, if you guys still think we should include more of these details &amp; improvements, I'm happy to hear that and we can definitely do that in the future.
+
+Again, thanks for the feedback, we'll do better.
+
+I'll reply in another comment what we're planning to release in the next couple month's releases!
+URL: https://www.reddit.com/r/Hevy/comments/xcwqh2/hevy_you_were_doing_well_for_a_bit_but_now_we_are/io8fajk/
+---
+[r/Hevy|23] Hey everyone, thanks for the feedback. I just want to let you know our reasoning for these generic release notes so you understand our thoughts on this, also an update on what improvements we've been working on.
+
+As the app gets bigger, a lot of the work we have to do is just about making sure Hevy continues working reliably for the thousands of users depending on Hevy to log their workouts. That means a lot of maintenance work, bug fixes, and edge cases. This isn't particularly very interesting topics, and perhaps I'm wrong, but I think the average Hevy user won't care to read about these maintenance tasks we've been doing, they just care that the app is running well and new features that come along.
+
+Perhaps we've gone too far in the other direction and should go a little deeper into \*what\* is being fixed, or \*what\* had a small improvement.
+
+To give you an update on what has been included in the "General App Improvements" updates that we've been releasing in the past couple months, these are some of the things we've worked on.
+
+* Fixing rest timer on Android (again and again)
+* Fixing routine updating with blank value edge cases
+* Fixing workout notifications being unreliable
+* Fixing slow re-order of exercises
+* Fixing custom exercise unit conversion bug
+* Small fixes in exercise library data
+* Made feed workout loading much faster
+* Increasing exercise note character limit from 200 -&gt; 1000
+* Adding newly created custom exercise is highlighted in exercise library
+* Added ability to change units for specific exercise
+* Added ability to export measurement data
+* Added RPE previous values
+* Dozens of backend maintenance tasks
+
+This is totally an open conversation. Now that you know what we've been working on, if you guys still think we should include more of these details &amp; improvements, I'm happy to hear that and we can definitely do that in the future.
+
+Again, thanks for the feedback, we'll do better.
+
+I'll reply in another comment what we're planning to release in the next couple month's releases!
+URL: https://www.reddit.com/r/Hevy/comments/xcwqh2/hevy_you_were_doing_well_for_a_bit_but_now_we_are/io8fajk/
+---
+[r/Hevy|20] Thanks for the transparency!
+
+Just throwing in my two cents as a long time user:
+
+1. I really, really want y'all to normalize the X axis for progress graphs to be based on time and not just each workout. This makes it easier to track actual progress over time. Not sure why the default is per workout - this makes it look like you're progressing more slowly if you double or triple your frequency of an exercise for some reason even if you're actually progressing faster.
+
+2. Please make a cutoff on number of reps for calculating one rep max... I have a few high-rep sets that just entirely threw off my one rep max that are entirely inaccurate.
+
+3. I'd love to see some opt-in options for seeing other lifters in my area.
+
+4. \[Hand wavy\] It would be interesting to make groups or clubs for people working towards similar goals. It would be awesome if these were small enough to make it so you could have \_real\_ interactions with the people with similar goals (so not just hundreds of people). Maybe these could focus around a shared event (bodybuilding show, powerlifting meet, Hyrox event, etc.) that you're working towards.
+
+5. Add "Cable" as an option when making custom exercises.
+
+6. Maybe add something around goals and progress towards goals?
+
+7. Perhaps some optional AI integration for critiquing routines? I've done a few things where I export my workouts and gotten some pretty valuable insights from them, and while this is fine it would be easier to have integrated. Maybe this could just be a ChatGPT plugin or something that ties into Hevy data?
+URL: https://www.reddit.com/r/Hevy/comments/1q6e2fx/2025_hevy_recap_update/ny7dv2j/
+---
+[r/Hevy|14] Warm up rest timers independent from working sets would be nice.
+
+Send a direct message to a follower
+
+Transfer over statistics between exercises (helpful for example when you logged to a custom exercise when hevy did not have it in the bank originally but it is added later or you kept track in a single arm version of the exercise while doing both arms)
+
+Input lock on watch app (apple in my case) (often my watch is having false inputs during exercises which i need to correct (if I notice it happened in the first place)
+
+.25 and .x increments in the watch app
+
+Program alternatives for exercises so you can quickly select the alternative when needed which would be preconfigured with sets/reps/weights/notes
+
+Instructions on custom exercises 
+
+Exclude prs in exercises (e.g warmup / stretching)
+URL: https://www.reddit.com/r/Hevy/comments/1n6ohrp/feature_request_megathread/nc1yrbe/
+---
+[r/Hevy|14] Same here — I love this app, but these glitches are really wearing me down lately.
+
+One thing that happens to me constantly: I’ll check off a set on my phone and get a vibration on my Apple Watch, but nothing actually updates visually on the watch. Or sometimes, mid-exercise, I’ll finish the first set, log it on my phone, wait out the rest timer, and when I go to check off the second set from my watch — it just shows my whole routine layout instead of the current exercise.
+
+It’s small stuff, but it really breaks the flow, especially when it happens over and over again. I’m still using Hevy because I like it overall, but I’m hoping they’re working on a more stable sync update soon.
+URL: https://www.reddit.com/r/Hevy/comments/1m0h8xp/this_app_has_been_driving_me_crazy/n3awvua/
+---
+[r/Hevy|10] 100% agree. I subscribed to Hevy just because their developers are actively developing compared to strong, and I wanted to support their continued development. But I just bought an apple watch a few weeks ago, and the lack of live sync, adding sets, and viewing heart rate are all very annoying. I bought an apple watch partly so I didn't have to pull out my phone to start my rest timer every set, but since I can't modify the exercises mid workout, I am still using my phone for Hevy instead of the  watch.
+URL: https://www.reddit.com/r/Hevy/comments/wwjgd4/tried_hevy_from_strong_a_review/illicy1/
+---
+[r/Hevy|9] Howdy y'all,
+
+I locked in for 2 months since I last posted about this site, made a lot of improvements and would love to hear what you think - brutal feedback welcome.
+
+
+
+Cheers,
+
+Jack
+
+
+
+Try the [Proxima Website](https://proximafitness.com)
+
+
+
+Posting some FAQs below since last time people had a lot of questions
+
+
+
+**Q: How is this different from just asking ChatGPT?** A: ChatGPT has no memory of your previous workouts and no direct connection to Hevy. Proxima reads your actual Hevy history to build and adjust your program around what you've already been doing. 
+
+
+
+
+
+**Q: What does "science-backed" actually mean here?** A: The agent is trained on periodization principles, progressive overload, RPE, accumulation, peak weeks, deload weeks, and mesocycle structure. It doesn’t just guess exercises, it structures a full training block with intent.
+
+
+
+
+
+**Q: How does the blind spot analysis work?** A: It looks at your last 15 workouts in Hevy, flags exercises where your weights have stalled or regressed, and lets you ask the agent to diagnose why and suggest fixes.
+
+
+
+
+
+**Q: Can I just use HevyGPT instead?** A: HevyGPT is great for a quick split generation. Proxima is for people who want a full periodized block, multiple weeks, progressive intensity, deload weeks built in, that syncs to Hevy.
+
+
+
+
+
+**Q: Can I edit the program after it's generated?** A: Unlike ChatGPT, your program stays in the app and you can modify it without having to re-generate the entire program, allowing you to go through an iterative improvement cycle before saving it to Hevy (or to PDF/Spreadsheet).
+
+
+
+**Q: How do I actually get the program into Hevy?** A: One click export. Hevy Pro users get it pushed directly to the app. There's also a PDF and CSV option if you prefer.
+
+
+
+**Q: Is this free?** A: The program builder is free, the growing program library is free as well. I only paywall AI usage and Blind Spot Analysis, otherwise I would be homeless in a few days. (Seriously guys, who keeps spending 1.5hrs building their workout programs and billing me :( for the AI credits) 
+
+
+
+**Q: Why would I use this over a proven program like nSuns or GZCLP?** A: You don't have to. The program library actually includes nSuns and other established programs. Proxima is useful if you have specific constraints, injuries, equipment limitations, time, that make a cookie cutter program a bad fit.
+
+
+
+**Q: Can I trust the exercise reasoning it gives?** A: Every exercise has a note explaining why it's in your program based on your stated goals. It can and does make mistakes - call it out and it'll either defend the choice with reasoning or change it.
+
+
+
+Q: Is my Hevy API key and data safe? A: Your API key is stored in an encrypted vault and never exposed. Your workout data is only ever used to power your own experience and you can delete your account and all associated data at any time.
+
+
+
+
+
+**Q: I already have a program, is this useful to me?** A: Yes, connect your Hevy API Key and load your program into the builder and ask it to improve your current program. A direct sync feature is currently being built to save the changes automatically and update the program for you in Hevy!
+URL: https://www.reddit.com/r/Hevy/comments/1sgqcv0/hevygpt_alternative_with_sciencebacked_knowledge/of6uer2/
+---
+[r/Hevy|8] That's a bigger question than hevy.... But rests are important. The default 2 minute timer isn't always the correct time but you can change that per exercise 
+URL: https://www.reddit.com/r/Hevy/comments/1sd97jr/how_important_is_rest_time_between_sets/oegsfpt/
+---
+[r/Hevy|8] I've integrated Claude into my fitness. I was using Fitbod and initially uploaded 9 months of workouts into Claude, which quickly pointed out that the routines Fitbod were coming up with were shite and that I had way too much variety. It also noticed that I wasn't doing a lot of shoulder exercises and asked why (torn rotatorcuffs) It then developed a 12 week, 3 phases program that included rehab exercises for my shoulders. I then started uploading my workouts at the end of every week and Claude would then tweak them and offer advice. 
+
+I then learned that Hevy has an API so, I bought a one month pro to try it out. For some reason, even though I converted my Fitbod export to be the same format as Strong, I couldn't upload my history into Hevy, so I got Claude to do it using the API. 
+
+I then had Claude Co-work create a LogBook React artifact that downloads any new workouts and then shows my latest workout, muscle recovery, training load, all-time volume by muscle group, volume trend, progression readiness, all time pr-board. I can also search for an exercise and see my 1 est rep max,top weight,change, and volume. It also charts my progress for the selected exercise in a graph. 
+
+Claude also created a bunch of templates and uploaded them to Hevy, and will update modify workouts when I ask it to. My only interaction with Hevy now is to select and start that day's workout and enter my sets when completed. Everything else is handled in Claude.
+URL: https://www.reddit.com/r/Hevy/comments/1uhywqy/heavy_gpt_as_long_term_coach/oucjdyt/
+---
+[r/Hevy|7] Routines, rest timer, and quick tracking on my watch are the selling points for me. The stats over time, PR "celebrations", body part work tracker, and integrated movement library are icing on the cake. I bought a lifetime Hevy sub after about a month, and with my 200th logged workout today I think I've gotten more than my money's worth.
+URL: https://www.reddit.com/r/Hevy/comments/1q29pbr/honestly_what_makes_hevy_better_than_strong_or/nxc2h4t/
+---
+[r/Hevy|7] I am sure they are working on many new features. Not saying your grievances have no merit. Just saying that maybe the claim of Hevy not being developed is a bit too harsh (i know you are purposely being hyperbolic).
+
+Disclaimer: I am a developer myself. And I am developing a workout tracker as well. Not to self promote but just to explain that I know how hard it is. And having analyzed their reviews as well as other competitors like Strong, I can assure you they are not doing such a bad job.
+
+Gotta remember it is a small team. Why are they so small? Because they chose to have a good freemium with most people not paying for a sub. And the subscription itself is so low. Which might be frustrating for people who are paying, but gotta admire them for not putting everything behind a paywall, selling users data or running intrusive ads.
+
+And a big part of that small team is focused on marketing. Like it or not that is unfortunately the app market, and they have to do a lot of marketing.
+URL: https://www.reddit.com/r/Hevy/comments/1sfojo2/hevy_parou_de_ser_desenvolvido/oezjnki/
+---
+[r/Hevy|7] Awesome news, notably being able to Pause workouts, like one can in Apple Workouts. Have always struggled without that in Strong, as so many times ended up with a workout that was many hours long since had to finish workout later in day, but didn't want to save unfinished and start again later. I assume when pausing a workout it will still record to Apple Health properly the non paused time, like Apple Workouts does?
+
+For the "heat map", mine currently shows in blue. Where blue signals cold and resting, and red signals warm/hot/active, I assume the heat map should be in red, like other apps. While blue is is the accent color in the app, having the "heat"ed muscles in red would make more sense I believe.
+
+For discover feed, would be great to have a search with filters for users. Such as a filters for gender, and age range, goal(s) (weight lose, gaining muscle, strength, etc). While the social component is a bonus, I don't believe it's the most important aspect of the app by far, so personally wish it wasn't the first/primary tab. Having workout, or a dashboard that is a mixture of workout and metrics/stats as the primary screen would seem more important. Currently Profile and Home stream of ones workouts seems redundant. Seeing what other people did for a workout for me at least is less important and motivating, vs a page that shows how much weight I've lost/gained that week, and muscle gained, and fast loss with numbers and charts, and a widget highlighting the top excercises I've gotten strong in and by how much, etc. Lots of the data is in the app but bit hidden a way, so having more of a page with widgets that highlights all that relevant data like Fitiv, Withlings, Apple Health etc, I think would be a great motivator on accomplishes, as well as changes, etc.
+
+The excercise images look a bit odd in white circles in dark mode. Since those icons are in many other apps like strong, I imagine maybe they only come with a white background, and not a transparent background yet. Would be great if they could be edited to have a transparent background or dark mode specific versions for a more seamless integration.
+
+Spotify and YouTube Music integration would be lovely as well.
+
+Supporting hyperlinks in exercise notes I've been asking for, for years in Strong, and while they promised coming eventually, still has not.
+
+Love there is a web app, since so much easier making a lot of routine changes there than on a mobile app, so that is amazing.
+
+I rely heavily on Apple Shortcuts for my workouts with Strong, where on certain days a shortcut runs at a certain time that starts a certain workout, and plays certain song, and other actions. Strong has excellent Apple Shortcut support, but I'm not seeing any Apple Shortcut support with Hevy. Perhaps need to restart the phone or is this not yet available.
+
+When using Hevy widgets, they all show a blank box, not sure if a bug or need to reinstall?
+
+No option to delete, My Routine folder, even though empty since have all routines in custom folders.
+
+Capitals are not being saved to usernames. Such as if ones username is "StrongMan" it's showing as "strongman". For usernames, caps for camelcase make the meaning much more easy to read. So it should honor those caps.
+
+Also on the web version the "Follow Athletes" widgets shows photo, username and name, which is great. However, on iOS it only shows photo and username but not name. Would be great if it was consistent and showed the user's, "Name" which can be especially helpful when deciding to follow someone since can include additional information. Also when searching for users it should search users description as well since otherwise makes it rather impossible to search for users with similar interests/demographics/goals, unless you already know the person in real life for instance. Also descriptions don't seem to support linked hashtags which would be great eventually. To note, on the web version you can't dismiss/x recommended athletes like you can on iOS, which is a valuable piece of functionality.
+
+The number one feature I'd like however is chest heart rate bluetooth monitor supports. Wrist sensors are very unreliable for many workouts. While Apple Watch is one of the most reliable by far, it still suffers from the same issues, where it's good at steady state activities like walking or running or biking, but not HITT or strength training (the most popular workout presumably in this app). Vs Chest Heart Rate monitors which for all of those workouts are over 99% accurate. While I use MyZone, Polar and others are very common as well. Apps like Fitiv natively allow you to link to those monitors such as long as you have it own, it gets all the data from that monitor whether using your watch or phone and shows you your heart rate always and the color based on your zone during the whole workout. Apple Watch also supports automatically connecting to those monitors and using that data, but Fitiv and others seem to do a bit better job. Hopefully this support is coming soon as well as display heart rate info at all the times/zone during workouts.
+URL: https://www.reddit.com/r/Hevy/comments/13wjk5x/1300_mega_release_new_stats_feed_discovery_pause/jmc8htj/
+---
+[r/Hevy|6] Ahah, just saw the edit about the watch. I'm very conflicted about current watch use in Hevy.
+
+I personally log on my phone, and use the watch just as bpm tracker and rest time timer (vibrate when rest time is finished)
+
+But the BPM tracker is quite poorly performing for me, only logging data at very distant intervals, like less than 10 times per workout, making the data useless...
+URL: https://www.reddit.com/r/Hevy/comments/1qcdpek/my_thoughts_after_trying_macrofactor_workouts_as/nzhjnfo/
+---
+[r/Hevy|6] If its truly something you care about, maybe export you hevy data as a csv, then have an AI double all your dumbbell weight values, then import your data back into hevy? 
+URL: https://www.reddit.com/r/Hevy/comments/1uzhij6/i_just_enter_the_dumbbell_weight_im_using_i_dont/oy7efiu/
+---
+[r/Hevy|5] \- Ability to setup different rest times between sets. I have warm up sets that I'd like to do 1min rests and then when I get into heavy weights I'd like to set up 3min rests. 
+
+\- Ability to reorder sets
+
+\- I like to review my data using PowerBi with data export from Hevy, it would be nice to have set times exported from the database.
+URL: https://www.reddit.com/r/Hevy/comments/1ont759/what_is_hevy_missing_if_anything/nmzpc95/
+---
+[r/Hevy|4] If you're open to feature requests - I'm going to copy-paste my requests from here: https://www.reddit.com/r/Hevy/comments/1q6e2fx/comment/ny7dv2j
+
+Just throwing in my two cents as a long time user:
+
+1. I really, really want y'all to normalize the X axis for progress graphs to be based on time and not just each workout. This makes it easier to track actual progress over time. Not sure why the default is per workout - this makes it look like you're progressing more slowly if you double or triple your frequency of an exercise for some reason even if you're actually progressing faster.
+
+2. Please make a cutoff on number of reps for calculating one rep max... I have a few high-rep sets that just entirely threw off my one rep max that are entirely inaccurate.
+
+3. I'd love to see some opt-in options for seeing other lifters in my area.
+
+4. [Hand wavy] It would be interesting to make groups or clubs for people working towards similar goals. It would be awesome if these were small enough to make it so you could have _real_ interactions with the people with similar goals (so not just hundreds of people). Maybe these could focus around a shared event (bodybuilding show, powerlifting meet, Hyrox event, etc.) that you're working towards.
+
+5. Add "Cable" as an option when making custom exercises.
+
+6. Maybe add something around goals and progress towards goals?
+
+7. Perhaps some optional AI integration for critiquing routines? I've done a few things where I export my workouts and gotten some pretty valuable insights from them, and while this is fine it would be easier to have integrated. Maybe this could just be a ChatGPT plugin or something that ties into Hevy data?
+
+---
+
+I think especially 3 and 4 have major potential to make this app more sticky. 1 and 2 are just bugs in my mind (can you just prompt Claude-code to fix these??)
+
+URL: https://www.reddit.com/r/Hevy/comments/1tqtkcx/heavyfluencers/ookhf2a/
+---
+[r/Hevy|4] No comments here aside from how do you get hevy to export like this?
+URL: https://www.reddit.com/r/Hevy/comments/1qnshce/rate_my_split/o1w5e9u/
+---
+[r/Hevy|4] Use rest timer. Do less bicep exercises (1 normal, 1 hammer). Maybe add forearm exercises (single arm cable wrist extension). Also very nice seeing someone do cardio at the end of their workout. I have 222 workouts on hevy so you decide yourself if my advice is of any worth. Also is there a reason for the high rep amount?
+URL: https://www.reddit.com/r/Hevy/comments/1s4e6pe/need_training_advice/ocmpous/
+---
+[r/Hevy|4] Googled "how to" then went to settings in Strong to export, then settings in Hevy to import. It was easy.
+URL: https://www.reddit.com/r/Hevy/comments/1phf99s/strong_to_hevy/nt0brmn/
+---
+[r/Hevy|4] I have been trying MFW in the beta. I recreated my existing workout from Hevy. I am going to use both in parallel for a little bit because I think the MF dev team is amazing and it is likely to improve a lot, but at the moment Hevy is still leading. 
+
+MFW pros:
+- definitely bigger catalogue of exercises, with super detailed "how to" instructions and video snippets taken from 3 angles
+- you can describe your gym equipment, in the future that will be awesome for when you need to substitute an exercise. (Atm it's just another fiddly thing you have to enter) 
+- tracking RIR effort 
+- you can add notes to exercises clearly either for a single workout, for your program, or... some other level
+
+MFW bugs
+- the smart progression currently seems pretty buggy, but this is what I'm looking to see improve
+
+Hevy pros
+- fast/simple to create workouts and execute them
+- better summary & stats? IDK hitting me with a total volume is just never going to hit home for me. The MFW dashboard is meh
+- better rest timer! And built in timer for eg dead hangs 
+- easier to revisit workouts. MFW tracks them within a week and once you have ticked one off I don't really see a way to revisit it. I often don't complete every exercise in my workout so I might pick up a skipped one in a later workout. Seems a bit hard to navigate in MFW. Hevy is less prescriptive.
+- ability to add photos and videos
+- I like the simple social aspect now
+URL: https://www.reddit.com/r/Hevy/comments/1qbxilr/hevy_app_vs_mf_workout_app/nzem1vr/
+---
+[r/Hevy|4] Most important:
+
+* \[1\] Exercise Focus Metrics Like Strong (Volume Increase, Total Volume, Total Reps, Weight/Rep)
+* \[3\] Count Dumbbells Double Like Strong, and should know if a single arm or double based on exercise.
+* \[4\] Clickable links in pinned notes.
+* \[5\] Rest timer specific to warm up sets like Strong.
+* \[4\] Selecting lbs or reps should select existing numbers not place cursor in front of existing number.
+* \[5\] Workout screen should be default (not social, since social is not primary purpose of app)
+
+&amp;#x200B;
+
+Others noticed after a couple workouts as a Strong user like most I imagine.
+
+* \[6\] Music player support on watch like Strong, and iOS.
+* \[7\] Non True Black Dark Mode (True black great as secondary option like most apps, but harsh on eyes, compared to dark blue/grey).
+* \[8\] Workout screen should have 2 columns like Strong, for less scrolling.
+* \[9\] Workout icons in dark mode should have transparent backgrounds like Strong
+* \[10\] Ability to change app icon like strong, since looks very similar to MacroFactor which have right next to on the home screen.
+* \[11\] When using heart rate chest monitor that automatically connects to apple watch that hevy then uses for the data, would be great if the heart rate icon changed color, to signify if its getting data from Bluetooth chest monitor vs the wrist/phone. So know then to check settings if its not.
+* \[12\] Recommended Athletes should show name along with usernames like it does on Web.
+* \[13\] Hashtags in profile should auto link and show other posts those hash tags like other social sites.
+* \[14\] Ability to search users public profile descriptions/bios at least ideally, but age range and gender as well.
+* \[15\] Usernames should honor caps. Such as CoolCat instead of coolcat.
+* \[16\] Full Apple Shortcut support like Strong.
+* \[17\] App icon shortcut support like Strong
+* \[18\] Profile and on Workouts: Volume would seem more important than Duration, but its second and more importantly each time you restart app it defaults back to Duration rather than staying on what it was last, in my case Volume.
+* \[19\] Compact Mode: Strong is much more vertically compact fitting far more on the screen. For instance no need to have a large superset word since signified by the side color bars, and the spacing between sets. If closer then wouldn't need the alternating colors. Ideally boxes around the numbers like strong in my opinion more refined.
+* \[20\] Notification Reminders: For people who do the same workouts at the same time, have push notifications for them. Currently do this via apple shortcuts with Strong, so shortcut support would help, but eventually native support for those who don't know how to use shortcuts.
+* \[21\] Make hevy icon in Apple Fitness retina
+* \[22\] When setting birthday in profile to say Jan 1, 2000, after saving changes to Dec 31, 1999.
+* \[23\] Workout history seems duplicated on social stream and profile stream. Ideally on just one.
+* \[24\] Profile seems over packed, and breaking out metrics into own screen/tab would make more sense. Ideally a dashboard with widgets of all ones growth exercises with most increase, weight change chart, fat / muscle change chart, step counter, chosen measurements charts, etc.
+* \[25\] Heat map should be in red like other apps, since when in blue signals the opposite, that those muscles are cold and unused rather than why its trying to show.
+* \[26\] On mobile you can dismiss recommended athletes, but not on web yet.
+* \[27\] Pausing workouts is not discoverable. Should have a || (pause icon) next to duration. Still make the duration itself clickable for a larger touch target.
+* \[28\] Warm up auto calculator like strong, for 1 50% 8rep, 2 70% 4reps, 3 90% 1 rep (and of course you can adjust like in strong).
+* \[29\] Ability to remove the default workout folder after creating new ones.
+* \[30\] Progressive overload support / rep range. So you can put in rep changes for certain sets such as 10-15 and a starting rep and amount, and then each time you do the workout again, it should autosuggest an increase. Such as if I did 15 on all three sets, then it should recommend going up 5lbs for instance. If I do 10 on all three then it should suggest going down 5lbs but up to 15 reps for each, etc. Without Focus Metrics like Strong, much harder to know how to adjust.
+* \[31\] Dark mode should auto enable on Mac rather than in settings, like iOS. Probably recommend removing the icons used for dark/light.
+* \[32\] When resizing window on desktop, sidebar should get smaller when shrinking.
+* \[33\] When disabling all social features in settings, it still shows the discover tab and ability to comment/like etc which would presumably show to other users?
+* \[34\] In stream says 8 records on last workout. Neat, I click on icon expecting to just see in compact what records I hit but instead shots whole workout detail and have to manually scroll through each to see. Think in general so much for potential for really rethinking how to highlight user progress, metrics and all beyond the current more drill down method.
+* \[35\] RPE on Apple Watch and plate calculator if not already.
+* \[36\] Ability to import my cardio workouts from Apple Health into Hevy, such as outdoor daily walks and indoor treadmill tracked by Apple Workouts. Ideally more robust supports for walking indoors, such as being able set incline and speed, so one can monitor progress over time.
+* \[37\] Notes for whole workout rather than just exercise like Strong has. This is where I put my warm up routine info.
+* \[38\] In morning starting workout on iPhone opens apple watch app, but doesn't seem to do live sync unless I manually click on the watch refresh/sync. But if I cancel workout and try again shortly later does work automatically as expected. So think maybe when the watch app goes to sleep after not being used in a long time, there is some bug where live sync isn't working as its suppose to?
+* \[39\] Search for past unpaused workouts. For all of us who imported from Strong and have hundreds or thousands, since Strong doesn't support Pause, I imagine a lot of us have workouts that are 6 hours or 24 hours long etc, because we forgot to stop it or had to stop working out , and planned to finish but didn't etc. So to have the past data be correct, would be great if could automatically show all past workouts that have more than x number of hours, so one could delete or edit those more easily.
+* \[40\] Muscle Distribution feature shown during workout creation or when selecting an existing workout would be helpful to make sure your workouts are balanced as desired.
+* \[41\] Active notification: If you forget to complete a workout it should push notification for you to mark it as complete like Strong does and the native Apple Watch workout feature does.
+* \[42\] While glad to see a public feature request here on reddit, many many users are not reddit users so will not be able to contribute to this. Using a public roadmap tool would allow for everyone to chime in and vote on specific items, and for hevy to mark as planned, considering etc. MacroFactor does this and it's wonderful: [https://feedback.macrofactorapp.com/roadmap](https://feedback.macrofactorapp.com/roadmap). They use [Gleap.io](https://Gleap.io).
+* \[43\] app shouldn’t ask for your body weight during workouts if it sees you have daily/recent weights available on apple health since they can simply auto import this like other apps do.\[44\] after a workout in dark mode the images are almost all light mode except for one. All should be in dark mode. Also later ones like the last one seem a lot more relevant and timely for the workout just completed than the default one shown. Strong shows you all the milestones to just hit but Hevy doesn’t and instead hides that away in other parts of the app and there is a button in top right to press to have confetti appear on demand which is rather odd.
+* \[44\] In iOS FAQ title, mentions, "My Fitness Pal". It's suppose to be "MyFitnessPal" in the text right below that it mentions it twice and has it correct without the spaces, just the issue is just in the title.
+
+At first glance, seemed Hevy was close to feature parity, but after a couple days noticed a lot of the small, but important missing features between the two. While at the moment Strong has more must have features for me (even though jealous of many Hevy specific features), I'm also far more hopeful with Hevy closing the gap than Strong based on track record. Focus Metrics and auto selecting text when entering a field and auto doubling dbs, definitely a must for me at least so may stick with Strong a little bit longer for those in the meantime.
+
+Here is Strong's version history. Nothing since Jul 22, 2022 (almost a year ago), and in 2022, all the few updates note Minor fixes and improvements.
+
+[https://apps.apple.com/us/app/strong-workout-tracker-gym-log/id464254577](https://apps.apple.com/us/app/strong-workout-tracker-gym-log/id464254577)
+
+In comparison, Hevy's far more active version history. It's a much newer app and Strong has been working on a rumored 6.0 update, but if Hevy continues to tackle all the requests users have been hoping for in Strong for the past several years, as well as continuing to add support for Apple's latest and greatest updates, then Hevy has a strong future.
+
+[https://apps.apple.com/us/app/hevy-workout-tracker-gym-log/id1458862350](https://apps.apple.com/us/app/hevy-workout-tracker-gym-log/id1458862350)
+URL: https://www.reddit.com/r/Hevy/comments/ryzrdi/feature_request_megathread/jmzl2tj/
+---
+[r/Hevy|4] I wish the Hevy devs would spend time fixing some of the little often asked for usability features in the app rather than adding significant new functionality pulling dev time away. Love to see the watch rest timer not lock up the watch, add a countdown timer option instead of only stopwatch, add a flag for single/double dumbbells. The low hanging fruit.
+URL: https://www.reddit.com/r/Hevy/comments/1rau2e6/idea_hevy_calories/o6n0abi/
+---
+[r/Hevy|4] Most important:
+
+* \[1\] Exercise Focus Metrics Like Strong (Volume Increase, Total Volume, Total Reps, Weight/Rep)
+* \[3\] Count Dumbbells Double Like Strong, and should know if a single arm or double based on exercise.
+* \[4\] Clickable links in pinned notes.
+* \[5\] Rest timer specific to warm up sets like Strong.
+* \[4\] Selecting lbs or reps should select existing numbers not place cursor in front of existing number.
+* \[5\] Workout screen should be default (not social, since social is not primary purpose of app)
+
+&amp;#x200B;
+
+Others noticed after a couple workouts as a Strong user like most I imagine.
+
+* \[6\] Music player support on watch like Strong, and iOS.
+* \[7\] Non True Black Dark Mode (True black great as secondary option like most apps, but harsh on eyes, compared to dark blue/grey).
+* \[8\] Workout screen should have 2 columns like Strong, for less scrolling.
+* \[9\] Workout icons in dark mode should have transparent backgrounds like Strong
+* \[10\] Ability to change app icon like strong, since looks very similar to MacroFactor which have right next to on the home screen.
+* \[11\] When using heart rate chest monitor that automatically connects to apple watch that hevy then uses for the data, would be great if the heart rate icon changed color, to signify if its getting data from Bluetooth chest monitor vs the wrist/phone. So know then to check settings if its not.
+* \[12\] Recommended Athletes should show name along with usernames like it does on Web.
+* \[13\] Hashtags in profile should auto link and show other posts those hash tags like other social sites.
+* \[14\] Ability to search users public profile descriptions/bios at least ideally, but age range and gender as well.
+* \[15\] Usernames should honor caps. Such as CoolCat instead of coolcat.
+* \[16\] Full Apple Shortcut support like Strong.
+* \[17\] App icon shortcut support like Strong
+* \[18\] Profile and on Workouts: Volume would seem more important than Duration, but its second and more importantly each time you restart app it defaults back to Duration rather than staying on what it was last, in my case Volume.
+* \[19\] Compact Mode: Strong is much more vertically compact fitting far more on the screen. For instance no need to have a large superset word since signified by the side color bars, and the spacing between sets. If closer then wouldn't need the alternating colors. Ideally boxes around the numbers like strong in my opinion more refined.
+* \[20\] Notification Reminders: For people who do the same workouts at the same time, have push notifications for them. Currently do this via apple shortcuts with Strong, so shortcut support would help, but eventually native support for those who don't know how to use shortcuts.
+* \[21\] Make hevy icon in Apple Fitness retina
+* \[22\] When setting birthday in profile to say Jan 1, 2000, after saving changes to Dec 31, 1999.
+* \[23\] Workout history seems duplicated on social stream and profile stream. Ideally on just one.
+* \[24\] Profile seems over packed, and breaking out metrics into own screen/tab would make more sense. Ideally a dashboard with widgets of all ones growth exercises with most increase, weight change chart, fat / muscle change chart, step counter, chosen measurements charts, etc.
+* \[25\] Heat map should be in red like other apps, since when in blue signals the opposite, that those muscles are cold and unused rather than why its trying to show.
+* \[26\] On mobile you can dismiss recommended athletes, but not on web yet.
+* \[27\] Pausing workouts is not discoverable. Should have a || (pause icon) next to duration. Still make the duration itself clickable for a larger touch target.
+* \[28\] Warm up auto calculator like strong, for 1 50% 8rep, 2 70% 4reps, 3 90% 1 rep (and of course you can adjust like in strong).
+* \[29\] Ability to remove the default workout folder after creating new ones.
+* \[30\] Progressive overload support / rep range. So you can put in rep changes for certain sets such as 10-15 and a starting rep and amount, and then each time you do the workout again, it should autosuggest an increase. Such as if I did 15 on all three sets, then it should recommend going up 5lbs for instance. If I do 10 on all three then it should suggest going down 5lbs but up to 15 reps for each, etc. Without Focus Metrics like Strong, much harder to know how to adjust.
+* \[31\] Dark mode should auto enable on Mac rather than in settings, like iOS. Probably recommend removing the icons used for dark/light.
+* \[32\] When resizing window on desktop, sidebar should get smaller when shrinking.
+* \[33\] When disabling all social features in settings, it still shows the discover tab and ability to comment/like etc which would presumably show to other users?
+* \[34\] In stream says 8 records on last workout. Neat, I click on icon expecting to just see in compact what records I hit but instead shots whole workout detail and have to manually scroll through each to see. Think in general so much for potential for really rethinking how to highlight user progress, metrics and all beyond the current more drill down method.
+* \[35\] RPE on Apple Watch and plate calculator if not already.
+* \[36\] Ability to import my cardio workouts from Apple Health into Hevy, such as outdoor daily walks and indoor treadmill tracked by Apple Workouts. Ideally more robust supports for walking indoors, such as being able set incline and speed, so one can monitor progress over time.
+* \[37\] Notes for whole workout rather than just exercise like Strong has. This is where I put my warm up routine info.
+* \[38\] In morning starting workout on iPhone opens apple watch app, but doesn't seem to do live sync unless I manually click on the watch refresh/sync. But if I cancel workout and try again shortly later does work automatically as expected. So think maybe when the watch app goes to sleep after not being used in a long time, there is some bug where live sync isn't working as its suppose to?
+* \[39\] Search for past unpaused workouts. For all of us who imported from Strong and have hundreds or thousands, since Strong doesn't support Pause, I imagine a lot of us have workouts that are 6 hours or 24 hours long etc, because we forgot to stop it or had to stop working out , and planned to finish but didn't etc. So to have the past data be correct, would be great if could automatically show all past workouts that have more than x number of hours, so one could delete or edit those more easily.
+* \[40\] Muscle Distribution feature shown during workout creation or when selecting an existing workout would be helpful to make sure your workouts are balanced as desired.
+* \[41\] Active notification: If you forget to complete a workout it should push notification for you to mark it as complete like Strong does and the native Apple Watch workout feature does.
+* \[42\] While glad to see a public feature request here on reddit, many many users are not reddit users so will not be able to contribute to this. Using a public roadmap tool would allow for everyone to chime in and vote on specific items, and for hevy to mark as planned, considering etc. MacroFactor does this and it's wonderful: [https://feedback.macrofactorapp.com/roadmap](https://feedback.macrofactorapp.com/roadmap). They use [Gleap.io](https://Gleap.io).
+* \[43\] app shouldn’t ask for your body weight during workouts if it sees you have daily/recent weights available on apple health since they can simply auto import this like other apps do.\[44\] after a workout in dark mode the images are almost all light mode except for one. All should be in dark mode. Also later ones like the last one seem a lot more relevant and timely for the workout just completed than the default one shown. Strong shows you all the milestones to just hit but Hevy doesn’t and instead hides that away in other parts of the app and there is a button in top right to press to have confetti appear on demand which is rather odd.
+* \[44\] In iOS FAQ title, mentions, "My Fitness Pal". It's suppose to be "MyFitnessPal" in the text right below that it mentions it twice and has it correct without the spaces, just the issue is just in the title.
+
+At first glance, seemed Hevy was close to feature parity, but after a couple days noticed a lot of the small, but important missing features between the two. While at the moment Strong has more must have features for me (even though jealous of many Hevy specific features), I'm also far more hopeful with Hevy closing the gap than Strong based on track record. Focus Metrics and auto selecting text when entering a field and auto doubling dbs, definitely a must for me at least so may stick with Strong a little bit longer for those in the meantime.
+
+Here is Strong's version history. Nothing since Jul 22, 2022 (almost a year ago), and in 2022, all the few updates note Minor fixes and improvements.
+
+[https://apps.apple.com/us/app/strong-workout-tracker-gym-log/id464254577](https://apps.apple.com/us/app/strong-workout-tracker-gym-log/id464254577)
+
+In comparison, Hevy's far more active version history. It's a much newer app and Strong has been working on a rumored 6.0 update, but if Hevy continues to tackle all the requests users have been hoping for in Strong for the past several years, as well as continuing to add support for Apple's latest and greatest updates, then Hevy has a strong future.
+
+[https://apps.apple.com/us/app/hevy-workout-tracker-gym-log/id1458862350](https://apps.apple.com/us/app/hevy-workout-tracker-gym-log/id1458862350)
+URL: https://www.reddit.com/r/Hevy/comments/ryzrdi/feature_request_megathread/jmzl2tj/
+---
+[r/Hevy|3] It takes about 15 seconds to export your data out of Hevy into your cloud and go into Gemini and load it up. I do it weekly, but daily wouldn't be a hassle either. IMO absolutely not worth sharing your data with a 3rd party to save yourself 15 seconds 
+URL: https://www.reddit.com/r/Hevy/comments/1u7bvvc/feed_your_hevy_lifts_and_garmin_recovery_to/osarbnk/
+---
+[r/Hevy|3] I like Claude better for workout programming. Just have it export a pdf and upload it into chatGPT to have it inputted into Hevy. It’s a bit annoying and wish I could just do it directly from Claude. 
+
+It is also nice if you pay for a premium version to be able to use the AI of your choice. 
+URL: https://www.reddit.com/r/Hevy/comments/1t2ntwf/why_go_all_the_way_for_claude_integration_when/ojr979g/
+---
+[r/Hevy|3] I haven’t tried extensively but Gemini so far has told me it is sandboxed to prevent the use of live API calls.  So, assuming it understands its own limitations correctly (and often AIs say they can do things they can’t, and can’t do things they can), then it doesn’t seem to currently be possible.  You’d have to just export your data from Hevy in CSV or similar format and feed it to Gemini
+URL: https://www.reddit.com/r/Hevy/comments/1sjlz1w/is_there_a_way_to_connect_hevy_with_gemini_as/oftv8l6/
+---
+[r/Hevy|3] I agree but on Strong you can just have no rest period or whatever on the warmup sets. In Hevy it defaults to the same as the working sets. It doesn’t make a huge difference but I’d prefer if my watch was already loaded with the next warm up set instead of still showing a timer.
+URL: https://www.reddit.com/r/Hevy/comments/1v1tuiv/feature_request_setspecific_rest_timers/oyqjhu6/
+---
+[r/Hevy|3] Doesn’t Hevy say you can export Hevy but cannot re-import. And the only import you can do is a one-time(?) from the Strong app?
+
+
+At least that’s how it was in the past. I haven’t updated my app in a while. Always thought that was dumb and really didn’t make any sense.
+URL: https://www.reddit.com/r/Hevy/comments/1uzhij6/i_just_enter_the_dumbbell_weight_im_using_i_dont/oy7yo8k/
+---
+[r/Hevy|3] I’d love to request a new feature for Hevy.
+
+It would be great to have support for logging stretching, mobility work, yoga, and other light recovery sessions separately from strength training.
+
+I think a lot of Hevy users do some kind of daily stretching or mobility routine outside of lifting. It would be awesome if these workouts could be marked as a different workout type (for example, with a green color instead of blue). That way they would appear separately in the weekly/monthly summaries and wouldn’t affect lifting statistics or streaks by making every day look like a lifting session.
+
+I personally have a stretching routine that I do every day, sometimes even twice a day. I’d love to be able to log it from my Apple Watch or the app, with built-in timers for stretch holds, just like rest timers during workouts.
+
+I think this would make Hevy much more useful as a complete fitness tracker, not just a lifting app.
+URL: https://www.reddit.com/r/Hevy/comments/1umaz02/hevy_community_update_1_trainer_native_redesign/ovhxe4a/
+---
+########## r/strongapp all (24) ##########
+[r/strongapp|5] There were lots, Exercise Focus Metrics Like Strong (Volume Increase, Total Volume, Total Reps, Weight/Rep), Count Dumbbells Double Like Strong, and should know if a single arm or double based on exercise (I see lots of people on here didn't recognize it doesn't so ones dumbell volume would 50% of what it should be in many cases, Rest timer specific to warm up sets like Strong, Selecting lbs or reps should select existing numbers not place cursor in front of existing number (others noted this annoying bug here as well it seems, Music player support on watch like Strong, and iOS., Non True Black Dark Mode (True black great as secondary option like most apps including strong, but harsh on eyes, compared to dark blue/grey), Workout screen should have 2 columns like Strong, for less scrolling, Workout icons in dark mode should have transparent backgrounds like Strong, Ability to change app icon like strong, since looks very similar to MacroFactor which have right next to on the home screen., Full Apple Shortcut support like Strong., App icon shortcut support like Strong, Compact Mode: Strong is much more vertically compact fitting far more on the screen. For instance no need to have a large superset word since signified by the side color bars, and the spacing between sets. If closer then wouldn't need the alternating colors. Ideally boxes around the numbers like strong in my opinion more refined, Notes for whole workout rather than just exercise like Strong has. This is where I put my warm up routine info, Active notification: If you forget to complete a workout it should push notification for you to mark it as complete like Strong does and the native Apple Watch workout feature does. Not an extensive list of course but just the things I noticed right away.
+
+That all being said, before I found Liftin very recently, even with all those missing features, and even though much prefer Strongs more refined/compact design, and dislike that social is major focus of the app (even if disabled in settings), I was still planning on going with Hevy over Strong, since felt more hopeful Hevy would close the gap, as well as adding lots of new features Strong never did over the years, much faster than Strong would since there has been so little user facing updates. So thankful to Strong as an app having used it for so many users.
+
+But Liftin, had everything Hevy had (other than social which for me as maybe some? is a major positive), but also had an incredible number of additional features I've always been asking for in Strong (and then more recently Hevy). The app by default hides a lot of that power behing menus to keep the main interface very streamlined. After a couple of days got the hang of it. Like with Strong/Hevy still have a lot of feedback but the developer couldn't be more responsible and pleasant to talk to. I for one hope Strong makes a comeback, and hope Hevy continues to iterate as well since more competition is great for all, so that companies keep moving forward.
+
+&amp;#x200B;
+
+Update: Forgot to mention one important thing. Liftin is I believe iOS only not Android, and while perhaps the dev does have Android plans, since the app and design language is almost to the point you would think Apple designed it, imagine Android support is not coming anytime soon in ever. For me that's a positive, since multiple platform apps often are most popular but feel like a compromise between the two. However, of course for Android users that would be a deal breaker, and I imagine while it's less popular. Also no web app like Hevy has. I love having a web app for the initial program creation but then wouldn't use afterwards in general. That I imagine may come some day, but also probably not any time soon. Think far less likely will ever come to Strong though.
+URL: https://www.reddit.com/r/strongapp/comments/147svtc/cancelled_my_subscription/jnxh1aw/
+---
+[r/strongapp|4] I’m surprised to see u/tristam15’s comment, since the Apple Watch app is the reason I haven’t switched from Strong to any of the new competitors (Hevy, Liftin’, etc). The connection to my iPhone has been very solid, though when I edit the routine on my watch mid-workout it doesnt always perfectly carry over. The pros to the app are huge though: I can see my HR, easily adjust the reps and sets, and the rest timer works really well. The app itself is good enough that I could leave my phone behind if ai had better self control!
+URL: https://www.reddit.com/r/strongapp/comments/zv53r2/apple_watch_app/j1qlv1s/
+---
+[r/strongapp|3] This was my thinking. Both apps have an export feature, but neither have an import feature. I've talked about it before and basically been told (by other random redditors, not the Hevy team) that they wouldn't do that the because it would encourage moving away which...well I'm sure you can see why that makes no sense. I tweeted their social account and put in a feature request and was basically told "We don't plan on doing this but could see it being implemented in the future".
+URL: https://www.reddit.com/r/strongapp/comments/rfvjh7/for_those_who_switched_come_join_us_over_on_rhevy/hogh9zt/
+---
+[r/strongapp|3] Hevy definitely looks and feels similar.  And, in general, has a nicer UI.  Based on the many, many recommendations on this page, I have tried switching several times, but keep going back to Strong.  Even with the lack of updates, I still find it better.
+
+For me, my use case is that I do a lot of ad hoc routines (adding exercises right before my workout, vs following pre-built plans).  And I don't use Apple Watch.
+
+Some of the key Hevy differences that keep me going back to Strong are:
+
+1. Don't like the social aspect.  This can be turned off, but it is the focus of the home page and much about how 
+2. Lack of detail in the workout history... only shows # of sets and exercises.  I like the way Strong does this better.
+3. Too much flexibility in the filters.  When I am working out, I tend to focus on a muscle group.  Strongs more limited filters put all "back" exercises together, vs Hevy splitting them across upper, lower, etc.
+4. Hevy has a more 'modern' feel, which means more whitespace.  Which, I actually don't care for.  I would rather see more data on the screen and less scrolling.
+
+Just one other person's opinion that sees somewhat contrary to most others here.   
+ I am sure eventually I will be forced to switch once Android does something that makes this incompatible.
+URL: https://www.reddit.com/r/strongapp/comments/yhlijc/update_for_more_exercise/iufztk2/
+---
+[r/strongapp|3] Pick one and stick to it! 
+
+I tried Hevy and didn’t like the noise and have been using strong for like 4+ years and it has mostly the same features but simpler UI in my opinion. 
+
+Rest timers, calcs like 1 rep max, custom tracking dashboard, general logs, skip and update workouts while you’re working out, also from my understanding it’s still a $99 one time fee compared to monthly or annual sub so you’ll save more money long-term. 
+
+No social media so you miss out on that but I don’t need that in my workout app. Honestly, it’d be distracting and idc what others are doing because I’m trying to best the person I was last week/month.
+URL: https://www.reddit.com/r/strongapp/comments/1t6o7yy/what_are_the_features_that_strong_has_over_hevy/ol81ai5/
+---
+[r/strongapp|3] I haven’t yet used MFW, but I have been using MF food tracker - and their suggestions were for the most part utterly pointless. So in reality - that AI assisted aspect of the workout app does not interest me at all. All I need is a logger. I have around 600 workouts logged in Strong, no way will I just throw away all that data and history. Strong is like a hammer - basic, ugly and reliable. ❤️
+URL: https://www.reddit.com/r/strongapp/comments/1qd3aof/macrofactor_workout_strong/nzote1o/
+---
+[r/strongapp|2] Hevy has some of these features already. While we wait for devs to implement the rest of the features, you can export the data to a spreadsheet and make your own graphs/charts for a more deeper analysis.
+URL: https://www.reddit.com/r/strongapp/comments/va0ktc/interest_in_mobile_friendly_web_based_version_of/icai3kk/
+---
+[r/strongapp|2] I just switched to hevy for one workout and already bought the lifetime.
+
+The reason? Smartwatch notifications.
+
+I have no idea why but Strong stopped sending rest timer ending notifications to my Garmin instinct 2 and despite wiping my watch, phone, setting Garmin connect up, etc it would NOT work.
+
+Hevy works every time consistently. I guess that's what an actively supported app gets you.
+URL: https://www.reddit.com/r/strongapp/comments/11bjkww/public_notice_strong_is_not_being_actively/ja7ulzc/
+---
+[r/strongapp|2] I noticed this as well, Strong is much better in regards to the Apple Watch. The rest timer doesn't show on the watch for Hevy either.
+URL: https://www.reddit.com/r/strongapp/comments/qpy44r/switching_to_hevy/hmmpppd/
+---
+[r/strongapp|2] I stick with strong because the watch app is really well designed. I like that when your rest timer is running that you can adjust the upcoming set weight/reps. I also like that you can manually type those numbers in rather than scrolling endlessly to get there. 
+
+With Hevy, I really like that you can enter a custom bar weight for the workout. That does not exist in strong iOS, but it will in the future.
+URL: https://www.reddit.com/r/strongapp/comments/1im2bn8/hevy_vs_strong/mc08zck/
+---
+[r/strongapp|2] I just moved to Hevy because of this. I used Claude to create an MCP server on top of their API and migrated the templates from from Strong with than.
+
+I loved Strong and I prefer their UI, but having Claude integrated with my workout app unlocked so much potential.
+URL: https://www.reddit.com/r/strongapp/comments/1up7vx8/feature_request_native_mcp_model_context_protocol/owl5bul/
+---
+[r/strongapp|2] The strong app is tracking burned calories. Don’t know about accuracy tho.[Screenshot of the workout in apple fitness](https://imgur.com/a/y4sluEs).
+URL: https://www.reddit.com/r/strongapp/comments/1qh28aq/tracking_accurately_with_apple_workout_strong_app/o0gp9jv/
+---
+[r/strongapp|2] You can still export all your strong workouts into CSV format. Shouldn’t be too hard for Hevy to implement a way to import it!
+URL: https://www.reddit.com/r/strongapp/comments/rfvjh7/for_those_who_switched_come_join_us_over_on_rhevy/hogg5rd/
+---
+[r/strongapp|2] &gt; Don't like the social aspect. This can be turned off, but it is the focus of the home page and much about how
+
+Neither do I, but "normal" people like that garbage, and as you said, you can shut it off.
+
+&gt;Lack of detail in the workout history... only shows # of sets and exercises. I like the way Strong does this better.
+
+Like what? I do like the way Strong showed your PRs at the completion of a workout, Hevy does it as well as a muscle breakdown percentage, but you have to scroll through the workout history to see it. I like how it'd just show up at completion on Strong.
+
+&gt;Too much flexibility in the filters. When I am working out, I tend to focus on a muscle group. Strongs more limited filters put all "back" exercises together, vs Hevy splitting them across upper, lower, etc.
+
+Like when you're building a program and typing in say "dumbbell"? Never noticed but now that you say that I (think) I remember a little more scrolling to find shit, but only applying to a build that's find with me.
+
+&gt;I am sure eventually I will be forced to switch once Android does something that makes this incompatible.
+
+Probably not, if you go through the changelogs you'll see as they "update" the app that the API level has come up on it, so while the make believe "bug fixes" thing is happening every update, they are keeping it compatible. No doubt they'll push anything to it they need to keep the subscriptions coming in. Too bad it won't be anything past that. 
+
+I still like Strong, it's a great app, but have serious issues paying a subscription fee for a dead app, especially the constant fake "updates" to keep that going. Felt like I was paying into a scam. Plus, I was a little pissed with the Android version of it vs the iOS one. The Android one doesn't let you put workouts into folders and all my workouts are phased and periodized, so after switching to Android and logging in, all my days workouts from all phases of all programs were slammed into one never ending list! I actually email them over that crap, just got excuses back about different teams making the two apps and that they were looking into it, that's before I knew they gave up on development.
+URL: https://www.reddit.com/r/strongapp/comments/yhlijc/update_for_more_exercise/iugzuu6/
+---
+[r/strongapp|1] Yep. Still think Hevy is the best, but there's more competition. Liftosaur is pretty cool, but I don't need that much customization. I have a copy friends that vibe coded their own lifting app. The results are not that much worse than Strong app, I.e. pretty dang decent. 
+URL: https://www.reddit.com/r/strongapp/comments/1atrvx4/anything_better_out_there/p81ejzs/
+---
+[r/strongapp|1] Very unlikely. There are a long lists of features that have been mentioned of the years that they have mentioned they are plan on eventually, so most likely they will tackle those that improve day to day improvements, vs web which primarily greatly helps with initially setting up ones workouts, but less beneficial day to day. That being said I'd love it, but if you want it now, Hevy is a comparable app that has a lovely web interface as well that has almost feature parity. Be sure to let Strong know (email support) if you interested in a web version however. As often may people want a feature but no one tells them directly and something that may seem obvious gets overlooked.
+URL: https://www.reddit.com/r/strongapp/comments/144gfdv/web_login/jnirtj9/
+---
+[r/strongapp|1] I used Strong for about six months and just switched to Hevy. Did my first workout tonight actually. I have mixed feelings so far, overall I think I like Hevy better, but I'm going to give it a few weeks. I bought a year subscription to Strong, so if the update comes out and is good I might switch back. I paid for a month of the pro version of Hevy to test and get all features. I was able to transfer in all my data from Strong, which was nice, though it didn't distinguish between warm-up and working sets. Don't know if that's an issue with Strong's export or Hevy's import.
+
+My current gripes with Strong was that I didn't like it only showed the last 8 weeks of exercises, I want to be able to go back to the beginning. I think I also prefer the Strong interface a bit more but could just be more familiar with it.
+
+Hevy feels a little more sleek, though I miss the warm-up specific timer that Strong has(if Hevy has it, I can't find it). The Strong watch functionality never worked for me( I have an Ultra 2), but and this could be because it was my first time using Hevy, but I normally tracked my workout with Apple Fitness and Strong, but I think Hevy cancelled my apple workout or caused some kind of conflict. Also, could be related, but my apple watch froze mid session which has never happened and I had to reset it, when it came back up, I couldn't resync with the Hevy app.
+
+I like that Hevy has a lot more data but ironically it's missing Strong's ability to track actual sessions. I can only seem to track duration of all exercise over the week vs individual sessions.
+
+The Hevy muscle distribution, heat map, etc are all really cool. Monthly recap is nice as well. I like that Hevy tracks total sets and reps as well as volume.
+
+Hevy also has more exercises. For instance, I started doing Sumo Squats and had to manually create that in Strong.
+
+I also like Hevy shows you your PRs as they happen vs Strong having to finish the session, it's a small thing, but it's nice to see it pop up.
+
+Hevy also tracks your lifts a bit better IMO, there's an option to track values for lifts by exercise or by routine. I like tracking by routine because I do squats twice a week, Mondays I do higher rep, lower weight sets like 8-12 and on Fridays I do higher weight, lower rep sets like 3-5 sets, and since they are in different routines, they keep values separate whereas Strong only remembers one or the other so when I do heavier weights I have to change the values.
+
+Hevy also has more connection with Apple Health, like it pulls my weight and body fat in automatically, I don't think Strong does that, I had to go into several setting menus deep to find my weight that I set when I originally downloaded, and it was still at my old weight from six months ago.
+URL: https://www.reddit.com/r/strongapp/comments/1im2bn8/hevy_vs_strong/mc5bwsr/
+---
+[r/strongapp|1] I’ve tried loads. Excited to try a new one soon, maybe it’s the ADHD in me but I can’t seem to keep one for more than 6 months before I get bored or worse, injured.
+
+Among the best so far (but not without their issues)  
+Juggernaut Ai  
+Sheiko Gold
+
+531 program is good, but the apps UI is a bit meh.
+
+I’ve used other apps that, are probably not really strength apps, more bodybuilding I guess:
+
+Stndrd - was decent enough.  
+Morsia - Poo
+
+I’ve tried a load of trackers and just have no time for them. Things like Strong, Hevy etc. I think they’re dumb and no better than a notepad. I like my apps to be initiative and adapt to me and my training.
+
+I plan on trying Adaptive Strength Coach next. It doesn’t have RPE or other subjective metrics which straight up don’t work for me, so I’m excited to try it.
+
+For context, RPE, even if it’s easy I’ll put 3 when I’m being lazy, because I know it won’t put the weight up on Juggernaut and Sheiko. Or if I really can’t be arsed I’ll put a 4-5 and it’ll shut me down and I won’t have to do anymore.
+
+If I can game the app and there’s an easier route, I’m human, I’ll do it. So I need data driven progress not subjective performance for progress.
+
+Hope this helps 🤷‍♂️
+URL: https://www.reddit.com/r/strongapp/comments/1lfx7sp/is_strong_still_best_workout_app/pbden6s/
+---
+[r/strongapp|1] There are some nice features on Hevy but the Strong UI is so clean that I keep coming back to it. It’s the same story with the Reddit Client Apollo vs the original app.
+URL: https://www.reddit.com/r/strongapp/comments/vkixzs/better_apps/ig7whla/
+---
+[r/strongapp|1] I used Strong for about six months and just switched to Hevy. Did my first workout tonight actually. I have mixed feelings so far, overall I think I like Hevy better, but I'm going to give it a few weeks. I bought a year subscription to Strong, so if the update comes out and is good I might switch back. I paid for a month of the pro version of Hevy to test and get all features. I was able to transfer in all my data from Strong, which was nice, though it didn't distinguish between warm-up and working sets. Don't know if that's an issue with Strong's export or Hevy's import.
+
+My current gripes with Strong was that I didn't like it only showed the last 8 weeks of exercises, I want to be able to go back to the beginning. I think I also prefer the Strong interface a bit more but could just be more familiar with it.
+
+Hevy feels a little more sleek, though I miss the warm-up specific timer that Strong has(if Hevy has it, I can't find it). The Strong watch functionality never worked for me( I have an Ultra 2), but and this could be because it was my first time using Hevy, but I normally tracked my workout with Apple Fitness and Strong, but I think Hevy cancelled my apple workout or caused some kind of conflict. Also, could be related, but my apple watch froze mid session which has never happened and I had to reset it, when it came back up, I couldn't resync with the Hevy app.
+
+I like that Hevy has a lot more data but ironically it's missing Strong's ability to track actual sessions. I can only seem to track duration of all exercise over the week vs individual sessions.
+
+The Hevy muscle distribution, heat map, etc are all really cool. Monthly recap is nice as well. I like that Hevy tracks total sets and reps as well as volume.
+
+Hevy also has more exercises. For instance, I started doing Sumo Squats and had to manually create that in Strong.
+
+I also like Hevy shows you your PRs as they happen vs Strong having to finish the session, it's a small thing, but it's nice to see it pop up.
+
+Hevy also tracks your lifts a bit better IMO, there's an option to track values for lifts by exercise or by routine. I like tracking by routine because I do squats twice a week, Mondays I do higher rep, lower weight sets like 8-12 and on Fridays I do higher weight, lower rep sets like 3-5 sets, and since they are in different routines, they keep values separate whereas Strong only remembers one or the other.
+
+Hevy also has more connection with Apple Health, like it pulls my weight and body fat in automatically, I don't think Strong does that, I had to go into several setting menus deep to find my weight that I set when I originally downloaded, and it was still at my old weight from six months ago.
+URL: https://www.reddit.com/r/strongapp/comments/1im2bn8/hevy_vs_strong/mc5bwsr/
+---
+[r/strongapp|1] From my side I think is a good app. I got it more than 7 years ago and paid the pro version which was actually quite cheap, around 10€ if I remember correctly. There’s an Apple Watch companion app which for me is essential, and it synchronizes with the phone app during your workout. 
+
+As some of the users have mentioned, the downside is that new features are very very slowly added, and the updates are few and very far in between, so while solid, it doesn’t feel modern or is on par with other gym workout apps like Hevy for example. 
+
+For example we still don’t have a Liquid Glass UI, and there are no implementations of Dynamic Island or Live Activities features, which could be very useful during workouts. 
+
+In case I tried to switch to other apps, but I already had all my historical data and workouts in Strong, as well now most apps have monthly or yearly subscriptions that didn’t justify the increased cost for the more flashy/nice-to-have features they had vs. strong. 
+
+I would say, if you have not committed to Strong already, don’t start using it now. 
+URL: https://www.reddit.com/r/strongapp/comments/1t57be2/is_strong_worth_premium/okemlex/
+---
+[r/strongapp|1] Both are solid choices for a lifetime sub, honestly you can't go wrong with either.
+
+That said, Strong's biggest underrated advantage is data portability and your workout history exports cleanly and you own it completely. With Hevy you're a bit more locked into their ecosystem.
+
+Strong also wins on stability. Less features = less things that can break or change with updates. If you  just want to log sets and get out, Strong is faster every single time.
+
+Hevy wins if you actually use the social features or want the muscle heatmap and that thing is genuinely useful if you tend to neglect certain muscle groups without realizing it.
+
+My honest take: if you train alone and don't care about the community side, Strong. If you want more visibility into your training patterns over time, Hevy.
+
+One thing worth mentioning  if you also track nutrition alongside your workouts, neither of them does it well. I've been using PonteFuerteAI for that since it combines AI workout tracking + calorie scanning from photos. Did a full comparison here if you're curious: [https://www.pontefuerteai.com/blog/hevy-vs-strong-vs-pontefuerteai-workout-app-comparison](https://www.pontefuerteai.com/blog/hevy-vs-strong-vs-pontefuerteai-workout-app-comparison)
+
+But for pure workout logging, both Strong and Hevy are great an just comes down to whether you want simplicity or features.
+URL: https://www.reddit.com/r/strongapp/comments/1t6o7yy/what_are_the_features_that_strong_has_over_hevy/ow2uune/
+---
+[r/strongapp|1] I don’t want to keep having the Hevy vs Strong app debate. 
+But, Hevy has that feature.
+URL: https://www.reddit.com/r/strongapp/comments/1im7a6a/rep_ranges/mclkmzj/
+---
+[r/strongapp|1] I really like this app and I’ve used it for over a year now. I’d hate to think there is another I’d like better.  Can you pro and con heavy vs Strong?
+
+Hevy has 4.9 rating with 30k users. Strong has 4.9 rating with 100k users.  And I’m only paying $30/ yr.
+URL: https://www.reddit.com/r/strongapp/comments/1kabovh/i_love_this_app_and_ive_shined_so_many_on_to_it/mps2tv9/
+---
+########## pain quotes (fitness subs) (40) ##########
+[r/PlanetFitnessMembers|23] HEVY. You can pay for it as well but the free version is great. You can create your own workout plan with multiple days/workouts or you can follow specific pre-made plans for other types of goals. 
+
+With each workout you can make each set designated as specific type (warmup, standard). At the end of each set you can click a check mark and then it will give you a rest timer. You can adjust workouts as needed and add more or remove, add sets, search new workouts and even watch the videos of the workouts to make sure its what youre looking for.
+
+It tracks your workouts and notifies you of personal best. You can follow other people, friends, strangers, or influencers. Overall, ive been using this app for a few years now and I really like it.
+URL: https://www.reddit.com/r/PlanetFitnessMembers/comments/1s14597/hey_whats_some_good_totally_free_workout_apps_to/obyax7v/
+---
+[r/xxfitness|12] If you just need simple tracking (vs. a program to follow), I use the STRONG app to track my weights and set/rep scheme.  But you have to build your own program.  I guess it's semi-manual tracking?  I just have my exercises saved as a "workout" - click to start the workout and then put in the reps/weights I used.  It's simple and easy to use.  They have a few build in programs in their free version and I think more in their paid.
+URL: https://www.reddit.com/r/xxfitness/comments/1qt00jv/stronger_by_the_day_alternative_app_only/o301s03/
+---
+[r/Hevy|9] Howdy y'all,
+
+I locked in for 2 months since I last posted about this site, made a lot of improvements and would love to hear what you think - brutal feedback welcome.
+
+
+
+Cheers,
+
+Jack
+
+
+
+Try the [Proxima Website](https://proximafitness.com)
+
+
+
+Posting some FAQs below since last time people had a lot of questions
+
+
+
+**Q: How is this different from just asking ChatGPT?** A: ChatGPT has no memory of your previous workouts and no direct connection to Hevy. Proxima reads your actual Hevy history to build and adjust your program around what you've already been doing. 
+
+
+
+
+
+**Q: What does "science-backed" actually mean here?** A: The agent is trained on periodization principles, progressive overload, RPE, accumulation, peak weeks, deload weeks, and mesocycle structure. It doesn’t just guess exercises, it structures a full training block with intent.
+
+
+
+
+
+**Q: How does the blind spot analysis work?** A: It looks at your last 15 workouts in Hevy, flags exercises where your weights have stalled or regressed, and lets you ask the agent to diagnose why and suggest fixes.
+
+
+
+
+
+**Q: Can I just use HevyGPT instead?** A: HevyGPT is great for a quick split generation. Proxima is for people who want a full periodized block, multiple weeks, progressive intensity, deload weeks built in, that syncs to Hevy.
+
+
+
+
+
+**Q: Can I edit the program after it's generated?** A: Unlike ChatGPT, your program stays in the app and you can modify it without having to re-generate the entire program, allowing you to go through an iterative improvement cycle before saving it to Hevy (or to PDF/Spreadsheet).
+
+
+
+**Q: How do I actually get the program into Hevy?** A: One click export. Hevy Pro users get it pushed directly to the app. There's also a PDF and CSV option if you prefer.
+
+
+
+**Q: Is this free?** A: The program builder is free, the growing program library is free as well. I only paywall AI usage and Blind Spot Analysis, otherwise I would be homeless in a few days. (Seriously guys, who keeps spending 1.5hrs building their workout programs and billing me :( for the AI credits) 
+
+
+
+**Q: Why would I use this over a proven program like nSuns or GZCLP?** A: You don't have to. The program library actually includes nSuns and other established programs. Proxima is useful if you have specific constraints, injuries, equipment limitations, time, that make a cookie cutter program a bad fit.
+
+
+
+**Q: Can I trust the exercise reasoning it gives?** A: Every exercise has a note explaining why it's in your program based on your stated goals. It can and does make mistakes - call it out and it'll either defend the choice with reasoning or change it.
+
+
+
+Q: Is my Hevy API key and data safe? A: Your API key is stored in an encrypted vault and never exposed. Your workout data is only ever used to power your own experience and you can delete your account and all associated data at any time.
+
+
+
+
+
+**Q: I already have a program, is this useful to me?** A: Yes, connect your Hevy API Key and load your program into the builder and ask it to improve your current program. A direct sync feature is currently being built to save the changes automatically and update the program for you in Hevy!
+URL: https://www.reddit.com/r/Hevy/comments/1sgqcv0/hevygpt_alternative_with_sciencebacked_knowledge/of6uer2/
+---
+[r/Hevy|7] I am sure they are working on many new features. Not saying your grievances have no merit. Just saying that maybe the claim of Hevy not being developed is a bit too harsh (i know you are purposely being hyperbolic).
+
+Disclaimer: I am a developer myself. And I am developing a workout tracker as well. Not to self promote but just to explain that I know how hard it is. And having analyzed their reviews as well as other competitors like Strong, I can assure you they are not doing such a bad job.
+
+Gotta remember it is a small team. Why are they so small? Because they chose to have a good freemium with most people not paying for a sub. And the subscription itself is so low. Which might be frustrating for people who are paying, but gotta admire them for not putting everything behind a paywall, selling users data or running intrusive ads.
+
+And a big part of that small team is focused on marketing. Like it or not that is unfortunately the app market, and they have to do a lot of marketing.
+URL: https://www.reddit.com/r/Hevy/comments/1sfojo2/hevy_parou_de_ser_desenvolvido/oezjnki/
+---
+[r/AppleWatchFitness|7] A couple that I use are:
+
+\- Apple Health (native of course, think of it as the "hub" where all of your other apps can talk to one another nicely).
+
+\- Apple Fitness (also native, I track my strength and cardio workouts here. The calories aren't accurate for strength training, but I like having the record and being able to look at my heart rate on the fly while lifting. Cardio seems relatively accurate but I wouldn't ever use the calories as a basis for determining how much food I can eat).
+
+\- Strong (I track my strength workouts here as well, they have a good free option that allows you to track your weights, reps, sets, RPE, and have a few custom workout plans saved. Great app.)
+
+\- Macrofactor (I use this to track my food. It has an algorithm that is goal calorie agnostic, so as long as you track your food and weight accurately, it can periodically update how much food you should be eating for the goals that you set when you initially set it up. It's one of the only subscription services that I pay for, I really think it's worth it.)
+
+\- Waterminder (I just use it to track hydration. I use the free version. I'm not super strict about it but I like the gamification and reminders to hydrate throughout the day).
+
+\- Last Sip (It's an older app that costs $0.99, but it's awesome. It's a caffeine half life calculator that tells you throughout the day how much caffeine you can have at any given time in order to be below a caffeine threshold at bed time. It's helped my sleep immensely and it's allowed me to pretty quickly have an intuitive understanding of how much caffeine I should have at any point during the day).
+
+\- Open (breath work app. I don't do the meditation or pay for anything, but it has some guided work for physiological sighs and similar stuff. It helps me sleep. Not sure how much it actually helps, but I like it and has helped me create a nighttime routine).
+
+\- Bevel (it's like the App Store version of a Whoop. I wouldn't take its data to heart, but it's fun and free. Gives you an idea of trends, etc.).
+
+\- Google Health (I wear a Fitbit air to sleep since my Apple Watch is from 2017. It integrates nicely in my experience once you get everything synced up).
+
+\- AllTrails (A hiking app, probably not necessary but I like it when I need it. I don't pay for anything on it).
+
+  
+I feel like I should mention at this point that you shouldn't rely on much of the data to reach your goals (the only one I actually use that way is Macrofactor and my pedometer app). I set Macrofactor to only write to Apple Health, that way it's not influenced at all from other apps that feed into Apple Health). A lot of this is just gamification to get you interested in doing your stuff every day. I think that's the right way to approach it. 
+
+Let Macrofactor slowly determine your calories based on your goal, and then keep everything else consistent (like your workouts, steps per day, cardio, etc.) so that the fluctuations in your energy expenditure don't swing wildly from week to week., but again don't rely on the data from your workouts, etc. to influence your calories.
+URL: https://www.reddit.com/r/AppleWatchFitness/comments/1vmiabx/best_apps/p3a8f5e/
+---
+[r/beginnerfitness|5] I had a list too. 
+
+**S-Tier (The Gold Standard):**
+
+* **Hevy:** Decent free tier and very social. It’s great if you want to see what your friends are lifting, but the subscription for advanced analytics can be a bit steep.
+* **Strong:** Does the basics very, very well. Probably the cleanest UI for pure logging, but the limited custom routines on the free version is a huge bottleneck.
+* **Gravl:** The new king of AI coaching. Their adaptive algorithms are actually smart, not just random. Great UI too, though it’s definitely a **premium experience**.
+* **Self Coach:**t’s like Strong’s more direct cousin. No AI slop, just pro splits and automated tracking **(actually usable free tier)**. I wanted zero guesswork and no pop-ups every 5 seconds.
+
+
+
+**A-Tier (Solid, but with "Buts"):**
+
+* **Alpha Progression:** Designed like a science lab. Again, very decent logic, but the UI feels a bit clinical. Sometimes it feels like I’m doing my taxes while benching.
+* **Push:** Good for automation and has a very modern feel, but it starts getting expensive quickly. My wallet can’t handle that kind of progressive overload.
+
+**B-Tier (Good but Bloated):**
+
+* **Jefit:** A classic. Huge database with thousands of plans, but it’s a bit bloated and can be hard to navigate. Works well enough if you don't mind the 2014-era UI.
+*  **Fitbod:** Very good for full automation, but it's expensive. It’s for people who want the app to do 100% of the thinking, which might not suit everyone.
+
+Liftosaur: Didnt tried it yet. I ll edit this when i do.
+URL: https://www.reddit.com/r/beginnerfitness/comments/1siaw7l/5_free_workout_apps_that_actually_have_real/ofj3btz/
+---
+[r/beginnerfitness|5] I built an app called LiftPilot on Android because I wanted to be able to have a trustworthy, evidence-based strength training app that automates progression and analytics, and I didn't want to have to pay a subscription for those features. Feel free to check it out. 
+
+Generally the big names in workout tracking are:
+
+\- Hevy (decent free tier, very social, has a subscription tier)
+
+\- Strong (does the basics very, very well)
+
+\- Jefit (huge, a bit bloated, thousands of plans, a bit hard to navigate but works well enough)
+
+\- Alpha progression (again, decent)
+
+\- Push (good for automation, a bit expensive)
+
+\- FitBot (expensive, but very good for automation)
+
+  
+Food tracking that I have used:
+
+\- MyFitness Pal (huge database, likely the biggest)
+
+\- LifeSum ( I prefer the UI, big database too)
+
+\- Samsung Health (Smaller database, but free when I last checked)
+
+  
+Cardio:
+
+\- Strava is the big one, but increasingly putting its features behind a paywall.
+
+\- Runna (really good for run planning and progression)
+
+\- Couch to 5k (excellent for beginner running)
+
+\- Nike Run Club is decent for running
+
+\- Samsung Health is free and I enjoy it
+URL: https://www.reddit.com/r/beginnerfitness/comments/1s7sv09/what_fitness_apps_do_you_guys_use_worth_paying/odbpzru/
+---
+[r/xxfitness|5] I really like the app Fitbod. I’ve been using it for years. It’s great because you can either set it up to generate a workout for you based on which of your muscle groups are fresh and then tweak it from there, or you can enter and save your own specific workouts if that’s what you like. It’s not free but the annual subscription cost is reasonable. You can specify what equipment you have access to, what your goals are, how much time you want each workout to take, and it’s very customizable. Plus it shows you cool little graphs as you get stronger and I’m a sucker for data. It’s a great way to get into the habit of strength training.
+URL: https://www.reddit.com/r/xxfitness/comments/1s9gw80/30min_full_body_weights_really_overwhelmed_with/odowtky/
+---
+[r/Hevy|4] Most important:
+
+* \[1\] Exercise Focus Metrics Like Strong (Volume Increase, Total Volume, Total Reps, Weight/Rep)
+* \[3\] Count Dumbbells Double Like Strong, and should know if a single arm or double based on exercise.
+* \[4\] Clickable links in pinned notes.
+* \[5\] Rest timer specific to warm up sets like Strong.
+* \[4\] Selecting lbs or reps should select existing numbers not place cursor in front of existing number.
+* \[5\] Workout screen should be default (not social, since social is not primary purpose of app)
+
+&amp;#x200B;
+
+Others noticed after a couple workouts as a Strong user like most I imagine.
+
+* \[6\] Music player support on watch like Strong, and iOS.
+* \[7\] Non True Black Dark Mode (True black great as secondary option like most apps, but harsh on eyes, compared to dark blue/grey).
+* \[8\] Workout screen should have 2 columns like Strong, for less scrolling.
+* \[9\] Workout icons in dark mode should have transparent backgrounds like Strong
+* \[10\] Ability to change app icon like strong, since looks very similar to MacroFactor which have right next to on the home screen.
+* \[11\] When using heart rate chest monitor that automatically connects to apple watch that hevy then uses for the data, would be great if the heart rate icon changed color, to signify if its getting data from Bluetooth chest monitor vs the wrist/phone. So know then to check settings if its not.
+* \[12\] Recommended Athletes should show name along with usernames like it does on Web.
+* \[13\] Hashtags in profile should auto link and show other posts those hash tags like other social sites.
+* \[14\] Ability to search users public profile descriptions/bios at least ideally, but age range and gender as well.
+* \[15\] Usernames should honor caps. Such as CoolCat instead of coolcat.
+* \[16\] Full Apple Shortcut support like Strong.
+* \[17\] App icon shortcut support like Strong
+* \[18\] Profile and on Workouts: Volume would seem more important than Duration, but its second and more importantly each time you restart app it defaults back to Duration rather than staying on what it was last, in my case Volume.
+* \[19\] Compact Mode: Strong is much more vertically compact fitting far more on the screen. For instance no need to have a large superset word since signified by the side color bars, and the spacing between sets. If closer then wouldn't need the alternating colors. Ideally boxes around the numbers like strong in my opinion more refined.
+* \[20\] Notification Reminders: For people who do the same workouts at the same time, have push notifications for them. Currently do this via apple shortcuts with Strong, so shortcut support would help, but eventually native support for those who don't know how to use shortcuts.
+* \[21\] Make hevy icon in Apple Fitness retina
+* \[22\] When setting birthday in profile to say Jan 1, 2000, after saving changes to Dec 31, 1999.
+* \[23\] Workout history seems duplicated on social stream and profile stream. Ideally on just one.
+* \[24\] Profile seems over packed, and breaking out metrics into own screen/tab would make more sense. Ideally a dashboard with widgets of all ones growth exercises with most increase, weight change chart, fat / muscle change chart, step counter, chosen measurements charts, etc.
+* \[25\] Heat map should be in red like other apps, since when in blue signals the opposite, that those muscles are cold and unused rather than why its trying to show.
+* \[26\] On mobile you can dismiss recommended athletes, but not on web yet.
+* \[27\] Pausing workouts is not discoverable. Should have a || (pause icon) next to duration. Still make the duration itself clickable for a larger touch target.
+* \[28\] Warm up auto calculator like strong, for 1 50% 8rep, 2 70% 4reps, 3 90% 1 rep (and of course you can adjust like in strong).
+* \[29\] Ability to remove the default workout folder after creating new ones.
+* \[30\] Progressive overload support / rep range. So you can put in rep changes for certain sets such as 10-15 and a starting rep and amount, and then each time you do the workout again, it should autosuggest an increase. Such as if I did 15 on all three sets, then it should recommend going up 5lbs for instance. If I do 10 on all three then it should suggest going down 5lbs but up to 15 reps for each, etc. Without Focus Metrics like Strong, much harder to know how to adjust.
+* \[31\] Dark mode should auto enable on Mac rather than in settings, like iOS. Probably recommend removing the icons used for dark/light.
+* \[32\] When resizing window on desktop, sidebar should get smaller when shrinking.
+* \[33\] When disabling all social features in settings, it still shows the discover tab and ability to comment/like etc which would presumably show to other users?
+* \[34\] In stream says 8 records on last workout. Neat, I click on icon expecting to just see in compact what records I hit but instead shots whole workout detail and have to manually scroll through each to see. Think in general so much for potential for really rethinking how to highlight user progress, metrics and all beyond the current more drill down method.
+* \[35\] RPE on Apple Watch and plate calculator if not already.
+* \[36\] Ability to import my cardio workouts from Apple Health into Hevy, such as outdoor daily walks and indoor treadmill tracked by Apple Workouts. Ideally more robust supports for walking indoors, such as being able set incline and speed, so one can monitor progress over time.
+* \[37\] Notes for whole workout rather than just exercise like Strong has. This is where I put my warm up routine info.
+* \[38\] In morning starting workout on iPhone opens apple watch app, but doesn't seem to do live sync unless I manually click on the watch refresh/sync. But if I cancel workout and try again shortly later does work automatically as expected. So think maybe when the watch app goes to sleep after not being used in a long time, there is some bug where live sync isn't working as its suppose to?
+* \[39\] Search for past unpaused workouts. For all of us who imported from Strong and have hundreds or thousands, since Strong doesn't support Pause, I imagine a lot of us have workouts that are 6 hours or 24 hours long etc, because we forgot to stop it or had to stop working out , and planned to finish but didn't etc. So to have the past data be correct, would be great if could automatically show all past workouts that have more than x number of hours, so one could delete or edit those more easily.
+* \[40\] Muscle Distribution feature shown during workout creation or when selecting an existing workout would be helpful to make sure your workouts are balanced as desired.
+* \[41\] Active notification: If you forget to complete a workout it should push notification for you to mark it as complete like Strong does and the native Apple Watch workout feature does.
+* \[42\] While glad to see a public feature request here on reddit, many many users are not reddit users so will not be able to contribute to this. Using a public roadmap tool would allow for everyone to chime in and vote on specific items, and for hevy to mark as planned, considering etc. MacroFactor does this and it's wonderful: [https://feedback.macrofactorapp.com/roadmap](https://feedback.macrofactorapp.com/roadmap). They use [Gleap.io](https://Gleap.io).
+* \[43\] app shouldn’t ask for your body weight during workouts if it sees you have daily/recent weights available on apple health since they can simply auto import this like other apps do.\[44\] after a workout in dark mode the images are almost all light mode except for one. All should be in dark mode. Also later ones like the last one seem a lot more relevant and timely for the workout just completed than the default one shown. Strong shows you all the milestones to just hit but Hevy doesn’t and instead hides that away in other parts of the app and there is a button in top right to press to have confetti appear on demand which is rather odd.
+* \[44\] In iOS FAQ title, mentions, "My Fitness Pal". It's suppose to be "MyFitnessPal" in the text right below that it mentions it twice and has it correct without the spaces, just the issue is just in the title.
+
+At first glance, seemed Hevy was close to feature parity, but after a couple days noticed a lot of the small, but important missing features between the two. While at the moment Strong has more must have features for me (even though jealous of many Hevy specific features), I'm also far more hopeful with Hevy closing the gap than Strong based on track record. Focus Metrics and auto selecting text when entering a field and auto doubling dbs, definitely a must for me at least so may stick with Strong a little bit longer for those in the meantime.
+
+Here is Strong's version history. Nothing since Jul 22, 2022 (almost a year ago), and in 2022, all the few updates note Minor fixes and improvements.
+
+[https://apps.apple.com/us/app/strong-workout-tracker-gym-log/id464254577](https://apps.apple.com/us/app/strong-workout-tracker-gym-log/id464254577)
+
+In comparison, Hevy's far more active version history. It's a much newer app and Strong has been working on a rumored 6.0 update, but if Hevy continues to tackle all the requests users have been hoping for in Strong for the past several years, as well as continuing to add support for Apple's latest and greatest updates, then Hevy has a strong future.
+
+[https://apps.apple.com/us/app/hevy-workout-tracker-gym-log/id1458862350](https://apps.apple.com/us/app/hevy-workout-tracker-gym-log/id1458862350)
+URL: https://www.reddit.com/r/Hevy/comments/ryzrdi/feature_request_megathread/jmzl2tj/
+---
+[r/Hevy|4] Most important:
+
+* \[1\] Exercise Focus Metrics Like Strong (Volume Increase, Total Volume, Total Reps, Weight/Rep)
+* \[3\] Count Dumbbells Double Like Strong, and should know if a single arm or double based on exercise.
+* \[4\] Clickable links in pinned notes.
+* \[5\] Rest timer specific to warm up sets like Strong.
+* \[4\] Selecting lbs or reps should select existing numbers not place cursor in front of existing number.
+* \[5\] Workout screen should be default (not social, since social is not primary purpose of app)
+
+&amp;#x200B;
+
+Others noticed after a couple workouts as a Strong user like most I imagine.
+
+* \[6\] Music player support on watch like Strong, and iOS.
+* \[7\] Non True Black Dark Mode (True black great as secondary option like most apps, but harsh on eyes, compared to dark blue/grey).
+* \[8\] Workout screen should have 2 columns like Strong, for less scrolling.
+* \[9\] Workout icons in dark mode should have transparent backgrounds like Strong
+* \[10\] Ability to change app icon like strong, since looks very similar to MacroFactor which have right next to on the home screen.
+* \[11\] When using heart rate chest monitor that automatically connects to apple watch that hevy then uses for the data, would be great if the heart rate icon changed color, to signify if its getting data from Bluetooth chest monitor vs the wrist/phone. So know then to check settings if its not.
+* \[12\] Recommended Athletes should show name along with usernames like it does on Web.
+* \[13\] Hashtags in profile should auto link and show other posts those hash tags like other social sites.
+* \[14\] Ability to search users public profile descriptions/bios at least ideally, but age range and gender as well.
+* \[15\] Usernames should honor caps. Such as CoolCat instead of coolcat.
+* \[16\] Full Apple Shortcut support like Strong.
+* \[17\] App icon shortcut support like Strong
+* \[18\] Profile and on Workouts: Volume would seem more important than Duration, but its second and more importantly each time you restart app it defaults back to Duration rather than staying on what it was last, in my case Volume.
+* \[19\] Compact Mode: Strong is much more vertically compact fitting far more on the screen. For instance no need to have a large superset word since signified by the side color bars, and the spacing between sets. If closer then wouldn't need the alternating colors. Ideally boxes around the numbers like strong in my opinion more refined.
+* \[20\] Notification Reminders: For people who do the same workouts at the same time, have push notifications for them. Currently do this via apple shortcuts with Strong, so shortcut support would help, but eventually native support for those who don't know how to use shortcuts.
+* \[21\] Make hevy icon in Apple Fitness retina
+* \[22\] When setting birthday in profile to say Jan 1, 2000, after saving changes to Dec 31, 1999.
+* \[23\] Workout history seems duplicated on social stream and profile stream. Ideally on just one.
+* \[24\] Profile seems over packed, and breaking out metrics into own screen/tab would make more sense. Ideally a dashboard with widgets of all ones growth exercises with most increase, weight change chart, fat / muscle change chart, step counter, chosen measurements charts, etc.
+* \[25\] Heat map should be in red like other apps, since when in blue signals the opposite, that those muscles are cold and unused rather than why its trying to show.
+* \[26\] On mobile you can dismiss recommended athletes, but not on web yet.
+* \[27\] Pausing workouts is not discoverable. Should have a || (pause icon) next to duration. Still make the duration itself clickable for a larger touch target.
+* \[28\] Warm up auto calculator like strong, for 1 50% 8rep, 2 70% 4reps, 3 90% 1 rep (and of course you can adjust like in strong).
+* \[29\] Ability to remove the default workout folder after creating new ones.
+* \[30\] Progressive overload support / rep range. So you can put in rep changes for certain sets such as 10-15 and a starting rep and amount, and then each time you do the workout again, it should autosuggest an increase. Such as if I did 15 on all three sets, then it should recommend going up 5lbs for instance. If I do 10 on all three then it should suggest going down 5lbs but up to 15 reps for each, etc. Without Focus Metrics like Strong, much harder to know how to adjust.
+* \[31\] Dark mode should auto enable on Mac rather than in settings, like iOS. Probably recommend removing the icons used for dark/light.
+* \[32\] When resizing window on desktop, sidebar should get smaller when shrinking.
+* \[33\] When disabling all social features in settings, it still shows the discover tab and ability to comment/like etc which would presumably show to other users?
+* \[34\] In stream says 8 records on last workout. Neat, I click on icon expecting to just see in compact what records I hit but instead shots whole workout detail and have to manually scroll through each to see. Think in general so much for potential for really rethinking how to highlight user progress, metrics and all beyond the current more drill down method.
+* \[35\] RPE on Apple Watch and plate calculator if not already.
+* \[36\] Ability to import my cardio workouts from Apple Health into Hevy, such as outdoor daily walks and indoor treadmill tracked by Apple Workouts. Ideally more robust supports for walking indoors, such as being able set incline and speed, so one can monitor progress over time.
+* \[37\] Notes for whole workout rather than just exercise like Strong has. This is where I put my warm up routine info.
+* \[38\] In morning starting workout on iPhone opens apple watch app, but doesn't seem to do live sync unless I manually click on the watch refresh/sync. But if I cancel workout and try again shortly later does work automatically as expected. So think maybe when the watch app goes to sleep after not being used in a long time, there is some bug where live sync isn't working as its suppose to?
+* \[39\] Search for past unpaused workouts. For all of us who imported from Strong and have hundreds or thousands, since Strong doesn't support Pause, I imagine a lot of us have workouts that are 6 hours or 24 hours long etc, because we forgot to stop it or had to stop working out , and planned to finish but didn't etc. So to have the past data be correct, would be great if could automatically show all past workouts that have more than x number of hours, so one could delete or edit those more easily.
+* \[40\] Muscle Distribution feature shown during workout creation or when selecting an existing workout would be helpful to make sure your workouts are balanced as desired.
+* \[41\] Active notification: If you forget to complete a workout it should push notification for you to mark it as complete like Strong does and the native Apple Watch workout feature does.
+* \[42\] While glad to see a public feature request here on reddit, many many users are not reddit users so will not be able to contribute to this. Using a public roadmap tool would allow for everyone to chime in and vote on specific items, and for hevy to mark as planned, considering etc. MacroFactor does this and it's wonderful: [https://feedback.macrofactorapp.com/roadmap](https://feedback.macrofactorapp.com/roadmap). They use [Gleap.io](https://Gleap.io).
+* \[43\] app shouldn’t ask for your body weight during workouts if it sees you have daily/recent weights available on apple health since they can simply auto import this like other apps do.\[44\] after a workout in dark mode the images are almost all light mode except for one. All should be in dark mode. Also later ones like the last one seem a lot more relevant and timely for the workout just completed than the default one shown. Strong shows you all the milestones to just hit but Hevy doesn’t and instead hides that away in other parts of the app and there is a button in top right to press to have confetti appear on demand which is rather odd.
+* \[44\] In iOS FAQ title, mentions, "My Fitness Pal". It's suppose to be "MyFitnessPal" in the text right below that it mentions it twice and has it correct without the spaces, just the issue is just in the title.
+
+At first glance, seemed Hevy was close to feature parity, but after a couple days noticed a lot of the small, but important missing features between the two. While at the moment Strong has more must have features for me (even though jealous of many Hevy specific features), I'm also far more hopeful with Hevy closing the gap than Strong based on track record. Focus Metrics and auto selecting text when entering a field and auto doubling dbs, definitely a must for me at least so may stick with Strong a little bit longer for those in the meantime.
+
+Here is Strong's version history. Nothing since Jul 22, 2022 (almost a year ago), and in 2022, all the few updates note Minor fixes and improvements.
+
+[https://apps.apple.com/us/app/strong-workout-tracker-gym-log/id464254577](https://apps.apple.com/us/app/strong-workout-tracker-gym-log/id464254577)
+
+In comparison, Hevy's far more active version history. It's a much newer app and Strong has been working on a rumored 6.0 update, but if Hevy continues to tackle all the requests users have been hoping for in Strong for the past several years, as well as continuing to add support for Apple's latest and greatest updates, then Hevy has a strong future.
+
+[https://apps.apple.com/us/app/hevy-workout-tracker-gym-log/id1458862350](https://apps.apple.com/us/app/hevy-workout-tracker-gym-log/id1458862350)
+URL: https://www.reddit.com/r/Hevy/comments/ryzrdi/feature_request_megathread/jmzl2tj/
+---
+[r/xxfitness|4] I use the free version of the Hevy app to log my workouts. It has a timer, but I don't use it. I usually put on a new song on my headphones and then just check out how far along the song is haha, but I'm not that bothered about being crazy accurate with my rest times.
+URL: https://www.reddit.com/r/xxfitness/comments/zy84eo/setsreps/j24a4su/
+---
+[r/xxfitness|3] I printed out a sheet with my workout plan. I have room to record 4-5 weeks of workouts, with the weights and number of sets. Since I work out at home, it’s easy to record as I go, and I dont have the distraction of being on my phone every set. 
+
+If I’m in a season of alternating strength traing with cardio, then I track the cardio part with either my Fitbit (if I’m just looking at # of active minutes a week or days of workouts), or a running specific app if I’m doing a more structured program. 
+
+For food, I’m not currently tracking anything. When I do track, I use the LoseIt app. I paid for a lifetime subscription a couple years back and stick to that. 
+
+Usually I try to only let one area be complicated or be my top focus at a time. So if it’s fat loss, I’m doing cardio for total time and tracking calories closely. If it’s getting stronger, then food gets more sloppy and I prioritize strength training in my workout time. 
+
+
+URL: https://www.reddit.com/r/xxfitness/comments/1t92of7/what_do_u_use_for_tracking_your_progress/okyyqky/
+---
+[r/fitness40plus|3] Female, 47, here. I too have been working with a personal trainer but since August of last year. The first 6 months were just me doing whatever he said to do and not paying attention to gains. I did workout that he planned for me on the days we didn’t work out together. Occasionally he would have me do something that we did in the beginning and I would realize that I was getting stronger. 
+
+Only just 2-3 months ago I started actually tracking my workouts and pushing harder for gains. A month ago I told my trainer I didn’t need his services anymore. He taught me so much and really helped me with my gym confidence. 
+
+Now I use the Lyfta app free version to plan my workouts before I go, so there’s no thinking or worrying about what to do or how much weight. The app keeps track of it all. 
+URL: https://www.reddit.com/r/fitness40plus/comments/1uocy1b/linear_progression_and_anxiety/owms9yb/
+---
+[r/Hevy|3] I did the same but instead of making it an app I made a Claude skill. For me it seems to be way more customizable to let it do what I want it to do. The claude subscription can also be used for other stuff that way :)
+
+What I don‘t get is why you can‘t patch a single exercise in a routine? There is a patch function and it‘s capable to only change what you need.
+
+Also AI coaches like these will sooner or later die because making them individual enough is not really a strong suit for a standardized app.  
+Anyway good luck with your project!
+URL: https://www.reddit.com/r/Hevy/comments/1v717g2/i_built_an_ai_coach_that_reads_your_hevy_history/ozxpi3v/
+---
+[r/AppleWatchFitness|3] There’s a few that give some free functionality but full features require a paid subscription, there’s hevy and liftin to name two, but personally I prefer strong. Have been using it for a couple of weeks and find it very good, does everything you have listed, has loads of exercises to add in and also adds in a rest timer.
+URL: https://www.reddit.com/r/AppleWatchFitness/comments/tkpjy3/app_to_check_workout_plan_on_apple_watch/i1rvg73/
+---
+[r/Hevy|3] I’ve been using Strong for 3 years, and recently decided to try Hevy out (both with subscription). 
+
+Some meaningful differences I’ve noticed this far:
+- Strong have “sticky notes” that stick to an exercise, Hevy doesn’t - but it has a concept of “routine notes” and “workout notes” for each lift. Close, but not the same
+- Strong added inline rest timer in the last update, Hevy doesn’t have it (not critical imo, but still)
+- In general Hevy seems to have more small QoL features, like you can set target rep ranges, create lifts with more tracking options (like weight + distance for carries); they seem to care about user experience more from the first glance 
+- You can import data from strong to Hevy, but not the other way around 
+- They provide better statistics, tho still not amazing g :)
+- Hevy community here seems to be way more active and friendly. There is also social aspect in the app, but I haven’t used it yet
+URL: https://www.reddit.com/r/Hevy/comments/1luiafd/great_app/n1yf3pf/
+---
+[r/xxfitness|3] You don't need to pour money into this. There are great apps out there for free (like Cronometer) or for a subscription that's way cheaper than a dietician (I think Macrofactor would be cheaper than a dietitian or personal trainer?). There are great programmes for free (like Starting Strength) or low cost (I use Stronger by the Day when I'm not peaking for a competition). TDEE spreadsheets can be very helpful for figuring out your own metabolism, my partner uses one she found in the wiki on r/fitness, but I find Cronometer is accurate once it imports my calorie data from my Garmin. 
+URL: https://www.reddit.com/r/xxfitness/comments/1sqmynt/fitness_over_40_help/oh8tj4i/
+---
+[r/beginnerfitness|2] So I actually bought a Peloton Treadmill and it didn’t become a place to hang clothes. Between the wife and I we’ve put thousands of miles through it and it’s still going strong. I go walking on it for at least 10 minutes most days but one of us will do a 3/4 mile walk/run on it once a week. 
+
+What I didn’t originally realise is that you have to pay £40 a month on a Peloton subscription, that came as quite a shock but after I saw the classes you get with the subscription I got over it pretty quick. These days I mostly do my own weight training and just use the treadmill for walks but on occasion I’ll jump into a yoga or low impact cardio class on the Peloton app and they’re just great. 
+URL: https://www.reddit.com/r/beginnerfitness/comments/1uuhyy4/whats_one_fitness_purchase_that_turned_out_to_be/ox5m1su/
+---
+[r/AskFitnessIndia|2] For gym and daily fitness tracking, accuracy and battery life matter more than smartwatch extras. If steps, heart rate, sleep, workouts, and long‑term reliability are the focus, a fitness band or fitness‑first watch usually works better than a full smartwatch.
+
+Between the options listed, the Samsung Galaxy Fit3 is the most practical for pure tracking. It has solid step and sleep tracking, reliable heart rate for everyday workouts, excellent battery life, and a simple app experience with no subscription. The CMF Watch Pro 2 looks good on paper but accuracy and long‑term consistency are mixed, especially for heart rate during workouts. The Samsung Galaxy Watch7 is powerful but battery life is much shorter, and many features are unnecessary if calls and apps are not important.
+
+For most people wanting a beginner fitness tracker that just works day after day, a band‑style device with strong battery life tends to age better than budget smartwatches.
+URL: https://www.reddit.com/r/AskFitnessIndia/comments/1t2emcs/smartwatch_smartband_recommendation_for_fitness/ok36mk0/
+---
+[r/strongapp|2] &gt; Don't like the social aspect. This can be turned off, but it is the focus of the home page and much about how
+
+Neither do I, but "normal" people like that garbage, and as you said, you can shut it off.
+
+&gt;Lack of detail in the workout history... only shows # of sets and exercises. I like the way Strong does this better.
+
+Like what? I do like the way Strong showed your PRs at the completion of a workout, Hevy does it as well as a muscle breakdown percentage, but you have to scroll through the workout history to see it. I like how it'd just show up at completion on Strong.
+
+&gt;Too much flexibility in the filters. When I am working out, I tend to focus on a muscle group. Strongs more limited filters put all "back" exercises together, vs Hevy splitting them across upper, lower, etc.
+
+Like when you're building a program and typing in say "dumbbell"? Never noticed but now that you say that I (think) I remember a little more scrolling to find shit, but only applying to a build that's find with me.
+
+&gt;I am sure eventually I will be forced to switch once Android does something that makes this incompatible.
+
+Probably not, if you go through the changelogs you'll see as they "update" the app that the API level has come up on it, so while the make believe "bug fixes" thing is happening every update, they are keeping it compatible. No doubt they'll push anything to it they need to keep the subscriptions coming in. Too bad it won't be anything past that. 
+
+I still like Strong, it's a great app, but have serious issues paying a subscription fee for a dead app, especially the constant fake "updates" to keep that going. Felt like I was paying into a scam. Plus, I was a little pissed with the Android version of it vs the iOS one. The Android one doesn't let you put workouts into folders and all my workouts are phased and periodized, so after switching to Android and logging in, all my days workouts from all phases of all programs were slammed into one never ending list! I actually email them over that crap, just got excuses back about different teams making the two apps and that they were looking into it, that's before I knew they gave up on development.
+URL: https://www.reddit.com/r/strongapp/comments/yhlijc/update_for_more_exercise/iugzuu6/
+---
+[r/xxfitness|2] And it's free! Like almost anything you could want is in the free version. I will look into fitnotes though too, I love me some stats. For op, caliber is also great for learning how to do exercises. Theres video demonstrations and written instructions for everything
+URL: https://www.reddit.com/r/xxfitness/comments/1qfttho/looking_for_workout_apps_that_are_not_so_chatty/o0dx7c5/
+---
+[r/fitness40plus|2] Hi everyone, I’m Matt, Director of Sadler Studios and developer of RepMD.
+
+I have tried Hevy, Strong, Jefit which I found quite simple and a bit restrictive, with pay walled features. There are two standouts imho, both at the opposite ends of the spectrum:
+
+Fitnotes - genuinely free and fully functional tracker. Great if you want the basics.
+
+Liftosaur - An excellent system, huge props to the developer. It offers a deeply customisable experience, but some basic coding knowledge required, and to build something truly "Intellegent" requires a quite a bit. A few people I know have struggled to get over the learning curve, but its well worth checking out. Also has several features pay walled including graphs and timers, which is a bit of a shame.
+
+By background I am a medical doctor and data scientist, and I felt there was space to build an app which had depth and breadth, backed by science, and coached based on learning the user, but wasn't built behind a paywall. So over some time, as a passion project, I have built RepMD, with input from experienced gym athletes, because I wanted a training app that felt practical, transparent, and useful in the gym, and I am aware there are already a lot of apps in this space.
+
+My hope is that RepMD can help people log training quickly, understand their progress clearly, and personalise their programming without being forced into a black-box coaching system. I have built the app for lifters, hybrid athletes, and recentlybadded a trainer feature so you can have multiple profiles. 
+
+The app can be anything from a simple tracker to a full coach, learning profiles for every exercise and muscle group, giving tailored suggestions for every workout. It has a wide range of features from program + mesocycle generation, strength standards, detailed analytics, plate and set calculators, scheduled and automatic deload periods, and more.
+
+There is a lot of customisation, which I appreciate can be a double edged sword, but at the heart of it I want the user to have control. You can adjust progression style, effort targets, deload rules, fatigue and recovery behaviour, equipment availability and increments, rest timers, reminders, and how much guidance the app shows. You can keep it simple, or expose more advanced controls, its up to you. 
+
+As a coach app can suggest load, reps, sets, and rest, but the aim is to explain the reasoning rather than just say “trust the algorithm.” It can learn how different exercises behave for you, how muscles are responding, where stimulus is coming from, and when it may make sense to push, hold, deload, or return gently.
+
+RepMD also includes a paid Trainer Mode upgrade (£19.99) for personal trainers managing multiple clients. We also support backup/import/export tools for your data, so your training history is not trapped, and can manage imports from other apps, so you don't loose progress.
+
+RepMD is free to use, supported by a small banner ad, and there is a one-time purchase to remove ads (£9.99). It works on your device, no cloud account required. It also supports health connect and apple health, and has a handy home screen widget to keep you updated.
+
+The app is available on both Apple (https://apps.apple.com/gb/app/repmd-workout-coach/id6760118314
+) and Android (https://play.google.com/store/apps/details?id=uk.sadlerstudios.repmd
+). I am always looking to improve the app, and would welcome any thoughts and feedback.
+
+URL: https://www.reddit.com/r/fitness40plus/comments/1ryazof/best_fitness_app_2026/one3xd9/
+---
+[r/PetiteFitness|2] All the program recommendations in the xxfitness lifting faq are solid and several are specifically dumbbell programs. Strong Curves also has a sub on here where you can download the book for that program. If you are happy independently following a written program and tracking your lifts in an app like HEVY there are lots of great free options in the xxfitness list. If you want more guidance consider subscription programs like Stronger by the Day or free programs like Caroline Girvan's Iron or Epic. All of these options are equally good -- choosing is just a matter of personal preference, budget, and schedule.
+
+One leg moves are your best friend when training with dumbbells at home. Bulgarians, one leg RDLs, step ups, lunges etc will maximize what you can do with the weights you have. Follow a whole body program for the first six months no matter what your body goals are because building a strong foundation -- bringing all your muscle groups up in strength -- will set you up for success in your growth goals. If you're under 40 then 0.7 grams of protein per pound of bodyweight a day should be enough to support muscle growth. If you're over 40 keep an eye on your recovery and progress and adjust protein up if needed. That's it! You've got this! Enjoy the gains!
+URL: https://www.reddit.com/r/PetiteFitness/comments/1v0uy8o/i_dont_care_about_losing_weight_or_having_a_flat/oyi8oxh/
+---
+[r/beginnerfitness|2] Are you tracking your weights, sets and reps with an app or pen and paper? That’s what turned my results around. There are a bunch of free apps that do this. I do this with home workouts and gym workouts. The app lets me build a circuit and counts down the rest period. It works for machines, calisthenics, dumbbell work. I use the free version of Strong but there a dozen others. 
+
+Another key turning point was switching to three sets to exhaustion. Each set to exhaustion not just the last one. If I can do 3x10 it’s time to increase weight. 3x8 to exhaustion seems a sweet spot for me. 
+
+Do you sit at a desk most of the day? I’ve noticed my butt is getting more sore as I lose fat. It’s all coming off my butt and my pants are falling down. I’m 55m. My butt is where I lose it and when I gain it back it goes back to my gut. Standing desk / desk riser is important. 
+
+Each muscle works in conjunction with its opposite. To get glutes I need to work quads too. 
+URL: https://www.reddit.com/r/beginnerfitness/comments/1v40mzu/most_effective_exercise_for_glute_growth/oz7ptrx/
+---
+[r/Hevy|2] This is exactly how I feel rest timers, warm up sets, exercise swaps (although that may have gone free I saw people saying about it but I had pro so not sure) behind a paywall sucks before pro It was a pain if you didn't have the equipment available for an exercise or wanted a variation and couldn't just swap it out.
+
+Hevy being £60 for life is great if boostcamp was the same I'd probably still be there but it's more expensive each year so I advise not paying it unless you want to do a paid program on there I guess some are really good on there
+URL: https://www.reddit.com/r/Hevy/comments/1lfxcac/is_heavy_still_best_workout_app/myvqlsb/
+---
+[r/Fitness|2] Look up the Hevy app. It has a free rest timer. 4 routines can be put in on the free version.
+URL: https://www.reddit.com/r/Fitness/comments/tdrs32/moronic_monday_your_weekly_stupid_questions_thread/i0pualu/
+---
+[r/fitness40plus|2] Hi everyone, I’m Matt, Director of Sadler Studios and developer of RepMD.
+
+I have tried Hevy, Strong, Jefit which I found quite simple and a bit restrictive, with pay walled features. There are two standouts imho, both at the opposite ends of the spectrum:
+
+Fitnotes - genuinely free and fully functional tracker. Great if you want the basics.
+
+Liftosaur - An excellent system, huge props to the developer. It offers a deeply customisable experience, but some basic coding knowledge required, and to build something truly "Intellegent" requires a quite a bit. A few people I know have struggled to get over the learning curve, but its well worth checking out. Also has several features pay walled including graphs and timers, which is a bit of a shame.
+
+By background I am a medical doctor and data scientist, and I felt there was space to build an app which had depth and breadth, backed by science, and coached based on learning the user, but wasn't built behind a paywall. So over some time, as a passion project, I have built RepMD, with input from experienced gym athletes, because I wanted a training app that felt practical, transparent, and useful in the gym, and I am aware there are already a lot of apps in this space.
+
+My hope is that RepMD can help people log training quickly, understand their progress clearly, and personalise their programming without being forced into a black-box coaching system. I have built the app for lifters, hybrid athletes, and recentlybadded a trainer feature so you can have multiple profiles. 
+
+The app can be anything from a simple tracker to a full coach, learning profiles for every exercise and muscle group, giving tailored suggestions for every workout. It has a wide range of features from program + mesocycle generation, strength standards, detailed analytics, plate and set calculators, scheduled and automatic deload periods, and more.
+
+There is a lot of customisation, which I appreciate can be a double edged sword, but at the heart of it I want the user to have control. You can adjust progression style, effort targets, deload rules, fatigue and recovery behaviour, equipment availability and increments, rest timers, reminders, and how much guidance the app shows. You can keep it simple, or expose more advanced controls, its up to you. 
+
+As a coach app can suggest load, reps, sets, and rest, but the aim is to explain the reasoning rather than just say “trust the algorithm.” It can learn how different exercises behave for you, how muscles are responding, where stimulus is coming from, and when it may make sense to push, hold, deload, or return gently.
+
+RepMD also includes a paid Trainer Mode upgrade (£19.99) for personal trainers managing multiple clients. We also support backup/import/export tools for your data, so your training history is not trapped, and can manage imports from other apps, so you don't loose progress.
+
+RepMD is free to use, supported by a small banner ad, and there is a one-time purchase to remove ads (£9.99). It works on your device, no cloud account required. It also supports health connect and apple health, and has a handy home screen widget to keep you updated.
+
+The app is available on both Apple (https://apps.apple.com/gb/app/repmd-workout-coach/id6760118314
+) and Android (https://play.google.com/store/apps/details?id=uk.sadlerstudios.repmd
+). I am always looking to improve the app, and would welcome any thoughts and feedback.
+
+URL: https://www.reddit.com/r/fitness40plus/comments/1tbuycc/best_workout_tracker_apps_in_2026_after_testing/one3adg/
+---
+[r/Hevy|2] Hello! This program looks amazing and I've been playing around with the free version to see how it goes. I had an issue I was hoping you could help me with.
+
+Yesterday, I asked the AI generator to put together a program for me (I workout solely at home with dumbbells and a bench, and wanted a four-day upper/lower split). I've only been lifting for 5 months, so still a newbie. I indicated my concerns (I am 43F, I want to preserve bone density and avoid injuries, and I am an inverted triangle shape and didn't want to emphasize my upper back and shoulders). The AI generator put together a great program for me and after some tweaking, took out rear delt flies and pullovers from my current routine as they may widen my upper back region. They also shortened my current workout to only five exercises, stating that would be enough for my goals. I really loved the end result!
+
+This morning, I tried exporting the workout into Hevy but the entire routine had disappeared. This was so frustrating!! I fed the AI generator the exact same information and goals as yesterday, but this time the workouts included rear delt flies and pullovers, and gave me 8 exercises per workout. I wish I could recall the routine from yesterday because it felt so perfect and doable. And now I'm confused as to why AI suggested the two exercises that only yesterday, had instructed me to remove. And added so many more exercises too!
+
+Any help would be so appreciated!!
+URL: https://www.reddit.com/r/Hevy/comments/1r14ycw/huge_news_hevy_program_hub/o4uf62q/
+---
+[r/fitnessonline|1] You dont need to pay (and shouldn't imo) for stuff like this. I use the free versions of 3 apps and they cover all the bases.
+
+For nutrition/calorie/macro tracking I use Cronometer. You choose your daily calorie goal and can customize the macro ratios for it. Has a barcode scanner for logging individual foods or you can create custom recipes where you just add everything in the recipe, then when you log a meal of that you just weigh out how many grams of it you ate and it totals everything up. Aside from random ads you can skip after 5 seconds I have literally no complaints with it.
+
+For tracking my lifts I use Hevy and for cardio I use Strava. Both function exactly as you'd need for both none of the paid functions look necessary or even appealing to me. 
+
+If you need anything more than what these three provide theres a good chance you're overcomplicating things, but if you want to pay more for a nicer looking user interface and some superfluous bells and whistles it's your money.
+URL: https://www.reddit.com/r/fitnessonline/comments/1w45u3o/whats_the_best_fitness_app_one_time_purchase_only/p76pnry/
+---
+[r/AskFitnessIndia|1] very true i do ppl and many times now i find my self skiping gym becouse i am not recovered on other note can you start using hevy app want to follow you its nice app even free version is prity usefull
+URL: https://www.reddit.com/r/AskFitnessIndia/comments/1vw3mzp/incorporating_these_changes_helped_me_increase/p5qywdj/
+---

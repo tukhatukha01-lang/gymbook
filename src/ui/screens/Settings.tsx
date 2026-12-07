@@ -7,6 +7,7 @@ import { SCHEMA_VERSION, type BackupError } from '../../domain/backup';
 import { storageReport, formatBytes } from '../../domain/storage';
 import { todayKey } from '../../domain/dates';
 import { t, locale, LANG_LABEL, getLang, type Lang, type TKey } from '../../i18n';
+import { parseNum } from '../../format';
 import type { DB, Goal, Profile, Sex } from '../../types';
 
 const clamp = (v: number, min: number, max: number, dflt: number) => Math.max(min, Math.min(max, v || dflt));
@@ -52,11 +53,11 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
   const saveProfile = () => {
     const p: Profile = {
       sex,
-      age: clamp(Number(age), 10, 90, 25),
-      w: clamp(Number(w), 30, 250, 75),
-      h: clamp(Number(h), 120, 220, 175),
+      age: clamp(parseNum(age), 10, 90, 25),
+      w: clamp(parseNum(w), 30, 250, 75),
+      h: clamp(parseNum(h), 120, 220, 175),
       goal,
-      act: Number(act) || 1.375,
+      act: parseNum(act) || 1.375,
     };
     update((d) => ({ ...d, profile: p }));
     setMsg(t('settings.profileSaved'));
@@ -131,6 +132,12 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
 
   const storage = storageReport(db);
   const lang: Lang = getLang();
+  const hintLevel = db.settings.hintLevel ?? (db.settings.showHint === 0 ? 'off' : 'short');
+
+  const setHint = (level: 'off' | 'short' | 'explain') =>
+    update((d) => ({ ...d, settings: { ...d.settings, hintLevel: level, showHint: level === 'off' ? 0 : 1 } }));
+  const toggleSetting = (key: 'smartStep' | 'returnAfterBreak' | 'microDeload') =>
+    update((d) => ({ ...d, settings: { ...d.settings, [key]: d.settings[key] === 0 ? 1 : 0 } }));
 
   return (
     <BottomSheet open={open} onClose={onClose}>
@@ -195,16 +202,25 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
             </select>
           </div>
         </div>
+        <div class="exs-title">{t('settings.hints')}</div>
+        <div class="segmented" style="margin-bottom:8px">
+          {(['off', 'short', 'explain'] as const).map((level) => (
+            <button key={level} class={hintLevel === level ? 'on' : ''} onClick={() => setHint(level)}>
+              {t(('settings.hint.' + level) as TKey)}
+            </button>
+          ))}
+        </div>
         <label class="toggle-row">
-          <span>{t('settings.showHint')}</span>
-          <input
-            type="checkbox"
-            checked={db.settings.showHint !== 0}
-            onChange={(e) => {
-              const v = (e.target as HTMLInputElement).checked;
-              update((d) => ({ ...d, settings: { ...d.settings, showHint: v ? 1 : 0 } }));
-            }}
-          />
+          <span>{t('settings.smartStep')}</span>
+          <input type="checkbox" checked={db.settings.smartStep !== 0} onChange={() => toggleSetting('smartStep')} />
+        </label>
+        <label class="toggle-row">
+          <span>{t('settings.returnAfterBreak')}</span>
+          <input type="checkbox" checked={db.settings.returnAfterBreak !== 0} onChange={() => toggleSetting('returnAfterBreak')} />
+        </label>
+        <label class="toggle-row">
+          <span>{t('settings.microDeload')}</span>
+          <input type="checkbox" checked={db.settings.microDeload !== 0} onChange={() => toggleSetting('microDeload')} />
         </label>
         <button class="btn block" onClick={saveProfile}>
           {t('settings.saveProfile')}

@@ -2,6 +2,7 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 import {
   suggest,
   prefill,
+  consecutiveMisses,
   lastPerf,
   tonOf,
   tonnageOf,
@@ -61,38 +62,146 @@ describe('lastPerf', () => {
 });
 
 describe('suggest: прогрессия', () => {
+  // Базовые настройки без «возврата после перерыва» — иначе правило G3 перекроет сценарий.
+  const base: Settings = { ...settings, returnAfterBreak: 0 };
+
   it('первая тренировка с собственным весом — минимум диапазона', () => {
-    const s = suggest(plank, [], settings, 1);
-    expect(s).toEqual({ w: 0, r: 30, s: 3, why: 'why.firstBw' });
+    const s = suggest(plank, [], base, 1);
+    expect(s).toMatchObject({ w: 0, r: 30, s: 3, why: 'why.firstBw' });
   });
 
   it('авто-режим: +1 повторение, пока не достигнут максимум', () => {
     const log = [entry('2026-11-20', 'Жим штанги лёжа', 30, 7, 3)];
-    const s = suggest(bench, log, settings, 2);
+    const s = suggest(bench, log, base, 2);
     expect(s.w).toBe(30);
     expect(s.r).toBe(8);
   });
 
-  it('авто-режим: на максимуме растёт вес, повторения сбрасываются', () => {
+  it('авто-режим: на максимуме растёт вес, повторы пересчитываются (G1)', () => {
     const log = [entry('2026-11-20', 'Жим штанги лёжа', 30, 10, 3)];
-    const s = suggest(bench, log, settings, 2);
-    expect(s.w).toBe(32.5); // 30 + INC.bar (2.5)
-    expect(s.r).toBe(6); // minR
+    const s = suggest(bench, log, base, 2);
+    expect(s.w).toBe(32.5); // 30 + INC.bar (2.5) — это +8%, шаг допустим
+    expect(s.why).toBe('why.weightStep');
+    expect(s.r).toBeGreaterThanOrEqual(bench.minR);
+    expect(s.r).toBeLessThanOrEqual(bench.maxR);
   });
 
   it('режим «по весу»: +2% в неделю за время с прошлой тренировки', () => {
     vi.setSystemTime(new Date('2026-11-28T12:00:00'));
     const log = [entry('2026-11-14', 'Жим штанги лёжа', 30, 8, 3)];
-    const s = suggest(bench, log, { ...settings, mode: 'weight' }, 2);
+    const s = suggest(bench, log, { ...base, mode: 'weight' }, 2);
     expect(s.w).toBe(31); // 30 * 1.04 → rnd05(31.2)
     expect(s.r).toBe(8);
   });
 
   it('неделя разгрузки (каждая 6-я): вес −10%', () => {
     const log = [entry('2026-11-20', 'Жим штанги лёжа', 30, 7, 3)];
-    const s = suggest(bench, log, { ...settings, deload: 1 }, 6);
+    const s = suggest(bench, log, { ...base, deload: 1 }, 6);
     expect(s.w).toBe(27); // 30 * 0.9
     expect(s.why).toBe('why.deload');
+  });
+});
+
+describe('правила конкурентного анализа (G1–G3, G7)', () => {
+  const base: Settings = { ...settings, returnAfterBreak: 1 };
+
+  it('G1: большой шаг веса заменяется повторами (гантели +20%)', () => {
+    vi.setSystemTime(new Date('2026-12-07T12:00:00'));
+    const dbBench: ExerciseSlot = { n: 'Жим гантелей', eq: 'db', sets: 3, minR: 8, maxR: 12, w: 10 };
+    const log = [entry('2026-12-05', 'Жим гантелей', 10, 12, 3)];
+    const s = suggest(dbBench, log, base, 2);
+    expect(s.w).toBe(10); // вес не прыгает
+    expect(s.r).toBe(13); // добираем повтор сверх диапазона
+    expect(s.why).toBe('why.bridgeReps');
+  });
+
+  it('G1: малый шаг веса повышает вес и не сбрасывает повторы в минимум', () => {
+    vi.setSystemTime(new Date('2026-12-07T12:00:00'));
+    const log = [entry('2026-12-05', 'Жим штанги лёжа', 30, 10, 3)];
+    const s = suggest(bench, log, base, 2);
+    expect(s.w).toBe(32.5);
+    expect(s.r).toBe(9); // расчётные повторы, а не minR=6
+  });
+
+  it('G1 отключается настройкой smartStep=0', () => {
+    vi.setSystemTime(new Date('2026-12-07T12:00:00'));
+    const dbBench: ExerciseSlot = { n: 'Жим гантелей', eq: 'db', sets: 3, minR: 8, maxR: 12, w: 10 };
+    const log = [entry('2026-12-05', 'Жим гантелей', 10, 12, 3)];
+    const s = suggest(dbBench, log, { ...base, smartStep: 0 }, 2);
+    expect(s.w).toBe(12); // 10 + INC.db (2)
+    expect(s.r).toBe(8); // minR
+  });
+
+  it('G2: провал повторов снижает вес на 5% и возвращает в диапазон', () => {
+    vi.setSystemTime(new Date('2026-12-07T12:00:00'));
+    const log = [entry('2026-12-05', 'Жим штанги лёжа', 50, 5, 3)]; // minR = 6
+    const s = suggest(bench, log, base, 2);
+    expect(s.w).toBe(47.5); // 50 * 0.95
+    expect(s.r).toBe(6); // minR
+    expect(s.why).toBe('why.missed');
+  });
+
+  it('G3: пауза 10+ дней снижает вес на 10%', () => {
+    vi.setSystemTime(new Date('2026-12-20T12:00:00'));
+    const log = [entry('2026-12-01', 'Жим штанги лёжа', 50, 8, 3)];
+    const s = suggest(bench, log, base, 2);
+    expect(s.w).toBe(45); // 50 * 0.9
+    expect(s.s).toBe(3);
+    expect(s.why).toBe('why.afterBreak');
+  });
+
+  it('G3: пауза 21+ день — −15% и на подход меньше', () => {
+    vi.setSystemTime(new Date('2026-12-30T12:00:00'));
+    const log = [entry('2026-12-01', 'Жим штанги лёжа', 50, 8, 3)];
+    const s = suggest(bench, log, base, 2);
+    expect(s.w).toBe(42.5); // 50 * 0.85
+    expect(s.s).toBe(2);
+    expect(s.why).toBe('why.afterBreak');
+  });
+
+  it('G3 отключается настройкой returnAfterBreak=0', () => {
+    vi.setSystemTime(new Date('2026-12-30T12:00:00'));
+    const log = [entry('2026-12-01', 'Жим штанги лёжа', 50, 8, 3)];
+    const s = suggest(bench, log, { ...base, returnAfterBreak: 0 }, 2);
+    expect(s.why).not.toBe('why.afterBreak');
+  });
+
+  it('G7: три провала подряд — микро-разгрузка упражнения', () => {
+    vi.setSystemTime(new Date('2026-12-07T12:00:00'));
+    const log = [
+      entry('2026-11-25', 'Жим штанги лёжа', 50, 5, 3),
+      entry('2026-11-28', 'Жим штанги лёжа', 50, 5, 3),
+      entry('2026-12-05', 'Жим штанги лёжа', 50, 5, 3),
+    ];
+    const s = suggest(bench, log, base, 2);
+    expect(s.why).toBe('why.microDeload');
+    expect(s.w).toBe(45); // 50 * 0.9
+    expect(s.s).toBe(2); // на подход меньше
+    expect(consecutiveMisses(log, 'Жим штанги лёжа', 6)).toBe(3);
+  });
+
+  it('consecutiveMisses не считает успешные записи', () => {
+    const log = [
+      entry('2026-11-25', 'Жим штанги лёжа', 50, 5, 3),
+      entry('2026-11-28', 'Жим штанги лёжа', 50, 8, 3),
+      entry('2026-12-05', 'Жим штанги лёжа', 50, 5, 3),
+    ];
+    expect(consecutiveMisses(log, 'Жим штанги лёжа', 6)).toBe(1);
+  });
+
+  it('G4: двухслойное объяснение отдаёт правило и прошлый результат', () => {
+    vi.setSystemTime(new Date('2026-12-07T12:00:00'));
+    const log = [entry('2026-12-05', 'Жим штанги лёжа', 50, 5, 3)];
+    const s = suggest(bench, log, base, 2);
+    expect(s.whyDetail?.rule).toBe('why.rule.missed');
+    expect(s.whyDetail?.prev).toMatchObject({ w: 50, r: 5, s: 3, d: '2026-12-05' });
+  });
+
+  it('hintLevel="off" убирает подсказки', () => {
+    const log = [entry('2026-12-05', 'Жим штанги лёжа', 50, 5, 3)];
+    const s = suggest(bench, log, { ...base, hintLevel: 'off' }, 2);
+    expect(s.why).toBe('');
+    expect(s.w).toBe(50);
   });
 });
 

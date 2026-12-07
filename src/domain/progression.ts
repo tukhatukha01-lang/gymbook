@@ -41,6 +41,31 @@ export interface Suggestion {
   why: TKey | '';
   /** Значения для подстановки в why. */
   whyVars?: Record<string, string | number>;
+  /** Второй слой объяснения (G4): правило + прошлый результат. */
+  whyDetail?: WhyDetail;
+}
+
+/** Двухслойное «почему»: факт из лога + правило + подсказка об отключении. */
+export interface WhyDetail {
+  /** Ключ правила, объясняющего решение. */
+  rule: TKey;
+  ruleVars?: Record<string, string | number>;
+  /** Прошлый результат для «факта»: «50 кг × 6, 12 ноя». */
+  prev?: LastPerf | null;
+}
+
+/** Сколько последних записей упражнения подряд не добрали до минимума повторений (G7). */
+export function consecutiveMisses(log: LogEntry[], name: string, minR: number): number {
+  const perfs = log
+    .filter((h) => (h.items || []).some((i) => i.n === name && i.done))
+    .sort((a, b) => a.d.localeCompare(b.d));
+  let misses = 0;
+  for (let i = perfs.length - 1; i >= 0; i--) {
+    const it = perfs[i].items.find((x) => x.n === name && x.done)!;
+    if (+it.r >= minR) break;
+    misses++;
+  }
+  return misses;
 }
 
 export interface Prefill {
@@ -78,69 +103,133 @@ export function suggest(
   week: number,
 ): Suggestion {
   const lp = lastPerf(log, e.n);
-  if (settings.showHint === 0) {
+  const hintOff = settings.showHint === 0 || settings.hintLevel === 'off';
+  if (hintOff) {
     return { w: e.eq === 'bw' ? 0 : lp?.w ?? e.w, r: lp?.r ?? e.minR, s: lp?.s ?? e.sets, why: '' };
   }
   const top = Math.min(e.maxR, capMax(settings.maxR));
   const timed = e.maxR > capMax(settings.maxR);
+  const sets = Math.max(1, Number(e.sets) || 1);
   let w: number;
   let r: number;
+  let s = sets;
   let why: TKey;
   let whyVars: Record<string, string | number> | undefined;
+  let whyDetail: WhyDetail | undefined;
 
   if (e.eq === 'bw') {
     w = 0;
     if (!lp) {
       r = Math.min(e.minR, e.maxR);
       why = 'why.firstBw';
+      whyDetail = { rule: 'why.rule.first' };
     } else if (timed) {
       r = lp.r;
       why = 'why.bwTimed';
+      whyDetail = { rule: 'why.rule.timed', prev: lp };
     } else if (lp.r >= top) {
       r = top;
       why = 'why.bwMax';
+      whyDetail = { rule: 'why.rule.bwMax', prev: lp };
     } else {
       r = lp.r + 1;
       why = 'why.bwPlusRep';
       whyVars = { r: lp.r, s: lp.s };
+      whyDetail = { rule: 'why.rule.plusRep', prev: lp };
     }
   } else if (!lp) {
     w = Number(e.w) || 0;
     r = e.minR;
     why = 'why.firstWeight';
+    whyDetail = { rule: 'why.rule.first' };
   } else if (timed) {
     w = lp.w;
     r = lp.r;
     why = 'why.timed';
-  } else if (settings.mode === 'weight') {
-    const weeks = Math.max(1, Math.floor((Date.now() - new Date(lp.d + 'T12:00:00').getTime()) / (7 * 864e5)));
-    const pct = Number(settings.pct) || 2;
-    w = rnd05(lp.w * (1 + (pct / 100) * weeks));
-    r = Math.min(top, lp.r);
-    why = 'why.weightPct';
-    whyVars = { pct, weeks };
+    whyDetail = { rule: 'why.rule.timed', prev: lp };
+  } else if (settings.microDeload !== 0 && consecutiveMisses(log, e.n, e.minR) >= 3) {
+    // G7: три провала подряд — точечная разгрузка упражнения.
+    w = rnd05(lp.w * 0.9);
+    r = e.minR;
+    s = Math.max(1, sets - 1);
+    why = 'why.microDeload';
+    whyVars = { w };
+    whyDetail = { rule: 'why.rule.microDeload', prev: lp };
+  } else if (lp.r < e.minR) {
+    // G2: не дотянул до минимума — снижаем вес, а не повторяем «долбёжку».
+    w = rnd05(Math.max(INC[e.eq] || 2.5, lp.w * 0.95));
+    r = e.minR;
+    why = 'why.missed';
+    whyVars = { r: lp.r, minR: e.minR, w };
+    whyDetail = { rule: 'why.rule.missed', prev: lp, ruleVars: { minR: e.minR } };
   } else {
-    // авто: повторения до максимума, затем вес
-    if (lp.r >= top) {
-      w = rnd05((lp.w + INC[e.eq]) || (lp.w + 2.5));
+    // G3: возврат после долгого перерыва в упражнении.
+    const days = Math.max(0, Math.floor((Date.now() - new Date(lp.d + 'T12:00:00').getTime()) / 864e5));
+    const afterBreak = settings.returnAfterBreak !== 0 && days >= 10;
+    if (afterBreak) {
+      const factor = days >= 21 ? 0.85 : 0.9;
+      w = rnd05(lp.w * factor);
       r = e.minR;
-      why = 'why.weightPlus';
-      whyVars = { r: lp.r, inc: INC[e.eq] };
+      s = days >= 21 ? Math.max(1, sets - 1) : sets;
+      why = 'why.afterBreak';
+      whyVars = { days, w, prevW: lp.w };
+      whyDetail = { rule: 'why.rule.afterBreak', prev: lp, ruleVars: { days } };
+    } else if (settings.mode === 'weight') {
+      const weeks = Math.max(1, Math.floor((Date.now() - new Date(lp.d + 'T12:00:00').getTime()) / (7 * 864e5)));
+      const pct = Number(settings.pct) || 2;
+      w = rnd05(lp.w * (1 + (pct / 100) * weeks));
+      r = Math.min(top, lp.r);
+      why = 'why.weightPct';
+      whyVars = { pct, weeks };
+      whyDetail = { rule: 'why.rule.weightPct', prev: lp, ruleVars: { pct } };
     } else {
-      w = lp.w;
-      r = lp.r + 1;
-      why = 'why.plusRep';
-      whyVars = { r: lp.r, s: lp.s, w: lp.w };
+      // авто: повторения до максимума, затем вес
+      if (lp.r >= top) {
+        const inc = INC[e.eq] || 2.5;
+        const jump = inc / Math.max(1, lp.w);
+        const bridge = Math.min(lp.r + 1, top + 3);
+        if (settings.smartStep === 0) {
+          // Классический режим: вес +шаг, повторы сразу в минимум.
+          w = rnd05(lp.w + inc);
+          r = e.minR;
+          why = 'why.weightPlus';
+          whyVars = { r: lp.r, inc };
+          whyDetail = { rule: 'why.rule.weightStep', prev: lp, ruleVars: { inc } };
+        } else if (jump > 0.1 && bridge > lp.r) {
+          // G1: шаг весом больше 10% — сначала добираем повторы, вес не трогаем.
+          w = lp.w;
+          r = bridge;
+          why = 'why.bridgeReps';
+          whyVars = { pct: Math.round(jump * 100), r: bridge, prevR: lp.r };
+          whyDetail = { rule: 'why.rule.bridge', prev: lp, ruleVars: { pct: Math.round(jump * 100) } };
+        } else {
+          // Малый шаг: повышаем вес, повторы — расчётные, а не сразу минимум.
+          w = rnd05(lp.w + inc);
+          const estR = Math.max(e.minR, Math.min(top, Math.round(((lp.w * lp.r) / Math.max(1, w)) * 0.97)));
+          r = estR;
+          why = 'why.weightStep';
+          whyVars = { inc, pct: Math.round(jump * 100), r: estR };
+          whyDetail = { rule: 'why.rule.weightStep', prev: lp, ruleVars: { inc } };
+        }
+      } else {
+        w = lp.w;
+        r = lp.r + 1;
+        why = 'why.plusRep';
+        whyVars = { r: lp.r, s: lp.s, w: lp.w };
+        whyDetail = { rule: 'why.rule.plusRep', prev: lp };
+      }
     }
   }
 
   if (Number(settings.deload) && lp && !timed && week > 0 && week % 6 === 0) {
     w = rnd05((Number(w) || 0) * 0.9);
+    r = e.minR;
     why = 'why.deload';
-    whyVars = undefined;
+    whyVars = { w };
+    whyDetail = { rule: 'why.rule.deload', prev: lp };
   }
 
-  return { w, r, s: Number(e.sets), why, whyVars };
+  return { w, r, s, why, whyVars, whyDetail };
 }
 
 export function tonOf(it: LogItem): number {

@@ -12,7 +12,7 @@ export function defaultDB(): DB {
   return {
     schemaVersion: SCHEMA_VERSION,
     profile: { sex: 'm', age: 25, w: 75, h: 175, goal: 'gain', act: 1.375 },
-    settings: { mode: 'auto', maxR: 16, pct: 2, deload: 0, rest: 90, theme: 'auto', showHint: 1 },
+    settings: { mode: 'auto', maxR: 16, pct: 2, deload: 0, rest: 90, theme: 'auto', showHint: 1, hintLevel: 'short', smartStep: 1, returnAfterBreak: 1, microDeload: 1 },
     kcalGoal: null,
     progStart: todayKey(),
     activeDay: 0,

@@ -1,0 +1,911 @@
+﻿########## Hevy ##########
+[1★ 2026-12-03 v3.3.0] DO NOT DOWNLOAD!
+They recently forced an updated that makes you share all of your PHI with them. And you have to delete the app if you don’t agree - which is crazy after paying for it! Even after disconnecting Apple Health, et al, the previously imported values remained. Absolute joke! DO NOT DOWNLOAD!!!
+---
+[1★ 2026-12-02 v3.3.0] Consent should be a choice, not an ultimatum.
+I’m exhausted watching genuinely useful apps increasingly demand more access to our personal heath data. 
+
+Heavy now requires consent to sensitive health data processing OR account deletion. App is no longer accessible. 
+
+I wanted a fitness tracker not another data ecosystem. It’s incredibly disappointing to see such a great developer undermine user autonomy.
+
+Uninstalling on principle.
+---
+[1★ 2026-12-01 v3.3.0] Switching to Strong
+I do not need the social features, but my workout log forces a “Discovery” feed. There are a few other quirks that didn’t exist when I tried Strong. If you want your workout log to function like Instagram, Hevy is for you. Personally, I want something clean, uncluttered, with better Apple Watch integration.
+---
+[3★ 2026-11-28 v3.2.8] Equipment option
+So far it is a good app esp to track my last used weight and the analytics. I just find the app to not have that much gym equipment option so I need to do another equipment that suits this app rather that using the equipment in my gym :( I hope the team will put much more gym equipment option and routine for the user to use it.
+---
+[3★ 2026-11-27 v3.2.8] Workout Queen
+It would be better if they showed secondary muscles being worked in each exercise. Also, don’t like “shoulders “ being used for deltoids- need to emphasis each deltoid head in the proper exercise.
+---
+[1★ 2026-11-24 v3.2.8] Lost my entire workout
+The latest release has a bug that will delete your entire workout before you can save it. I just lost all my data after recording a routine for an hour.
+---
+[1★ 2026-11-20 v3.2.8] It was great
+I used this to track all my workouts. It was very helpful. But they recently partnered with chat gpt, ew.
+---
+[2★ 2026-11-19 v3.2.8] Duo support missing. …
+Come on guys bring iphone duo support…
+---
+[2★ 2026-11-18 v3.2.7] Apple Watch integration broken for years
+Useful app, but I’ve canceled my subscription. In this economy, I’m not paying for an app with an advertised feature that has not actually worked for years (Apple Watch integration). A cursory internet search will show you this is not a “me” problem.
+---
+########## Strong ##########
+[3★ 2026-12-01 v6.6.0] “Watch sync vastly improved in 6.6” - I’ve not been able to sync since…
+I’ve been a user since they started but this update broke the most important feature. QA testing?
+---
+[1★ 2026-12-01 v6.6.0] 2+ months and no Duo view
+2+ months and I’m stuck looking at a blown up screen on my Duo bc you guys can’t be bothered to do something I could vibe code in a few hours. Come on!
+---
+[3★ 2026-11-29 v6.6.0] Not for Duo
+Needs to be remade for the Duo
+---
+[1★ 2026-11-24 v6.6.0] Needs updating
+Devs need to update the app for the iPad and Duo
+---
+[3★ 2026-11-19 v6.6.0] no watch os 27 support
+the whole point of the app now doesn't work
+---
+[1★ 2026-11-17 v6.5.1] Bait and switch
+With updates, features started going away. For example, you can’t see your recent exercise history on the watch anymore. Times have changed, if you don’t like the app, you can make your own. And that’s what I intend to do. The developer of this app needs to wisen up and treat people fairly again.
+---
+[3★ 2026-11-08 v6.5.1] Please update for iPhone duo!
+I love how consistent, simple, and straightforward this app is but PLEASE update it for the iPhone duo. It truly looks terrible on the new device and I am considering switching workout tracking apps.
+---
+[2★ 2026-11-03 v6.5.1] Limited exercises on here
+Majority of popular exercises are excluded from this app. Very glitchy. Sets disappear from history. Have to continually update saved sets because it keeps deleting them. Great app if you want 15 exercises to choose from
+---
+[3★ 2026-10-30 v6.5.1] Good, but basic
+The app is simple and gets the job done. But there are other apps that offer tracking methods that are more supportive of your goals. Wish the app had a way to build rep ranges into templates.
+---
+[1★ 2026-10-23 v6.5.1] Garbage app
+Unable to change password. Tried multiple times. New password fails each time.  Can’t log in any longer.  Would not recommend.  Minus five thousand out of ten.
+---
+[3★ 2026-09-30 v6.5.0] Huge Potential, Huge Shortcomings
+I’m trying to be consistent at gym, and a large part of this process is keeping track of my journey. I’ve found it to be incredibly helpful to have a plan laid out, and this app has certainly made it intuitive to do so. 
+
+My biggest gripe is just that as well. Often, the apple watch sync removes sets, and even entirely fails to track my workouts after completion; I can’t see them in history. It’s incredibly frustrating. It’s encouraging to see the numbers and history rack up automatically, but having to manually plug them in again is irritating.
+
+I’m also annoyed at the paywall, which removes the most basic features such as graphs.
+
+One more thing, I’d hope to see a way to add notes to custom workout exercises. In other words, I can add custom instructions.
+
+All in all, it could be perfect, but it’s just not there.
+---
+[1★ 2026-09-27 v6.5.0] Paywall
+Can’t do anything unless u pay
+---
+[1★ 2026-09-24 v6.5.0] Missing workout history
+I’ve been using Strong app for 4-5 years but recently my workout history has disappeared
+---
+[3★ 2026-09-07 v6.5.0] More Workouts!
+Love the app, my only request is could you add more workouts, and equipment to the catalog?, its is missing so much still
+---
+[3★ 2026-09-07 v6.5.0] Please let me copy/paste the workout.
+I love this app, but I would like to be able to copy/paste the workout summary into Strava and for some reason, that’s not possible. When you click/hold on the summary, it takes you to the detailed workout recap. Please make the short version copyable! Thanks.
+---
+[1★ 2026-09-04 v6.5.0] Really Bad Log. May As Well Use a Notebook
+Made just to make money from consumers. 
+
+Can't put your own machines in detail. They get to use photos for their exercises but when you make your own you can't? Even though it is only saved locally? Really hard to find your exercises unless you search the machine you use or whatever (like you would even know). I save all my machines by manufacturer name then commercial equipment name, super hard to find any other way. Dumb app, don't download.
+---
+[3★ 2026-09-03 v6.5.0] Okay
+This app hasn’t really changed in 5+ years. Slight tweaks to the UI but nothing major. I’ve suggested multiple features but nothing gets implemented. There are tons of things that can be improved.
+---
+[3★ 2026-08-23 v6.5.0] Add More Exercises Please
+Please add more exercises with different variations or allow us to create custom ones
+---
+[3★ 2026-08-20 v6.5.0] Limited exercise library
+Very limited library of exercises to choose from. When you write a note within the exercise you can't ever find it again! So what's the point?
+---
+[1★ 2026-08-17 v6.4.3] Strong Apple Watch App is no longer supported or works
+Fine, if you’re ok just using your phone.
+---
+[2★ 2026-08-07 v6.4.3] Cool app, super limited features
+I understand keeping a best features for paying customers, but not allowing users to create more than 3 diy workout templates unless they pay a subscription should be borderline illegal.
+---
+[3★ 2026-08-01 v6.4.3] Original was Better
+Loved the app but it recently updated and the interface isn’t as user friendly as the original. Same functions just in different less convenient places.
+---
+[1★ 2026-07-27 v6.4.3] Useless
+Unbelievably glitchy. Unusable
+---
+[3★ 2026-07-27 v6.4.3] Can’t import custom workouts
+Have loved this app for years, but the inability to import workouts and lack of Ai comparability is about to make me jump ship
+---
+[3★ 2026-07-25 v6.4.3] Pre loads wt and reps lame
+Hate that it preloads the weight and reps. I want to input those manually
+---
+[3★ 2026-07-20 v6.4.2] Good app - unless you use an Apple Watch
+Having to start the workout on the watch and then carrying it over to the phone is a drawback that I don’t think was well thought out before implementation. The watch interface doesn’t offer near as much input ability as the app and I only use the watch for heart rate tracking at this point. Which still requires me to start the workout on the app.
+---
+[1★ 2026-07-17 v6.4.2] Apple watch sync broken after update
+Apple watch sync used to work, doesnt anymore
+---
+[1★ 2026-07-07 v6.4.2] It stinks now
+It used to sync well with my watch. Not anymore. Almost useless.
+---
+[2★ 2026-07-03 v6.4.2] Buggy
+Today is my first day working with this app. I’m entering custom exercises to build my first routine. The app has frozen several times and needed to be restarted.
+---
+[2★ 2026-07-03 v6.4.2] The workout app field is expanding rapidly and Strong is getting left behind.
+I’m quickly finding that there’s no perfect workout app. There’s always a these things are great or improvements over this app…but…and the “but” is the key because it comes down to which app is offering the trade offs you’re willing to live without? 
+
+My frustration with Strong is we are still dealing with syncing issues between the Apple Watch and the iPhone. The whole purpose of starting and ending workouts on the Watch was supposed to be to minimize these issues yet I still find I’m having increasingly more issues with ghost workouts - workouts started and ended on Apple Watch but instead of syncing they go into workout purgatory only to show up after you log out and log back in. If this wasn’t as frequent as it occurs it may be something you could deal with occasionally but it’s not.
+
+Secondly, when you create exercises, you’re unable to assign body parts to them after saving them initially. Even if you go to the exercise library and edit them there. Additionally there’s no way to add photos. I beta test a lot of workout apps and this is one place where people are smoking Strong. Here’s why this matters: Strong doesn’t have a lot of common gym exercises in the library. So when you create them that means they also won’t have images or instructions on how to do them. Meanwhile Strong is starting to feel very Windows XP in a Windows 11 world.  This is also seen in the charts and graphs which seem flat and dated versus many newer apps offer richer charts and data presentation.
+
+Likewise, there’s no options for having Strong enforce progressive overload which is something you’re seeing in more and more apps where they automatically boost or recommend boosting your weight on your next workout. This is great for people starting out on their fitness journeys that aren’t as familiar with these kinds of things. Not everyone is dedicated enough to watch hours of YouTube videos to figure them out.
+
+Update: I think the part of the bigger picture that Strong misses is that you’re providing a part of the picture of someone’s fitness journey. Thinks that should be easy to get to like exporting workout data are buried under paths that don’t make sense like you clearly have a dedicated history button and you literally show my workout so why when I say share workout is it only showing the template info instead of the actual workout data - to get to the workout data it’s buried way over under settings with an option to do a CSV. The issue is this is you entire workout history - I do weekly check ins as do most people who are tracking their fitness metrics so this is a royal pain in the butt and a lot of extra steps to cut what you need and big picture: when EVERYONE does this there’s no efficient way to get your data points that you need because it becomes very time consuming.
+---
+[1★ 2026-06-26 v6.4.2] Junk app
+If you ever have to reach out to the developer team, know you’re in for zero help. This app has constant issues integrating with Apple Watch which, for a fitness app, renders it useless. Every time I reach out to support they just tell me to uninstall and reinstall the app. If that was going to work, don’t they think it would’ve worked the first time? They’re lazy and uninterested in making this app actually work for its customers. I highly regret paying for the lifetime plan years ago and wish I hadn’t wasted that money.
+---
+[2★ 2026-06-25 v6.4.2] Live sync still buggy
+A bit better than when Apple Watch support first came out but it’s still very iffy. Lost lots of set information after completing a work out. Watch had all sets completed, App did not, I completed the workout on the Watch and I guess it chose the App’s version for history.
+---
+[3★ 2026-06-25 v6.4.1] Hevy Free version better
+Hevy app gives more options, insights and charts than this app. The free version is not sufficient and would need us to pay for it to be usable
+---
+[3★ 2026-06-23 v6.4.1] Strava integration
+create workout app, but I really wish it had Strava integration. I want my workout to upload to Strava create workout app, but I really wish it had Strava integration. I want my workout to upload to Strava.
+---
+[2★ 2026-06-21 v6.4.1] Used to be good
+Little changes have been made that make no sense. Why can I take notes on a set of any given move, but when I view the history of that move I can’t see the notes? When I do a move on Wednesday, I can’t see the angle I used or changes I made from the last Friday. That USED to be possible, and I even emailed about it last year, but it’s still gone. That’s useless.
+---
+[2★ 2026-06-19 v6.4.1] Illogical Workout Finish
+There is no way to make skipped sets carry over to future workouts without losing other changes. You will see skipped exercises disappear or else newly added exercises disappear, depending on which of the 3 illogical “finish workout” options the app offers. Very frustrating. Difficult to maintain a consistent routine. People have been complaining about this for years on Reddit but it’s still not fixed.
+---
+[3★ 2026-06-19 v6.4.1] Good app; watch app unusable
+The watch complication helpfully prevents you from accidentally pasting your password into the password field when you use the remote keyboard. So if you have a long complex password, stick with the phone. Disappointing.
+---
+[3★ 2026-06-18 v6.4.1] Great But Buggy
+I’ve used this app for years. It gets so much right. But the Apple Watch app sync has been buggy for years despite many promises. Other apps have no problem. Such a bummer.
+---
+[2★ 2026-06-18 v6.4.1] No Longer Updating
+The app is good except for the fact that is seems like they've stopped caring or updating the app. 
+
+The list of workouts in their database is extremely limited. You can add your own, but they don't allow you add any images/ videos/notes for reference. I think with ALL the apps out there, they should be updating their list of workouts weekly to include visuals and notes. Or at least let users upload their own videos/photos/notes when adding a new workout. 
+
+I also think whenever you use a template for a workout, if you change it during your active workout and then finish - there should be a 3rd option to "Save As New" that doesn't alter your original template but allows you to save what you created as a whole new template. They only currently allow you to either keep your original template or override your original template.
+---
+[1★ 2026-06-16 v6.4.1] Update is trash
+Been using it for years. It was absolutely phenomenal until the last update. All of my years of data are gone. My workouts are gone. And now everything requires money. I can’t even save a weeks worth of workouts without paying anymore. Time to find a new app.
+---
+[2★ 2026-06-15 v6.4.1] Useless Watch Integration
+Watch App Integration bugs on EVERY Workout. Timers not updating and ending significantly earlier/later, Delays and Failures in workout syncing, and app crashes on watch and phone make using the app absolutely irritating when tracking workouts. Fix your watch integration.
+---
+[1★ 2026-06-05 v6.4.0] I watch app stopped syncing with phone.
+Last update hosed the syncing between a watch and iPhone. Uninstalled and reinstalled the app on the watch and it won’t accept my account password. Buggy software.
+---
+[1★ 2026-06-03 v6.4.0] Slow updates, buggy as ***
+I’ve been a strong user since ~2018. I like it, I really do.
+
+However there are *so* many bugs I run into *every single workout*. And it is infuriating to see that instead of fixing these bugs or improving the existing flow, y’all instead push an update to add …widgets!? 
+
+The Apple Watch <-> iPhone sync engine is *terrible*. There’s literally no way y’all don’t know about this cause I have issues with it every single workout. I’ll mark a set as done on my phone then my watch won’t see it so I do it there, then I go back to my phone and I’ve lost like 5 sets and have to re-enter them.
+
+My patience is wearing so thin. I’ve even sent multiple emails to the developers, including one that was being nothing but positive and understanding. However it’s been 3+ months since then and I have seen no (noticeable) improvements and I’m honestly not convinced the developers even care about this stuff? 
+
+I really want to keep using Strong but y’all are making it harder and harder for me to stay and not move to a competitor. And honestly the only reason I haven’t is cause there is overhead in switching. 
+
+Surely y’all care about craft and details more than this.
+---
+[2★ 2026-05-27 v6.3.3] Love the app, sync getting worse
+I’ve been using this app for years and have loved it. Recently, the quality seems to be slipping, or sync’ing between the phone and watch has gotten more difficult over the years. I was on the TestFlight, and figured that was the issue, but it’s just as bad on the App Store version. Going to hang in there for a little while longer before switching. I hope they are able to fix sync so I don’t have to think about moving all my workouts to another platform.
+---
+[2★ 2026-05-26 v6.3.3] Erases data
+If you use the “live sync” feature to track a workout using both the phone app and Apple Watch, the app will regularly lose sets you have already saved. Super frustrating that the app cannot perform its basic functionality.
+---
+[1★ 2026-05-24 v6.3.3] Worthless on watch
+I wouldn’t recommend anyone try using the watch app in tandem with the phone app, it never works. 
+
+Yes, I have reset my stuff, multiple times. Consistently freezes and un-syncs. 
+
+Don’t bother.
+---
+[3★ 2026-05-17 v6.3.3] Was Great, Constant Sync Issues
+Have been using the app for a year or two now. Was great between the watch and the phone could track and adjust on both at the same time. Now I’ve had 2 workouts in the last week that won’t sync back to the phone no matter what. And the rest timers get funky if you try and track on your phone after starting on watch. If fixed backed to a 5/5 app.
+---
+[3★ 2026-05-16 v6.3.3] Good app. Poor sync.
+I’ve used this app for years to track my workouts. Overall, it’s good when it comes to tracking workouts, but the sync feature between the app and Apple Watch can suck. Sometimes it syncs fine and other times they won’t sync unless you reset the app on both the phone and Apple Watch. This issue is persistent enough to where I experience it on a pretty regular basis. I wouldn’t be paying for this app until these sync issues are addressed.
+---
+[1★ 2026-05-16 v6.3.3] Mediocre UI
+UI is mediocre. Only 3 free templates and a $99 lifetime license. Get a $1 notebook and a box of pens. Your iPhone already has a timer. 
+App is free otherwise to see the prebuilt templates.
+---
+[3★ 2026-05-16 v6.3.3] Constantly fails Sync
+Had been solid for years but lately I can't get it to sync with the watch. What a disappointment.
+---
+[2★ 2026-05-13 v6.3.3] Try a different app
+I have been using this app for a few years. It’s been great for tracking my workouts and progression. 
+
+Unfortunately since the last few updates where it’s run from the watch instead of the phone it’s become unreliable to use. 
+
+- Rest timers not working consistently. 
+- Various sync issues such as after completing a set, it unchecks it randomly. Entire workouts go missing sometimes. Live sync works 50% of the time having to force close the phone and watch app. If I want to adjust my workout while I am in the middle of it, it is super buggy and annoying to update my plan for that workout based on how I feel that day. 
+- Templates don’t always save
+
+I hope it gets fixed once and for all since I just paid for another year of subscription. Really disappointed. Try a different app for now, honestly.
+---
+[2★ 2026-05-10 v6.3.3] Templets
+You should let people do more then three templets without the pro I know your trying to make money but like four not three you guys are just trying to take money from people
+---
+[2★ 2026-05-08 v6.3.3] Constant Apple Watch Sync Issues
+I’ve had several workouts that just aren’t saved because the Apple Watch app is horrible. Using this app with the Apple Watch is incredibly frustrating, and has been for years.
+---
+[1★ 2026-05-06 v6.3.2] Disappointed, buggy
+Subscribed to PRO for multiple years. App is fairly straightforward but ultimately doesn’t offer much. Essentially it allows you to build workouts into templates using their library of exercises (templates are limited to 3 unless you sign up for PRO). 
+
+Past that, it tallies metrics (how much you’ve completed of your workout, what that ends up being in pounds, running tally of total workouts). Syncs with Apple Watch with varying degrees of success. 
+
+Ultimately cancelled membership and deleted app for two reasons:
+
+-There are better apps that offer better data tracking and customization for free. Ultimately the limitations of Strong and its ability to show what it’s actually done with your data are what got me to quit it. Don’t even bother with Strong PRO
+
+-For what little it did track (in this case, workout tallies), the app inexplicably stopped syncing (and this is from someone who only uses their phone). I lost 6 months of data without any reason, and it’s not recoverable
+---
+[2★ 2026-05-05 v6.3.3] Fix the syncing issues
+I have been using this app since 2018 and I love the features but recently syncing my phone to my watch is a nightmare. Every workout I waste 15-20 minutes at the gym trying to get my watch to the home page.  I’ve restarted my watch and reinstalled the app on the daily. Please fix this
+---
+[3★ 2026-04-29 v6.3.2] A Former Great
+I used Strong for years and it was a great app. Unfortunately the devs haven’t kept up with the times and recent sync issues with my Apple Watch have caused me to switch to a different app.
+
+Will it do the basics and do it well? Yeah. Are there much better, more feature rich workout apps? Also, yeah.
+---
+[1★ 2026-04-27 v6.3.2] Was a great app/ now doesn’t work
+I have done over 1000 workouts on Strong and now watch and phone will not work together. All software is updated. Rebooted both multiple times. It has been a couple weeks and I’m about to go find a new app.
+---
+[2★ 2026-04-24 v6.3.2] Needs Live Activity in Dynamic Island
+Update: uninstalled and went with Hevy. Shame because I bought a lifetime subscription so I’m throwing money out the window but this is such a critical feature. Over a year and they never built Dynamic Island and lock screen access. This is a huge miss. 
+
+———-
+
+The app is generally quite good. The problem is it doesn’t have Live Activity (it doesn’t show up on the Lock Screen or up at the top of the screen in the background during your workout). That means if you’re doing something else with your phone there’s no easy way to get back to your workout. You need to find the app manually again which is a big hassle if you read or whatever between sets. 
+
+I contacted the developer back in May and they said they were working on it, but haven’t heard anything since then. I’m downgrading to three stars until then.
+---
+[3★ 2026-04-23 v6.3.2] Not anymore
+I’ve used this app for quite a while and I’m just done with it. The syncing issues with the Apple Watch are very frustrating. Often times I find the live sync will not pop up in the main app. Or things will not sync between the main app and my Apple Watch. It’s lost lost data numerous times. And after probably 10 years, I’m switching to another app.
+---
+[1★ 2026-04-22 v6.3.2] Regret.
+This is one of those apps that I genuinely regret spending money on and waiting for them to improve or add features from their roadmap, that still haven’t appeared years later.
+
+I just launched the Apple Watch app, now I have to sign in on the Apple Watch app as if it’s some completely disconnected thing from my phone, I use a password manager and my password is about 16 digits long, common letters, capital letters, numbers, and special characters, that I have to type manually on the tiny Apple Watch screen.
+
+Even when using iOS keyboard to type, I can’t copy and paste the password.
+
+I mean, who the hell designed an app where you have to enter a password and a username on a 40 millimeter screen.
+
+The app is supposed to be a companion app, it’s like every other fitness company can get this figured out, but these guys.
+---
+[2★ 2026-04-20 v6.3.2] Needs Garmin Access
+I love the app but I love my watch more. I will be changing to a different one until they decide to unlock garmin capabilities
+---
+[1★ 2026-04-06 v6.3.0] Terrible Apple Watch connection
+What do you mean I have to start my workout on my watch for I to see my progress there? Literally every other workout app allows you to start it for the phone and then continue seeing your progress on the watch app
+---
+[2★ 2026-04-02 v6.3.0] Has all of the potential, but none of the consistency
+I want to love this app. But I just don’t. It is easy enough to use and build workouts. However, the UI and Sync fail frequently, making tracking your workouts and progress to be nearly impossible. 
+
+5 of my last 7 workouts synced and recorded…or so it showed. But when i opened the app the following day, my prior workout was no where to be found. 
+
+Not a good look or an app that will be around for much longer unless changes are made.
+---
+[3★ 2026-04-01 v6.3.0] Laggy text entry
+Used to work great, tried again recently and finding that nearly every time I enter in the weight or reps for an exercise it lags and I have to do it over.
+---
+[1★ 2026-03-29 v6.3.0] Absolute Fkn Garbage
+App used to be great. Had everything you needed and made getting the pro version a good investment. Now they’ve just been screwing it up for the past few months. Constant sync issues every workout. Constant glitching, freezing, and clashing. Failing to track workouts. The workout I had yesterday wasn’t recorded at all in my history despite have completed it and refreshed multiple times on my watch. Last week the app even completely deleted my entire workout and all of the values I had for it after I finished the workout. Don’t know what the hell the devs have been doing to make improvements when all it’s done is make things worse.
+
+Update: App is completely irredeemable now. Cant even go ten minutes into my work out before I get sync issues with my Apple Watch. I spend probably 15 minutes out of my already 3 hour workout just fixing the mismatch. Only reason I put up with this is for the convenience of having my workout on my watch, but since that’s petty much ruined, I might as well switch to another app.
+---
+[3★ 2026-03-23 v6.3.0] Very few exercises listed
+Intermediate level exercises like body weight, some weighted, and cable or machine workouts are strangely omitted from the core app. You can add them in but if the app is popular then why are they missing?
+---
+[3★ 2026-03-05 v6.2.8] Okay
+Decent at tracking workouts that exist. 
+
+Very limited options to create custom exercises. And you cannot edit or delete them? What is this buffoonery?
+---
+[3★ 2026-03-03 v6.2.8] Apple Watch Sync occasionally overwrites phone version of workout with earlier one, deleting data
+I was in the middle of a deadlift in a synced workout and checked my watch app mid-way. The action of opening Strong on my watch triggered a sync in which the outdated watch data overwrote the data on my phone, forcing me to remember and re-enter the data on my phone.
+---
+[2★ 2026-03-02 v6.2.8] Does this not sync to Strava… or any other app?
+Seems to lack 3rd party connections.  None of my workouts show up elsewhere.  The app itself is good. But the lack of 3rd party connections is troubling… I guess I’ll be looking for something else.  It connects to apple health but apple health is a joke so, yeah this app itself would be great if the work outs showed up on the place where I look at all my workouts lol.   I’ll update this review if they fix this…
+---
+[3★ 2026-03-02 v6.2.8] Bug
+Tapping of excersixe on watch doesn’t show complettion on the iPhone app.
+---
+[2★ 2026-03-02 v6.2.8] Watch integration problems
+The watch integration has a mind of its own and will not shut down.
+---
+[1★ 2026-02-28 v6.2.8] Good app, but greedy
+The app itself is good, with lots of workouts to pick. It even lets you set templates… for a price of course. Yet another subscription service for a workout app of all things. No thanks, I already have a million monthly subscriptions, I’m not paying you monthly for a glorified notes app
+---
+[1★ 2026-02-24 v6.2.8] Ai puts STRONG to rest
+I’ve wrestled with the thought of buying Strong’s monthly or one time subscription. I realized I could have Ai write me an app with all the same features and more custom to my needs and it does it for free. Once people realize this, Strong will have to get rid of fees or lose customers. It’s not IF but more so WHEN.
+---
+[1★ 2026-02-24 v6.2.8] Sexism embedded in graphic design
+Why are all of your icons depicting different weightlifting exercises drawn as men? There is a minority of icons that are depicting a feminine body and the icons with this body type significantly skew toward depicting ab exercises and the cable/band versions of exercises. Do better.
+---
+[2★ 2026-02-17 v6.2.7] Was great until timer was changed
+Prior to a recent update, the timer was a simple value, and able to updated in it’s own window for each exercise.
+
+Now that it’s been added to editable values right underneath each set, it has caused many glitched and requires carefully not fat fingering it when editing rep values. It’s a single change that’s caused many headaches. I can no longer rate 5 stars when changes like this are implemented for (now) over a year and no care to revert or improve it.
+---
+[2★ 2026-02-04 v6.2.7] Search is trash
+The search function is stupidly restrictive 
+
+If i want to log my incline press and i search up “dumbbell incline press” nothing will show up 
+
+the correct way to search it up is “incline dumbbell bench press”
+
+everyone and their mothers would know what I wanted to log. The algorithm or search engine is so specific for no reason.
+
+if i search up “cable lateral raise “ i get nothing 
+
+I gotta be specific and say” Lateral raises (cable)” like seriously? it’s better to log in your notes app
+---
+[1★ 2026-02-01 v6.2.7] Can’t sync with Apple Watch
+I did a lot of research and review of all the different workout tracking apps, and this one looks to be the simplest and best based on the reviews. The only problem is, I can’t get it to sync with my Apple Watch.. I want it to log the workouts I’m doing on my Apple Watch like swimming, treadmill and rowing. The troubleshooting notes are very complicated and I can watch in the app to sync
+---
+[2★ 2026-01-31 v6.2.7] Very Limited
+The app helps you track your workouts, but the exercise library is very limited, and you can’t add pictures or instructions to the exercises you create. Also, random glitches make the app frustrating to use at times. I’ve only been using the app for a few weeks and I’m already looking for an alternative.
+---
+[1★ 2026-01-28 v6.2.7] Unable to create templates with Pro subscription
+I’ve been using Strong PRO for a couple years now, but today I realized that I can no longer create new templates. I just keep getting redirected to the purchase page, even after confirming that my current subscription is valid until August. Very frustrating and disappointing.
+---
+[1★ 2026-01-27 v6.2.7] Pain to sign in on watch
+I’m signed into the phone app but the watch app is making me sign in separately. Shouldn’t it auto sign into the watch app? My password is too long and difficult to type in
+
+Also after MULTIPLE more failures I figured out the issue - the username is case-sensitive! Which is ridiculous, it absolutely should not be
+---
+[1★ 2026-01-20 v6.2.7] Workout Timer / Duration
+No longer properly syncs with Apple Health after this “6.0” update. Developer doesn’t seem to care so I hope they enjoy their 1 star. 👎
+---
+[3★ 2026-01-20 v6.2.7] Lacking features.
+For "premium" usage, Strong wants to charge you $6 monthly for a workout tracker which is lacking basic features (like the ability to pause a workout) and, for the literal years I've used it, has not had a significant feature update. There are better options out there, such as Liftosaur, which offer twice as many features and for free.
+---
+[2★ 2026-01-20 v6.2.6] So so
+Not as good as it used to be this is more cumbersome forced me to sign up for an account that made no improvements to the version I had before I’m not a flighty user I have over 2050 workouts using this app. 
+
+Find something better.
+---
+[3★ 2026-01-10 v6.2.6] Watch sync highly buggy still
+Watch sync highly buggy still
+---
+[3★ 2026-01-06 v6.2.6] Keeps Getting Better
+Bugs Found:
+-Leaving the app during an active workout makes it lose its place when returning.
+-Hitting PAUSE doesn’t pause the workout timer nor the rest timer.
+---
+[1★ 2025-12-30 v6.2.6] I HATE version 6.0
+I’m not entirely sure why the developers made it Apple Watch centric, but I begrudgingly use the app now. I prefer to start and track the workout and sets from my phone and only have the watch analytics. Now I’ve found myself starting a workout with Apple and just using the app for tracking my sets. I’ve been a strong user for over three years and this is by far one of the worst updates. PLEASE allow user to choose how they track the workouts. Also, please stop making it automatically adding rests between the new sets. It feel like so many things went backwards in this update.
+---
+[3★ 2025-12-29 v6.2.6] Timer freezes
+The rest timers is randomly stopping through out the workout.
+---
+[2★ 2025-12-26 v6.2.6] Great until now
+Been using the app for over 5 years. Was my favorite workout app until the recent 6.0 update. This update introduced a lot of unnecessary complexity and seemed to have broken watch + phone compatibility. It used to work seamlessly whether you used the watch or switched to your phone and now youre lucky if either of them tracks the other. What a shame.
+---
+[2★ 2025-12-26 v6.2.6] Fails to properly track calorie burn when working out.
+The app has limitations and does not take advantage of all of the capabilities provided on the Apple Watch. No Vo2 Max tracker while working out. It glitches on calorie tracking. I spend almost a few hours in the gym intentionally to burn extra calories. When it read 1200 calories I stopped working out and when I got home it changed it to 500. How? I spent $99 for the full version and it seems complicated to use. I should stuck with the free version as I don’t see where I’m getting the value for the costs.
+---
+[3★ 2025-12-20 v6.2.6] Needs more compound exercises
+Pretty great but the app only has basic strength training moves. It has several versions of a bicep curl but no curl and shoulder press. No row and tricep kick back
+---
+[1★ 2025-12-19 v6.2.6] not user friendly
+this has so many highly rated reviews that I feel like this must be user error but I find this app so incredibly difficult to program. it’s not self explanatory or intuitive at all, especially when trying to sync workouts with the apple watch. it doesn’t seem like it should be that hard to program a superset that has multiple exercises and then a rest timer at the end! is that not the point of a superset??? zero stars
+---
+[2★ 2025-12-16 v6.2.5] Great app, punishes loyal users
+I’ve been a paying pro user for years now and generally like the app, but this experience completely killed my goodwill.
+
+When I switched phones, the app briefly offered a $99 lifetime option. Instinct and the app recognized my existing pro subscription, that option disappeared entirely.
+
+So essentially, loyal paying customers are excluded from the lifetime pricing, well new or Un synced users. See better options. That feels backwards and honestly pretty shady.
+
+I was ready to give you more money to be done with subscriptions, And instead, I’m locked out because I’ve been “too loyal.” That’s a terrible way to treat long time users.
+
+I’ve canceled my subscription and will be looking at other workout apps. Pretty solid app, very disappointing business practice.
+---
+[1★ 2025-12-11 v6.2.5] No easy way to track single arm/leg movements?
+I have been using this app for years. The app consistently pushes new versions, but none that include an intuitive way to track single arm/leg movements. This seems ridiculous to me, and I’ve used far less sophisticated products that have this feature.
+---
+[2★ 2025-12-08 v6.2.5] Good App, Empty Support
+App works great and I’ve used it for years, but had an issue with my account and support was nonexistent, they never answered any of my emails. A shame, I wanted to stick with them.
+---
+[1★ 2025-11-27 v6.2.4] Greedy vanilla app
+3 templates only on the free tier is highway robbery. This app is so basic and needs to reevaluate its monetization strategy. I wish they would just make it a paid app and do away with the subscription. A workout template is a simple list data structure, and they act like they have the secret sauce.
+---
+[1★ 2025-11-25 v6.2.4] Chat gpt is better
+This app is way too confusing and is outdated I’ll stick to my chat gpt and my timers instead
+---
+[1★ 2025-11-16 v6.2.4] Needs Fix
+Have been using the paid version for a few years and generally like it.  But in the past few months the timer does not work properly.  It does not count down properly and I will get an app push notification that the timer is up and then when I go to the app it shows the timer is still running.  Sent an email to support a few weeks ago and no response.  
+Please fix this bug.
+---
+[1★ 2025-11-16 v6.2.4] Does not work!
+The strong app does not work, even if you pay by month or by year. it will not sync and it will not let you use strong pro features. do not buy.
+---
+[1★ 2025-11-11 v6.2.3] Great until you integrate the watch
+App is great for tracking and finding workouts, but the second you pair it to a watch it bugs out and either won’t sync or will cause the app to freeze up. Not a phone or watch issue, took them both in to the Apple Store to verify
+---
+[2★ 2025-11-04 v6.2.3] Failed to Keep Up
+I used to love this app, but the developers have failed to keep up with the times. I wish the ability to use this application on a desktop had been followed-through.  I left for the Hevy app, and I won’t look back.
+---
+[1★ 2025-11-02 v6.2.3] Way worse now. Avoid at all costs!
+App gets worse and worse with every update. Added timers to every workout that I had to manually remove. Bugs me to authenticate every single time (let me just use it offline!), now my pro membership wont work without authenticating. I’m gone.
+---
+[3★ 2025-11-01 v6.2.3] Best Gym App in the App Store, but…
+The UI needs an update, nobody likes to see the white bar at the top that says “please wait while we sync your account data”. This needs to be done in the background and not interfere with the great UI. ALSO, the  top left “New in 6.0” needs to go away and go into a settings tab…these 2 things are UI clutter
+---
+[3★ 2025-10-27 v6.2.3] Smith Machine iOS
+3 stars until you add 25lbs as a bar type option for iOS users. The fact that Android users have this option and iOS users don’t after this long is just silly.
+---
+[3★ 2025-10-26 v6.2.3] Friends
+The app would be even better if there was a feature to add friends on there, while being able to share and see each other’s templates/ progress
+---
+[2★ 2025-10-25 v6.2.3] Used to be good
+App basically no longer works with sync. Still a decent app but you can no longer sync between watch and phone easily
+---
+[2★ 2025-10-23 v6.2.3] PR Tags Don’t Work
+The PR tags (weight, volume, 1RM) do not work. When you hit a PR, it doesn’t always calculate as such. When you lift a weight and rep count lower than previous weeks, it sometimes says you hit a PR (incorrectly)
+---
+[1★ 2025-10-22 v6.2.3] Horrible watch integration
+This is the only app I've ever used that requires a login directly on the watch despite being connected to my phone and logged in on the app. As if that wasn't bad enough, pasting in passwords doesn't work, password managers don't work. Your only option is to draw each character of your password 1 at a time on the watch. It's baffling because it's completely unnecessary. Until that's fixed it's 1 star because 0 isn’t an option.
+---
+[2★ 2025-10-11 v6.2.2] Latest major update buggy
+Since the big update, the very simple app that I pay for isn’t accurately recording PRs. Defeats the whole point of logging lifts!
+---
+[3★ 2025-10-07 v6.2.2] Is perfect simple
+Just add more exercise. Have just basic exercise.
+---
+[1★ 2025-10-03 v6.2.2] Constant pop ups
+Plz stop telling me to log in, sync, and subscribe every time I open. It’s super annoying.
+---
+[2★ 2025-10-02 v6.2.2] Stop forcing me to create an account
+Why am I being bombarded by multiple pop up dialogs telling me to create an account within seconds of one another?
+---
+[1★ 2025-09-29 v6.2.1] Kilogram Exports?!?  Terrible!!!!
+After a recent update, our exported data (CSV) always lists weight in Kilograms, even though the unit set in the app is, and always has been, configurable to lbs.   Unbelievable!  Utterly incompetent developer for forcing us to use kilograms!
+---
+[2★ 2025-09-26 v6.2.1] v6.0 ruined a good thing
+If it ain’t broke don’t fix it. 
+Has been my go to tracking app for a couple of years. Recently updated to v6.0 and by adding too many features to the interface it has made using the Apple Watch app so tedious that it is essentially no better than tracking progress using the notes app on my phone. 
+I’ve cancelled my renewing subscription until devs find a way to offer a version with an option to use the simplified watch interface that worked so well for so long.
+---
+[2★ 2025-09-26 v6.2.1] New Apple Watch Sync Update is Horrible
+I’ve been using and paying for this app for 4 years and this new update is going to make me switch apps. The amount of times the app will crash mid workout and I will loose all my tracked data is insane. It happens 50% of my workouts. I just finished my workout on the watch and it didn’t save to my phone and deleted all of the data when I hit finish.
+---
+[3★ 2025-09-16 v6.2.0] Almost perfect but…
+Please add the ability to add my effort rating after I complete my workout. Maybe on the overview screen where it shows the overall stats have an option to input our effort rating for apple fitness so we don’t have to go back and add it after the fact in the fitness app. Otherwise really great app.
+Also would be great to have muscle group charts showing how much we are hitting legs, arms, back, core for the week, or month etc. this app collects a lot of data but doesn’t utilize it well. 
+Also the syncing time for watch workouts is slow in the workout history. Really shouldn’t be an issue.
+---
+[3★ 2025-09-14 v6.2.0] Fix the Apple Watch integration
+Please fix the Apple Watch integration. It’s not that hard for the amount of subscribers you have you could have a few developers fix this within a few weeks. The problem is that when you start the app on either your iPhone or your Apple Watch if you use the other one, everything locks up. Super frustrating and then you lose your whole workout. I’m going to Hevy until you all can figure this one out. It’s just a shame because I think it’s the best workout app out there, but sometimes I just don’t really want to open my phone to add a set. It’s just a convenience thing.
+---
+[3★ 2025-09-12 v6.2.0] Accepting templates
+How do you accept someone’s template im having trouble accepting my friends template
+---
+[2★ 2025-09-08 v6.2.0] V6 ruined it all
+Workouts inconsistently syncing from the Watch to phone. Workout timer wonky. Very laggy on Watch 6 (v5 was fine). It’s a right mess.
+---
+[1★ 2025-09-05 v6.1.4] No longer functional for Apple watch series 3
+I’ve been using Strong for years and loved the ease of creating workouts and editing them as needed. However, a few months ago the app stopped working on my apple watch series 3. It still doesn’t work after restarting both my phone and apple watch and reinstalling the app on my phone. I attempted to do the same on my apple watch, but I only get an error message when I try to download. I have no intention of getting a new apple watch since the one I have still works great, so I will be switching to a different app that does support apple watch series 3.
+---
+[1★ 2025-09-03 v6.1.4] Missing Key Functionality
+If I have a routine that I am doing, if I change up an exercise within it (ex. By adding a different exercise and not doing the one that was in the routine) the app does not give me the option of keeping both exercises in it and letting me pick and choose which one I do. Instead, it forces me to delete what was not done and changes the whole routine template. If I do 3 sets instead of 4 in the exercise, next time, the routine is updated to delete the 4th set.
+---
+[2★ 2025-09-01 v6.1.4] Incline treadmill
+Give us a way to request exercises in the app -- if you get enough req you add it....
+
+please! add incline treadmill...
+---
+[3★ 2025-08-31 v6.1.4] used to be much better
+not sure what changed but it seems like if you want to use your apple watch, you have to start and end the workout on the watch. my watch is old and slow, my phone is brand new. don’t understand the logic here. i just lost an hours workout because my watch stopped syncing even though it said the sync was “active”.
+way too watch centric now.
+---
+[3★ 2025-08-27 v6.1.4] New UI elements are a regression
+Just updated the app after a while, and wow, the new UI elements are seriously unpleasant and bloated. Specifically the new rest timer UI and the weight plate calculator. Having a rest time below each set bloats up the entire workout view. I liked the one in the corner a lot better. It would be better if it showed below the current set only when in use, not shown below ever single set. The weight calculator makes no sense whatsoever. I am trying to set a weight for a plate loaded calf raise machine, and it only lets me use the calculator with a 45lb bar in the equation. If there is a way to change it, I haven’t figured out how so it isn’t obvious. Other than that, still a great app, but definitely a downgrade in UI and UX.
+---
+[3★ 2025-08-25 v6.1.4] Custom Exercises
+App seems to be tight although the Ui can be pretty intimidating at first. The one thing that stops me from making this my “workout app” is the custom exercise feature. You could make one but the ability to add pictures, video link and description take away from 5 star rating for my needs personally.
+---
+[1★ 2025-08-22 v6.1.4] Possible New Update issues
+I loved this app so much I used it for years, I even got the 100$ version of it. But I did not use the app in a good bit. Came back after an update to see that it said I need to pay money for pro. I didn’t pay with Apple wallet so I can’t see the receipt. Now I have to use the base app again.
+---
+[1★ 2025-08-15 v6.1.4] What Happened??????
+I have been using Strong for more than 5 years and had numerous routines and 1000+ workouts logged. Today I was forced to logout and now everything is gone!  I never had to login before and assumed everything was local on my phone. I am beyond disappointed with this app and developer right now. It’s all gone and will take me hours to recreate.
+---
+[2★ 2025-08-15 v6.1.4] Recent updates have messed up my tracking
+Every workout I log now mistakenly labels PRs. It shows something as a PR when it’s not.
+---
+[1★ 2025-07-30 v6.1.3] Fix?
+When are the bugs introduced in the spring update going to be fixed? Ready to let my subscription lapse at this point.
+---
+[2★ 2025-07-29 v6.1.2] New update is awful
+I’m with the Alabamafireman below. I’ve been a paid user for years logging over 800 works on the app (while synced to my Apple Watch). The latest major update made to the gui specifically for the watch is terrible. So much so it has me looking for a different app now. I’m a software engineer and the new layout is trash (I’m very sorry to say as it’s been great and I’m sure the developers are competent).  Won’t be renewing. Please let me know if you go back to a usable interface (and one that reliably syncs with the iPhone)
+---
+[3★ 2025-07-27 v6.1.2] Easy tracking, needs scheduling
+I’ve been using Strong off and on for many years, and keep coming back to it. It is the cleanest interface for creating templates and logging workouts. However, it is missing a major feature - a calendar to schedule workouts. I will continue to try other apps that offer this feature until Strong implements it.
+---
+[1★ 2025-07-25 v6.1.2] Loved this app
+I loved this app enough that I have been a paid subscriber along with my wife for almost two years. Whatever they have done recently as far as compatibility with the IPhone/Apple Watch is abysmal. Every single time, multiple times per week now there is a failure after failure to sync with the watch. Everything is updated, everything should be working. This isn’t something new. The internet is full of people trying to figure this out and has been for months now. Beyond frustrating. This was one of my favorite apps and now I am canceling. You are going to hemorrhage customers if you don’t get this figured out. Neither of these devices are modified in any way whatsoever, they are brand new and fully functional.
+---
+[3★ 2025-07-17 v6.1.2] Apple Watch app doesn't work
+The app is good especially since its free. But I can not log in on my Apple Watch. I log into the app using my Apple account and that option doesn't present itself on the Apple Watch app even though the FAQ says it should. It seems most people have the same issue. It's a shame because without the Apple Watch functionality this app serves me no purpose.
+---
+[3★ 2025-07-16 v6.1.2] Good but buggy
+I love this app, but my templates keep changing order and when I go to move them, they go back to the same place I tried to move it from. Fix this please. I’ll change it once you do.
+---
+[1★ 2025-07-12 v6.1.1] Apple Watch update is awful
+I used to love Strong, mainly because of its excellent Apple Watch app. Unfortunately, the latest UI update has made it almost unusable.
+
+The exercise list is now cluttered and hard to navigate. Timers show up as if they were exercises, the interface is slow and unresponsive, and simple actions—like starting a workout—now take several steps instead of just one.
+
+It feels like this update was designed by someone who’s never set foot in a gym and doesn’t understand the app’s users at all.
+
+I switched to Hevy, and I’m not coming back.
+---
+[1★ 2025-07-11 v6.1.1] Broken Watch and Phone Integration since new update
+While I appreciate the new watch interface updates, the sync behavior between phone and watch is completely broken now. I have lost several workouts’ data because they failed to sync with phone. It’s also not possible to start workouts from phone to watch anymore so the workout start flow is much more cumbersome. This regression is completely unacceptable from a paid app.
+---
+[3★ 2025-07-08 v6.1.1] I dislike the new update!
+The new update really made a mess of things. I am not a fan of the new timer in the middle of each set, this crowds the entire exercise. Since this has been effect I am experiencing lag and bugs as I utilize this app through out my workout. Maybe a few touch ups would have been nice like being able to delete an exercise but other than that what made this app so good was how simple it was now I am not so sure.
+---
+[1★ 2025-07-08 v6.1.1] No cardio option… even worse after update
+Still can’t do a decent cardio option… now they took away the easy note option. Have to do extra steps to get to it. And the lag with every I put is annoying. And it’s not my phone, every other app works same as it did before. Only this app and only after the update.
+---
+[3★ 2025-07-08 v6.1.1] Was better before
+App was perfect for the past 5+ years, and now the most recent update made it worse- laggy, freezes and quits, the timers before were perfect but now I can only hit skip instead of hitting “next” to go to next set.  I’m always accidentally changing the set time when I want to be imputing my set amount. Why did you fix something that wasn’t broken?
+---
+[2★ 2025-07-07 v6.1.1] Fix the Apple Watch Interface
+You've ruined the experience on the Apple Watch, where you could watch workout videos right away, and you've made it really hard to sequence and record sets; it worked better before.
+---
+[1★ 2025-07-05 v6.1.1] Recent updates broke everything
+The app worked well and to years nothing changed. Recently they released a new version that completely broke watch integrations. They require you to start workouts on your watch and then when they complete they don’t sync back to your phone. So I have a ton of phantom workouts that don’t show up in my history and aren’t tracking the specific weights I lifted.
+---
+[1★ 2025-07-04 v6.1.1] The new update made things worse
+I usually start workouts from my phone and I never work solely off my Apple Watch so the new update where I have to start everything from my watch is incredibly annoying and I don’t like that feature. Overall, I like the redesign, but the iPhone should be the parent device and the watch the child device not the other way around. I don’t understand why the developers built it that way.
+---
+[3★ 2025-07-03 v6.1.0] Loved it until the recent update
+I’ve been using this app for 5 or 6 years and have really enjoyed it. The recent update, however, has removed some of the most useful features. I used to be able to sort my templates alphabetically. I used a numbering system in the template names to make them sort in the order I wanted, placing the newest ones on top. Can’t do that anymore. When adding an exercise to a template, the app will use the same weights & reps as the last time you performed that exercise, which is handy. If I modified a weight or rep count, it used to roll that change down to all the subsequent sets. It no longer does that - I have to update every single set by hand. It’s a pain when coach programs 10x3 with +10 lbs from the last week. Those 2 changes have made the app significantly less useful to me. It’s still nice to have all my history in one app though.
+---
+[3★ 2025-06-30 v6.1.0] It was great until the last update majorly changed the app for the worst
+I really enjoyed this app. It was basic but had everything I needed. In particular, I liked that I didn’t need my phone to log workouts. I could use my Apple Watch to quickly record each set (weight and reps). Before the update, I could use the scroll wheel on the Apple Watch, after the update, each time I want to go up a pound or down a pound, it is a single click. Sometimes I go up by 10 or 20 lbs, so now instead of quickly using the scroll wheel, I have to mash the screen over and over again. Whoever thought to get rid of that feature really needs to ask themselves if they are in the correct field of work. Who would take away a perfectly functioning feature just to make the app more of pain to use. Loved the app before, would’ve given it a 5 star review. But now…they are lucky to be getting 3 stars. I don’t want to review bomb this seriously has made me consider switching to a different app.
+---
+[3★ 2025-06-30 v6.1.0] Why
+Why can’t you change the barbell type anymore?
+---
+[1★ 2025-06-30 v6.1.0] Bug Reported 9 mos ago
+No support, seriously, reported a bug with an exercise wording being totally wrong. Never did fix it.
+---
+[2★ 2025-06-30 v6.1.0] Heart rate
+Heart rate is too hard to see now after the updates. Needs an option to prioritize that.
+---
+[1★ 2025-06-29 v6.1.0] REMOVE THE TIMERS
+These new timers added to every set that yo have to swipe away are incredibly annoying. Having to hear so alarm go off every two minutes if you forget to swipe it away is a terrible feature. From what I've tried there is not default option for NO TIMERS! You have ruined a great well functioning app. GIVE ME AN OPTION TO NOT EVER HAVE TIMERS APPEAR THIS IS SO STUPID! 1 star so long as this stupid feature remains.
+---
+[3★ 2025-06-28 v6.1.0] Update made things worse
+When you click to update the title of a workout after you type the first letter it takes you to your most recent set and you have to click back into it to finish typing. The recent exercises list is also gone. The app was better before the update.
+---
+[1★ 2025-06-28 v6.1.0] Update 6 made UX worse
+Inline timer, hard to reach +- and they removed the total rest time. Also ui lags. Yall should have tested this for left hand single hand use. It looks better, but functions worse.
+
+Check your own work pls.
+Cancelled my subscription.
+---
+[2★ 2025-06-27 v6.1.0] Garbage New version
+Newest version lost functionality, became way more clunky, and is way slower. Not only that, what idiot decided that the newest templates will be added to the way bottom?
+---
+[2★ 2025-06-25 v6.1.0] Not enough exercises and design update
+Great app but... Not enough exercises. Also look up Nike App the design and exercises videos are amazing. Finally I hope to connect Strong App with Lifesum App.
+
+New update
+After the last update for the app it has lagging a lot. Became very slow
+Can you fix that
+---
+[3★ 2025-06-24 v6.1.0] Latest update not good
+The latest update that added individual rest timers for each set was not great. I can see the intent but the UX is annoying. The rest timer controls/keyboard is weird and clunky. It’s annoying to update routines with rest timers. You have to go to the routine template and modify them there. The alternative is updating them at the end of the workout but it’s bundled with updating the routine with any other changes you made. Updating rest timers should go with updating values.
+---
+[3★ 2025-06-24 v6.1.0] Rest Timers
+Why do i have to add rest timers manually for every exercise now? Preferred how it was automatic before
+---
+[3★ 2025-06-23 v6.1.0] Update Drawbacks
+I used this app for 2 years it’s been incredibly simple and effective. Super easy to use and track.
+
+I noticed two drawbacks with the latest update.
+
+One i can’t seem to get shortcuts to work with it anymore Which is pretty inconvenient for me. I
+
+Also when searching exercises it now shows your previous best performance instead of how many times you’ve done the exercise. You can already view your best in records so I don’t understand this change. I thought it was more interesting to see how many times i’ve done an exercise.
+
+It would be great to have that back as an option
+---
+[3★ 2025-06-23 v6.1.0] Apple Watch integration janky ah
+It’s a great app that I’ve been using for years but for some reason they still seem to struggle really hard getting it to sync with Apple Watch. Used to be you could start a workout on the iPhone and it would sync with the watch fine as long as you ended it on the watch (annoying but nbd) but now they’re making me start workouts on the watch too? How is that syncing if I have to do everything on the watch? It’s the tiniest screen I own it’s not conducive for setting up workouts it’s conducive to logging sets and that’s it. 
+
+This is the only app I’ve ever used with this problem and it drives me completely outbid my mind.
+---
+[2★ 2025-06-19 v6.1.0] 6.0 ruined the watch app
+This app was my favorite app for about 4 years. Did everything exactly how I needed it.  With the 6.x upgrade, the watch app is pretty much trashed. The timer doesn't work right, doesn't keep running when app is in background, the watch app crashes at least 3 or 4 times while working out which resets the apple workout. I am cancelling my subscription to it but would renew if if they would fix the issues or roll back to the previous version
+---
+[3★ 2025-06-18 v6.1.0] Great App, bad timers update
+The rest timers are all do janky after the update
+---
+[1★ 2025-06-16 v6.1.0] Faulty App
+I’ve used this app for years and loved it. They recently upgrade to 6.0 and my screen constantly freezes or won’t load. Infuriating.
+---
+[1★ 2025-06-14 v6.0.4] Rest Timer always on by default?
+I love the app and I will return to put 5 stars but I need to know if there’s a way to turn off automatic rest timers. They’re a great feature to have if you use them but I personally don’t so I need a way to turn it off because it’s always something I gotta delete.
+---
+[3★ 2025-06-12 v6.0.4] Won't Sync with Watch
+Since the last update, the app on the phone will no longer sync with the watch. Whatever you changed needs to change back.
+---
+[3★ 2025-06-12 v6.0.4] Update ruined a nearly perfect workout tracking app
+The previous iteration of Strong was nearly perfect and credit to the team for making the best lifting tracking app on iOS. Most recent update made interfaces worse, made it impossible to start a workout on the iPhone if wanting to sync to the Apple Watch, and overall changed too many things from what was working before. Probably still works well if you’re using iPhone only but the interface is still too different now from how it had been the last 5 or so years. Why change what worked well?
+---
+[3★ 2025-06-11 v6.0.4] New updated ruined it on Apple Watch
+I loved the app prior to the new update about a month or so ago but the new update has made the UI so unintuitive. I really miss how it was (I’ve given it a while and still don’t like it). Still better than most apps but it was perfect before
+---
+[2★ 2025-06-10 v6.0.4] Bad Update
+Defaulting to “complete unfinished sets” is so annoying. It’s a workout logging app, I’m checking off as I go. Also the new default rest timers - you could already turn on rest timers, why do I now have to delete them from every lift. And stop asking if I want to revise the template to the current workout. I’ll do that on the home page if I wanted to.
+---
+[2★ 2025-06-09 v6.0.4] Update broke watch sync
+Ever since the last update syncing to my Apple Watch hasn’t worked and will never store the same workout between the two devices
+---
+[2★ 2025-06-08 v6.0.4] Updates made things worse
+Previous updates had connection issues but now everything is broken. Workouts have to start on the Apple Watch which is clunky. Then you have to sync it to the phone. It use to be, start on one and the other automatically starts. When done, Workouts aren’t being recorded or it’s only recording partial workouts. Appreciate the ability to set warm up and work set timers.
+---
+[1★ 2025-06-05 v6.0.4] Update ruined app
+A recent update has changed a lot of the interface, is annoying building in a rest time by default that I never selected, and is no longer logging workouts due to some issue with syncing with my watch. I feel like the update was made too quickly and features are broken and missing now.
+---
+[1★ 2025-06-04 v6.0.4] The new update is awful
+As stated in the title. Being unable to start a a workout from your phone is ridiculous, the most recent update has made this app much more cumbersome and frustrating to use. After 4 years with this app I’m considering trying something different.
+---
+[1★ 2025-06-03 v6.0.3] New Update killing ma
+Have loved the app for 4 years but the 6.0 update is making it so slow and basically unusable sometimes.
+---
+[1★ 2025-06-02 v6.0.3] Horrible Update
+The newest update as of 6/1/25 is completely awful. My app no longer connects with my apple watch and no workouts are saved through live sync.
+---
+[1★ 2025-06-02 v6.0.3] New update is garbage
+This new 6.0 update is super glitchy. Half the time live sync doesn’t work and I had to re-do every workout I had saved previously because it deleted all my rest timers. I just want it to work like it used to and be able to start the work out on my phone and have my watch start automatically instead of having to open on the watch and hope the live sync function works on the phone app. These issues annoy me enough that I want to find another app. I paid for the premium and it’s no longer user friendly. Do better. Also some exercises are timed why is that not an option. I work around it by using the rest timer but there should be a way you can build it in.
+---
+[1★ 2025-06-02 v6.0.3] What happened to this app?
+This used to be one of the best and easiest to use workout apps. The new update is horrific!
+---
+[1★ 2025-05-31 v6.0.3] New update is trash
+After a year of use, I’m going back to pen and paper. Can’t edit old workouts now (doesn’t save it for whatever reason), work out timers auto added now is annoying. I had to go back individually and remove it each time I add a new workout in. I’ve been on the bench for 15 trying to fix my screwed up routine from 2 days ago instead of actually working out. Used to love it, but it just shows a lot of these apps are only an update away from being garbage. So glad I never bought the full version 🙏
+---
+[1★ 2025-05-31 v6.0.3] Confusing interface
+The interface is so counterintuitive and confusing with unclear instructions on how to use. Not beginner friendly at all, and adding/editing workout sets is so tedious. Also, there is no option to add your own exercises if it’s not already in the app’s database. You’d be better off using your notes app to write down your workout plan.
+---
+[1★ 2025-05-31 v6.0.3] Now terrible
+They really screwed this app up. Now its really unstable when connected to watch.
+---
+[1★ 2025-05-30 v6.0.3] No longer syncs/supported
+I loved this app and used it alongside my Apple Watch 3 specifically for workout logs. Such a shame a basic app like this is no longer supported.
+---
+[1★ 2025-05-30 v6.0.3] I hate the update
+I used to really like this app, but the update has made it frustrating to use. It used to just automatically sync to my watch. Now I am wasting my precious and limited workout time fighting with a freezing and crashing watch app instead of working out. Also, having to redo my rest timers for every set every time I workout is annoying. Not an improvement.
+---
+[1★ 2025-05-28 v6.0.3] New update UI is ruined it
+If I want to skip a set it updates my routine so that the next time I do that exercise, the set is gone. I also hate having to confirm twice now that I want to end my workout. Everything is bigger now and I can’t see as much of my workout at a glance. Because things are bigger, I’m randomly deleting set timers when I just want to adjust the workout. I can’t drag adjust the sequencing of sets anymore. I have confirm that I want timers in my workout every single time I start a workout. The app wasn’t broken before and it boggles my mind why any of this needed to change.
+---
+[1★ 2025-05-28 v6.0.3] TERRIBLE UPDATE
+I used this app for over four years before the most recent update and never had a problem. Then they made it “better”. It’s awful now, my reset timers get messed up doesn’t save nearly every workout. The Apple Watch feature does not sync well and over complicates the entire process. Stick to what you did well Strong.
+---
+########## Gravitus ##########
+[1★ 2026-09-28 v4.6.5] Share workout/summary screen
+Idk whose idea it was when you’re trying to save the media for a workout to change the format to not include the full workout. Showing one stupid highlight or random lifts that you can’t decide is completely useless and defeats the point of the summary. How am I supposed to share my workout to friends or clients or coaches when it hides over half of it and I have to screenshot it myself. Insane miss and broke something that didn’t need fixing.
+---
+[2★ 2026-05-06 v4.5.3] Good app but features keep getting paywalled
+They keep taking features away from the free version and paywalling them
+---
+[3★ 2026-04-24 v4.5.3] No more photo upload?
+Loved using the photo feature after every workout to record - now that feature is gone?
+---
+[1★ 2026-03-30 v4.5.2] Fraud charges
+I didn’t care for the app so I deleted my account and canceled my subscription through Apple yet the app is continuing to charge me.
+---
+[2★ 2025-12-23 v4.5.2] I have used for five years!!
+Gravitus is consistent and exactly what I need. NO annoying ads and perfect for tracking lifting workouts. I’ve been using it every weightlifting session for 5 years and I love seeing the data by workout. There are many features they could add but it serves its purpose perfect as is.
+---
+[3★ 2025-10-21 v4.5.0] Not Quite As Good
+I have used this app for years and in general I like it a lot.  One of the features I grew comfortable with is that it allowed you to input the location (the gym) where you did your workout.  This feature is still there but it is spotty.  It will autofill the gym I normally go to with the gym name.  Even when I use the search feature to find the right place it still goes to its default.  Another issue is that the app keeps popping up on my Apple Watch even after I have submitted a finished work out.
+---
+[1★ 2025-09-14 v4.3.2] No free trial?
+This app seems like it might have everything I’ve been looking for in an app. But, no free trial? Like, I’m not sure. I want to take it for a test spin and make sure it has the features and functionality I want.
+---
+[1★ 2025-07-28 v4.3.2] Doesn’t work
+Went to start a workout program, tapping the “Start” button doesn’t work at all no matter what my settings are. I get a blank error message if I wait a bit. What am I paying for if basic functionality doesn’t work?
+---
+[1★ 2025-05-17 v4.3.0] Not loving the new update
+Don’t update it. You can’t set your goal for your sets anymore
+---
+[1★ 2024-05-26 v3.71] Used to be good, every update now makes it worse.
+Been using this app for 700+ workouts now. Every update the app seems to get worse. More features are stuck behind a pay wall, when they were previously free. Not only that, but now you are constantly prompted to pay for it. I used to have a subscription for the 6 dollars a month as a way to show gratitude, but I since cancelled it because this app had become a cash grab.
+
+In my opinion, this most recent update killed the app. You can’t even select custom values you’d like for each set/rep, you have to go based on your previous values. This feature ruined the planning of a workout, and it’s extremely frustrating.
+---
+[3★ 2024-05-02 v3.69] Plz go back to the way it use to be
+I love the app been using it for 2 years but I don’t like how they took away where you can zoom in. They change it and now it more coursing to use. Also it annoying where I have to type in the weight I do now instead just hitting the check and moving on. But over all I like the app. Just wish yall didn’t switch how things work it was fine the way it was beside the bugs.
+---
+[1★ 2024-05-01 v3.67] new update is stupid
+been using this for five years and the latest update is headscratching. the “previous” and “achieved” settings are incredibly frustrating. why can’t i just list the sets and weights i have as an objective instead of some ai generated previous? it’s almost as if they made the normal app frustrating to get people to pay
+---
+[1★ 2024-04-29 v3.67] Added a paywall
+Added a paywall to use basic features now. Why change something that worked so well?
+---
+[1★ 2024-04-25 v3.67] paywalling previously free features
+instead of developing great new premium features, Gravitus has opted to remove features like viewing long term data and charts, which is half the reason I’ve spent years on this app—disappointing, I’ll definitely never give them my money now…
+---
+[2★ 2024-04-10 v3.66] Used to be good
+Used to be a nice simple app, now everything is behind a paywall. Paywall to put my own timer for my workouts? Really? That’s ridiculous. I’m switching
+---
+[3★ 2024-02-27 v3.64] this app used to be so good =[
+there used to be a choice for free users to have a range of timers available. now i have to fiddle with it for a timer length that i want. smh.
+---
+[2★ 2023-12-04 v3.58] Several key features now pay-walled
+It’s never a good feeling to have features that were once fully available now locked behind a paywall. For statistics and graph generation I can totally understand because it’s performing queries to your database and aggregating data that you probably don’t won’t to waste on free users. What’s frustrating is the obviously paywalled features designed to just be annoying that are computed on the front. This is a really annoying example of moving backwards on features that I wish wasn’t the case because all of my friends and I like to check out each others workouts through the app. None of us pay for the premium, so I understand being on the platform isn’t beneficial to the developer but we’re now looking towards alternatives. Thanks for all the great years of tracking over 600 workouts.
+---
+[2★ 2023-11-30 v3.58] Was great, previous features behind paywall.
+I liked this app before the recent updates. Graphs, analysis, rest timers were all freely available. Now they are behind paywalls. It’s one thing to add features and charge a fee or subscription, but I hate to see things go backwards.
+---
+[1★ 2023-11-30 v3.58] WAS perfect
+Simple, straight forward, reasonable ads and options for a premium subscription. No app support and crashes here & there but nothing crazy. Some days it’s offline completely but eventually comes back. 
+
+BUT
+
+Latest update made the timer a PREMIUM feature. The timer. Little to no improvements in the last few years and then out of no where, the timer is no longer free. Ridiculous.
+
+Will be switching as soon as I find another app.
+---
+[1★ 2023-11-16 v3.57] timers
+having to pay for timers is extremely silly
+---
+[1★ 2023-11-12 v3.57] Locked timer feature
+Free timer feature is now charged monthly 😡
+---
+[1★ 2023-11-11 v3.57] Bring Back Timers
+The free version of the app used to have customizable timers between sets, now the only option you have is 2 minutes or pay for the pro version which is super expensive
+---
+[1★ 2023-11-10 v3.57] Rest timers removed and hidden behind paywall after update
+Rest timers pay-walled now? No thx, uninstalled.
+---
+[1★ 2023-11-10 v3.57] As of today time is a premium feature
+I was fine with certain features behind a paywall til today
+---
+[1★ 2023-11-10 v3.57] Sudden paywall - do not update
+I have used this app for years and with this last update they’ve locked the rest timer behind a paywall which amounts to $70 per year. I would gladly pay up to $10 once for an app that I essentially use as a combination of a notebook and timer, but $70 on a recurring basis is absolutely insane and if they convince anybody to give them that I’d be impressed. I would have also not minded having an ad supported version. My search for a new workout log app begins today.
+---
+[1★ 2023-11-06 v3.57] rest time being premium
+you guys really made the rest time a premium feature when its been free for years😐wtf
+---
+[1★ 2023-09-05 v3.55] I hate Gravitus and everything it stands for
+If you love wasting your time use this. Logged a workout and it completely got sent to the ether.
+---
+[3★ 2023-08-16 v3.52] Hate the new update
+I have loved this app for years now, but this new update makes me want to venture to other apps. The fact that you can’t plan workouts for week anymore is whack. I don’t have time every day before a workout to plan. It’s sad, because this app is amazing for tracking analytics. They failed with this update.
+---
+[1★ 2022-06-15 v3.37] Used to be great
+Was my favorite app for years, until it decided to lose all my data. Went from great, to completely unstable, requiring at least 3 attempts to log a workout each time. Very sad to see such a promising app waste away.
+---
+[1★ 2022-06-06 v3.37] Gone in an instant
+Years of workout data, gone in an instant. I guess I learned my lesson. I’m sure that this isn’t everyone’s experience, but my personal experience with this app is 1 star, I hope yours is better.
+---
+[3★ 2022-06-06 v3.37] Fantastic when the servers work
+Exactly the tracking and workout planning I like to use. However I often have trouble saving workouts and get server errors almost every time I use the app. An offline mode would be nice
+---
+[1★ 2022-06-06 v3.37] Incredibly frustrating
+Spent hours putting in my workout routine. Get to the gym. All of a sudden app need to “load initial data” and I have the wheel of death still going after 20 mins. Like I said. Incredibly frustrating app.
+---
+[2★ 2022-03-23 v3.37] Great until it stopped loading my next workout
+I just want to say I really like this app.  It has really taken me to the next level but now I cannot access my next workout.  This has happened for the last 2 days.  Reached out to support and still heard nothing.  I would hate to have to stop using this because I did  pay for 2 workout plans.
+---
+[1★ 2022-02-14 v3.37] Unusable (sometimes)
+I have used Gravitus for many years, in this past couple of months I have run into an error that has resulted in me to stop using the app entirely. Around once a week or so, my workout will fail to publish and just result in an error, I have tried to hit “Submit” many times to retry and it never works. The only workaround I have found is to uninstall the app and reinstall, I did this once but after a few weeks I saw the error again and stopped using the app.
+---
+[1★ 2022-01-10 v3.37] App not working
+Used for about 2 years but now the app is stuck loading initial data. Years of logged workouts that I can’t access now…disappointing!
+---
+[1★ 2022-01-10 v3.37] Used to work perfectly but now stuck loading
+Used to use this app 4-5 times a week and now it keeps freezing on the loading initial data screen. Tried uninstalling and redownloading but that did not work
+---
+[1★ 2021-11-10 v3.37] Overpriced junk. Just use the strong app.
+Doesn’t do anything that the app “Strong” can’t do other than try selling you $70 programs that can be googled for free.
+---
+[1★ 2021-09-09 v3.37] Very disappointed
+App stuck on loading initial data. 2 thumbs down
+---
+[3★ 2021-03-25 v3.37] Gravitus - Needs fix bugs & iphone 12 max support
+I love this app but as I use it more the bugs just become so unbearable. the screen freezes, when you attach a video it freezes (my favorite feature) and sometimes it will say the video is still processinf for weeks.
+
+if you guys fixed just your bugs and didnt add any more options this would be a solid 5 star app anytime of day
+---
+[3★ 2020-10-01 v3.34] The timer will override each other during supersets.
+This app is extremely well designed and much better than most fitness apps. BUT, when performing supersets, the timer will only keep track of one exercise. Also, when you record down the reps and weight for the second superset exercise, the timer will get overwritten and reset again. It’s quite annoying as I can’t be consistent with how long I have rested.
+---
+[1★ 2020-09-17 v3.34] Loved the app until it wouldn’t let me login anymore
+I used the app for years and it’s great when it works! Simple, easy to use tracking features. I signed in with Facebook when I created the account and now the app no longer allows me to login using that feature. Years of workouts saved that I can no longer access. No app update has fixed this and it’s been months since I’ve been able to login.
+---
+[1★ 2020-06-21 v3.33.1] App Won’t Load
+If I could use this app maybe I’d rate it differently, but since giving my information and verifying my email, the app as been stuck on ‘Loading Initial Data...’ . I have deleted and reinstalled the app numerous times and powered down my phone in hopes of it working. I have even gone to the extent of clearing the cache for the app. Still no dice. Your ‘support’ page is just a redirect to a splash page with a link back to the Apple Store for the app.
+---
+[1★ 2020-06-01 v3.33] unable to sign up
+cannot sign up without using Facebook, it says to complete all fields without any validation errors shown, awful UI
+---
+[3★ 2020-03-26 v3.32] Eats up storage
+I love this all, which is why I’m super conflicted on using it now. The app works beautifully, I love creating my workouts and fine tuning them and the graphs that show my progress, but the app is currently using 17.5gb of my phones storage and I cannot get it to clear out. I don’t use the video feature make my workouts as I go, so I’m not using the template features. Why is this app so big?!?
+---
+[1★ 2019-11-29 v3.29] Fails to login
+Like other reviews, the app fails to login. It gets stuck on the “loading initial data” spinner screen.
+---
+[1★ 2019-08-31 v3.23] Hasn’t worked since yesterday
+Please fix, is stuck on “loading initial data”.
+---
+[1★ 2019-08-31 v3.23] Isn't loading
+App won't load nor will the website for support.
+---
+[1★ 2019-08-31 v3.23] App won’t work since last night
+Don’t get me wrong I love this app, used it for almost a year and a half. However it has been stuck on “loading initial data” since yesterday on both of my devices. Very frustrating to get to the gym and not have your training app work. I will gladly make this a five star review if the app gets back up and running.
+---
+[2★ 2019-08-31 v3.23] Doesn’t consistently work or open
+It’s a good app when it chooses to work. Not being able to consistently use it makes it a huge pain.
+---
+[3★ 2019-07-15 v3.19] Crashing
+Other reviews said the app crashes during workouts but I decided to give a try anyway. Well 20 minutes into my first workout using the app, it crashed and I lost all my data. Yes, this is free. But it’s virtually unusable if this going to continue to happen.
+---
+[2★ 2019-07-09 v3.19] Might be good, but has flaws
+Nice interface but it won't let me "finish" a workout without doing all the exercises and sets in my workout template. What if I need to skip hamstring curl on leg day?  The app says I'm not finished and won't let me log my workout.
+---
+[3★ 2019-02-15 v3.1] App has been crashing while opening recently
+Lately, it seems the app will crash while trying to open. Then, I’ll have to attempt two more times to get the app to work correctly.
+---
+[2★ 2019-01-29 v3.0.11] Good start but has fatal flaws/bugs
+I’ve had the app crash on me during three separate workouts and each time I lost EVERYTHING that I had tracked up to that point. The app does not cache/remember what you had entered so far and it simply restarts itself if a bug/freeze is triggered. There is also no rest timer which I feel is a pretty basic feature of most lifting apps.
+---
+[2★ 2019-01-22 v3.0.11] Only 3 day
+This is only a 3 day program, I was under the impression it was modifiable to 4,5,6 days. Furthermore, it doesn’t give me the philosophy and training ideology behind it. I would like a refund.
+---
+[1★ 2019-01-22 v3.0.11] Unable to see next workout
+I purchased Greg Nuckols Average to Savage 2.0 and am very disappointed that I am unable to the entire workout schedule. I have completed the first training day and can’t even see the next work out. I just get a message “Rest & Recover Until Thursday.” I don’t want to wait until Thursday to see the next work out. I should be able to see, not only the next work out, but the entire schedule so I can plan out my training schedule. In addition, I would like the ability to change the schedule from 3 days to 4. 
+
+The app seems to work well, but the training schedule flaws will prevent me from using the app until a change is made.
+---
+[1★ 2018-12-27 v3.0.9] Crashes when opening the app
+Worked great until last night. Crashes immediately after trying to open the app. Updated and it still does the same thing. Even deleted and reinstalled the app but still crashes. Lost months worth of workouts..
+---
+[1★ 2018-12-26 v3.0.9] Used to be good but now just crashes
+Please fix the app. It’s unusable. Tried to install it over 10 times. Just crashes.
+---
+[3★ 2018-12-16 v3.0.9] Tracker Loses Data, Great While Working
+I have been using the tracker for a week at the gym. Out of my 6 workouts, I have lost the data on 2. This appears to happen when I leave the app running in the background while switching to other apps on my phone. Is this something I can solve myself, or maybe an issue that occurs when switching from WiFi to data?
+---
+[3★ 2018-08-16 v2.31] Lost Password...Now What?
+I really liked this app for tracking my training. I recently got a new phone and attempted to login but I forgot my password. The app doesn’t offer way to access it without it. It doesn’t offer an option to reset your password. I would like to login to view my older training logs, but can’t seem to find a way to login. So I’m off to look for another app. For the time that I did use it, it was great.  I ended up signing up for a subscription for the time I used the app so I could keep track of volume, which was very useful for making sure I was recovering well enough.
+---
+[2★ 2018-08-11 v2.31] A lot of potential/ great concept
+Needs a lot of work. But possibly the best workout tracking app out there. If they listened to my critiques they would outshine all other training apps.
+---
+[2★ 2018-02-08 v2.27] Why so expensive?
+$60 a year!?!? Where is the justification? I might find it difficult to understand a one time payment of $60, but a yearly rate? -3 stars for outrageous pricing
+---
+[3★ 2017-08-19 v2.22] Good app missing 2 basic features
+I actually really like this app. It includes a pretty solid workout template creator that is the easiest I've used in any workout app. The social aspects are there as well though not forced on you like some other apps I've tried. 
+
+There are two very basic features that would honestly make this app 5-stars. 1) the ability to provide a desired rest time between sets and 2) a 1-rep max that auto updates as you hit new PRs. 
+
+#2 above is particulary annoying since all percentage based work is calculated off of a 1-rep max that you need to manually update within your profile. It honestly doesn't make sense when estimated 1-rep maxes are already calculated and recorded by workout. 
+
+This is the first app review I've ever written and I'm only doing it in the hopes that the developers will see it. Fingers crossed.
+---
+[3★ 2017-07-23 v2.21] Really good app but...
+Out of all the apps I've tried to track my sets I've liked this one the best but it has deleted my workouts. I have tried exiting the app and they still don't show up.
+---

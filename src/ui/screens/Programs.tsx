@@ -104,6 +104,14 @@ export function Programs() {
                     </div>
                   ))}
                   <div class="why">{p.why}</div>
+                  {/* G5: явные правила прогрессии, чтобы не было вопроса «на сколько повышать» */}
+                  <div class="rules">
+                    <div class="exs-title">{t('prog.howItGrows')}</div>
+                    <p class="caption">• {t('prog.ruleGrow')}</p>
+                    <p class="caption">• {t('prog.ruleMiss')}</p>
+                    <p class="caption">• {t('prog.ruleBreak')}</p>
+                    <p class="caption rules-hint">{t('prog.rulesHint')}</p>
+                  </div>
                 </div>
               )}
 

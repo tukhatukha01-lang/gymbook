@@ -5,6 +5,7 @@ import { LIB } from '../../data/programs';
 import { STARTW } from '../../domain/progression';
 import { applyProgram } from '../../data/mutations';
 import { t } from '../../i18n';
+import { parseNum } from '../../format';
 import type { ExerciseSlot, Program, ProgramDay } from '../../types';
 
 interface BuilderProps {
@@ -76,10 +77,10 @@ export function Builder({ initial, onDone }: BuilderProps) {
             d.ex.map((e, ei) => (
               <div class="bex" key={ei}>
                 <span class="bn">{e.n}</span>
-                <input type="number" min="1" max="10" value={e.sets} aria-label={t('builder.sets')} onInput={(ev) => setField(di, ei, 'sets', Number((ev.target as HTMLInputElement).value) || 1)} />
-                <input type="number" min="1" max="50" value={e.minR} aria-label={t('builder.repsFrom')} onInput={(ev) => setField(di, ei, 'minR', Number((ev.target as HTMLInputElement).value) || 1)} />
-                <input type="number" min="1" max="50" value={e.maxR} aria-label={t('builder.repsTo')} onInput={(ev) => setField(di, ei, 'maxR', Number((ev.target as HTMLInputElement).value) || 1)} />
-                <input type="number" min="0" step="0.5" value={e.w} aria-label={t('builder.weight')} onInput={(ev) => setField(di, ei, 'w', Number((ev.target as HTMLInputElement).value) || 0)} />
+                <input type="number" min="1" max="10" value={e.sets} aria-label={t('builder.sets')} onInput={(ev) => setField(di, ei, 'sets', parseNum((ev.target as HTMLInputElement).value) || 1)} />
+                <input type="number" min="1" max="50" value={e.minR} aria-label={t('builder.repsFrom')} onInput={(ev) => setField(di, ei, 'minR', parseNum((ev.target as HTMLInputElement).value) || 1)} />
+                <input type="number" min="1" max="50" value={e.maxR} aria-label={t('builder.repsTo')} onInput={(ev) => setField(di, ei, 'maxR', parseNum((ev.target as HTMLInputElement).value) || 1)} />
+                <input type="text" inputMode="decimal" value={e.w} aria-label={t('builder.weight')} onInput={(ev) => setField(di, ei, 'w', parseNum((ev.target as HTMLInputElement).value))} />
                 <button class="x" onClick={() => setDays((ds) => ds.map((x, i) => (i === di ? { ...x, ex: x.ex.filter((_, j) => j !== ei) } : x)))} aria-label={t('builder.removeExercise')}>
                   ✕
                 </button>

@@ -22,6 +22,8 @@ export const coreRu: Record<string, string> = {
   'workout.done': 'Готово ✓',
   'workout.remove': 'Удалить запись',
   'workout.removeConfirm': 'Удалить запись «{name}»?',
+  'workout.removed': 'Удалено: {name}',
+  'workout.undo': 'Вернуть',
   'workout.asLastTime': 'Как было в прошлый раз',
   'workout.finish': '✅ Завершить тренировку',
   'workout.markFirst': 'Отметь выполненные упражнения',
@@ -40,9 +42,38 @@ export const coreRu: Record<string, string> = {
   'why.weightPct': '+{pct}% к весу ({weeks} нед. с прошлой тренировки)',
   'why.weightPlus': 'было {r} (максимум) → вес +{inc} кг, повторения сбрасываем',
   'why.plusRep': '+1 повторение: в прошлый раз {r}×{s} с {w} кг',
+  'why.weightStep': 'Вес +{inc} кг (+{pct}%). Повторы пересчитаны: {r} — нагрузка выросла плавно.',
+  'why.bridgeReps': 'Следующий вес — +{pct}% за раз, это много. Сначала доберём повторы: {r} (было {prevR}).',
+  'why.missed': 'В прошлый раз {r} повторов при минимуме {minR}. Снижаю до {w} кг — вернёмся в диапазон.',
+  'why.afterBreak': '{days} дней без упражнения. Начинаю с {w} кг (было {prevW}) — безопасный разгон.',
+  'why.microDeload': 'Три провала подряд: разгрузочная сессия — {w} кг и на подход меньше.',
   'why.deload': 'неделя разгрузки: вес −10% для восстановления',
   'why.ruleTip':
     'Правило: все повторы диапазона выполнены → +вес; иначе +1 повтор. Считается на устройстве, без сети.',
+
+  // --- второй слой объяснений (G4) ---
+  'why.rule.first': 'Первое знакомство с упражнением: беру стартовый вес из программы, дальше — по истории.',
+  'why.rule.timed': 'Упражнения на время не форсирую: ориентир — прошлый результат.',
+  'why.rule.bwMax': 'Дошёл до максимума повторов: дальше усложняем технику или добавляем вес, а не количество.',
+  'why.rule.plusRep':
+    'Двойная прогрессия: пока не дошёл до верхней границы повторов — добавляю повтор, вес не трогаю.',
+  'why.rule.weightStep':
+    'Дошёл до верха диапазона: повышаю вес на шаг снаряда ({inc} кг), повторы пересчитываю по объёму работы.',
+  'why.rule.bridge':
+    'Следующий вес — это +{pct}% за один раз, слишком много. Сначала добираю повторы, вес подниму позже.',
+  'why.rule.missed':
+    'Не дотянул до минимума повторений — снижаю вес на 5%: сначала вернуться в рабочий диапазон, потом расти.',
+  'why.rule.afterBreak':
+    'После паузы 10+ дней снижаю вес на 10–15%: техника и связки отвыкли, так возвращение безопаснее.',
+  'why.rule.microDeload':
+    'Три провала подряд по одному упражнению — точечная разгрузка только для него: −10% веса и на подход меньше.',
+  'why.rule.weightPct': 'Режим «по весу»: к прошлому весу добавляю {pct}% за каждую неделю перерыва.',
+  'why.rule.deload': 'Каждая 6-я неделя — разгрузка: −10% веса для восстановления.',
+  'why.factPrev': 'Прошлый раз: {w} кг × {r} × {s} ({date}).',
+  'why.factPrevBw': 'Прошлый раз: {r} × {s} ({date}).',
+  'why.controls': 'Правило можно поменять в настройках: «Подсказки прогрессии».',
+  'workout.whyMore': 'Почему так?',
+  'workout.whyHide': 'Скрыть',
 
   // --- ошибки импорта (домен) ---
   'backup.err.notJson': 'Файл не является JSON',
@@ -72,6 +103,13 @@ export const coreRu: Record<string, string> = {
   'settings.activity.1.55': 'Средняя',
   'settings.activity.1.725': 'Высокая',
   'settings.showHint': 'Подсказка веса по истории',
+  'settings.hints': 'Подсказки прогрессии',
+  'settings.hint.off': 'Выкл',
+  'settings.hint.short': 'Кратко',
+  'settings.hint.explain': 'С объяснением',
+  'settings.smartStep': 'Умный шаг веса (сначала повторы)',
+  'settings.returnAfterBreak': 'Снижать вес после перерыва',
+  'settings.microDeload': 'Микро-разгрузка упражнения',
   'settings.saveProfile': 'Сохранить профиль',
   'settings.profileSaved': 'Профиль сохранён',
   'settings.language': 'Язык интерфейса',
@@ -143,6 +181,8 @@ export const coreEn: Record<string, string> = {
   'workout.done': 'Done ✓',
   'workout.remove': 'Delete entry',
   'workout.removeConfirm': 'Delete entry "{name}"?',
+  'workout.removed': 'Deleted: {name}',
+  'workout.undo': 'Undo',
   'workout.asLastTime': 'Same as last time',
   'workout.finish': '✅ Finish workout',
   'workout.markFirst': 'Mark completed exercises',
@@ -161,9 +201,37 @@ export const coreEn: Record<string, string> = {
   'why.weightPct': '+{pct}% weight ({weeks} wk since last session)',
   'why.weightPlus': 'hit {r} (max) → +{inc} kg, reps reset',
   'why.plusRep': '+1 rep: last time {r}×{s} at {w} kg',
+  'why.weightStep': 'Weight +{inc} kg (+{pct}%). Reps recalculated: {r} — load rises smoothly.',
+  'why.bridgeReps': 'Next weight is +{pct}% at once — too much. Let\'s add reps first: {r} (was {prevR}).',
+  'why.missed': 'Last time {r} reps with a {minR} minimum. Dropping to {w} kg — back into range.',
+  'why.afterBreak': '{days} days since this exercise. Starting at {w} kg (was {prevW}) — a safe ramp-up.',
+  'why.microDeload': 'Three misses in a row: deload session — {w} kg and one set less.',
   'why.deload': 'deload week: −10% weight to recover',
   'why.ruleTip':
     'Rule: all target reps completed → more weight; otherwise +1 rep. Computed on-device, offline.',
+
+  // --- second layer of explanation (G4) ---
+  'why.rule.first': 'First time with this exercise: starting weight comes from the program, then from history.',
+  'why.rule.timed': 'Time-based exercises are not forced: the guide is your previous result.',
+  'why.rule.bwMax': 'Max reps reached: progress via technique or added load, not more reps.',
+  'why.rule.plusRep': 'Double progression: until you hit the top of the rep range, add a rep and keep the weight.',
+  'why.rule.weightStep':
+    'Top of the range reached: add one plate step ({inc} kg) and recalculate reps from the work volume.',
+  'why.rule.bridge':
+    'The next weight would be +{pct}% at once — too much. Add reps first; the weight goes up later.',
+  'why.rule.missed':
+    'Missed the minimum reps — drop the weight by 5%: get back into the working range first, then climb again.',
+  'why.rule.afterBreak':
+    'After a 10+ day break, weight drops 10–15%: technique and joints need a ramp-up, this is safer.',
+  'why.rule.microDeload':
+    'Three misses in a row for one exercise — a targeted deload only for it: −10% weight and one set less.',
+  'why.rule.weightPct': '"By weight" mode: adds {pct}% per week since the previous session.',
+  'why.rule.deload': 'Every 6th week is a deload: −10% weight to recover.',
+  'why.factPrev': 'Last time: {w} kg × {r} × {s} ({date}).',
+  'why.factPrevBw': 'Last time: {r} × {s} ({date}).',
+  'why.controls': 'You can change this rule in Settings → Progression hints.',
+  'workout.whyMore': 'Why?',
+  'workout.whyHide': 'Hide',
 
   // --- import errors ---
   'backup.err.notJson': 'The file is not valid JSON',
@@ -193,6 +261,13 @@ export const coreEn: Record<string, string> = {
   'settings.activity.1.55': 'Moderate',
   'settings.activity.1.725': 'High',
   'settings.showHint': 'Weight hint from history',
+  'settings.hints': 'Progression hints',
+  'settings.hint.off': 'Off',
+  'settings.hint.short': 'Short',
+  'settings.hint.explain': 'With explanation',
+  'settings.smartStep': 'Smart weight step (reps first)',
+  'settings.returnAfterBreak': 'Reduce weight after a break',
+  'settings.microDeload': 'Per-exercise micro-deload',
   'settings.saveProfile': 'Save profile',
   'settings.profileSaved': 'Profile saved',
   'settings.language': 'Interface language',

@@ -554,6 +554,31 @@
   cursor: pointer;
   white-space: nowrap;
 }
+/* Второй слой объяснения (G4): раскрывается по тапу, по умолчанию свёрнут. */
+.ex-hint .why-toggle {
+  background: none;
+  color: var(--mut);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 6px 2px;
+}
+.ex-why {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--section);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ex-why .caption {
+  margin: 0;
+}
+.ex-why .muted-small {
+  color: var(--mut);
+  opacity: 0.85;
+  font-size: 12px;
+}
 .ex-ctl {
   display: flex;
   align-items: flex-end;
@@ -635,6 +660,8 @@
   border-radius: 999px;
   cursor: pointer;
   pointer-events: auto;
+  min-height: 44px;
+  min-width: 44px;
 }
 .rtimer button:last-child {
   color: var(--mut);
@@ -1018,13 +1045,57 @@
   margin: 10px 0 4px;
   font-size: 13px;
   font-weight: 600;
-  min-height: 40px;
+  min-height: 44px;
   cursor: pointer;
 }
 .toggle-row input[type='checkbox'] {
   width: 22px;
   height: 22px;
   accent-color: var(--accent);
+}
+
+/* Правила прогрессии в карточке программы (G5). */
+.rules {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 0.5px solid var(--sep);
+}
+.rules .exs-title {
+  margin: 0 0 6px;
+}
+.rules .caption {
+  margin: 0 0 4px;
+}
+.rules-hint {
+  margin-top: 8px;
+  opacity: 0.85;
+  font-size: 12px;
+}
+
+/* Undo-тост вместо confirm(): 6 секунд на отмену удаления. */
+.undo-toast {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 8px 8px 16px;
+  border-radius: 14px;
+  background: var(--tx);
+  color: var(--bg);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  animation: slideup 0.25s ease;
+  font-size: 13px;
+  font-weight: 600;
+}
+.undo-toast .link {
+  color: var(--accent-2);
+  font-weight: 700;
+  min-height: 44px;
 }
 
 /* --- сигнал окончания отдыха (блок E3) --- */

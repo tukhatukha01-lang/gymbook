@@ -4,7 +4,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 /** Версия схемы данных (для бэкапа/миграций). */
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 /** Машиночитаемые причины отказа импорта — текст берётся из i18n по ключу `backup.err.<code>`. */
 export type BackupError = 'notJson' | 'notGymbook' | 'badSchema' | 'newerSchema';

@@ -4,7 +4,7 @@ import { PROGRAMS, seedProgram } from '../../data/programs';
 import { recommendProgramId } from '../../domain/programs';
 import { applyQuiz, applyProgram } from '../../data/mutations';
 import { dailyPlan } from '../../domain/calories';
-import { fmt } from '../../format';
+import { fmt, parseNum } from '../../format';
 import { t, type TKey } from '../../i18n';
 import type { Profile } from '../../types';
 
@@ -53,13 +53,13 @@ export function Quiz() {
   const submit = () => {
     const profile: Profile = {
       sex: sex as Profile['sex'],
-      age: clamp(Number(age), 10, 90, 25),
-      w: clamp(Number(w), 30, 250, 75),
-      h: clamp(Number(h), 120, 220, 175),
+      age: clamp(parseNum(age), 10, 90, 25),
+      w: clamp(parseNum(w), 30, 250, 75),
+      h: clamp(parseNum(h), 120, 220, 175),
       goal: goal === 'sport' ? 'maintain' : (goal as Profile['goal']),
-      act: Number(act) || 1.375,
+      act: parseNum(act) || 1.375,
     };
-    const pid = recommendProgramId({ goal, sport, lvl, days: Number(days), place });
+    const pid = recommendProgramId({ goal, sport, lvl, days: parseNum(days), place });
     update((d) => applyQuiz(d, profile));
     setRec(pid);
   };

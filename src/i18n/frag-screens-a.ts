@@ -103,6 +103,13 @@ export const screensARu: Record<string, string> = {
   'prog.customProgram': '🛠 Своя программа',
   'prog.createFromScratch': '➕ Создать с нуля',
   'prog.editCurrent': '✏️ Изменить текущую',
+
+  // Правила прогрессии в карточке программы (G5)
+  'prog.howItGrows': 'Как растёт вес',
+  'prog.ruleGrow': 'Дошёл до верхних повторений — +шаг снаряда (2,5 кг штанга/блок, 2 кг гантели).',
+  'prog.ruleMiss': 'Не дотянул до минимума повторов — вес −5%, возвращаемся в диапазон.',
+  'prog.ruleBreak': 'Пауза 10+ дней — вес −10% (21+ день — −15% и на подход меньше).',
+  'prog.rulesHint': 'Правила считаются на устройстве. Подсказки можно отключить в настройках.',
 };
 
 export const screensAEn: Record<string, string> = {
@@ -207,4 +214,11 @@ export const screensAEn: Record<string, string> = {
   'prog.customProgram': '🛠 Custom program',
   'prog.createFromScratch': '➕ Create from scratch',
   'prog.editCurrent': '✏️ Edit current',
+
+  // Progression rules in the program card (G5)
+  'prog.howItGrows': 'How weight progresses',
+  'prog.ruleGrow': 'Top reps reached — add one plate step (2.5 kg barbell/cable, 2 kg dumbbells).',
+  'prog.ruleMiss': 'Missed the minimum reps — drop weight by 5% and get back into range.',
+  'prog.ruleBreak': '10+ day break — −10% weight (21+ days — −15% and one set less).',
+  'prog.rulesHint': 'Rules run on-device. Hints can be turned off in Settings.',
 };

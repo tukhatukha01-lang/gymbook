@@ -18,6 +18,7 @@ test('быстрый лог: поля из прошлого подхода, за
       },
     ];
     db.settings.rest = 0; // без таймера отдыха — оверлей не мешает аудиту
+    db.settings.returnAfterBreak = 0; // сценарий без правила «возврат после перерыва»
     return db;
   };
 
@@ -27,7 +28,7 @@ test('быстрый лог: поля из прошлого подхода, за
   await page.reload();
 
   // A1: значения последнего подхода предзаполнены (он был > 2 месяцев назад)
-  await expect(page.getByRole('spinbutton', { name: 'Вес, кг' })).toHaveValue('55');
+  await expect(page.getByRole('textbox', { name: 'Вес, кг' })).toHaveValue('55');
   await expect(page.getByRole('spinbutton', { name: 'Повт' })).toHaveValue('9');
   await expect(page.getByRole('spinbutton', { name: 'Подх' })).toHaveValue('4');
 

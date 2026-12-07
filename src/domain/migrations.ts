@@ -15,6 +15,17 @@ export const MIGRATIONS: Record<number, (db: RawDB) => RawDB> = {
     schemaVersion: 2,
     settings: { showHint: 1, ...(db.settings || {}) },
   }),
+  // v2 → v3: трёхуровневое объяснение (hintLevel) и правила прогрессии G1/G3/G7.
+  3: (db) => {
+    const settings = { ...(db.settings || {}) };
+    if (settings.hintLevel == null) {
+      settings.hintLevel = settings.showHint === 0 ? 'off' : 'short';
+    }
+    if (settings.smartStep == null) settings.smartStep = 1;
+    if (settings.returnAfterBreak == null) settings.returnAfterBreak = 1;
+    if (settings.microDeload == null) settings.microDeload = 1;
+    return { ...db, schemaVersion: 3, settings };
+  },
 };
 
 /** Версия схемы у «сырых» данных: отсутствие поля означает первую версию. */
