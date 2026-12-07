@@ -8,6 +8,12 @@ export function todayKey(): string {
   return dkey(new Date());
 }
 
+/** Локальная дата из ISO-строки (снимки хранят UTC; сравнивать «сегодня» нужно по локали). */
+export function isoDayKey(iso: string): string {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? '' : dkey(d);
+}
+
 export function daysAgoKey(n: number): string {
   const d = new Date();
   d.setDate(d.getDate() - n);

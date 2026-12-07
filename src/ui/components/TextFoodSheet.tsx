@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 import { useApp } from '../store';
 import { BottomSheet } from './BottomSheet';
+import { SheetHandle } from './SheetHandle';
 import { parseFoodText, type ParsedItem } from '../../domain/foodText';
 import { CURATED_FOODS } from '../../data/foods';
 import { addDiaryItem, fromFood } from '../../data/mutations';
@@ -41,7 +42,7 @@ export function TextFoodSheet({ open, onClose }: { open: boolean; onClose: () =>
 
   return (
     <BottomSheet open={open} onClose={onClose} label={t('textfood.title')}>
-      <div class="sheet-handle" onClick={onClose} />
+      <SheetHandle onClose={onClose} />
       <div class="headline" style="margin-bottom:12px">
         {t('textfood.title')}
       </div>

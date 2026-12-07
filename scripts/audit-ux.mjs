@@ -171,6 +171,14 @@ function auditTokens() {
     const domNodes = await page.evaluate(() => document.querySelectorAll('*').length);
     console.log('\nDOM на экране «Программы»: ' + domNodes + ' (бюджет 3500)');
     if (domNodes > 3500) issues.push({ kind: 'dom-budget', tab: 'Программы', count: domNodes, budget: 3500 });
+
+    // Бюджет старта (предупреждение, не блокер): TTI-подобная метрика DOMContentLoaded.
+    const dcl = await page.evaluate(() => {
+      const n = performance.getEntriesByType('navigation')[0];
+      return n ? Math.round(n.domContentLoadedEventEnd) : 0;
+    });
+    console.log('DOMContentLoaded: ' + dcl + ' мс (бюджет 1500)');
+    if (dcl > 1500) console.warn('  warning: старт медленнее бюджета (1500 мс)');
     // Офлайн-плашка (E1): включаем офлайн и проверяем.
     await page.goto(BASE + '/#work', { waitUntil: 'networkidle' });
     await context.setOffline(true);

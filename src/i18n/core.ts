@@ -12,6 +12,7 @@ export const coreRu: Record<string, string> = {
   'app.recoveryRestore': 'Восстановить из снимка',
   'app.recoveryDiscard': 'Начать с пустой базой',
   'app.recoveryForget': 'Продолжить с текущими данными',
+  'sheet.closeHandle': 'Свернуть лист',
   'app.recoveryDiscardConfirm':
     'Удалить нечитаемые данные и начать с пустой базы? Сначала лучше скачать файл.',
 
@@ -201,6 +202,7 @@ export const coreEn: Record<string, string> = {
   'app.recoveryRestore': 'Restore from snapshot',
   'app.recoveryDiscard': 'Start with an empty database',
   'app.recoveryForget': 'Continue with current data',
+  'sheet.closeHandle': 'Collapse sheet',
   'app.recoveryDiscardConfirm':
     'Delete the unreadable data and start with an empty database? Download the file first.',
 

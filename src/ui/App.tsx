@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { loadDB, saveDB, defaultDB, DBKEY, type RecoveryInfo } from '../data/db';
 import { autoSnapshot, listSnapshots } from '../data/snapshots';
 import { initInstallPrompt } from './installPrompt';
-import { todayKey } from '../domain/dates';
+import { todayKey, isoDayKey } from '../domain/dates';
 import type { DB } from '../types';
 import { setLang, defaultLang, normalizeLang, t } from '../i18n';
 import { AppCtx, type Tab } from './store';
@@ -70,7 +70,8 @@ export function App() {
     if (recovery) return;
     try {
       const today = todayKey();
-      if (!listSnapshots().some((s) => s.at.slice(0, 10) === today)) autoSnapshot(db);
+      // B-12: снимок хранит UTC-строку, «сегодня» — локальная дата; сравниваем по локали.
+      if (!listSnapshots().some((s) => isoDayKey(s.at) === today)) autoSnapshot(db);
     } catch {
       /* снимки не критичны */
     }

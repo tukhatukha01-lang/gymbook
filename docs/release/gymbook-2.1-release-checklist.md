@@ -16,6 +16,11 @@
 - [ ] данных пользователя нет в репозитории; секретов нет
 - [ ] `docs/automation/open-issues.md` — нет незакрытых blocker
 
+## CI (после получения scope `workflow`)
+- [ ] `gh auth refresh -h github.com -s workflow`
+- [ ] `powershell -File scripts/enable-ci.ps1`
+- [ ] `gh run list --limit 3` — прогон зелёный (typecheck, unit+coverage, i18n, build+check, e2e)
+
 ## 2. Локальная приёмка (до публикации)
 - [ ] `node scripts/serve.js` (порт 4173): новый профиль → программа → подход с дробным весом «12,5» → сохранение
 - [ ] Recovery: битый `gymbook.v1` → баннер, скачивание, повторный reload — баннер на месте

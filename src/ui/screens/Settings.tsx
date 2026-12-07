@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { useApp } from '../store';
 import { BottomSheet } from '../components/BottomSheet';
+import { SheetHandle } from '../components/SheetHandle';
 import { buildBackup, parseBackup, mergeDB } from '../../data/backup';
 import { defaultDB } from '../../data/db';
 import { autoSnapshot, listSnapshots, type Snapshot } from '../../data/snapshots';
@@ -171,7 +172,7 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
   return (
     <BottomSheet open={open} onClose={onClose} label={t('settings.title')}>
       <div>
-        <div class="sheet-handle" onClick={onClose} />
+        <SheetHandle onClose={onClose} />
         <div class="headline" style="margin-bottom:4px">
           {t('settings.title')}
         </div>
@@ -358,7 +359,7 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
         </button>
 
         {msg && (
-          <div class="caption" style="margin-top:12px;text-align:center">
+          <div class="caption" role="status" aria-live="polite" style="margin-top:12px;text-align:center">
             {msg}
           </div>
         )}

@@ -7,6 +7,7 @@ import { applyProgram } from '../../data/mutations';
 import { t } from '../../i18n';
 import { parseNum } from '../../format';
 import { DecimalInput } from '../components/DecimalInput';
+import { SheetHandle } from '../components/SheetHandle';
 import type { ExerciseSlot, Program, ProgramDay } from '../../types';
 
 interface BuilderProps {
@@ -115,7 +116,12 @@ export function Builder({ initial, onDone }: BuilderProps) {
       >
         {pickDay != null && (
           <div>
-            <div class="sheet-handle" />
+            <SheetHandle
+              onClose={() => {
+                setPickDay(null);
+                setQuery('');
+              }}
+            />
             <div class="headline" style="margin-bottom:12px">
               {t('builder.addExercise')}
             </div>

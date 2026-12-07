@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'preact/hooks';
 import { useApp } from '../store';
 import { BottomSheet } from '../components/BottomSheet';
+import { SheetHandle } from '../components/SheetHandle';
 import { fmt, fmtWeight, pluralRu } from '../../format';
 import { todayKey, dkey } from '../../domain/dates';
 import { weekKey, weekTonnage, tonnageOf } from '../../domain/progression';
@@ -140,7 +141,7 @@ export function Progress() {
       <BottomSheet open={selDay != null} onClose={() => setSelDay(null)} label={t('stat.historyTitle')}>
         {selDay && (
           <div>
-            <div class="sheet-handle" onClick={() => setSelDay(null)} />
+            <SheetHandle onClose={() => setSelDay(null)} />
             <div class="headline" style="margin-bottom:8px">
               {new Date(selDay + 'T12:00:00').toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' })}
             </div>

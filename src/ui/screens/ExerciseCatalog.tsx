@@ -2,6 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { searchCatalog, type CatalogExercise } from '../../domain/exerciseCatalog';
 import exercisesUrl from '../../data/exercises.json?url';
 import { BottomSheet } from '../components/BottomSheet';
+import { SheetHandle } from '../components/SheetHandle';
 import { t } from '../../i18n';
 
 export function ExerciseCatalog() {
@@ -57,7 +58,7 @@ export function ExerciseCatalog() {
       <BottomSheet open={sel != null} onClose={() => setSel(null)} label={sel?.name ?? t('prog.exerciseBase')}>
         {sel && (
           <div>
-            <div class="sheet-handle" onClick={() => setSel(null)} />
+            <SheetHandle onClose={() => setSel(null)} />
             <div class="headline" style="margin-bottom:4px">
               {sel.name}
             </div>

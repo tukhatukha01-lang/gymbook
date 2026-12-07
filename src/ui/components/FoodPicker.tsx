@@ -4,6 +4,7 @@ import { searchFoods } from '../../data/foods';
 import { fmt, parseNum } from '../../format';
 import { sanitizeDecimal } from '../decimal';
 import { t } from '../../i18n';
+import { SheetHandle } from './SheetHandle';
 
 interface FoodPickerProps {
   foods: Food[];
@@ -27,7 +28,7 @@ export function FoodPicker({ foods, mealLabel, onAdd, onClose }: FoodPickerProps
 
   return (
     <div>
-      <div class="sheet-handle" onClick={onClose} />
+      <SheetHandle onClose={onClose} />
       <div class="headline" style="margin-bottom:12px">
         {mealLabel}
       </div>

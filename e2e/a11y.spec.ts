@@ -22,6 +22,9 @@ test('B-05: у листа есть доступное имя, фон inert, фо
 
   const dialog = page.getByRole('dialog');
   await expect(dialog).toHaveAttribute('aria-label', 'Жим');
+  // B-15: ручка листа — кнопка с именем
+  const handle = dialog.getByRole('button', { name: 'Свернуть лист' }).first();
+  await expect(handle).toBeVisible();
   // фон (верхняя панель и навигация) недоступен; main не инертим — лист внутри main
   await expect(page.locator('.topbar')).toHaveAttribute('inert', '');
   await expect(page.locator('nav.bnav')).toHaveAttribute('inert', '');

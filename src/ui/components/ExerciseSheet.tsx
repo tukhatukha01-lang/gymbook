@@ -6,6 +6,7 @@ import { recentResults, oneRepMax, exerciseSeries, rmTable } from '../../domain/
 import { fmtWeight } from '../../format';
 import { locale, t, type TKey } from '../../i18n';
 import { beep } from '../feedback';
+import { SheetHandle } from './SheetHandle';
 
 /** Подписи снарядов: ключи i18n для известных eq, иначе — сырое значение. */
 const EQ_KEY: Record<string, TKey> = {
@@ -75,7 +76,7 @@ export function ExerciseSheet({
 
   return (
     <div>
-      <div class="sheet-handle" onClick={onClose} />
+      <SheetHandle onClose={onClose} />
       <div class="headline" style="margin-bottom:4px">
         {exercise.n}
       </div>
