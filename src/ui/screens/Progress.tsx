@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'preact/hooks';
 import { useApp } from '../store';
+import { BottomSheet } from '../components/BottomSheet';
 import { fmt } from '../../format';
 import { todayKey, dkey } from '../../domain/dates';
 import { weekKey, weekTonnage, tonnageOf } from '../../domain/progression';
@@ -9,6 +10,7 @@ import { t, locale } from '../../i18n';
 export function Progress() {
   const { db } = useApp();
   const [monthOffset, setMonthOffset] = useState(0);
+  const [selDay, setSelDay] = useState<string | null>(null);
   const today = todayKey();
 
   // Тяжёлые агрегаты по истории — мемоизируем (ТЗ 6.2: useMemo для графиков/агрегатов).
@@ -112,13 +114,61 @@ export function Progress() {
               {d}
             </div>
           ))}
-          {cells.map((c, i) => (
-            <div key={i} class={`cd ${c.w ? 'w' : ''} ${c.t ? 't' : ''}`}>
-              {c.d || ''}
-            </div>
-          ))}
+          {cells.map((c, i) => {
+            const key =
+              c.d > 0
+                ? base.getFullYear() + '-' + String(base.getMonth() + 1).padStart(2, '0') + '-' + String(c.d).padStart(2, '0')
+                : '';
+            return (
+              <button
+                type="button"
+                key={i}
+                class={`cd ${c.w ? 'w' : ''} ${c.t ? 't' : ''}`}
+                disabled={!c.w}
+                aria-label={c.w ? t('stat.dayOpen', { date: key }) : undefined}
+                onClick={() => c.w && key && setSelDay(key)}
+              >
+                {c.d || ''}
+              </button>
+            );
+          })}
         </div>
       </div>
+
+      <BottomSheet open={selDay != null} onClose={() => setSelDay(null)}>
+        {selDay && (
+          <div>
+            <div class="sheet-handle" onClick={() => setSelDay(null)} />
+            <div class="headline" style="margin-bottom:8px">
+              {new Date(selDay + 'T12:00:00').toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' })}
+            </div>
+            {(() => {
+              const rec = db.log.find((h) => h.d === selDay);
+              const items = (rec?.items || []).filter((i) => i.done);
+              if (!rec || !items.length) return <div class="empty">{t('stat.dayEmpty')}</div>;
+              return (
+                <>
+                  <div class="caption" style="margin-bottom:8px">
+                    {t('stat.dayVolume', { v: fmt(tonnageOf(rec)) })}
+                  </div>
+                  {items.map((it, idx) => (
+                    <div class="row" key={idx}>
+                      <span class="rn">{it.n}</span>
+                      <span class="rv">
+                        {+it.w > 0 ? it.w + ' ' + t('ex.kg') + ' × ' : ''}
+                        {it.r} × {it.s}
+                      </span>
+                    </div>
+                  ))}
+                </>
+              );
+            })()}
+            <button class="btn ghost block" style="margin-top:16px" onClick={() => setSelDay(null)}>
+              {t('ex.close')}
+            </button>
+          </div>
+        )}
+      </BottomSheet>
 
       <div class="card">
         <div class="headline" style="margin-bottom:4px">

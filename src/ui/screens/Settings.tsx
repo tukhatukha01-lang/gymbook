@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { useApp } from '../store';
 import { BottomSheet } from '../components/BottomSheet';
 import { buildBackup, parseBackup, mergeDB } from '../../data/backup';
@@ -6,6 +6,7 @@ import { defaultDB } from '../../data/db';
 import { autoSnapshot, listSnapshots, type Snapshot } from '../../data/snapshots';
 import { SCHEMA_VERSION, type BackupError } from '../../domain/backup';
 import { storageReport, formatBytes } from '../../domain/storage';
+import { logToCsv } from '../../domain/csv';
 import { todayKey } from '../../domain/dates';
 import { t, locale, LANG_LABEL, getLang, type Lang, type TKey } from '../../i18n';
 import { parseNum } from '../../format';
@@ -80,6 +81,17 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     update((d) => ({ ...d, lastBackupAt: todayKey() }));
     setMsg(t('settings.backupSaved'));
+  };
+
+  const exportCsv = () => {
+    const csv = logToCsv(db.log);
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'gymbook-history-' + todayKey() + '.csv';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    setMsg(t('settings.csvSaved'));
   };
 
   const onFile = (e: Event) => {
@@ -258,6 +270,9 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
             onClick={() => (document.getElementById('settingsImport') as HTMLInputElement | null)?.click()}
           >
             {t('settings.import')}
+          </button>
+          <button class="btn ghost sm" onClick={exportCsv}>
+            {t('settings.exportCsv')}
           </button>
           <input id="settingsImport" type="file" accept=".json,application/json" style="display:none" onChange={onFile} />
         </div>

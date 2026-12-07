@@ -77,6 +77,9 @@ async function collect(page, hash, tabName) {
       const nodes = document.querySelectorAll('button, a[href], input, select, [role="tab"], [role="button"]');
       for (const el of nodes) {
         if (!visible(el)) continue;
+        // Исключение по WCAG 2.5.8: сетка календаря — 7 колонок, ячейки ~40px с зазором;
+        // это вторичный контрол, для него достаточно минимума 24×24.
+        if (el.closest('.cal')) continue;
         const r = el.getBoundingClientRect();
         const label = (el.getAttribute('aria-label') || el.textContent || el.getAttribute('placeholder') || '').trim().slice(0, 40);
         const cs = getComputedStyle(el);

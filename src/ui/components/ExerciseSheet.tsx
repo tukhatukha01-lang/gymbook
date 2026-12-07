@@ -1,7 +1,7 @@
 import type { ExerciseSlot, LogEntry, Settings } from '../../types';
 import { suggest } from '../../domain/progression';
 import { warmupSets, plateCalculator } from '../../domain/plates';
-import { recentResults, oneRepMax } from '../../domain/stats';
+import { recentResults, oneRepMax, exerciseSeries, rmTable } from '../../domain/stats';
 import { fmt, fmtWeight } from '../../format';
 import { locale, t, type TKey } from '../../i18n';
 
@@ -29,6 +29,8 @@ export function ExerciseSheet({ exercise, log, settings, week, onClose, onRest }
   const warmup = isBodyweight ? [] : warmupSets(sg.w);
   const plates = isBodyweight ? null : plateCalculator(sg.w);
   const hist = recentResults(log, exercise.n, 4);
+  const series = exerciseSeries(log, exercise.n, 12);
+  const bestE1rm = series.reduce((a, s) => Math.max(a, s.e1rm), 0);
 
   return (
     <div>
@@ -78,6 +80,36 @@ export function ExerciseSheet({ exercise, log, settings, week, onClose, onRest }
           <div class="empty">{t('ex.noResults')}</div>
         )}
       </div>
+
+      {/* Прогресс упражнения: sparkline расчётного 1ПМ + таблица RM (локально, без библиотек). */}
+      {!isBodyweight && series.length >= 2 && (
+        <div class="exs-block">
+          <div class="exs-title">{t('ex.trend')}</div>
+          {(() => {
+            const vals = series.map((s) => s.e1rm);
+            const max = Math.max(...vals);
+            const min = Math.min(...vals);
+            const span = Math.max(1, max - min);
+            const pts = series
+              .map((s, i) => `${(i / (series.length - 1)) * 100},${28 - ((s.e1rm - min) / span) * 26}`)
+              .join(' ');
+            return (
+              <svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" role="img" aria-label={t('ex.trend')}>
+                <polyline points={pts} fill="none" stroke="var(--accent)" strokeWidth="1.6" vector-effect="non-scaling-stroke" />
+              </svg>
+            );
+          })()}
+          <div class="caption" style="margin-top:6px">
+            {t('ex.rmTable')}
+          </div>
+          {rmTable(bestE1rm).map((row) => (
+            <div class="row" key={row.r}>
+              <span class="rn">{t('ex.repsCount', { n: row.r })}</span>
+              <span class="rv">{fmtWeight(row.w)} {t('ex.kg')}</span>
+            </div>
+          ))}
+        </div>
+      )}
 
       <label class="fld">{t('ex.restAfter')}
         <select value={settings.restByExercise?.[exercise.n] ?? ''} onChange={ev => onRest(ev.currentTarget.value === '' ? null : Number(ev.currentTarget.value))}>

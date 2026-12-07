@@ -58,6 +58,27 @@ export function oneRepMax(w: number, r: number): number {
   return r > 0 ? rnd05(w * (1 + r / 30)) : 0;
 }
 
+/** Обратная формула Эппли: вес под целевое число повторов при известном 1ПМ. */
+export function weightForReps(e1rm: number, reps: number): number {
+  if (!(e1rm > 0) || reps < 1) return 0;
+  return rnd05(e1rm / (1 + reps / 30));
+}
+
+/** Таблица «расчётный вес на N повторов» из личного рекорда (локально, без сети). */
+export function rmTable(e1rm: number, repsList: number[] = [1, 3, 5, 8, 10, 12]): { r: number; w: number }[] {
+  return repsList.map((r) => ({ r, w: weightForReps(e1rm, r) }));
+}
+
+/** Серия расчётного 1ПМ по упражнению (для графика): от старых к новым, последние n записей. */
+export function exerciseSeries(log: LogEntry[], name: string, n = 12): { d: string; e1rm: number }[] {
+  const out: { d: string; e1rm: number }[] = [];
+  for (const h of log) {
+    const it = (h.items || []).find((i) => i.n === name && i.done && +i.w > 0);
+    if (it) out.push({ d: h.d, e1rm: oneRepMax(+it.w, +it.r) });
+  }
+  return out.slice(-n);
+}
+
 /** Личный рекорд: подход побил лучший расчётный 1ПМ по этому упражнению (с учётом сегодняшней даты). */
 export function isRecord(log: LogEntry[], name: string, w: number, r: number, excludeDate?: string): boolean {
   const e1 = oneRepMax(w, r);

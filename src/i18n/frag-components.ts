@@ -66,6 +66,8 @@ export const componentsRu: Record<string, string> = {
 
   // Ring
   'ring.goal': 'цель {goal}',
+  'ex.trend': 'Прогресс упражнения',
+  'ex.rmTable': 'Расчётный вес на повторы',
 };
 
 export const componentsEn: Record<string, string> = {
@@ -133,4 +135,6 @@ export const componentsEn: Record<string, string> = {
 
   // Ring
   'ring.goal': 'goal {goal}',
+  'ex.trend': 'Exercise progress',
+  'ex.rmTable': 'Estimated weight per rep count',
 };

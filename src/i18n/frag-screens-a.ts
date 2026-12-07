@@ -63,6 +63,9 @@ export const screensARu: Record<string, string> = {
   'stat.exercisesShort': '{n} упр.',
   'stat.emptyHistory': 'Пока нет тренировок',
   'stat.historyTitle': 'История',
+  'stat.dayOpen': 'Открыть тренировку {date}',
+  'stat.dayEmpty': 'В этот день записи нет',
+  'stat.dayVolume': 'Объём: {v} кг',
 
   // Питание
   'nutrition.title': 'Питание',
@@ -174,6 +177,9 @@ export const screensAEn: Record<string, string> = {
   'stat.exercisesShort': '{n} ex.',
   'stat.emptyHistory': 'No workouts yet',
   'stat.historyTitle': 'History',
+  'stat.dayOpen': 'Open workout {date}',
+  'stat.dayEmpty': 'No records on this day',
+  'stat.dayVolume': 'Volume: {v} kg',
 
   // Nutrition
   'nutrition.title': 'Nutrition',
