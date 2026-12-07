@@ -2,7 +2,7 @@ import { t } from '../../i18n';
 
 interface RestTimerProps {
   until: number | null;
-  onAdd: () => void;
+  onAdd: (seconds: number) => void;
   onStop: () => void;
 }
 
@@ -17,7 +17,13 @@ export function RestTimer({ until, onAdd, onStop }: RestTimerProps) {
       <span class="num">
         {m}:{String(s).padStart(2, '0')}
       </span>
-      <button onClick={onAdd}>{t('timer.add30')}</button>
+      <button onClick={() => onAdd(15)} aria-label={t('timer.add15')}>
+        {t('timer.add15')}
+      </button>
+      <button onClick={() => onAdd(30)}>{t('timer.add30')}</button>
+      <button onClick={() => onAdd(60)} aria-label={t('timer.add60')}>
+        {t('timer.add60')}
+      </button>
       <button onClick={onStop} aria-label={t('timer.stop')}>
         ✕
       </button>

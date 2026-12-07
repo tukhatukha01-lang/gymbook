@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { defaultDB } from '../src/data/db';
-import { setWorkoutValues, setWorkoutField, toggleWorkoutDone, removeWorkoutItem } from '../src/data/workout';
+import { setWorkoutValues, setWorkoutField, toggleWorkoutDone, removeWorkoutItem, setExerciseNote } from '../src/data/workout';
 
 const today = '2026-12-07';
 const key = 'p|0|A|Жим|0';
@@ -29,6 +29,27 @@ describe('setWorkoutValues (ТЗ A: применение подсказки)', (
     const db = setWorkoutValues(dbWithEntry(), today, key, 'Жим', 'A', { w: -10, r: -3, s: 0 });
     const item = db.log.find((h) => h.d === today)!.items[0];
     expect(item).toMatchObject({ w: 0, r: 0, s: 1 });
+  });
+});
+
+describe('setExerciseNote (заметки к упражнениям)', () => {
+  it('сохраняет заметку по имени упражнения', () => {
+    const db = setExerciseNote(defaultDB(), 'Жим', 'локти под 45°');
+    expect(db.notes!['Жим']).toBe('локти под 45°');
+  });
+
+  it('обрезает пробелы и удаляет пустую заметку', () => {
+    let db = setExerciseNote(defaultDB(), 'Жим', '  локти  ');
+    expect(db.notes!['Жим']).toBe('локти');
+    db = setExerciseNote(db, 'Жим', '   ');
+    expect(db.notes!['Жим']).toBeUndefined();
+  });
+
+  it('не мутирует исходную базу', () => {
+    const db = defaultDB();
+    const next = setExerciseNote(db, 'Жим', 'x');
+    expect(db.notes).toEqual({});
+    expect(next).not.toBe(db);
   });
 });
 

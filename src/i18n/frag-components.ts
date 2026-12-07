@@ -33,6 +33,8 @@ export const componentsRu: Record<string, string> = {
   'ex.sec': '{s} с',
   'ex.noTimer': 'Без таймера',
   'ex.close': 'Закрыть',
+  'ex.note': 'Заметка к упражнению',
+  'ex.notePlaceholder': 'Например: следить за поясницей, хват чуть шире',
 
   // FoodPicker
   'picker.searchPlaceholder': 'Поиск продукта…',
@@ -58,7 +60,9 @@ export const componentsRu: Record<string, string> = {
 
   // RestTimer
   'timer.rest': 'Отдых',
+  'timer.add15': '+15 с',
   'timer.add30': '+30 с',
+  'timer.add60': '+60 с',
   'timer.stop': 'Остановить таймер',
 
   // Segmented
@@ -102,6 +106,8 @@ export const componentsEn: Record<string, string> = {
   'ex.sec': '{s} s',
   'ex.noTimer': 'No timer',
   'ex.close': 'Close',
+  'ex.note': 'Exercise note',
+  'ex.notePlaceholder': 'For example: watch your lower back, grip a bit wider',
 
   // FoodPicker
   'picker.searchPlaceholder': 'Search food…',
@@ -127,7 +133,9 @@ export const componentsEn: Record<string, string> = {
 
   // RestTimer
   'timer.rest': 'Rest',
+  'timer.add15': '+15 s',
   'timer.add30': '+30 s',
+  'timer.add60': '+60 s',
   'timer.stop': 'Stop timer',
 
   // Segmented

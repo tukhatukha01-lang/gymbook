@@ -31,6 +31,18 @@ describe('migrateDB', () => {
     expect(db!.settings.hintLevel).toBe('short');
   });
 
+  it('v3→v4: заметки к упражнениям и Wake Lock', () => {
+    const db = migrateDB({ schemaVersion: 3, settings: {} });
+    expect(db!.schemaVersion).toBe(SCHEMA_VERSION);
+    expect(db!.notes).toEqual({});
+    expect(db!.settings.wakeLock).toBe(0);
+  });
+
+  it('v3→v4 сохраняет существующие заметки', () => {
+    const db = migrateDB({ schemaVersion: 3, notes: { Жим: 'локти' } });
+    expect(db!.notes).toEqual({ Жим: 'локти' });
+  });
+
   it('v2→v3 не перетирает уже заданный hintLevel', () => {
     const db = migrateDB({ schemaVersion: 2, settings: { hintLevel: 'explain' } });
     expect(db!.settings.hintLevel).toBe('explain');

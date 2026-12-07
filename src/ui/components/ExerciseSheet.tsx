@@ -19,11 +19,14 @@ interface ExerciseSheetProps {
   log: LogEntry[];
   settings: Settings;
   week: number;
+  /** Заметка пользователя к упражнению (локально). */
+  note?: string;
+  onNote: (text: string) => void;
   onRest: (seconds: number | null) => void;
   onClose: () => void;
 }
 
-export function ExerciseSheet({ exercise, log, settings, week, onClose, onRest }: ExerciseSheetProps) {
+export function ExerciseSheet({ exercise, log, settings, week, note, onNote, onClose, onRest }: ExerciseSheetProps) {
   const sg = suggest(exercise, log, settings, week);
   const isBodyweight = exercise.eq === 'bw';
   const warmup = isBodyweight ? [] : warmupSets(sg.w);
@@ -110,6 +113,16 @@ export function ExerciseSheet({ exercise, log, settings, week, onClose, onRest }
           ))}
         </div>
       )}
+
+      <label class="fld">{t('ex.note')}
+        <textarea
+          class="note-input"
+          rows={2}
+          placeholder={t('ex.notePlaceholder')}
+          value={note ?? ''}
+          onInput={(ev) => onNote((ev.target as HTMLTextAreaElement).value)}
+        />
+      </label>
 
       <label class="fld">{t('ex.restAfter')}
         <select value={settings.restByExercise?.[exercise.n] ?? ''} onChange={ev => onRest(ev.currentTarget.value === '' ? null : Number(ev.currentTarget.value))}>

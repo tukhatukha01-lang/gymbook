@@ -11,7 +11,7 @@ import { isRecord, sessionSummary } from '../../domain/stats';
 import { primeAudio, beep } from '../feedback';
 import { fmt, parseNum } from '../../format';
 import { t, locale } from '../../i18n';
-import { setWorkoutField, toggleWorkoutDone, finishWorkout, setActiveDay, removeWorkoutItem, setWorkoutValues, type WorkoutField } from '../../data/workout';
+import { setWorkoutField, toggleWorkoutDone, finishWorkout, setActiveDay, removeWorkoutItem, setWorkoutValues, setExerciseNote, type WorkoutField } from '../../data/workout';
 import type { DB, ExerciseSlot } from '../../types';
 
 const REST_KEY = 'gymbook.rest';
@@ -52,6 +52,37 @@ export function Workout() {
     const id = setTimeout(() => setUndo(null), 6000);
     return () => clearTimeout(id);
   }, [undo]);
+
+  // Wake Lock (опция): не гасить экран во время тренировки. Без разрешений и сети.
+  useEffect(() => {
+    if (db.settings.wakeLock !== 1) return;
+    let sentinel: { release?: () => Promise<void> } | null = null;
+    let cancelled = false;
+    const request = async () => {
+      try {
+        const wl = (navigator as unknown as { wakeLock?: { request: (t: string) => Promise<typeof sentinel> } }).wakeLock;
+        if (!wl) return;
+        sentinel = await wl.request('screen');
+        if (cancelled) void sentinel?.release?.();
+      } catch {
+        /* браузер не поддерживает или нет фокуса — не критично */
+      }
+    };
+    void request();
+    const onVisible = () => {
+      if (document.visibilityState === 'visible' && !sentinel) void request();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      cancelled = true;
+      document.removeEventListener('visibilitychange', onVisible);
+      try {
+        void sentinel?.release?.();
+      } catch {
+        /* ignore */
+      }
+    };
+  }, [db.settings.wakeLock]);
 
   const pr = db.program;
   const days = pr.days;
@@ -184,6 +215,7 @@ export function Workout() {
                     : t('workout.lastTime', { w: pre.w, r: pre.r, s: pre.s, date: dateStr })}
                 </div>
               )}
+              {db.notes?.[e.n] && <div class="ex-note">📝 {db.notes[e.n]}</div>}
               {sg.why && !done && (
                 <div class="ex-hint">
                   <span title={t('why.ruleTip')}>{t(sg.why, sg.whyVars)}</span>
@@ -322,7 +354,7 @@ export function Workout() {
 
       <RestTimer
         until={restUntil}
-        onAdd={() => setRestUntil((u) => (u ?? Date.now()) + 30000)}
+        onAdd={(sec) => setRestUntil((u) => (u ?? Date.now()) + sec * 1000)}
         onStop={() => setRestUntil(null)}
       />
       {restDone && (
@@ -354,6 +386,8 @@ export function Workout() {
             log={db.log}
             settings={db.settings}
             week={week}
+            note={db.notes?.[sheetEx.n]}
+            onNote={(text) => update((d) => setExerciseNote(d, sheetEx.n, text))}
             onRest={(seconds) => update(d => {
               const restByExercise = { ...d.settings.restByExercise };
               if (seconds == null) delete restByExercise[sheetEx.n];

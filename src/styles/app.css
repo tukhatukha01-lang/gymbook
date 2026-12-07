@@ -1113,6 +1113,30 @@
   accent-color: var(--accent);
 }
 
+/* Заметка к упражнению (локально). */
+.ex-note {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--mut);
+}
+.note-input {
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 11px;
+  border: 1px solid var(--sep);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 14px;
+  background: var(--section);
+  color: var(--tx);
+  outline: none;
+  resize: vertical;
+}
+.note-input:focus {
+  border-color: var(--accent);
+}
+
 /* Мини-график прогресса упражнения (SVG, без библиотек). */
 .spark {
   width: 100%;

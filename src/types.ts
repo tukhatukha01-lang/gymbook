@@ -37,6 +37,8 @@ export interface Settings {
   microDeload?: number;
   /** 1 — звуковой сигнал окончания отдыха (WebAudio, без сети). Дефолт 1. */
   beep?: number;
+  /** 1 — держать экран включённым во время тренировки (Wake Lock). Дефолт 0. */
+  wakeLock?: number;
   /** Отдых для конкретного упражнения, сек (ТЗ E3). Нет записи — общий settings.rest. */
   restByExercise?: Record<string, number>;
   /** Язык интерфейса (ТЗ, раздел 5). Не задан — берём язык браузера. */
@@ -135,5 +137,7 @@ export interface DB {
   foods: Food[];
   diary: Diary;
   bw: BodyWeight[];
+  /** Заметки к упражнениям: имя → текст (локально). */
+  notes?: Record<string, string>;
   onb: Onboarding;
 }

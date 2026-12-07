@@ -22,6 +22,7 @@ export function defaultDB(): DB {
     foods: [],
     diary: {},
     bw: [],
+    notes: {},
     onb: { quiz: 0, prog: 0, food: 0, work: 0 },
   };
 }

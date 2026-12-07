@@ -64,6 +64,15 @@ export function setWorkoutField(
   });
 }
 
+/** Заметка к упражнению (локально): пустая строка удаляет заметку. */
+export function setExerciseNote(db: DB, name: string, text: string): DB {
+  const notes = { ...(db.notes || {}) };
+  const trimmed = text.trim();
+  if (trimmed) notes[name] = trimmed;
+  else delete notes[name];
+  return { ...db, notes };
+}
+
 /** Записать вес/повторы/подходы разом (применение подсказки прогрессии). */
 export function setWorkoutValues(
   db: DB,

@@ -27,6 +27,17 @@ export const MIGRATIONS: Record<number, (db: RawDB) => RawDB> = {
     if (settings.beep == null) settings.beep = 1;
     return { ...db, schemaVersion: 3, settings };
   },
+  // v3 → v4: заметки к упражнениям и настройка Wake Lock (бэклог P2 конкурентного анализа).
+  4: (db) => {
+    const settings = { ...(db.settings || {}) };
+    if (settings.wakeLock == null) settings.wakeLock = 0;
+    return {
+      ...db,
+      schemaVersion: 4,
+      settings,
+      notes: db.notes && typeof db.notes === 'object' ? db.notes : {},
+    };
+  },
 };
 
 /** Версия схемы у «сырых» данных: отсутствие поля означает первую версию. */
