@@ -90,6 +90,28 @@ export function ExerciseSheet({
     },
     [],
   );
+  // QA-04: reload/уход со страницы в окне дебаунса тоже не должен терять заметку.
+  useEffect(() => {
+    const flush = () => {
+      if (noteTimer.current != null) {
+        clearTimeout(noteTimer.current);
+        noteTimer.current = null;
+      }
+      if (draftRef.current !== savedRef.current) {
+        savedRef.current = draftRef.current;
+        onNote(draftRef.current);
+      }
+    };
+    const onHide = () => {
+      if (document.visibilityState === 'hidden') flush();
+    };
+    window.addEventListener('pagehide', flush);
+    document.addEventListener('visibilitychange', onHide);
+    return () => {
+      window.removeEventListener('pagehide', flush);
+      document.removeEventListener('visibilitychange', onHide);
+    };
+  }, []);
 
   // Отдельный таймер разминки: не смешивается с таймером отдыха рабочих подходов.
   const [warmLeft, setWarmLeft] = useState<number | null>(null);

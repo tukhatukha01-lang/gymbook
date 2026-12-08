@@ -2,6 +2,7 @@
 
 import type { DB, DiaryEntry, DiaryItem, Meal, Program, Profile } from '../types';
 import { todayKey } from '../domain/dates';
+import { workoutSlotKey } from '../domain/workout';
 
 export function ensureDiaryEntry(db: DB, date: string): DiaryEntry {
   return db.diary[date] || { b: [], l: [], d: [], s: [] };
@@ -48,12 +49,41 @@ export function applyProgram(db: DB, program: Program): DB {
  * иначе правка одного упражнения обнуляет прогресс, разгрузку и тег «активна».
  */
 export function updateProgram(db: DB, program: Program): DB {
-  return {
+  const next: DB = {
     ...db,
     // id текущей программы — источник истины (пусто остаётся пусто), иначе тег «активна» теряется.
     program: { ...program, id: db.program.id },
     onb: { ...db.onb, prog: 1 },
   };
+  // PROG-2: ключ слота = «программа::день::имя дня::упражнение::индекс». После правки
+  // (переименование, перестановка, удаление соседних) старые ключи перестают находиться —
+  // сегодняшние записи задваиваются, объём считается дважды. Переносим ключи на новые.
+  const idx = next.log.findIndex((h) => h.d === todayKey());
+  if (idx < 0) return next;
+  const entry = next.log[idx];
+  if (!Array.isArray(entry.items) || !entry.items.length) return next;
+  const activeDay = Math.max(0, db.activeDay || 0);
+  const oldDay = db.program.days[Math.min(activeDay, Math.max(0, db.program.days.length - 1))];
+  const dayIndex = Math.min(activeDay, Math.max(0, program.days.length - 1));
+  const newDay = program.days[dayIndex];
+  if (!oldDay || !newDay) return next;
+
+  let changed = false;
+  const items = entry.items.map((it) => {
+    if (!it.k) return it;
+    // Слот «на сегодня» (замена) или упражнение, убранное из программы, не переносим.
+    if (oldDay.ex.findIndex((e) => e.n === it.n) < 0) return it;
+    const newIdx = newDay.ex.findIndex((e) => e.n === it.n);
+    if (newIdx < 0) return it;
+    const k = workoutSlotKey(program.name, dayIndex, newDay.n, it.n, newIdx);
+    if (k === it.k) return it;
+    changed = true;
+    return { ...it, k };
+  });
+  if (!changed) return next;
+  const log = next.log.slice();
+  log[idx] = { ...entry, items };
+  return { ...next, log };
 }
 
 /** Сохранить профиль из анкеты и сбросить ручную цель калорий. */

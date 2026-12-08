@@ -67,11 +67,14 @@ export function clampDBNumbers(migrated: RawDB): RawDB {
     const n = typeof v === 'number' && Number.isFinite(v) ? v : dflt;
     return Math.max(min, Math.min(max, n));
   };
-  const program = migrated.program as RawDB | undefined;
-  if (program && Array.isArray(program.days)) {
-    for (const day of program.days as RawDB[]) {
-      if (!Array.isArray(day.ex)) continue;
-      for (const ex of day.ex as RawDB[]) {
+  // IMP-2: вход может быть каким угодно JSON — не-объекты пропускаем, а не бросаем TypeError.
+  const obj = (v: unknown): v is RawDB => v !== null && typeof v === 'object' && !Array.isArray(v);
+  const program = migrated.program;
+  if (obj(program) && Array.isArray(program.days)) {
+    for (const day of program.days as unknown[]) {
+      if (!obj(day) || !Array.isArray(day.ex)) continue;
+      for (const ex of day.ex as unknown[]) {
+        if (!obj(ex)) continue;
         ex.w = clamp(ex.w, 0, 1000, 0);
         ex.sets = Math.round(clamp(ex.sets, 1, 20, 3));
         const minR = Math.round(clamp(ex.minR, 1, 90, 8));
@@ -81,15 +84,17 @@ export function clampDBNumbers(migrated: RawDB): RawDB {
     }
   }
   if (Array.isArray(migrated.log)) {
-    for (const entry of migrated.log as RawDB[]) {
-      if (!Array.isArray(entry.items)) continue;
-      for (const it of entry.items as RawDB[]) {
+    for (const entry of migrated.log as unknown[]) {
+      if (!obj(entry) || !Array.isArray(entry.items)) continue;
+      for (const it of entry.items as unknown[]) {
+        if (!obj(it)) continue;
         it.w = clamp(it.w, 0, 1000, 0);
         it.r = Math.round(clamp(it.r, 0, 999, 0));
         it.s = Math.round(clamp(it.s, 0, 20, 0));
         if (it.rir != null) it.rir = Math.round(clamp(it.rir, 0, 5, 0));
         if (Array.isArray(it.setsLog)) {
-          for (const set of it.setsLog as RawDB[]) {
+          for (const set of it.setsLog as unknown[]) {
+            if (!obj(set)) continue;
             set.w = clamp(set.w, 0, 1000, 0);
             set.r = Math.round(clamp(set.r, 0, 999, 0));
           }
@@ -97,23 +102,29 @@ export function clampDBNumbers(migrated: RawDB): RawDB {
       }
     }
   }
-  if (migrated.diary && typeof migrated.diary === 'object') {
-    for (const day of Object.values(migrated.diary as Record<string, RawDB>)) {
-      if (!day || typeof day !== 'object') continue;
+  if (obj(migrated.diary)) {
+    for (const day of Object.values(migrated.diary as Record<string, unknown>)) {
+      if (!obj(day)) continue;
       for (const m of ['b', 'l', 'd', 's'] as const) {
         if (!Array.isArray(day[m])) continue;
-        for (const item of day[m] as RawDB[]) item.g = clamp(item.g, 1, 5000, 100);
+        for (const item of day[m] as unknown[]) {
+          if (!obj(item)) continue;
+          item.g = clamp(item.g, 1, 5000, 100);
+        }
       }
     }
   }
-  const profile = migrated.profile as RawDB | undefined;
-  if (profile) {
+  const profile = migrated.profile;
+  if (obj(profile)) {
     profile.age = Math.round(clamp(profile.age, 1, 120, 25));
     profile.w = clamp(profile.w, 1, 500, 75);
     profile.h = clamp(profile.h, 1, 300, 175);
   }
   if (Array.isArray(migrated.bw)) {
-    for (const x of migrated.bw as RawDB[]) x.kg = clamp(x.kg, 1, 500, 75);
+    for (const x of migrated.bw as unknown[]) {
+      if (!obj(x)) continue;
+      x.kg = clamp(x.kg, 1, 500, 75);
+    }
   }
   return migrated;
 }

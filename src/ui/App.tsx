@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { loadDB, saveDB, defaultDB, parseStoredDB, DBKEY, type RecoveryInfo } from '../data/db';
+import { restoreWorkoutItem } from '../data/workout';
 import { autoSnapshot, listSnapshots, pruneSnapshots } from '../data/snapshots';
 import { initInstallPrompt } from './installPrompt';
 import { RestTimer } from './components/RestTimer';
@@ -7,7 +8,7 @@ import { useRestTimer } from './useRestTimer';
 import { todayKey, isoDayKey } from '../domain/dates';
 import type { DB } from '../types';
 import { setLang, defaultLang, normalizeLang, t } from '../i18n';
-import { AppCtx, type Tab } from './store';
+import { AppCtx, type Tab, type UndoState } from './store';
 import { TopBar } from './components/TopBar';
 import { BottomNav } from './components/BottomNav';
 import { Home } from './screens/Home';
@@ -56,6 +57,14 @@ export function App() {
 
   // TIMER-1: единый таймер отдыха приложения (звук берём из актуальных настроек).
   const rest = useRestTimer(() => dbRef.current.settings.beep !== 0);
+
+  // QA-05: undo-тост живёт здесь, чтобы не исчезать при смене вкладки.
+  const [undo, setUndo] = useState<UndoState | null>(null);
+  useEffect(() => {
+    if (!undo) return;
+    const id = setTimeout(() => setUndo(null), 6000);
+    return () => clearTimeout(id);
+  }, [undo]);
 
   // Язык интерфейса (ТЗ, раздел 5): настройка → язык браузера. setLang синхронизирует
   // модуль i18n до отрисовки дочерних экранов, поэтому переключение применяется сразу.
@@ -221,7 +230,7 @@ export function App() {
   };
 
   return (
-    <AppCtx.Provider value={{ db, tab, setTab, theme, toggleTheme, update, openSettings, dismissRecovery: forgetRecovery, rest }}>
+    <AppCtx.Provider value={{ db, tab, setTab, theme, toggleTheme, update, openSettings, dismissRecovery: forgetRecovery, rest, undo, setUndo }}>
       <TopBar theme={theme} onToggleTheme={toggleTheme} onOpenSettings={openSettings} />
       {recovery && (
         <div class="recovery-bar" role="alert">
@@ -257,6 +266,21 @@ export function App() {
       {rest.restDone && (
         <div class="restdone" role="status" aria-live="assertive">
           {t('workout.restDone')}
+        </div>
+      )}
+      {/* QA-05: тост вне экрана тренировки — переживает переключение вкладок. */}
+      {undo && (
+        <div class="undo-toast" role="status" aria-live="polite">
+          <span>{t('workout.removed', { name: undo.name })}</span>
+          <button
+            class="link"
+            onClick={() => {
+              update((d) => restoreWorkoutItem(d, todayKey(), undo.item));
+              setUndo(null);
+            }}
+          >
+            {t('workout.undo')}
+          </button>
         </div>
       )}
       {settingsOpen && <Settings open onClose={() => setSettingsOpen(false)} />}

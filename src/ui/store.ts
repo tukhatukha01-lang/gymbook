@@ -1,9 +1,15 @@
 import { createContext } from 'preact';
 import { useContext } from 'preact/hooks';
-import type { DB } from '../types';
+import type { DB, LogItem } from '../types';
 import type { RestTimerApi } from './useRestTimer';
 
 export type Tab = 'home' | 'work' | 'prog' | 'food' | 'stat';
+
+/** UNDO: удалённый элемент дня и его имя для тоста. */
+export interface UndoState {
+  item: LogItem;
+  name: string;
+}
 
 export interface AppState {
   db: DB;
@@ -18,6 +24,9 @@ export interface AppState {
   dismissRecovery: () => void;
   /** TIMER-1: единый таймер отдыха на всё приложение (переживает смену вкладки). */
   rest: RestTimerApi;
+  /** QA-05: undo-тост живёт на уровне приложения, а не экрана тренировки. */
+  undo: UndoState | null;
+  setUndo: (u: UndoState | null) => void;
 }
 
 export const AppCtx = createContext<AppState>(null as unknown as AppState);

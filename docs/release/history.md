@@ -11,4 +11,5 @@
 | 08.12.2026 | `db42266` | `index-CTO2U29v.js` | ✅ финальный аудит (A-1/A-2/A-3/A-5/A-8) — smoke OK |
 | 08.12.2026 | `10a7e28` | `index-C8enFbFd.js` | ✅ axe WCAG A/AA (0 нарушений) — smoke OK |
 | 08.12.2026 | `c7e6438` | `index-BUsdOFth.js` | ✅ CI зелёный, фиксы гонок ввода/таймера — smoke OK |
-| 09.12.2026 | `38261a1` | `index-C6dYC3R2.js` | ✅ спринты 1–2 (импорт v1/v2, вкладки, таймер в App, memo, квота, undo) — smoke OK, asset match |`n| 09.12.2026 | `98d2d64` | `index-CHYGDLeU.js` | ✅ фикс сохранения заметки (дебаунс 500 мс) — smoke OK, asset match |
+| 09.12.2026 | `38261a1` | `index-C6dYC3R2.js` | ✅ спринты 1–2 (импорт v1/v2, вкладки, таймер в App, memo, квота, undo) — smoke OK, asset match |
+| 09.12.2026 | `98d2d64` | `index-CHYGDLeU.js` | ✅ фикс сохранения заметки (дебаунс 500 мс) — smoke OK, asset match |

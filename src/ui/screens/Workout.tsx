@@ -12,27 +12,17 @@ import { isRecord, sessionSummary } from '../../domain/stats';
 import { primeAudio } from '../feedback';
 import { fmt, fmtWeight } from '../../format';
 import { t, locale } from '../../i18n';
-import { finishWorkout, setActiveDay, removeWorkoutItem, restoreWorkoutItem, setExerciseNote, setSwap, setRir, addWorkoutSet, updateWorkoutSet, removeWorkoutSet } from '../../data/workout';
+import { finishWorkout, setActiveDay, removeWorkoutItem, setExerciseNote, setSwap, setRir, addWorkoutSet, updateWorkoutSet, removeWorkoutSet } from '../../data/workout';
 import { applySwap, swapKey, alternatives } from '../../domain/swap';
 import { LIB } from '../../data/programs';
-import type { ExerciseSlot, LogItem } from '../../types';
+import type { ExerciseSlot } from '../../types';
 
 export function Workout() {
-  const { db, update, rest } = useApp();
+  const { db, update, rest, setUndo } = useApp();
   const [sheetEx, setSheetEx] = useState<ExerciseSlot | null>(null);
   const [sheetBaseKey, setSheetBaseKey] = useState<string | null>(null);
   const [whyOpen, setWhyOpen] = useState<string | null>(null);
-  // UNDO-1: запоминаем только удалённый элемент, а не всю базу — иначе «Вернуть»
-  // откатывает и посторонние правки за последние секунды.
-  const [undo, setUndo] = useState<{ item: LogItem; name: string } | null>(null);
   const today = todayKey();
-
-  // Undo-тост живёт 6 секунд.
-  useEffect(() => {
-    if (!undo) return;
-    const id = setTimeout(() => setUndo(null), 6000);
-    return () => clearTimeout(id);
-  }, [undo]);
 
   // Wake Lock (опция): не гасить экран во время тренировки. Без разрешений и сети.
   useEffect(() => {
@@ -148,7 +138,8 @@ export function Workout() {
   const addSetTo = (ex: ExerciseSlot, k: string, w: number, r: number) => {
     if (finished) return; // DATA-4: завершённую тренировку не меняем
     primeAudio(); // разрешаем звук после жеста пользователя
-    update((d) => addWorkoutSet(d, today, k, ex.n, day.n, { w, r }));
+    // QA-03: если запись не удалась (квота), отдых не стартуем — подход не сохранён.
+    if (!update((d) => addWorkoutSet(d, today, k, ex.n, day.n, { w, r }))) return;
     // Таймер отдыха — приложенческий (App): переживает смену вкладки (TIMER-1).
     rest.start(restForExercise(db.settings, ex.n));
   };
@@ -390,21 +381,6 @@ export function Workout() {
       )}
 
       {(rest.restUntil != null || rest.restDone) && <div class="rest-spacer" aria-hidden="true" />}
-
-      {undo && (
-        <div class="undo-toast" role="status" aria-live="polite">
-          <span>{t('workout.removed', { name: undo.name })}</span>
-          <button
-            class="link"
-            onClick={() => {
-              update((d) => restoreWorkoutItem(d, today, undo.item));
-              setUndo(null);
-            }}
-          >
-            {t('workout.undo')}
-          </button>
-        </div>
-      )}
 
       <BottomSheet
         label={sheetEx?.n ?? t('workout.title')}

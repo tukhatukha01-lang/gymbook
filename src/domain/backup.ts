@@ -119,7 +119,17 @@ export function validateBackup(d: unknown): boolean {
 
   const diaryOk = Object.values(data.diary).every((day: any) =>
     ['b', 'l', 'd', 's'].every(
-      (m) => day[m] == null || day[m].every((f: any) => numIn(f.g, 0, 5000) && numIn(f.k, 0, 2000)),
+      (m) =>
+        day[m] == null ||
+        day[m].every(
+          (f: any) =>
+            numIn(f.g, 0, 5000) &&
+            // IMP-BACKUP-1: 5000 г × до 900 ккал/100 г → до 45 000 ккал в позиции.
+            numIn(f.k, 0, 50000) &&
+            numIn(f.p, 0, 5000) &&
+            numIn(f.f, 0, 5000) &&
+            numIn(f.c, 0, 5000),
+        ),
     ),
   );
   if (!diaryOk) return false;

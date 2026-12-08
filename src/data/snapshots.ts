@@ -76,7 +76,8 @@ export function clearSnapshots(): void {
  */
 export function pruneSnapshots(keep = 1): number {
   const list = read();
-  if (list.length <= keep) return list.length;
-  write(list.slice(-Math.max(1, keep)));
-  return keep;
+  const target = Math.max(1, keep); // PRUNE-1: хотя бы один снимок остаётся всегда
+  if (list.length <= target) return list.length;
+  write(list.slice(-target));
+  return target;
 }

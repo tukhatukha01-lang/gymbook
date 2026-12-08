@@ -4,7 +4,7 @@ import type { BodyWeight, DB, Diary, Food, LogEntry } from '../types';
 import { validateBackup, validateBackupShape, SCHEMA_VERSION, type BackupError } from '../domain/backup';
 import { migrateDB, type RawDB } from '../domain/migrations';
 import { itemSets } from '../domain/sets';
-import { clampDBNumbers, normalizeDB } from './db';
+import { clampDBNumbers, defaultDB, normalizeDB } from './db';
 
 export interface ParsedBackup {
   db: DB;
@@ -40,10 +40,10 @@ export function parseBackup(text: string): ParseResult {
   // Чужой JSON (без единого поля модели) не должен импортироваться как пустая база.
   const obj = parsed as Record<string, unknown>;
   const looksLikeGymbook =
-    (obj.profile && typeof obj.profile === 'object') ||
-    (obj.settings && typeof obj.settings === 'object') ||
-    (obj.program && typeof obj.program === 'object') ||
-    Array.isArray(obj.log);
+    (Array.isArray(obj.log) && obj.log.length > 0) ||
+    (obj.program !== null &&
+      typeof obj.program === 'object' &&
+      Array.isArray((obj.program as Record<string, unknown>).days));
   if (!looksLikeGymbook) return { ok: false, error: 'notGymbook' };
   const sv = (parsed as RawDB).schemaVersion;
   if (sv !== undefined && (!Number.isInteger(sv) || (sv as number) < 1)) return { ok: false, error: 'badSchema' };
@@ -55,7 +55,14 @@ export function parseBackup(text: string): ParseResult {
   const isCurrent = sv === SCHEMA_VERSION;
   // Старые версии могли не знать про foods/diary/bw — нормализация заполняет пропуски,
   // а границы чисел мягко обрезаются (как при загрузке из localStorage).
-  const db = toDB(isCurrent ? migrated : clampDBNumbers(migrated));
+  let normalized: RawDB;
+  try {
+    normalized = isCurrent ? migrated : clampDBNumbers(migrated);
+  } catch {
+    // IMP-2: clamp не должен бросать, но контракт важнее — на любом сбое отказ, а не падение.
+    return { ok: false, error: 'notGymbook' };
+  }
+  const db = toDB(normalized);
   if (!validateBackupShape(db)) return { ok: false, error: 'notGymbook' };
   if (isCurrent && !validateBackup(db)) return { ok: false, error: 'notGymbook' };
 
@@ -72,6 +79,8 @@ export function parseBackup(text: string): ParseResult {
   };
 }
 
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
 /** Нормализация импортированных данных в текущую схему — через общий normalizeDB. */
 export function toDB(imported: any): DB {
   const { exportedAt: _exportedAt, ...data } = imported;
@@ -79,7 +88,8 @@ export function toDB(imported: any): DB {
   return {
     ...db,
     activeDay: typeof data.activeDay === 'number' ? data.activeDay : 0,
-    progStart: typeof data.progStart === 'string' ? data.progStart : db.progStart,
+    // IMP-DATE-1: битая дата старта превращала неделю программы в NaN.
+    progStart: typeof data.progStart === 'string' && DATE_RE.test(data.progStart) ? data.progStart : defaultDB().progStart,
     kcalGoal: typeof data.kcalGoal === 'number' ? data.kcalGoal : null,
     lastBackupAt: typeof data.lastBackupAt === 'string' ? data.lastBackupAt : null,
   };
