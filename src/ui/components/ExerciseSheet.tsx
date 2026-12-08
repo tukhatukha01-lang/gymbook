@@ -57,17 +57,24 @@ export function ExerciseSheet({
   const series = exerciseSeries(log, exercise.n, 12);
   const bestE1rm = series.reduce((a, s) => Math.max(a, s.e1rm), 0);
 
-  // PERF-1: заметка коммитится по blur/закрытию листа, а не на каждый символ:
-  // каждая запись в базу — полная сериализация localStorage и авто-снимков.
+  // PERF-1: заметка не пишется в базу на каждый символ. Коммит — по паузе (500 мс),
+  // по blur и гарантированно при закрытии листа: каждая запись = сериализация базы.
   const [noteDraft, setNoteDraft] = useState(note ?? '');
   const draftRef = useRef(note ?? '');
   const savedRef = useRef(note ?? '');
+  const noteTimer = useRef<number | null>(null);
   useEffect(() => {
     draftRef.current = note ?? '';
     savedRef.current = note ?? '';
     setNoteDraft(note ?? '');
-  }, [note]);
+    // Синхронизируем черновик только при смене упражнения: иначе ответ родителя на
+    // собственный коммит затирал бы символы, набранные в момент дебаунса.
+  }, [exercise.n]);
   const commitNote = () => {
+    if (noteTimer.current != null) {
+      clearTimeout(noteTimer.current);
+      noteTimer.current = null;
+    }
     if (draftRef.current === savedRef.current) return;
     savedRef.current = draftRef.current;
     onNote(draftRef.current);
@@ -75,7 +82,11 @@ export function ExerciseSheet({
   useEffect(
     () => () => {
       // Закрытие листа без blur не должно терять набранный текст.
-      if (draftRef.current !== savedRef.current) onNote(draftRef.current);
+      if (noteTimer.current != null) clearTimeout(noteTimer.current);
+      if (draftRef.current !== savedRef.current) {
+        savedRef.current = draftRef.current;
+        onNote(draftRef.current);
+      }
     },
     [],
   );
@@ -223,6 +234,12 @@ export function ExerciseSheet({
           onInput={(ev) => {
             draftRef.current = (ev.target as HTMLTextAreaElement).value;
             setNoteDraft(draftRef.current);
+            // Пауза в наборе = одна запись; закрытие/blur коммитят немедленно.
+            if (noteTimer.current != null) clearTimeout(noteTimer.current);
+            noteTimer.current = window.setTimeout(() => {
+              noteTimer.current = null;
+              commitNote();
+            }, 500);
           }}
           onBlur={commitNote}
         />
