@@ -1,10 +1,10 @@
 // Экспорт/импорт и слияние данных (Блок B ТЗ). Чистые функции — тестируются отдельно.
 
 import type { BodyWeight, DB, Diary, Food, LogEntry } from '../types';
-import { validateBackup, SCHEMA_VERSION, type BackupError } from '../domain/backup';
-import { migrateDB } from '../domain/migrations';
+import { validateBackup, validateBackupShape, SCHEMA_VERSION, type BackupError } from '../domain/backup';
+import { migrateDB, type RawDB } from '../domain/migrations';
 import { itemSets } from '../domain/sets';
-import { defaultDB } from './db';
+import { clampDBNumbers, normalizeDB } from './db';
 
 export interface ParsedBackup {
   db: DB;
@@ -18,21 +18,47 @@ export function buildBackup(db: DB): string {
   return JSON.stringify({ ...db, schemaVersion: SCHEMA_VERSION, exportedAt: new Date().toISOString() }, null, 1);
 }
 
-/** Разобрать и проверить файл резервной копии. Не бросает исключений. */
+/**
+ * Разобрать и проверить файл резервной копии. Не бросает исключений.
+ *
+ * Порядок (IMP-1): версия схемы → миграция → проверка структуры → строгие границы.
+ * Раньше структура проверялась ДО миграции, поэтому собственный старый бэкап
+ * отвергался как «не GymBook». Теперь свежий файл проверяется строго (абсурдные
+ * числа — отказ), а старый мигрируется и мягко обрезается, как при загрузке из
+ * localStorage: сохранность данных важнее строгости к устаревшим значениям.
+ */
 export function parseBackup(text: string): ParseResult {
-  let parsed: any;
+  let parsed: unknown;
   try {
     parsed = JSON.parse(text);
   } catch {
     return { ok: false, error: 'notJson' };
   }
-  if (!validateBackup(parsed)) return { ok: false, error: 'notGymbook' };
-  const sv = parsed.schemaVersion;
-  if (sv !== undefined && (!Number.isInteger(sv) || sv < 1)) return { ok: false, error: 'badSchema' };
+  if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    return { ok: false, error: 'notGymbook' };
+  }
+  // Чужой JSON (без единого поля модели) не должен импортироваться как пустая база.
+  const obj = parsed as Record<string, unknown>;
+  const looksLikeGymbook =
+    (obj.profile && typeof obj.profile === 'object') ||
+    (obj.settings && typeof obj.settings === 'object') ||
+    (obj.program && typeof obj.program === 'object') ||
+    Array.isArray(obj.log);
+  if (!looksLikeGymbook) return { ok: false, error: 'notGymbook' };
+  const sv = (parsed as RawDB).schemaVersion;
+  if (sv !== undefined && (!Number.isInteger(sv) || (sv as number) < 1)) return { ok: false, error: 'badSchema' };
   if (typeof sv === 'number' && sv > SCHEMA_VERSION) return { ok: false, error: 'newerSchema' };
+
   const migrated = migrateDB(parsed);
   if (!migrated) return { ok: false, error: 'badSchema' };
-  const db = toDB(migrated);
+
+  const isCurrent = sv === SCHEMA_VERSION;
+  // Старые версии могли не знать про foods/diary/bw — нормализация заполняет пропуски,
+  // а границы чисел мягко обрезаются (как при загрузке из localStorage).
+  const db = toDB(isCurrent ? migrated : clampDBNumbers(migrated));
+  if (!validateBackupShape(db)) return { ok: false, error: 'notGymbook' };
+  if (isCurrent && !validateBackup(db)) return { ok: false, error: 'notGymbook' };
+
   return {
     ok: true,
     value: {
@@ -46,26 +72,16 @@ export function parseBackup(text: string): ParseResult {
   };
 }
 
-/** Нормализация импортированных данных в текущую схему (заполняет пропуски). */
+/** Нормализация импортированных данных в текущую схему — через общий normalizeDB. */
 export function toDB(imported: any): DB {
-  const base = defaultDB();
   const { exportedAt: _exportedAt, ...data } = imported;
+  const db = normalizeDB(data as RawDB);
   return {
-    ...base,
-    ...data,
-    schemaVersion: SCHEMA_VERSION,
-    profile: { ...base.profile, ...(imported.profile || {}) },
-    settings: { ...base.settings, ...(imported.settings || {}) },
-    program: imported.program || base.program,
-    log: Array.isArray(imported.log) ? imported.log : [],
-    foods: Array.isArray(imported.foods) ? imported.foods : [],
-    diary: imported.diary && typeof imported.diary === 'object' ? imported.diary : {},
-    bw: Array.isArray(imported.bw) ? imported.bw : [],
-    onb: { ...base.onb, ...(imported.onb || {}) },
-    activeDay: typeof imported.activeDay === 'number' ? imported.activeDay : 0,
-    progStart: typeof imported.progStart === 'string' ? imported.progStart : base.progStart,
-    kcalGoal: typeof imported.kcalGoal === 'number' ? imported.kcalGoal : null,
-    lastBackupAt: typeof imported.lastBackupAt === 'string' ? imported.lastBackupAt : null,
+    ...db,
+    activeDay: typeof data.activeDay === 'number' ? data.activeDay : 0,
+    progStart: typeof data.progStart === 'string' ? data.progStart : db.progStart,
+    kcalGoal: typeof data.kcalGoal === 'number' ? data.kcalGoal : null,
+    lastBackupAt: typeof data.lastBackupAt === 'string' ? data.lastBackupAt : null,
   };
 }
 

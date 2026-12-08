@@ -69,3 +69,14 @@ export function clearSnapshots(): void {
     /* ignore */
   }
 }
+
+/**
+ * DATA-8: освободить место, оставив только последние `keep` снимков.
+ * Вызывается, когда запись базы не прошла из-за квоты: свежие данные важнее истории снимков.
+ */
+export function pruneSnapshots(keep = 1): number {
+  const list = read();
+  if (list.length <= keep) return list.length;
+  write(list.slice(-Math.max(1, keep)));
+  return keep;
+}

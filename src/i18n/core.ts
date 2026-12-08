@@ -169,6 +169,8 @@ export const coreRu: Record<string, string> = {
   'settings.resetConfirm2': 'Точно? Сначала лучше сохранить резервную копию.',
   'settings.resetDone': 'Данные сброшены',
   'settings.storage': 'Хранилище: {used} из ~{limit}',
+  'settings.storageNear':
+    'Хранилище почти заполнено. Экспортируй резервную копию и удали старые авто-снимки.',
 
   // --- снаряды / категории программ (подписи к данным) ---
   'eq.bar': 'штанга',
@@ -357,6 +359,8 @@ export const coreEn: Record<string, string> = {
   'settings.resetConfirm2': 'Are you sure? Consider saving a backup first.',
   'settings.resetDone': 'Data erased',
   'settings.storage': 'Storage: {used} of ~{limit}',
+  'settings.storageNear':
+    'Storage is almost full. Export a backup and delete old auto-snapshots.',
 
   // --- equipment / program categories ---
   'eq.bar': 'barbell',

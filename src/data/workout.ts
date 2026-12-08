@@ -216,6 +216,18 @@ export function removeWorkoutItem(db: DB, today: string, key: string, name: stri
   return { ...db, log };
 }
 
+/** Вернуть ранее удалённый элемент дня — точечный undo (UNDO-1). */
+export function restoreWorkoutItem(db: DB, today: string, item: LogItem): DB {
+  const idx = db.log.findIndex((h) => h.d === today);
+  if (idx < 0) return db;
+  const entry = db.log[idx];
+  const items = entry.items || [];
+  if (items.some((i) => i === item)) return db;
+  const log = db.log.slice();
+  log[idx] = { ...entry, items: [...items, item] };
+  return { ...db, log };
+}
+
 /** Завершить тренировку за сегодня. */
 export function finishWorkout(db: DB, today: string): DB {
   const next = withTodayEntry(db, today, (entry) => {

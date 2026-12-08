@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import type { ExerciseSlot, LogEntry, Settings } from '../../types';
 import { suggest } from '../../domain/progression';
 import { warmupSets, plateCalculator } from '../../domain/plates';
@@ -56,6 +56,29 @@ export function ExerciseSheet({
   const hist = recentResults(log, exercise.n, 4);
   const series = exerciseSeries(log, exercise.n, 12);
   const bestE1rm = series.reduce((a, s) => Math.max(a, s.e1rm), 0);
+
+  // PERF-1: заметка коммитится по blur/закрытию листа, а не на каждый символ:
+  // каждая запись в базу — полная сериализация localStorage и авто-снимков.
+  const [noteDraft, setNoteDraft] = useState(note ?? '');
+  const draftRef = useRef(note ?? '');
+  const savedRef = useRef(note ?? '');
+  useEffect(() => {
+    draftRef.current = note ?? '';
+    savedRef.current = note ?? '';
+    setNoteDraft(note ?? '');
+  }, [note]);
+  const commitNote = () => {
+    if (draftRef.current === savedRef.current) return;
+    savedRef.current = draftRef.current;
+    onNote(draftRef.current);
+  };
+  useEffect(
+    () => () => {
+      // Закрытие листа без blur не должно терять набранный текст.
+      if (draftRef.current !== savedRef.current) onNote(draftRef.current);
+    },
+    [],
+  );
 
   // Отдельный таймер разминки: не смешивается с таймером отдыха рабочих подходов.
   const [warmLeft, setWarmLeft] = useState<number | null>(null);
@@ -196,8 +219,12 @@ export function ExerciseSheet({
           class="note-input"
           rows={2}
           placeholder={t('ex.notePlaceholder')}
-          value={note ?? ''}
-          onInput={(ev) => onNote((ev.target as HTMLTextAreaElement).value)}
+          value={noteDraft}
+          onInput={(ev) => {
+            draftRef.current = (ev.target as HTMLTextAreaElement).value;
+            setNoteDraft(draftRef.current);
+          }}
+          onBlur={commitNote}
         />
       </label>
 

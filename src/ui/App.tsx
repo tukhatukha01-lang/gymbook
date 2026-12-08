@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { loadDB, saveDB, defaultDB, DBKEY, type RecoveryInfo } from '../data/db';
-import { autoSnapshot, listSnapshots } from '../data/snapshots';
+import { loadDB, saveDB, defaultDB, parseStoredDB, DBKEY, type RecoveryInfo } from '../data/db';
+import { autoSnapshot, listSnapshots, pruneSnapshots } from '../data/snapshots';
 import { initInstallPrompt } from './installPrompt';
 import { todayKey, isoDayKey } from '../domain/dates';
 import type { DB } from '../types';
@@ -66,16 +66,39 @@ export function App() {
 
   // Авто-снимок базы раз в день: страховка от случайной потери данных (боль конкурентов).
   // При recovery не делаем снимок дефолтной базы — сначала пусть пользователь решит судьбу данных.
+  // PERF-1: проверяем день один раз, а не на каждое изменение базы — иначе каждый символ
+  // заметки парсит и перезаписывает три снимка (десятки миллисекунд на главном потоке).
+  const snapDayRef = useRef<string | null>(null);
   useEffect(() => {
     if (recovery) return;
+    let today: string;
     try {
-      const today = todayKey();
-      // B-12: снимок хранит UTC-строку, «сегодня» — локальная дата; сравниваем по локали.
+      today = todayKey();
+    } catch {
+      return;
+    }
+    if (snapDayRef.current === today) return;
+    try {
       if (!listSnapshots().some((s) => isoDayKey(s.at) === today)) autoSnapshot(db);
+      snapDayRef.current = today;
     } catch {
       /* снимки не критичны */
     }
   }, [db, recovery]);
+
+  // DATA-7: вторая вкладка того же профиля не должна молча перетирать данные.
+  // Слушаем запись в общий ключ и подхватываем чужую версию (без recovery-подмены).
+  useEffect(() => {
+    const onStorage = (ev: StorageEvent) => {
+      if (ev.key !== DBKEY) return;
+      const res = parseStoredDB(ev.newValue);
+      if (res.recovery) return; // чужие/битые данные не подменяют текущее состояние
+      dbRef.current = res.db;
+      setDb(res.db);
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
 
   // Пока пользователь не решил, что делать с нечитаемой базой, храним её копию отдельно:
   // даже если основная запись будет перезаписана, сырые данные останутся доступны.
@@ -119,7 +142,17 @@ export function App() {
   };
 
   const setAndSave = (next: DB) => {
-    if (!saveDB(next)) {
+    let ok = saveDB(next);
+    if (!ok) {
+      // DATA-8: квота. Свежая тренировка важнее истории авто-снимков — пробуем освободить место.
+      try {
+        pruneSnapshots(1);
+      } catch {
+        /* ignore */
+      }
+      ok = saveDB(next);
+    }
+    if (!ok) {
       window.alert(t('app.saveFailed'));
       return false;
     }

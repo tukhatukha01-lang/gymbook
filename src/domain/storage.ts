@@ -32,6 +32,35 @@ export function storageReport(db: unknown): StorageReport {
   return { bytes, limit: STORAGE_LIMIT_BYTES, ratio, nearLimit: ratio >= 0.8 };
 }
 
+/** Префикс всех ключей приложения в localStorage. */
+export const USAGE_PREFIX = 'gymbook.';
+
+export interface UsagePiece {
+  key: string;
+  bytes: number;
+}
+
+export interface UsageReport extends StorageReport {
+  pieces: UsagePiece[];
+}
+
+/**
+ * DATA-8: реальный объём приложения — база + авто-снимки + recovery + таймер,
+ * а не только одна запись базы. Считаем в UTF-16 символах (×2 байта), как браузер.
+ */
+export function usageFromEntries(entries: Array<[string, string | null]>): UsageReport {
+  let bytes = 0;
+  const pieces: UsagePiece[] = [];
+  for (const [key, value] of entries) {
+    if (!key.startsWith(USAGE_PREFIX)) continue;
+    const size = (key.length + (value?.length ?? 0)) * 2;
+    bytes += size;
+    pieces.push({ key, bytes: size });
+  }
+  const ratio = Math.min(1, bytes / STORAGE_LIMIT_BYTES);
+  return { bytes, pieces, limit: STORAGE_LIMIT_BYTES, ratio, nearLimit: ratio >= 0.8 };
+}
+
 /** Человекочитаемый размер: «812 КБ» / «1.4 MB» по текущему языку. */
 export function formatBytes(bytes: number): string {
   const en = getLang() === 'en';

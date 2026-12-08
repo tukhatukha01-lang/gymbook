@@ -11,18 +11,18 @@
 | Проверка | Команда | Результат |
 |---|---|---|
 | Типы | `npm run typecheck` | ✅ 0 ошибок |
-| Юнит-тесты | `npm test` | ✅ 35 файлов / **298** |
-| Покрытие | `npm run test:coverage` | ✅ 89.79% stmts / 81.29% branches (порог 85/75) |
-| i18n | `npm run audit:i18n` | ✅ 411 ключей, все используются |
-| Сборка | `npm run build` | ✅ JS 230 494 Б (gzip 65.75 КБ) |
+| Юнит-тесты | `npm test` | ✅ 37 файлов / **310** |
+| Покрытие | `npm run test:coverage` | ✅ 89.51% stmts / 81.06% branches (порог 85/75) |
+| i18n | `npm run audit:i18n` | ✅ 412 ключей, все используются |
+| Сборка | `npm run build` | ✅ JS 231 965 Б (gzip 66.21 КБ) |
 | Статические проверки | `npm run check` | ✅ 25/25 |
-| E2E | `npx playwright test` | ✅ **45/45** |
+| E2E | `npx playwright test` | ✅ **47/47** |
 | UX/a11y | `npm run audit:ux` | ✅ тапы ≥44, контраст AA, DOM 412 |
 | CI | `gh run list` | ✅ зелёный на `a951231` (run 47944808273) |
 
 ## Открытые проблемы
 
-`docs/automation/open-issues.md` — 11 открытых + 4 помечены `fixed_pending_verify`.
+`docs/automation/open-issues.md` — 6 открытых + 10 помечены `fixed_pending_verify`.
 Критичные для следующего спринта: `DATA-7`, `DATA-8`, `IMP-1`, `PERF-1`.
 
 ## Где смотреть детали

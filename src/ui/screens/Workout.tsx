@@ -13,10 +13,10 @@ import { isRecord, sessionSummary } from '../../domain/stats';
 import { primeAudio, beep } from '../feedback';
 import { fmt, fmtWeight } from '../../format';
 import { t, locale } from '../../i18n';
-import { finishWorkout, setActiveDay, removeWorkoutItem, setExerciseNote, setSwap, setRir, addWorkoutSet, updateWorkoutSet, removeWorkoutSet } from '../../data/workout';
+import { finishWorkout, setActiveDay, removeWorkoutItem, restoreWorkoutItem, setExerciseNote, setSwap, setRir, addWorkoutSet, updateWorkoutSet, removeWorkoutSet } from '../../data/workout';
 import { applySwap, swapKey, alternatives } from '../../domain/swap';
 import { LIB } from '../../data/programs';
-import type { DB, ExerciseSlot } from '../../types';
+import type { ExerciseSlot, LogItem } from '../../types';
 
 const REST_KEY = 'gymbook.rest';
 
@@ -47,7 +47,9 @@ export function Workout() {
   const [sheetEx, setSheetEx] = useState<ExerciseSlot | null>(null);
   const [sheetBaseKey, setSheetBaseKey] = useState<string | null>(null);
   const [whyOpen, setWhyOpen] = useState<string | null>(null);
-  const [undo, setUndo] = useState<{ db: DB; name: string } | null>(null);
+  // UNDO-1: запоминаем только удалённый элемент, а не всю базу — иначе «Вернуть»
+  // откатывает и посторонние правки за последние секунды.
+  const [undo, setUndo] = useState<{ item: LogItem; name: string } | null>(null);
   const today = todayKey();
 
   // Сохраняем/чистим таймер отдыха между перезагрузками.
@@ -191,9 +193,11 @@ export function Workout() {
 
   const onRemove = (ex: ExerciseSlot, k: string) => {
     // Без confirm(): удаляем сразу и даём 6 секунд на «Вернуть» (UX-отчёт: модалки рвут ритм).
-    const snapshot = db;
+    const entry = db.log.find((h) => h.d === today);
+    const item = entry ? findItem(entry, k, ex.n, day.n) : null;
+    if (!item) return;
     update((d) => removeWorkoutItem(d, today, k, ex.n, day.n));
-    setUndo({ db: snapshot, name: ex.n });
+    setUndo({ item, name: ex.n });
   };
 
   return (
@@ -430,7 +434,7 @@ export function Workout() {
           <button
             class="link"
             onClick={() => {
-              update(() => undo.db);
+              update((d) => restoreWorkoutItem(d, today, undo.item));
               setUndo(null);
             }}
           >

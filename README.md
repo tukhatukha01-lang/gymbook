@@ -35,7 +35,7 @@ gymbook/
 │  │                        #   workout, snapshots (авто-снимки), backup
 │  ├─ ui/                   #   компоненты и экраны (App, Home, Workout, Programs, Nutrition, Progress)
 │  └─ styles/               #   tokens.css + app.css
-├─ tests/                   # 298 юнит-тестов Vitest (лог, бэкап, схема, i18n, хранилище, прогрессия)
+├─ tests/                   # 310 юнит-тестов Vitest (лог, бэкап, схема, i18n, хранилище, прогрессия)
 ├─ e2e/                     # Playwright: быстрый лог, бэкап, UX/офлайн, RU/EN, правила, данные РФ
 ├─ scripts/                 # serve.js, check.js, audit-ux.mjs, screenshots.mjs,
 │                           # smoke-prod.mjs, deploy-pages.ps1, fetch-exercises.mjs

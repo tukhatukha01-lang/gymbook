@@ -6,7 +6,8 @@ import { buildBackup, parseBackup, mergeDB } from '../../data/backup';
 import { defaultDB } from '../../data/db';
 import { autoSnapshot, listSnapshots, type Snapshot } from '../../data/snapshots';
 import { SCHEMA_VERSION, type BackupError } from '../../domain/backup';
-import { storageReport, formatBytes } from '../../domain/storage';
+import { formatBytes } from '../../domain/storage';
+import { usageReport } from '../../data/usage';
 import { logToCsv } from '../../domain/csv';
 import { todayKey } from '../../domain/dates';
 import { t, locale, LANG_LABEL, getLang, type Lang, type TKey } from '../../i18n';
@@ -149,7 +150,8 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
     ? new Date(db.lastBackupAt + 'T12:00:00').toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' })
     : t('settings.never');
 
-  const storage = storageReport(db);
+  // DATA-8: показываем суммарный объём (база + снимки + recovery), а не одну запись.
+  const usage = usageReport();
   const lang: Lang = getLang();
   const hintLevel = db.settings.hintLevel ?? (db.settings.showHint === 0 ? 'off' : 'short');
 
@@ -334,14 +336,19 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
           {t('settings.about.text')}
         </p>
         <div class="caption" style="margin-bottom:6px">
-          {t('settings.about.version', { version: '2.0', schema: SCHEMA_VERSION })}
+          {t('settings.about.version', { version: '2.1', schema: SCHEMA_VERSION })}
         </div>
         <div class="caption" style="margin-bottom:6px">
           {t('settings.dataSources')}
         </div>
-        <div class="caption" style="margin-bottom:12px">
-          {t('settings.storage', { used: formatBytes(storage.bytes), limit: formatBytes(storage.limit) })}
+        <div class="caption" style={usage.nearLimit ? 'margin-bottom:4px;color:var(--err-text)' : 'margin-bottom:12px'}>
+          {t('settings.storage', { used: formatBytes(usage.bytes), limit: formatBytes(usage.limit) })}
         </div>
+        {usage.nearLimit && (
+          <div class="caption" style="margin-bottom:12px;color:var(--err-text)">
+            {t('settings.storageNear')}
+          </div>
+        )}
 
         <button class="btn red block" onClick={reset}>
           {t('settings.reset')}
