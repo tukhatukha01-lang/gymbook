@@ -1,6 +1,6 @@
 # Актуальное состояние QA (канонический отчёт)
 
-**Обновлён:** 09.12.2026 · **HEAD:** `98d2d64` · **Ветка:** `main` · **Live:** `assets/index-CHYGDLeU.js` (asset match OK)
+**Обновлён:** 09.12.2026 · **HEAD:** `f22bdeb` · **Ветка:** `main` · **Live:** `assets/index-CqS_5JGu.js` (после деплоя; проверить asset match)
 
 Это единственный актуальный отчёт о состоянии. Остальные файлы в `docs/qa/` — исторические
 артефакты прошлых этапов: их числа (243/26, 293/45, 296/39) относились к своим коммитам и
@@ -11,18 +11,18 @@
 | Проверка | Команда | Результат |
 |---|---|---|
 | Типы | `npm run typecheck` | ✅ 0 ошибок |
-| Юнит-тесты | `npm test` | ✅ 37 файлов / **310** |
-| Покрытие | `npm run test:coverage` | ✅ 89.43% stmts / 81.06% branches (порог 85/75) |
+| Юнит-тесты | `npm test` | ✅ 38 файлов / **315** |
+| Покрытие | `npm run test:coverage` | ✅ 89.31% stmts / 81.39% branches (порог 85/75) |
 | i18n | `npm run audit:i18n` | ✅ 412 ключей, все используются |
-| Сборка | `npm run build` | ✅ JS ~232 КБ (gzip ~66 КБ) |
+| Сборка | `npm run build` | ✅ `index-CqS_5JGu.js` 234.53 кБ (gzip 67.13) |
 | Статические проверки | `npm run check` | ✅ 25/25 |
-| E2E | `npx playwright test` | ✅ **49/49** |
+| E2E | `npx playwright test` | ✅ **54/54** |
 | UX/a11y | `npm run audit:ux` | ✅ тапы ≥44, контраст AA, DOM 412 |
-| CI | `gh run list` | ✅ зелёный на `1d152d5` (run 48167636353) |
+| CI | `gh run list` | ⏳ прогон на `f22bdeb` — проверить после push |
 
 ## Открытые проблемы
 
-`docs/automation/open-issues.md` — 0 открытых + 15 помечены `fixed_pending_verify` (ждут приёмки человеком).
+`docs/automation/open-issues.md` — 0 открытых + 15 `fixed_pending_verify`; независимое ревью спринтов 1–2 (домен + QA) проведено, находки закрыты — [ответ на ревью](review-sprint1-2-response.md).
 Критичные для следующего спринта: `DATA-7`, `DATA-8`, `IMP-1`, `PERF-1`.
 
 ## Где смотреть детали
