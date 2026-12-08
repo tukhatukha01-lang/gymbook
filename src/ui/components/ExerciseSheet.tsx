@@ -8,6 +8,36 @@ import { locale, t, type TKey } from '../../i18n';
 import { beep } from '../feedback';
 import { SheetHandle } from './SheetHandle';
 
+/** QA-04: черновик заметки в sessionStorage — дёшево (десятки байт) и переживает reload. */
+const NOTE_DRAFT_KEY = 'gymbook.noteDraft';
+
+function readNoteDraft(exerciseName: string): string | null {
+  try {
+    const raw = sessionStorage.getItem(NOTE_DRAFT_KEY);
+    if (!raw) return null;
+    const v = JSON.parse(raw) as { n?: string; t?: string };
+    return v && v.n === exerciseName && typeof v.t === 'string' ? v.t : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeNoteDraft(exerciseName: string, text: string): void {
+  try {
+    sessionStorage.setItem(NOTE_DRAFT_KEY, JSON.stringify({ n: exerciseName, t: text }));
+  } catch {
+    /* нет места/доступа — черновик не критичен, база всё равно получит текст по blur */
+  }
+}
+
+function clearNoteDraft(): void {
+  try {
+    sessionStorage.removeItem(NOTE_DRAFT_KEY);
+  } catch {
+    /* ignore */
+  }
+}
+
 /** Подписи снарядов: ключи i18n для известных eq, иначе — сырое значение. */
 const EQ_KEY: Record<string, TKey> = {
   bar: 'eq.bar',
@@ -57,16 +87,19 @@ export function ExerciseSheet({
   const series = exerciseSeries(log, exercise.n, 12);
   const bestE1rm = series.reduce((a, s) => Math.max(a, s.e1rm), 0);
 
-  // PERF-1: заметка не пишется в базу на каждый символ. Коммит — по паузе (500 мс),
-  // по blur и гарантированно при закрытии листа: каждая запись = сериализация базы.
-  const [noteDraft, setNoteDraft] = useState(note ?? '');
-  const draftRef = useRef(note ?? '');
+  // PERF-1/QA-04: заметка не пишется в базу на каждый символ (каждая запись = сериализация
+  // всей базы). Ввод складывается в sessionStorage-черновик — он переживает reload и смену
+  // вкладки, а в базу текст уходит по паузе 500 мс, по blur и при закрытии листа.
+  const draftText = readNoteDraft(exercise.n) ?? note ?? '';
+  const [noteDraft, setNoteDraft] = useState(draftText);
+  const draftRef = useRef(draftText);
   const savedRef = useRef(note ?? '');
   const noteTimer = useRef<number | null>(null);
   useEffect(() => {
-    draftRef.current = note ?? '';
+    const restored = readNoteDraft(exercise.n) ?? note ?? '';
+    draftRef.current = restored;
     savedRef.current = note ?? '';
-    setNoteDraft(note ?? '');
+    setNoteDraft(restored);
     // Синхронизируем черновик только при смене упражнения: иначе ответ родителя на
     // собственный коммит затирал бы символы, набранные в момент дебаунса.
   }, [exercise.n]);
@@ -78,6 +111,7 @@ export function ExerciseSheet({
     if (draftRef.current === savedRef.current) return;
     savedRef.current = draftRef.current;
     onNote(draftRef.current);
+    clearNoteDraft();
   };
   useEffect(
     () => () => {
@@ -256,6 +290,8 @@ export function ExerciseSheet({
           onInput={(ev) => {
             draftRef.current = (ev.target as HTMLTextAreaElement).value;
             setNoteDraft(draftRef.current);
+            // QA-04: черновик в sessionStorage — reload в окне дебаунса не теряет текст.
+            writeNoteDraft(exercise.n, draftRef.current);
             // Пауза в наборе = одна запись; закрытие/blur коммитят немедленно.
             if (noteTimer.current != null) clearTimeout(noteTimer.current);
             noteTimer.current = window.setTimeout(() => {
