@@ -94,6 +94,8 @@ npm run audit:ux      # аудит размеров тапов и контрас
 - Аудит i18n: `npm run audit:i18n` (неиспользуемые ключи — ошибка).
 - Соответствие ТЗ «быстрее, надёжнее, приватнее» и остаток работ: [docs/audit/tz-compliance.md](docs/audit/tz-compliance.md);
   аудит состояния 2.2 и план спринтов: [docs/audit/gymbook-2.2-audit.md](docs/audit/gymbook-2.2-audit.md).
+- Актуальный статус QA (ворота, цифры, SHA): [docs/qa/current.md](docs/qa/current.md);
+  реестр открытых задач: [docs/automation/open-issues.md](docs/automation/open-issues.md).
 
 ## Производительность и доступность (Stage 2 аудита 2.1)
 
@@ -279,10 +281,10 @@ npm run deploy        # build → public/ → ветка gh-pages
 
 ## CI
 
-Готовый конвейер лежит в `docs/ci.yml` (`check` + `typecheck` + `test`). Чтобы включить,
-перенесите в `.github/workflows/ci.yml` и запушьте — для этого токену нужен scope
-`workflow` (`gh auth refresh -h github.com -s workflow`).
+Конвейер в `.github/workflows/ci.yml` включён и зелёный на `main`: typecheck → unit →
+i18n → coverage-gate → build+check → e2e → UX/a11y; при падении поднимаются артефакты
+Playwright. Историю прогонов — `gh run list`, текущий статус — `docs/qa/current.md`.
 
 ## Версия
 
-`2.0.0`. При изменении исходников пересобирайте `npm run build`; версия в `package.json`.
+`2.1.0`. При изменении исходников пересобирайте `npm run build`; версия в `package.json`.

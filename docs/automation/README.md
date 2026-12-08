@@ -1,19 +1,32 @@
 # Автоматизация разработки GymBook
 
-Система фоновых проверок в DeepSeek Harness. Каждый запуск — **отдельная сессия**, которая
-поднимает специализированного субагента, читает историю прошлых запусков и пишет
-структурированный отчёт. Никаких изменений исходников, git push и deploy автоматизации
-не делают.
+Фоновые проверки в DeepSeek Harness. Каждый запуск — отдельная сессия, которая читает
+историю прошлых запусков и пишет структурированный отчёт. Автоматизации **не меняют
+исходники**, не коммитят, не пушат и не деплоят.
 
-## Расписание и исполнители
+## Статус: расписания не созданы
 
-| # | Задача | Расписание (Europe/Moscow) | Исполнитель (субагент) | Отчёт |
+На 08.12.2026 в профиле `desktop` **нет ни одной созданной задачи** (`schedule_list`
+возвращает пустой список). Ниже — готовые спецификации: создаются только по явному
+запросу владельца, по одной или все сразу.
+
+Ранее в этом файле стояло «расписание уже работает» с ID задачи — это было неверно:
+документ описывал план, а не установленное состояние.
+
+## Готовые задачи
+
+| # | Задача | RRULE (Europe/Moscow) | Что проверяет | Отчёт |
 |---|---|---|---|---|
-| 1 | Daily Quality Check | ежедневно 09:00 | `quality-auditor` | `docs/automation/daily-quality/` |
-| 2 | Weekly Performance Audit | понедельник 10:00 | `perf-auditor` | `docs/automation/weekly-performance/` |
-| 3 | Weekly Security Review | среда 10:00 | `security-reviewer` | `docs/automation/weekly-security/` |
-| 4 | Monthly Backup Compatibility Test | 1-е число 10:00 | `backup-tester` | `docs/automation/monthly-backup/` |
-| 5 | Release Quality Gate | вручную (пауза + активация/запрос) | `release-manager` | `docs/automation/release-gate/` |
+| 1 | Daily Quality Check | `DTSTART;TZID=Europe/Moscow:20261209T090000` + `FREQ=DAILY` | typecheck, unit, build+check, i18n, короткий e2e | `docs/automation/daily-quality/YYYY-MM-DD.md` |
+| 2 | Weekly Performance Audit | `FREQ=WEEKLY;BYDAY=MO`, 10:00 | размер JS/CSS, DCL, DOM-бюджеты, `localStorage` | `docs/automation/weekly-performance/` |
+| 3 | Weekly Security Review | `FREQ=WEEKLY;BYDAY=WE`, 10:00 | CSP, импорт JSON, зависимости, внешние запросы, SW | `docs/automation/weekly-security/` |
+| 4 | Monthly Backup Compatibility | `FREQ=MONTHLY;BYMONTHDAY=1`, 10:00 | round-trip бэкапов v1..v6, merge/replace, восстановление | `docs/automation/monthly-backup/` |
+| 5 | Weekly Change Review | `FREQ=WEEKLY;BYDAY=FR`, 10:00 | `git log/diff` с прошлого запуска, регрессии, быстрые гейты | `docs/automation/change-review.md` |
+| 6 | Release Quality Gate | `FREQ=DAILY;COUNT=1` + пауза, запуск вручную | полный чек-лист релиза на конкретном SHA | `docs/automation/release-gate/` |
+
+Отправка — в **отдельную** сессию (`new_once`), а не в текущий диалог: так отчёты не
+засоряют рабочую переписку. Предупреждения о критическом — в `open-issues.md`, а не
+push-уведомлением.
 
 ## Формат отчёта (обязателен)
 
@@ -21,6 +34,7 @@
 # <Задача> — YYYY-MM-DD
 ## Сводка
 - статус: OK | WARN | CRITICAL
+- commit: <SHA>
 - проверено: ...
 - найдено: blocker N / major N / minor N
 ## Критические проблемы
@@ -32,32 +46,20 @@
 - сравнение с прошлым запуском, что стало хуже/лучше
 ```
 
-## Общие правила (для всех запусков)
+## Общие правила
 
-- **Не менять исходники**: `src/**` только читать. Разрешено писать только в `docs/automation/**`.
+- **Не менять исходники**: `src/**` только читать. Писать можно только в
+  `docs/automation/**` и `docs/qa/**`.
+- **Фиксировать commit SHA** в каждом отчёте; без SHA отчёт считается недействительным.
 - **Никаких git push/deploy** и коммитов.
 - **Не отправлять пользовательские данные наружу**: никаких сетевых вызовов с содержимым
-  `localStorage`/логов; внешние источники допустимы только для публичной документации.
-- **Не дублировать открытые задачи**: перед добавлением сверять `docs/automation/open-issues.md`;
-  уже известная проблема — обновить статус/повторяемость, а не заводить новую.
-- **История**: перед запуском прочитать `latest.md` и последний отчёт этой задачи; указать динамику.
-- **Критическое** — выносить в начало отчёта и в сводку; blocker = потеря данных, неверные
-  расчёты КБЖУ/веса, невозможность записать тренировку, утечка данных.
+  `localStorage`/логов.
+- **Не дублировать открытые задачи**: сверять `docs/automation/open-issues.md`; известная
+  проблема — обновить статус/повторяемость, а не заводить новую строку.
+- **История**: перед запуском прочитать `latest.md` и последний отчёт этой задачи.
+- **Blocker** = потеря данных, неверные КБЖУ/вес, невозможность записать тренировку, утечка.
 
 ## Открытые задачи
 
-`docs/automation/open-issues.md` — единый реестр. ID формата `AREA-<число>` (напр. `LOG-7`).
-Закрытие — вручную человеком (или Release Gate помечает проверенным).
-
-## Ограничение Harness
-
-DSH поддерживает расписания (`schedule_*`), но не «ручную кнопку запуска». Release Quality Gate
-создан как **приостановленная задача**: запуск — по просьбе «запусти Release Quality Gate»
-(активировать/выполнить чек-лист можно вручную или через `schedule_edit`).
-
-## Weekly Change Review (добавлено 07.12.2026)
-- Расписание: пятница 10:00 (Europe/Moscow), `schedule-a491f432-ad16-4e16-b376-7df591ce3552`.
-- Что делает: читает `latest.md`/`open-issues.md`, собирает `git log/diff` с прошлого запуска,
-  прогоняет быстрые гейты (`tsc`, `vitest`, `audit:i18n`, `audit-ux`), проверяет регрессии бэкапов
-  и посерийного лога, пишет `docs/automation/change-review.md`, обновляет `latest.md`/`open-issues.md`.
-- Режим: только анализ; без правок `src`, без push и деплоя, без отправки данных наружу.
+`docs/automation/open-issues.md` — единый реестр, ID вида `DATA-7`. Закрывает человек;
+Release Gate может помечать `fixed_pending_verify`.

@@ -116,7 +116,9 @@ output directory — `public`.
 (репозиторий `tukhatukha01-lang/gymbook`, ветка `gh-pages`).
 
 Сайт публикуется из ветки `gh-pages`: в ней лежит содержимое `public/` в корне.
-Actions не используются, поэтому токену не нужен scope `workflow`.
+GitHub Actions используются: `.github/workflows/ci.yml` гоняет проверки на `main` и на PR
+(для его изменения токену нужен scope `workflow`). Сам деплой — по-прежнему вручную через
+`npm run deploy`: CI не публикует сайт.
 
 ```powershell
 cd C:\Users\tukha\gymbook
