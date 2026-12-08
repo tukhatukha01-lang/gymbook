@@ -32,13 +32,26 @@ export function fromFood(name: string, grams: number, per100: { k: number; p: nu
   return { n: name, g, k, p, f, c };
 }
 
-/** Начать программу: ставим программу, обнуляем неделю и активный день. */
+/** Начать новую программу: ставим программу, обнуляем неделю и активный день. */
 export function applyProgram(db: DB, program: Program): DB {
   return {
     ...db,
     program,
     progStart: todayKey(),
     activeDay: 0,
+    onb: { ...db.onb, prog: 1 },
+  };
+}
+
+/**
+ * PROG-1: правка текущей программы. Неделя, активный день и id сохраняются —
+ * иначе правка одного упражнения обнуляет прогресс, разгрузку и тег «активна».
+ */
+export function updateProgram(db: DB, program: Program): DB {
+  return {
+    ...db,
+    // id текущей программы — источник истины (пусто остаётся пусто), иначе тег «активна» теряется.
+    program: { ...program, id: db.program.id },
     onb: { ...db.onb, prog: 1 },
   };
 }

@@ -9,9 +9,10 @@ import { componentsRu, componentsEn } from './frag-components';
 
 export type Lang = 'ru' | 'en';
 
-const RU: Record<string, string> = { ...coreRu, ...screensARu, ...screensBRu, ...componentsRu };
-const EN: Record<string, string> = { ...coreEn, ...screensAEn, ...screensBEn, ...componentsEn };
+const RU = { ...coreRu, ...screensARu, ...screensBRu, ...componentsRu };
+const EN = { ...coreEn, ...screensAEn, ...screensBEn, ...componentsEn };
 
+/** TYPE-1: ключи — литеральный union словаря, а не string: опечатка ловится typecheck. */
 export type TKey = keyof typeof RU;
 
 const DICTS: Record<Lang, Record<string, string>> = { ru: RU, en: EN };

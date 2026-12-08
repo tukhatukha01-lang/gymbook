@@ -1,6 +1,6 @@
 // Ядро: общие строки, настройки, экран тренировки, сообщения домена (ошибки/подсказки).
 
-export const coreRu: Record<string, string> = {
+export const coreRu = {
   // --- приложение ---
   'app.offline': '📴 Офлайн · данные сохраняются на устройстве',
   'app.saveFailed':
@@ -192,7 +192,7 @@ export const coreRu: Record<string, string> = {
   'plate.leading': 'подводящий',
 };
 
-export const coreEn: Record<string, string> = {
+export const coreEn = {
   // --- app ---
   'app.offline': '📴 Offline · data stays on this device',
   'app.saveFailed':

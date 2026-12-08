@@ -1,7 +1,7 @@
 // Экраны: Анкета (Quiz), Конструктор (Builder), Каталог упражнений, Внешние программы.
 // Ключи вида `quiz.*`, `builder.*`, `catalog.*`, `ext.*`.
 
-export const screensBRu: Record<string, string> = {
+export const screensBRu = {
   // Анкета (Quiz)
   'quiz.title': '📋 Анкета — подберём программу',
   'quiz.sex': 'Пол',
@@ -86,7 +86,7 @@ export const screensBRu: Record<string, string> = {
   'ext.copy': 'Скопировать в мои',
 };
 
-export const screensBEn: Record<string, string> = {
+export const screensBEn = {
   // Quiz
   'quiz.title': "📋 Questionnaire — let's pick a program",
   'quiz.sex': 'Sex',

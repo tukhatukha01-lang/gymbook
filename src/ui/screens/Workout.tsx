@@ -1,16 +1,15 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useMemo, useState } from 'preact/hooks';
 import { useApp } from '../store';
-import { RestTimer } from '../components/RestTimer';
 import { BottomSheet } from '../components/BottomSheet';
 import { ExerciseSheet } from '../components/ExerciseSheet';
 import { todayKey } from '../../domain/dates';
 import { weekNo, workoutSlotKey, findItem } from '../../domain/workout';
-import { suggest, prefill } from '../../domain/progression';
+import { suggest, prefill, type Prefill, type Suggestion } from '../../domain/progression';
 import { itemSets, MAX_WEIGHT, MAX_REPS } from '../../domain/sets';
 import { DecimalInput } from '../components/DecimalInput';
 import { restForExercise } from '../../domain/rest';
 import { isRecord, sessionSummary } from '../../domain/stats';
-import { primeAudio, beep } from '../feedback';
+import { primeAudio } from '../feedback';
 import { fmt, fmtWeight } from '../../format';
 import { t, locale } from '../../i18n';
 import { finishWorkout, setActiveDay, removeWorkoutItem, restoreWorkoutItem, setExerciseNote, setSwap, setRir, addWorkoutSet, updateWorkoutSet, removeWorkoutSet } from '../../data/workout';
@@ -18,32 +17,8 @@ import { applySwap, swapKey, alternatives } from '../../domain/swap';
 import { LIB } from '../../data/programs';
 import type { ExerciseSlot, LogItem } from '../../types';
 
-const REST_KEY = 'gymbook.rest';
-
-/** Таймер отдыха переживает перезагрузку страницы (UX-отчёт: люди обновляют PWA в зале). */
-function loadRestUntil(): number | null {
-  try {
-    const v = Number(localStorage.getItem(REST_KEY));
-    return Number.isFinite(v) && v > Date.now() ? v : null;
-  } catch {
-    return null;
-  }
-}
-
 export function Workout() {
-  const { db, update } = useApp();
-  const [restUntil, setRestUntil] = useState<number | null>(loadRestUntil);
-  // Синхронно сохраняем таймер: если сразу перезагрузить страницу, useEffect может не успеть.
-  const persistRest = (until: number | null) => {
-    setRestUntil(until);
-    try {
-      if (until == null) localStorage.removeItem(REST_KEY);
-      else localStorage.setItem(REST_KEY, String(until));
-    } catch {
-      /* ignore */
-    }
-  };
-  const [restDone, setRestDone] = useState(false);
+  const { db, update, rest } = useApp();
   const [sheetEx, setSheetEx] = useState<ExerciseSlot | null>(null);
   const [sheetBaseKey, setSheetBaseKey] = useState<string | null>(null);
   const [whyOpen, setWhyOpen] = useState<string | null>(null);
@@ -51,16 +26,6 @@ export function Workout() {
   // откатывает и посторонние правки за последние секунды.
   const [undo, setUndo] = useState<{ item: LogItem; name: string } | null>(null);
   const today = todayKey();
-
-  // Сохраняем/чистим таймер отдыха между перезагрузками.
-  useEffect(() => {
-    try {
-      if (restUntil == null) localStorage.removeItem(REST_KEY);
-      else localStorage.setItem(REST_KEY, String(restUntil));
-    } catch {
-      /* ignore */
-    }
-  }, [restUntil]);
 
   // Undo-тост живёт 6 секунд.
   useEffect(() => {
@@ -107,23 +72,41 @@ export function Workout() {
   const entry = db.log.find((h) => h.d === today);
   const week = weekNo(db.progStart);
 
-  // Окончание отдыха — один timeout вместо интервала: Workout не перерисовывается каждые 250 мс.
-  useEffect(() => {
-    if (restUntil == null) return;
-    const ms = Math.max(0, restUntil - Date.now());
-    const id = setTimeout(() => {
-      persistRest(null);
-      setRestDone(true);
-      try {
-        if (navigator.vibrate) navigator.vibrate([150, 80, 150]);
-      } catch {
-        /* ignore */
+  // PERF-2: слоты и подсказки пересчитываются только при смене программы/замен/лога,
+  // а не на каждый тик таймера или символ в поле (скан истории на строку — дорого).
+  const rows = useMemo(() => {
+    if (!day) return [];
+    const keyOf = (e: ExerciseSlot, ei: number) => workoutSlotKey(pr.name, activeDay, day.n, e.n, ei);
+    return day.ex.map((e, ei) => {
+      const baseK = keyOf(e, ei);
+      const swapName = db.swaps?.[baseK];
+      const picked = swapName ? LIB.find((x) => x.n === swapName) : undefined;
+      const ex = picked ? applySwap(e, picked) : e;
+      const k = swapKey(baseK, picked?.n);
+      return { ex, baseK, k, swapped: !!picked };
+    });
+  }, [day, db.swaps, pr.name, activeDay]);
+
+  const hints = useMemo(() => {
+    const map = new Map<string, { pre: Prefill; sg: Suggestion }>();
+    for (const r of rows) map.set(r.k, { pre: prefill(r.ex, db.log), sg: suggest(r.ex, db.log, db.settings, week) });
+    return map;
+  }, [rows, db.log, db.settings, week]);
+
+  // PR-бейджи: рекорды считаем один раз на изменение лога, а не для каждого подхода в рендере.
+  const recordKeys = useMemo(() => {
+    const set = new Set<string>();
+    if (!entry || !day) return set;
+    for (const r of rows) {
+      const it = findItem(entry, r.k, r.ex.n, day.n);
+      for (const st of itemSets(it)) {
+        const w = +st.w;
+        const reps = +st.r;
+        if (w > 0 && isRecord(db.log, r.ex.n, w, reps, today)) set.add(r.k + '|' + w + '|' + reps);
       }
-      if (db.settings.beep !== 0) beep();
-      setTimeout(() => setRestDone(false), 4000);
-    }, ms);
-    return () => clearTimeout(id);
-  }, [restUntil, db.settings.beep]);
+    }
+    return set;
+  }, [rows, entry, db.log, today, day]);
 
   if (!days.length || !day) {
     return (
@@ -139,16 +122,6 @@ export function Workout() {
   }
 
   const keyOf = (e: ExerciseSlot, ei: number) => workoutSlotKey(pr.name, activeDay, day.n, e.n, ei);
-
-  // Эффективные слоты: замены «на сегодня» (G8) меняют упражнение, но не программу.
-  const rows = day.ex.map((e, ei) => {
-    const baseK = keyOf(e, ei);
-    const swapName = db.swaps?.[baseK];
-    const picked = swapName ? LIB.find((x) => x.n === swapName) : undefined;
-    const ex = picked ? applySwap(e, picked) : e;
-    const k = swapKey(baseK, picked?.n);
-    return { ex, baseK, k, swapped: !!picked };
-  });
 
   const doneCount = rows.filter(({ ex, k }) => {
     const it = findItem(entry, k, ex.n, day.n);
@@ -176,9 +149,8 @@ export function Workout() {
     if (finished) return; // DATA-4: завершённую тренировку не меняем
     primeAudio(); // разрешаем звук после жеста пользователя
     update((d) => addWorkoutSet(d, today, k, ex.n, day.n, { w, r }));
-    const rest = restForExercise(db.settings, ex.n);
-    setRestDone(false);
-    persistRest(rest > 0 ? Date.now() + rest * 1000 : null);
+    // Таймер отдыха — приложенческий (App): переживает смену вкладки (TIMER-1).
+    rest.start(restForExercise(db.settings, ex.n));
   };
 
   const editSet = (ex: ExerciseSlot, k: string, index: number, patch: { w?: number; r?: number }) => {
@@ -230,14 +202,15 @@ export function Workout() {
 
                 {rows.map(({ ex, baseK, k, swapped }) => {
           const it = findItem(entry, k, ex.n, day.n);
-          const pre = prefill(ex, db.log);
-          const sg = suggest(ex, db.log, db.settings, week);
+          const hint = hints.get(k);
+          const pre = hint ? hint.pre : prefill(ex, db.log);
+          const sg = hint ? hint.sg : suggest(ex, db.log, db.settings, week);
           const sets = itemSets(it);
           const last = sets.length ? sets[sets.length - 1] : null;
           const curW = last ? +last.w : pre.w;
           const curR = last ? +last.r : pre.r;
           const done = !!(it && it.done);
-          const hasPr = sets.some((set) => +set.w > 0 && isRecord(db.log, ex.n, +set.w, +set.r, today));
+          const hasPr = sets.some((set) => +set.w > 0 && recordKeys.has(k + '|' + +set.w + '|' + +set.r));
           const canApplySg = sg.w !== curW || sg.r !== curR;
           const dateStr = pre.d ? new Date(pre.d + 'T12:00:00').toLocaleDateString(locale(), { day: 'numeric', month: 'short' }) : '';
           return (
@@ -416,17 +389,7 @@ export function Workout() {
         </div>
       )}
 
-      <RestTimer
-        until={restUntil}
-        onAdd={(sec) => persistRest((restUntil ?? Date.now()) + sec * 1000)}
-        onStop={() => persistRest(null)}
-      />
-      {restDone && (
-        <div class="restdone" role="status" aria-live="assertive">
-          {t('workout.restDone')}
-        </div>
-      )}
-      {(restUntil != null || restDone) && <div class="rest-spacer" aria-hidden="true" />}
+      {(rest.restUntil != null || rest.restDone) && <div class="rest-spacer" aria-hidden="true" />}
 
       {undo && (
         <div class="undo-toast" role="status" aria-live="polite">

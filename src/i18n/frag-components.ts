@@ -1,7 +1,7 @@
 // Компоненты: TopBar, BottomNav, BottomSheet, ExerciseSheet, FoodPicker, TextFoodSheet, RestTimer, Segmented, Ring.
 // Ключи вида `top.*`, `nav.*`, `sheet.*`, `ex.*`, `picker.*`, `textfood.*`, `timer.*`, `seg.*`, `ring.*`.
 
-export const componentsRu: Record<string, string> = {
+export const componentsRu = {
   // TopBar
   'top.toggleTheme': 'Переключить тему',
   'top.themeTitle': 'Тема оформления',
@@ -82,7 +82,7 @@ export const componentsRu: Record<string, string> = {
   'ex.rmTable': 'Расчётный вес на повторы',
 };
 
-export const componentsEn: Record<string, string> = {
+export const componentsEn = {
   // TopBar
   'top.toggleTheme': 'Switch theme',
   'top.themeTitle': 'Appearance theme',

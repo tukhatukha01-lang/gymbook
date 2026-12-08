@@ -7,10 +7,10 @@ import { CURATED_FOODS } from '../../data/foods';
 import { addDiaryItem, fromFood } from '../../data/mutations';
 import { todayKey } from '../../domain/dates';
 import { fmt } from '../../format';
-import { t } from '../../i18n';
+import { t, type TKey } from '../../i18n';
 import type { Meal } from '../../types';
 
-const MEAL_KEYS: Record<Meal, string> = { b: 'textfood.breakfast', l: 'textfood.lunch', d: 'textfood.dinner', s: 'textfood.snack' };
+const MEAL_KEYS: Record<Meal, TKey> = { b: 'textfood.breakfast', l: 'textfood.lunch', d: 'textfood.dinner', s: 'textfood.snack' };
 const MEALS: Meal[] = ['b', 'l', 'd', 's'];
 
 export function TextFoodSheet({ open, onClose }: { open: boolean; onClose: () => void }) {

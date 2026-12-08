@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { loadDB, saveDB, defaultDB, parseStoredDB, DBKEY, type RecoveryInfo } from '../data/db';
 import { autoSnapshot, listSnapshots, pruneSnapshots } from '../data/snapshots';
 import { initInstallPrompt } from './installPrompt';
+import { RestTimer } from './components/RestTimer';
+import { useRestTimer } from './useRestTimer';
 import { todayKey, isoDayKey } from '../domain/dates';
 import type { DB } from '../types';
 import { setLang, defaultLang, normalizeLang, t } from '../i18n';
@@ -51,6 +53,9 @@ export function App() {
   const dbRef = useRef(db);
 
   const theme = useMemo(() => resolveTheme(themeMode), [themeMode]);
+
+  // TIMER-1: единый таймер отдыха приложения (звук берём из актуальных настроек).
+  const rest = useRestTimer(() => dbRef.current.settings.beep !== 0);
 
   // Язык интерфейса (ТЗ, раздел 5): настройка → язык браузера. setLang синхронизирует
   // модуль i18n до отрисовки дочерних экранов, поэтому переключение применяется сразу.
@@ -216,7 +221,7 @@ export function App() {
   };
 
   return (
-    <AppCtx.Provider value={{ db, tab, setTab, theme, toggleTheme, update, openSettings, dismissRecovery: forgetRecovery }}>
+    <AppCtx.Provider value={{ db, tab, setTab, theme, toggleTheme, update, openSettings, dismissRecovery: forgetRecovery, rest }}>
       <TopBar theme={theme} onToggleTheme={toggleTheme} onOpenSettings={openSettings} />
       {recovery && (
         <div class="recovery-bar" role="alert">
@@ -247,6 +252,13 @@ export function App() {
         {tab === 'stat' && <Progress />}
       </main>
       <BottomNav tab={tab} setTab={setTab} />
+      {/* TIMER-1: таймер и сигнал отдыха живут вне экрана — смена вкладки их не теряет. */}
+      <RestTimer until={rest.restUntil} onAdd={rest.add} onStop={rest.stop} />
+      {rest.restDone && (
+        <div class="restdone" role="status" aria-live="assertive">
+          {t('workout.restDone')}
+        </div>
+      )}
       {settingsOpen && <Settings open onClose={() => setSettingsOpen(false)} />}
     </AppCtx.Provider>
   );

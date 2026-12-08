@@ -93,6 +93,10 @@ export function ExerciseCatalog() {
                 src={sel.img}
                 alt={sel.name}
                 style="width:100%;max-width:320px;display:block;margin:6px auto 12px;border-radius:16px;background:var(--section)"
+                // CAT-1: картинки лежат на CDN; офлайн их нет — прячем битую рамку, каталог остаётся usable.
+                onError={(e) => {
+                  (e.target as HTMLImageElement).style.display = 'none';
+                }}
               />
             )}
             <div class="exs-title" style="margin:12px 0 4px">

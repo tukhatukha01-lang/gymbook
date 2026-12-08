@@ -1,7 +1,7 @@
 // Экраны: Главная, Питание, Прогресс, Программы.
 // Ключи вида `home.*`, `nutrition.*`, `stat.*`, `prog.*`.
 
-export const screensARu: Record<string, string> = {
+export const screensARu = {
   // Главная
   'home.rangeDay': 'День',
   'home.rangeWeek': 'Неделя',
@@ -130,7 +130,7 @@ export const screensARu: Record<string, string> = {
   'prog.showLess': 'Свернуть',
 };
 
-export const screensAEn: Record<string, string> = {
+export const screensAEn = {
   // Home
   'home.rangeDay': 'Day',
   'home.rangeWeek': 'Week',

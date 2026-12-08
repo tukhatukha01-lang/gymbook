@@ -1,7 +1,7 @@
 import type { Tab } from '../store';
-import { t } from '../../i18n';
+import { t, type TKey } from '../../i18n';
 
-const TABS: { id: Tab; labelKey: string; ic: string }[] = [
+const TABS: { id: Tab; labelKey: TKey; ic: string }[] = [
   { id: 'home', labelKey: 'nav.home', ic: '🏠' },
   { id: 'work', labelKey: 'nav.work', ic: '🏋️' },
   { id: 'prog', labelKey: 'nav.prog', ic: '📚' },
@@ -15,8 +15,23 @@ interface BottomNavProps {
 }
 
 export function BottomNav({ tab, setTab }: BottomNavProps) {
+  // A11Y-1: ARIA tabs должны переключаться стрелками, Home/End — крайние вкладки.
+  const onKeyDown = (e: KeyboardEvent) => {
+    const order = TABS.map((x) => x.id);
+    const i = order.indexOf(tab);
+    let next = -1;
+    if (e.key === 'ArrowRight') next = (i + 1) % order.length;
+    else if (e.key === 'ArrowLeft') next = (i - 1 + order.length) % order.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = order.length - 1;
+    if (next < 0) return;
+    e.preventDefault();
+    setTab(order[next]);
+    const buttons = (e.currentTarget as HTMLElement).querySelectorAll('button');
+    (buttons[next] as HTMLElement | undefined)?.focus();
+  };
   return (
-    <nav class="bnav" role="tablist" aria-label={t('nav.sections')}>
+    <nav class="bnav" role="tablist" aria-label={t('nav.sections')} onKeyDown={onKeyDown}>
       {TABS.map((item) => (
         <button
           key={item.id}

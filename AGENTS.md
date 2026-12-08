@@ -35,7 +35,7 @@ GymBook 2.x — офлайн-дневник тренировок и питани
 | Типы | `npm run typecheck` |
 | Юнит-тесты (Vitest) | `npm test` |
 | Покрытие (порог 85/75) | `npm run test:coverage` |
-| E2E (Playwright, 47 сценариев) | `npm run test:e2e` (сначала build) |
+| E2E (Playwright, 49 сценариев) | `npm run test:e2e` (сначала build) |
 | Статические проверки сборки (25) | `npm run check` |
 | Аудит i18n (неиспользуемые ключи = ошибка) | `npm run audit:i18n` |
 | UX/a11y-аудит (тапы, контраст, DOM) | `npm run audit:ux` |

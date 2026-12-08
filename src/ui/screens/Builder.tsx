@@ -3,7 +3,7 @@ import { useApp } from '../store';
 import { BottomSheet } from '../components/BottomSheet';
 import { LIB } from '../../data/programs';
 import { STARTW } from '../../domain/progression';
-import { applyProgram } from '../../data/mutations';
+import { applyProgram, updateProgram } from '../../data/mutations';
 import { t } from '../../i18n';
 import { parseNum } from '../../format';
 import { DecimalInput } from '../components/DecimalInput';
@@ -37,8 +37,9 @@ export function Builder({ initial, onDone }: BuilderProps) {
 
   const save = () => {
     if (!days.some((d) => d.ex.length)) return;
-    const prog: Program = { name: name.trim() || t('builder.defaultName'), id: 'custom', days };
-    update((d) => applyProgram(d, prog));
+    const prog: Program = { name: name.trim() || t('builder.defaultName'), id: initial?.id || 'custom', days };
+    // PROG-1: правка существующей программы не должна сбрасывать неделю/день/тег «активна».
+    update((d) => (initial ? updateProgram(d, prog) : applyProgram(d, prog)));
     onDone();
   };
 
@@ -138,7 +139,15 @@ export function Builder({ initial, onDone }: BuilderProps) {
                 <div
                   class="pick"
                   key={x.n}
+                  role="button"
+                  tabIndex={0}
                   onClick={() => addExercise(pickDay, { n: x.n, m: x.m, eq: x.eq, sets: 3, minR: 8, maxR: 12, w: STARTW[x.eq] ?? 0 })}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      addExercise(pickDay, { n: x.n, m: x.m, eq: x.eq, sets: 3, minR: 8, maxR: 12, w: STARTW[x.eq] ?? 0 });
+                    }
+                  }}
                 >
                   <span class="pn">{x.n}</span>
                   <span class="pv">{x.m}</span>
