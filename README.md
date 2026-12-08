@@ -92,6 +92,8 @@ npm run audit:ux      # аудит размеров тапов и контрас
 - Архитектура и слои: [docs/architecture.md](docs/architecture.md); решение local-first — [ADR 0001](docs/adr/0001-local-first-offline.md).
 - Роли агентов и правила ревью: [docs/agents/README.md](docs/agents/README.md).
 - Аудит i18n: `npm run audit:i18n` (неиспользуемые ключи — ошибка).
+- Соответствие ТЗ «быстрее, надёжнее, приватнее» и остаток работ: [docs/audit/tz-compliance.md](docs/audit/tz-compliance.md);
+  аудит состояния 2.2 и план спринтов: [docs/audit/gymbook-2.2-audit.md](docs/audit/gymbook-2.2-audit.md).
 
 ## Производительность и доступность (Stage 2 аудита 2.1)
 
