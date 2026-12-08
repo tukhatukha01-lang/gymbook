@@ -18,7 +18,7 @@
 | Статические проверки | `npm run check` | ✅ 25/25 |
 | E2E | `npx playwright test` | ✅ **49/49** |
 | UX/a11y | `npm run audit:ux` | ✅ тапы ≥44, контраст AA, DOM 412 |
-| CI | `gh run list` | ⏳ новый прогон на `38261a1` — проверить `gh run list --limit 3` |
+| CI | `gh run list` | ✅ зелёный на `1d152d5` (run 48167636353) |
 
 ## Открытые проблемы
 

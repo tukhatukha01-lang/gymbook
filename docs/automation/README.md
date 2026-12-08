@@ -4,29 +4,33 @@
 историю прошлых запусков и пишет структурированный отчёт. Автоматизации **не меняют
 исходники**, не коммитят, не пушат и не деплоят.
 
-## Статус: расписания не созданы
+## Статус: созданы 09.12.2026
 
-На 08.12.2026 в профиле `desktop` **нет ни одной созданной задачи** (`schedule_list`
-возвращает пустой список). Ниже — готовые спецификации: создаются только по явному
-запросу владельца, по одной или все сразу.
+Шесть задач созданы в профиле `desktop` (Europe/Moscow, каждая — в отдельной сессии `new`).
+Управление: `schedule_list`, `schedule_edit`, `schedule_view`.
 
-Ранее в этом файле стояло «расписание уже работает» с ID задачи — это было неверно:
-документ описывал план, а не установленное состояние.
-
-## Готовые задачи
-
-| # | Задача | RRULE (Europe/Moscow) | Что проверяет | Отчёт |
+| # | Задача | ID | Расписание | Статус |
 |---|---|---|---|---|
-| 1 | Daily Quality Check | `DTSTART;TZID=Europe/Moscow:20261209T090000` + `FREQ=DAILY` | typecheck, unit, build+check, i18n, короткий e2e | `docs/automation/daily-quality/YYYY-MM-DD.md` |
-| 2 | Weekly Performance Audit | `FREQ=WEEKLY;BYDAY=MO`, 10:00 | размер JS/CSS, DCL, DOM-бюджеты, `localStorage` | `docs/automation/weekly-performance/` |
-| 3 | Weekly Security Review | `FREQ=WEEKLY;BYDAY=WE`, 10:00 | CSP, импорт JSON, зависимости, внешние запросы, SW | `docs/automation/weekly-security/` |
-| 4 | Monthly Backup Compatibility | `FREQ=MONTHLY;BYMONTHDAY=1`, 10:00 | round-trip бэкапов v1..v6, merge/replace, восстановление | `docs/automation/monthly-backup/` |
-| 5 | Weekly Change Review | `FREQ=WEEKLY;BYDAY=FR`, 10:00 | `git log/diff` с прошлого запуска, регрессии, быстрые гейты | `docs/automation/change-review.md` |
-| 6 | Release Quality Gate | `FREQ=DAILY;COUNT=1` + пауза, запуск вручную | полный чек-лист релиза на конкретном SHA | `docs/automation/release-gate/` |
+| 1 | Ежедневная проверка качества | `schedule-1d6bd546-f856-448c-ab76-497b95d64798` | ежедневно 09:00 | active |
+| 2 | Недельный аудит производительности | `schedule-28e8676d-41a3-4691-905e-cf783458b553` | пн 10:00 | active |
+| 3 | Недельная проверка безопасности | `schedule-fd9ab687-9c17-4267-b866-7f1c3f1afdbb` | ср 10:00 | active |
+| 4 | Месячная проверка бэкапов | `schedule-8bd57548-c07f-4e52-afd6-451ef313e5d4` | 1-е число 10:00 | active |
+| 5 | Недельный обзор изменений | `schedule-7be66e87-255d-492d-8b2e-267d1686ac89` | пт 10:00 | active |
+| 6 | Проверка готовности релиза | `schedule-19d4455d-c782-43e5-b2d6-1e4928d65922` | по запросу | **paused** (включать вручную) |
 
-Отправка — в **отдельную** сессию (`new_once`), а не в текущий диалог: так отчёты не
-засоряют рабочую переписку. Предупреждения о критическом — в `open-issues.md`, а не
-push-уведомлением.
+Запуск в отдельную сессию (`new`), чтобы отчёты не засоряли рабочую переписку.
+Критическое — в `open-issues.md`, без push-уведомлений.
+
+## Что делает каждая задача
+
+| # | Задача | Проверяет | Отчёт |
+|---|---|---|---|
+| 1 | Daily Quality Check | typecheck, unit, build+check, i18n, e2e при изменениях UI | `docs/automation/daily-quality/YYYY-MM-DD.md` |
+| 2 | Weekly Performance | JS/CSS raw+gzip, DCL, DOM-бюджет, precache, localStorage | `docs/automation/weekly-performance/` |
+| 3 | Weekly Security | CSP, импорт JSON, зависимости, внешние запросы, SW | `docs/automation/weekly-security/` |
+| 4 | Monthly Backup | round-trip v1..v6, merge/replace, восстановление | `docs/automation/monthly-backup/` |
+| 5 | Weekly Change Review | `git log/diff` с прошлого обзора, регрессии, быстрые гейты | `docs/automation/change-review.md` |
+| 6 | Release Quality Gate | полный чек-лист на SHA + asset match (без деплоя) | `docs/automation/release-gate/` |
 
 ## Формат отчёта (обязателен)
 
