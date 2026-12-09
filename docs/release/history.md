@@ -21,3 +21,4 @@
 | 09.12.2026 | `48b5f0d` | `index-DrWCqflO.js` | ✅ дизайн 4: пустые состояния прогресса, подсказка в программах — smoke OK, asset match |
 | 09.12.2026 | `ddb25a3` | `index-ClokcFLb.js` | ✅ дизайн 5: свёрнутый каталог внешних программ, ритм секций — smoke OK, asset match |
 | 09.12.2026 | `3480375` | `index-qmM4oQdf.js` | ✅ дизайн 6: пустое состояние графика объёма — smoke OK, asset match |
+| 09.12.2026 | `fc0cd5e` | `index-8PuJ8LsU.js` | ✅ дизайн 7: иконка в пустом состоянии «своей программы» — smoke OK, asset match |
