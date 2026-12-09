@@ -47,7 +47,8 @@ test('DATA-2c: граммовка «150,5» пишется как 150.5 г', asy
   await seed(page, makeDB());
   await page.goto('/#food');
   await page.reload();
-  await page.getByRole('button', { name: '+ Добавить' }).first().click();
+  // Дизайн: у пустого дня одна CTA — она открывает подбор продукта на завтрак.
+  await page.getByRole('button', { name: 'Добавить приём' }).click();
   await page.getByPlaceholder('Поиск продукта…').fill('Банан');
   await page.locator('.pick').first().click();
   const grams = page.getByRole('textbox', { name: 'грамм' });

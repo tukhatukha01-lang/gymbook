@@ -2,6 +2,7 @@ import { useState } from 'preact/hooks';
 import { useApp } from '../store';
 import { Ring } from '../components/Ring';
 import { BottomSheet } from '../components/BottomSheet';
+import { Icon } from '../components/Icon';
 import { FoodPicker } from '../components/FoodPicker';
 import { TextFoodSheet } from '../components/TextFoodSheet';
 import { fmt } from '../../format';
@@ -37,6 +38,8 @@ export function Nutrition() {
   const eaten = dayTotal(db.diary, today);
 
   const entry = db.diary[today] || { b: [], l: [], d: [], s: [] };
+  // Дизайн: пустой день — одна карточка с CTA вместо четырёх строк «Пока пусто».
+  const dayEmpty = MEALS.every((m) => (entry[m] || []).length === 0);
   const foods: Food[] = [...CURATED_FOODS, ...db.foods];
 
   const onAdd = (food: Food, grams: number) => {
@@ -138,7 +141,16 @@ export function Nutrition() {
             {t('nutrition.text')}
           </button>
         </div>
-        {MEALS.map((meal) => {
+        {dayEmpty ? (
+          <div class="empty-day">
+            <Icon name="food" size={36} />
+            <p class="caption">{t('nutrition.emptyDay')}</p>
+            <button class="btn sm" onClick={() => setAddMeal('b')}>
+              {t('nutrition.addFirst')}
+            </button>
+          </div>
+        ) : (
+          MEALS.map((meal) => {
           const items: DiaryItem[] = entry[meal] || [];
           return (
             <div class="meal" key={meal}>
@@ -166,7 +178,8 @@ export function Nutrition() {
               )}
             </div>
           );
-        })}
+        })
+        )}
       </div>
 
       <BottomSheet open={addMeal != null} onClose={() => setAddMeal(null)} label={t('nutrition.diary')}>

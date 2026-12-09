@@ -61,14 +61,14 @@
   }
 }
 .section-title {
-  font-size: 22px;
+  font-size: var(--fs-h2);
   font-weight: 700;
   letter-spacing: -0.01em;
   margin: 10px 0 4px;
 }
 .section-sub {
   color: var(--mut);
-  font-size: 13px;
+  font-size: var(--fs-caption);
   font-weight: 600;
   margin-bottom: 16px;
 }
@@ -1357,6 +1357,19 @@
 }
 
 /* --- сигнал окончания отдыха (блок E3) --- */
+.empty-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 0 12px;
+  color: var(--mut);
+  text-align: center;
+}
+.empty-day .caption {
+  max-width: 260px;
+}
+
 .rest-spacer {
   height: calc(96px + env(safe-area-inset-bottom));
 }
