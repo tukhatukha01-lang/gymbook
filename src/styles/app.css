@@ -982,7 +982,7 @@
 .fld {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 .fld label {
   font-size: 11px;
@@ -1076,7 +1076,7 @@
   color: var(--mut);
   text-transform: uppercase;
   letter-spacing: 0.3px;
-  margin-bottom: 6px;
+  margin: 14px 0 6px;
 }
 .ol {
   margin: 8px 0 0 18px;

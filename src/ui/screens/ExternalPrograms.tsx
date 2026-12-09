@@ -11,6 +11,8 @@ export function ExternalPrograms() {
   const [error, setError] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
+  // Дизайн: длинный каталог по умолчанию свёрнут — не растягиваем экран на 15 000 px.
+  const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
     fetch(programsUrl)
@@ -35,7 +37,7 @@ export function ExternalPrograms() {
       <div class="caption" style="margin:0 2px 10px">
         {t('ext.caption', { n: list.length })}
       </div>
-      {list.map((p) => {
+      {(showAll ? list : list.slice(0, 5)).map((p) => {
         const isOpen = open === p.id;
         const exCount = p.days.reduce((a, d) => a + d.ex.length, 0);
         return (
@@ -87,6 +89,11 @@ export function ExternalPrograms() {
           </div>
         );
       })}
+      {list.length > 5 && (
+        <button class="btn ghost block" onClick={() => setShowAll((v) => !v)}>
+          {showAll ? t('prog.showLess') : t('prog.showAll', { n: list.length })}
+        </button>
+      )}
     </div>
   );
 }

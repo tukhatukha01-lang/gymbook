@@ -20,7 +20,8 @@ test('готовые программы РФ подключены в катал�
 
   // каталог по умолчанию показывает 8 карточек; раскрываем все перед проверкой имён
   const showAll = page.getByRole('button', { name: /Показать все/ });
-  if (await showAll.count()) await showAll.click();
+  // Дизайн: две кнопки «Показать все» (готовые и внешние) — раскрываем каталог готовых.
+  if (await showAll.count()) await showAll.first().click();
   const cards = page.locator('.pcard');
   await expect.poll(async () => cards.count()).toBeGreaterThanOrEqual(PROGRAMS.length);
   for (const p of RF_PROGRAMS as { name: string }[]) {
