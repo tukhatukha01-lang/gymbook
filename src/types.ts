@@ -137,6 +137,8 @@ export interface Onboarding {
 /** Полная модель данных приложения (слепок с localStorage gymbook.v1). */
 export interface DB {
   schemaVersion: number;
+  /** DATA-7 (v7): счётчик записей — защита от молчаливой перезаписи из другой вкладки. */
+  rev?: number;
   profile: Profile;
   settings: Settings;
   kcalGoal: number | null;

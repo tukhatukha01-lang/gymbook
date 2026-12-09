@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { defaultDB } from '../src/data/db';
+import { SCHEMA_VERSION } from '../src/domain/backup';
 
 function makeDB() {
   const db = defaultDB();
@@ -72,7 +73,7 @@ test('IMP-1: старый бэкап v2 (без foods/diary/bw) принимае
     .toBe(3);
   // Нормализация заполнила отсутствующие в v2 коллекции.
   const db = await page.evaluate(() => JSON.parse(localStorage.getItem('gymbook.v1')!));
-  expect(db.schemaVersion).toBe(6);
+  expect(db.schemaVersion).toBe(SCHEMA_VERSION);
   expect(db.foods).toEqual([]);
   expect(db.diary).toEqual({});
 });

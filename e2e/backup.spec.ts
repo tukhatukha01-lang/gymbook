@@ -51,6 +51,15 @@ test('повтор прошлой записи офлайн → экспорт �
     await restored.locator('input[type=file]').setInputFiles(file);
     restored.once('dialog', d => d.accept());
     await restored.getByRole('button', { name: 'Заменить', exact: true }).click();
-    await expect.poll(() => restored.evaluate(() => JSON.parse(localStorage.getItem('gymbook.v1')!))).toEqual(snapshot);
+    await expect
+    .poll(() =>
+      restored.evaluate(() => {
+        const data = JSON.parse(localStorage.getItem('gymbook.v1')!);
+        // DATA-7: rev — счётчик записей, при восстановлении он новый; сравниваем данные.
+        const { rev: _rev, ...rest } = data;
+        return rest;
+      }),
+    )
+    .toEqual((({ rev: _rev, ...rest }) => rest)(snapshot));
   } finally { await clean.close(); }
 });

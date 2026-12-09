@@ -110,3 +110,27 @@ test('QA-04: заметка не теряется при мгновенной п
   await page.locator('.ex-name').first().click();
   await expect(page.getByRole('textbox', { name: 'Заметка к упражнению' })).toHaveValue('локти под 45');
 });
+
+test('DATA-7 (v7): rev растёт с каждой записью и переживает reload', async ({ page }) => {
+  await seed(page, makeDB());
+  const before = await page.evaluate(() => ({
+    dbRev: JSON.parse(localStorage.getItem('gymbook.v1')!).rev,
+    keyRev: Number(localStorage.getItem('gymbook.rev')),
+  }));
+
+  await page.locator('.btn.confirm').first().click();
+  const after = await page.evaluate(() => ({
+    dbRev: JSON.parse(localStorage.getItem('gymbook.v1')!).rev,
+    keyRev: Number(localStorage.getItem('gymbook.rev')),
+  }));
+  expect(after.dbRev).toBeGreaterThan(before.dbRev);
+  expect(after.keyRev).toBe(after.dbRev);
+
+  await page.reload();
+  const reloaded = await page.evaluate(() => ({
+    dbRev: JSON.parse(localStorage.getItem('gymbook.v1')!).rev,
+    keyRev: Number(localStorage.getItem('gymbook.rev')),
+  }));
+  expect(reloaded.dbRev).toBe(after.dbRev);
+  expect(reloaded.keyRev).toBe(after.dbRev);
+});

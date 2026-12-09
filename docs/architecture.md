@@ -18,8 +18,8 @@ public/               собранное приложение (Vite -> PWA), а�
 localStorage и i18n-текст (возвращает коды/ключи).
 
 ## Хранение и сохранность
-- Один ключ `localStorage['gymbook.v1']` (модель `DB`), `schemaVersion = 6`.
-- `loadDB()` → `parseStoredDB()`: миграции v2→v6; при структурной ошибке/будущей схеме —
+- Один ключ `localStorage['gymbook.v1']` (модель `DB`), `schemaVersion = 7`.
+- `loadDB()` → `parseStoredDB()`: миграции v2→v7; при структурной ошибке/будущей схеме —
   `recovery` (сырые данные сохраняются в `gymbook.recovery`), UI предлагает скачать/восстановить.
 - Валидные старые данные с числами вне границ мягко обрезаются (`clampDBNumbers`), а не теряются.
 - Авто-снимки: `gymbook.snaps.v1`, максимум 3, раз в день; перед replace/reset/restore — принудительный.

@@ -3,8 +3,8 @@
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-/** Версия схемы данных (для бэкапа/миграций). */
-export const SCHEMA_VERSION = 6;
+/** Версия схемы данных (для бэкапа/миграций). v7 — счётчик записей `rev`. */
+export const SCHEMA_VERSION = 7;
 
 /** Машиночитаемые причины отказа импорта — текст берётся из i18n по ключу `backup.err.<code>`. */
 export type BackupError = 'notJson' | 'notGymbook' | 'badSchema' | 'newerSchema';

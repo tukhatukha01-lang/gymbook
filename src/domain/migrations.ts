@@ -50,6 +50,12 @@ export const MIGRATIONS: Record<number, (db: RawDB) => RawDB> = {
     if (settings.rir == null) settings.rir = 0;
     return { ...db, schemaVersion: 6, settings };
   },
+  // v6 → v7: счётчик записей rev — чтобы вкладки не перетирали друг друга молча.
+  7: (db) => ({
+    ...db,
+    schemaVersion: 7,
+    rev: Number.isFinite(db.rev) && (db.rev as number) >= 0 ? (db.rev as number) : 0,
+  }),
 };
 
 /** Версия схемы у «сырых» данных: отсутствие поля означает первую версию. */

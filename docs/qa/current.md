@@ -11,12 +11,12 @@
 | Проверка | Команда | Результат |
 |---|---|---|
 | Типы | `npm run typecheck` | ✅ 0 ошибок |
-| Юнит-тесты | `npm test` | ✅ 38 файлов / **315** |
-| Покрытие | `npm run test:coverage` | ✅ 89.31% stmts / 81.39% branches (порог 85/75) |
+| Юнит-тесты | `npm test` | ✅ 39 файлов / **321** |
+| Покрытие | `npm run test:coverage` | ✅ 88.90% stmts / 81.03% branches (порог 85/75) |
 | i18n | `npm run audit:i18n` | ✅ 412 ключей, все используются |
-| Сборка | `npm run build` | ✅ `index-CfubTlUD.js` 234.90 кБ (gzip 67.27) |
+| Сборка | `npm run build` | ✅ `index-w2e9Z5mp.js` 235.74 кБ (gzip 67.43) |
 | Статические проверки | `npm run check` | ✅ 25/25 |
-| E2E | `npx playwright test` | ✅ **54/54** |
+| E2E | `npx playwright test` | ✅ **55/55** |
 | UX/a11y | `npm run audit:ux` | ✅ тапы ≥44, контраст AA, DOM 412 |
 | CI | `gh run list` | ✅ зелёный на `df2d3ca` (run 48188187897) |
 

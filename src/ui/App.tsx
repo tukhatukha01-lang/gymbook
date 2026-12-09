@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { loadDB, saveDB, defaultDB, parseStoredDB, DBKEY, type RecoveryInfo } from '../data/db';
+import { loadDB, saveDB, defaultDB, parseStoredDB, DBKEY, readRev, writeRev, type RecoveryInfo } from '../data/db';
+import { resolveConflict } from '../data/backup';
 import { restoreWorkoutItem } from '../data/workout';
 import { autoSnapshot, listSnapshots, pruneSnapshots } from '../data/snapshots';
 import { initInstallPrompt } from './installPrompt';
@@ -103,6 +104,8 @@ export function App() {
   // DATA-7: вторая вкладка того же профиля не должна молча перетирать данные.
   // Слушаем запись в общий ключ и подхватываем чужую версию (без recovery-подмены).
   useEffect(() => {
+    // На старте выравниваем счётчик: база могла прийти из бэкапа/миграции.
+    if (readRev() < (dbRef.current.rev ?? 0)) writeRev(dbRef.current.rev ?? 0);
     const onStorage = (ev: StorageEvent) => {
       if (ev.key !== DBKEY) return;
       const res = parseStoredDB(ev.newValue);
@@ -155,7 +158,22 @@ export function App() {
     }
   };
 
-  const setAndSave = (next: DB) => {
+  const setAndSave = (incoming: DB) => {
+    let next = incoming;
+    // DATA-7 (v7): если другая вкладка успела записать, не затираем её вслепую —
+    // сливаем историю/дневник, локальные профиль/настройки/программу оставляем.
+    const storedRev = readRev();
+    const localRev = dbRef.current.rev ?? 0;
+    if (storedRev > localRev) {
+      try {
+        const remote = loadDB();
+        if (!remote.recovery) next = resolveConflict(next, remote.db);
+      } catch {
+        /* не смогли прочитать — записываем как есть */
+      }
+    }
+    const rev = Math.max(storedRev, localRev, next.rev ?? 0) + 1;
+    next = { ...next, rev };
     let ok = saveDB(next);
     if (!ok) {
       // DATA-8: квота. Свежая тренировка важнее истории авто-снимков — пробуем освободить место.
@@ -170,6 +188,7 @@ export function App() {
       window.alert(t('app.saveFailed'));
       return false;
     }
+    writeRev(rev);
     dbRef.current = next;
     setDb(next);
     return true;
@@ -179,6 +198,30 @@ export function App() {
     const next = theme === 'light' ? 'dark' : 'light';
     setThemeMode(next);
     setAndSave({ ...dbRef.current, settings: { ...dbRef.current.settings, theme: next } });
+  };
+
+  // DATA-7 (v7): осознанная замена базы (replace/сброс/восстановление) — без слияния,
+  // иначе старые данные из другой вкладки «воскресают» поверх импортированных.
+  const replaceAndSave = (next: DB) => {
+    const rev = readRev() + 1;
+    const withRev = { ...next, rev };
+    let ok = saveDB(withRev);
+    if (!ok) {
+      try {
+        pruneSnapshots(1);
+      } catch {
+        /* ignore */
+      }
+      ok = saveDB(withRev);
+    }
+    if (!ok) {
+      window.alert(t('app.saveFailed'));
+      return false;
+    }
+    writeRev(rev);
+    dbRef.current = withRev;
+    setDb(withRev);
+    return true;
   };
 
   const update = (mutate: (d: DB) => DB) => setAndSave(mutate(dbRef.current));
@@ -230,7 +273,7 @@ export function App() {
   };
 
   return (
-    <AppCtx.Provider value={{ db, tab, setTab, theme, toggleTheme, update, openSettings, dismissRecovery: forgetRecovery, rest, undo, setUndo }}>
+    <AppCtx.Provider value={{ db, tab, setTab, theme, toggleTheme, update, replaceDB: replaceAndSave, openSettings, dismissRecovery: forgetRecovery, rest, undo, setUndo }}>
       <TopBar theme={theme} onToggleTheme={toggleTheme} onOpenSettings={openSettings} />
       {recovery && (
         <div class="recovery-bar" role="alert">

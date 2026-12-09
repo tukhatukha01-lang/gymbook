@@ -13,6 +13,7 @@ export const DBKEY = 'gymbook.v1';
 export function defaultDB(): DB {
   return {
     schemaVersion: SCHEMA_VERSION,
+    rev: 0,
     profile: { sex: 'm', age: 25, w: 75, h: 175, goal: 'gain', act: 1.375 },
     settings: { mode: 'auto', maxR: 16, pct: 2, deload: 0, rest: 90, theme: 'auto', showHint: 1, hintLevel: 'short', smartStep: 1, returnAfterBreak: 1, microDeload: 1, beep: 1, wakeLock: 0, rir: 0 },
     kcalGoal: null,
@@ -168,5 +169,25 @@ export function saveDB(db: DB): boolean {
     return true;
   } catch {
     return false;
+  }
+}
+
+/** DATA-7 (v7): отдельный маленький ключ со счётчиком записей — читать дешевле, чем всю базу. */
+export const REV_KEY = 'gymbook.rev';
+
+export function readRev(): number {
+  try {
+    const n = Number(localStorage.getItem(REV_KEY));
+    return Number.isInteger(n) && n >= 0 ? n : 0;
+  } catch {
+    return 0;
+  }
+}
+
+export function writeRev(rev: number): void {
+  try {
+    localStorage.setItem(REV_KEY, String(rev));
+  } catch {
+    /* счётчик не критичен: при потере сработает обычный merge по storage-событию */
   }
 }

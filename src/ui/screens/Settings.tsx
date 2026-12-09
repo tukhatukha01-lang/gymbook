@@ -32,7 +32,7 @@ interface Pending {
 }
 
 export function Settings({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { db, update, dismissRecovery } = useApp();
+  const { db, update, replaceDB, dismissRecovery } = useApp();
   const [sex, setSex] = useState<Sex>(db.profile.sex);
   const [age, setAge] = useState(String(db.profile.age));
   const [w, setW] = useState(String(db.profile.w));
@@ -120,7 +120,7 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
     if (!confirm(t('settings.replaceConfirm'))) return;
     autoSnapshot(db, undefined, true); // DATA-7: принудительный снимок перед перезаписью
     const p = pending.db;
-    if (!update(() => p)) return;
+    if (!replaceDB(p)) return;
     dismissRecovery(); // A-1: данные заменены — recovery больше не нужен
     setPending(null);
     setSnaps(listSnapshots());
@@ -131,7 +131,7 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
     if (!confirm(t('settings.resetConfirm1'))) return;
     if (!confirm(t('settings.resetConfirm2'))) return;
     autoSnapshot(db, undefined, true); // DATA-7: страховка перед сбросом
-    update(() => defaultDB());
+    replaceDB(defaultDB());
     dismissRecovery(); // A-1: данные заменены осознанно — recovery больше не нужен
     setSnaps(listSnapshots());
     setMsg(t('settings.resetDone'));
@@ -140,7 +140,7 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
   const restoreSnapshot = (s: Snapshot) => {
     if (!confirm(t('settings.restoreConfirm'))) return;
     autoSnapshot(db, undefined, true); // DATA-7: сохранить текущее перед восстановлением
-    if (!update(() => s.db)) return;
+    if (!replaceDB(s.db)) return;
     dismissRecovery(); // A-1: пользователь выбрал снимок — баннер больше не нужен
     setSnaps(listSnapshots());
     setMsg(t('settings.snapshotRestored'));

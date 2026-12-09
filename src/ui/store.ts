@@ -19,6 +19,8 @@ export interface AppState {
   toggleTheme: () => void;
   /** Функциональное обновление из актуального состояния — не теряет быстрые правки. */
   update: (mutate: (db: DB) => DB) => boolean;
+  /** Полная замена базы (импорт replace, сброс, восстановление): без конфликтного merge. */
+  replaceDB: (next: DB) => boolean;
   openSettings: () => void;
   /** A-1: после восстановления из снимка/замены/сброса убрать recovery-баннер и копию. */
   dismissRecovery: () => void;

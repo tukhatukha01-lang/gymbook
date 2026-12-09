@@ -110,6 +110,27 @@ export function mergeDB(current: DB, imported: DB): DB {
   };
 }
 
+/**
+ * DATA-7 (v7): разрешение конфликта двух вкладок. `remote` уже записан в localStorage,
+ * `local` — состояние этой вкладки с несохранённой правкой. Данные сливаем (история и
+ * дневник не теряются), но профиль/настройки/программу оставляем локальными: их менял
+ * пользователь здесь.
+ */
+export function resolveConflict(local: DB, remote: DB): DB {
+  const merged = mergeDB(remote, local);
+  return {
+    ...merged,
+    profile: local.profile,
+    settings: local.settings,
+    program: local.program,
+    progStart: local.progStart,
+    activeDay: local.activeDay,
+    kcalGoal: local.kcalGoal,
+    lastBackupAt: local.lastBackupAt,
+    rev: Math.max(local.rev ?? 0, remote.rev ?? 0),
+  };
+}
+
 const doneCount = (h: LogEntry): number => (h.items || []).filter((i) => i.done).length;
 
 /** Объём за тренировку (с учётом посерийной записи) — для выбора более полной версии дня. */
