@@ -162,14 +162,23 @@ export function Programs() {
           {t('prog.customProgram')}
         </div>
         {builder === 'none' ? (
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn ghost sm" onClick={() => setBuilder('new')}>
-              {t('prog.createFromScratch')}
-            </button>
-            <button class="btn ghost sm" onClick={() => setBuilder('edit')}>
-              {t('prog.editCurrent')}
-            </button>
-          </div>
+          <>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn ghost sm" onClick={() => setBuilder('new')}>
+                {t('prog.createFromScratch')}
+              </button>
+              {db.program.days.length > 0 && (
+                <button class="btn ghost sm" onClick={() => setBuilder('edit')}>
+                  {t('prog.editCurrent')}
+                </button>
+              )}
+            </div>
+            {db.program.days.length === 0 && (
+              <p class="caption" style="margin-top:10px">
+                {t('prog.noProgramYet')}
+              </p>
+            )}
+          </>
         ) : (
           <Builder
             initial={builder === 'edit' ? db.program : null}

@@ -118,6 +118,7 @@ export const screensARu = {
   'prog.startProgram': 'Начать программу',
   'prog.externalPrograms': 'Внешние программы',
   'prog.customProgram': 'Своя программа',
+  'prog.noProgramYet': 'Своей программы пока нет — выбери готовую или собери свою.',
   'prog.createFromScratch': 'Создать с нуля',
   'prog.editCurrent': 'Изменить текущую',
 
@@ -249,6 +250,7 @@ export const screensAEn = {
   'prog.startProgram': 'Start program',
   'prog.externalPrograms': 'External programs',
   'prog.customProgram': 'Custom program',
+  'prog.noProgramYet': 'No custom program yet — pick a ready one or build your own.',
   'prog.createFromScratch': 'Create from scratch',
   'prog.editCurrent': 'Edit current',
 

@@ -7,6 +7,7 @@ import { todayKey, dkey } from '../../domain/dates';
 import { weekKey, weekTonnage, tonnageOf } from '../../domain/progression';
 import { lastWeekMondays, bestRecords, oneRepMax } from '../../domain/stats';
 import { t, locale, getLang } from '../../i18n';
+import { Icon } from '../components/Icon';
 
 export function Progress() {
   const { db } = useApp();
@@ -89,7 +90,7 @@ export function Progress() {
             </div>
           ))
         ) : (
-          <div class="empty">{t('stat.emptyRecords')}</div>
+          <div class="empty"><Icon name="progress" size={16} /> {t('stat.emptyRecords')}</div>
         )}
       </div>
 
@@ -200,7 +201,7 @@ export function Progress() {
             );
           })
         ) : (
-          <div class="empty">{t('stat.emptyHistory')}</div>
+          <div class="empty"><Icon name="workout" size={16} /> {t('stat.emptyHistory')}</div>
         )}
       </div>
     </section>
