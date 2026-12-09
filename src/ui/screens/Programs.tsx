@@ -7,6 +7,7 @@ import { Builder } from './Builder';
 import { ExternalPrograms } from './ExternalPrograms';
 import { ExerciseCatalog } from './ExerciseCatalog';
 import { t, type TKey } from '../../i18n';
+import { Icon } from '../components/Icon';
 
 type BuilderMode = 'none' | 'new' | 'edit';
 type ProgramMode = 'programs' | 'exercises';
@@ -174,9 +175,12 @@ export function Programs() {
               )}
             </div>
             {db.program.days.length === 0 && (
-              <p class="caption" style="margin-top:10px">
-                {t('prog.noProgramYet')}
-              </p>
+              <div class="empty" style="padding:14px 0 2px;justify-content:flex-start">
+                <Icon name="programs" size={24} />
+                <span class="caption" style="text-align:left">
+                  {t('prog.noProgramYet')}
+                </span>
+              </div>
             )}
           </>
         ) : (
