@@ -16,3 +16,4 @@
 | 09.12.2026 | `f22bdeb` | `index-CqS_5JGu.js` | ✅ ревью-фиксы (clamp, КБЖУ, ключи слотов, undo, квота, заметка) — smoke OK, asset match |`n| 09.12.2026 | `429cdce` | `index-CfubTlUD.js` | ✅ черновик заметки в sessionStorage — smoke OK, asset match, CI зелёный |
 | 09.12.2026 | `1143aa2` | `index-w2e9Z5mp.js` | ✅ схема v7, rev-защита вкладок — smoke OK, asset match, CI зелёный |
 | 09.12.2026 | `dc9ca19` | `index-D7fwbVfK.js` | ✅ дизайн: solid-иконки, новая иконка приложения — smoke OK, asset match |
+| 09.12.2026 | `44f1c09` | `index-8ymdyd6M.js` | ✅ дизайн 2: чистка эмодзи, иерархия CTA, табличные цифры — smoke OK, asset match |
