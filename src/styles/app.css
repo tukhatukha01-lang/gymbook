@@ -442,6 +442,8 @@
   cursor: pointer;
   padding: 8px 4px;
   min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
   display: inline-flex;
   align-items: center;
 }
@@ -1116,6 +1118,25 @@
   min-height: 64px;
   font-size: 15px;
   margin-top: 10px;
+}
+/* Вторичные «＋ Подход»: то же действие, но не конкурируют с текущим упражнением. */
+.btn.confirm.quiet {
+  min-height: 52px;
+  background: var(--section);
+  color: var(--accent);
+  box-shadow: none;
+}
+.btn.confirm.quiet:disabled {
+  opacity: 0.45;
+}
+/* Дизайн: цифры не «прыгают» при смене значений. */
+.hero-num,
+.rtimer .num,
+.warm-timer > .num,
+.set-input,
+.wd b,
+.ex-ctl input {
+  font-variant-numeric: tabular-nums;
 }
 .ex-actions {
   display: flex;

@@ -2,13 +2,13 @@
 
 export const coreRu = {
   // --- приложение ---
-  'app.offline': '📴 Офлайн · данные сохраняются на устройстве',
+  'app.offline': 'Офлайн · данные сохраняются на устройстве',
   'app.saveFailed':
     'Не удалось сохранить изменения на устройстве. Проверь свободное место или экспортируй резервную копию. Прежние данные сохранены.',
   'app.recoveryTitle': 'Данные не удалось прочитать',
   'app.recoveryText':
     'Сохранённая база повреждена или создана более новой версией. Данные не удалены: скачай их файлом или восстанови из авто-снимка в настройках.',
-  'app.recoveryDownload': '⬇️ Скачать данные',
+  'app.recoveryDownload': 'Скачать данные',
   'app.recoveryRestore': 'Восстановить из снимка',
   'app.recoveryDiscard': 'Начать с пустой базой',
   'app.recoveryForget': 'Продолжить с текущими данными',
@@ -45,10 +45,10 @@ export const coreRu = {
   'why.rule.rirEasy': 'RIR ≥ 3 значит запас есть: добавляю вес или повтор раньше обычного.',
   'why.rule.rirHard': 'RIR ≤ 1 — работал у предела: сначала закреплю вес, потом добавлю.',
   'workout.asLastTime': 'Как было в прошлый раз',
-  'workout.finish': '✅ Завершить тренировку',
+  'workout.finish': 'Завершить тренировку',
   'workout.markFirst': 'Отметь выполненные упражнения',
-  'workout.finished': '✅ Тренировка завершена',
-  'workout.restDone': '✅ Отдых закончен — следующий подход',
+  'workout.finished': 'Тренировка завершена',
+  'workout.restDone': 'Отдых закончен — следующий подход',
   'workout.applyHint': 'Применить подсказку',
 
   // --- подсказки прогрессии (домен) ---
@@ -101,7 +101,7 @@ export const coreRu = {
   'backup.err.newerSchema': 'Файл из более новой версии GymBook',
 
   // --- настройки ---
-  'settings.title': '⚙️ Настройки',
+  'settings.title': 'Настройки',
   'settings.subtitle': 'GymBook · данные только на этом устройстве',
   'settings.profile': 'Профиль',
   'settings.sex': 'Пол',
@@ -137,8 +137,8 @@ export const coreRu = {
   'settings.backup': 'Резервная копия',
   'settings.lastBackup': 'Последняя копия: {date}',
   'settings.never': 'никогда',
-  'settings.export': '⬇️ Экспортировать',
-  'settings.import': '⬆️ Импортировать',
+  'settings.export': 'Экспортировать',
+  'settings.import': 'Импортировать',
   'settings.pending':
     'Прочитано: {workouts} тренировок, {foods} продуктов, {days} дней дневника.',
   'settings.merge': 'Объединить',
@@ -150,7 +150,7 @@ export const coreRu = {
   'settings.tooBig': 'Файл слишком большой',
   'settings.readError': 'Не удалось прочитать файл',
   'settings.backupSaved': 'Копия сохранена в файл',
-  'settings.exportCsv': '📊 CSV истории',
+  'settings.exportCsv': 'CSV истории',
   'settings.csvSaved': 'История выгружена в CSV',
   'settings.about': 'О приложении',
   'settings.snapshots': 'Авто-снимки',
@@ -194,13 +194,13 @@ export const coreRu = {
 
 export const coreEn = {
   // --- app ---
-  'app.offline': '📴 Offline · data stays on this device',
+  'app.offline': 'Offline · data stays on this device',
   'app.saveFailed':
     'Could not save changes on this device. Check free space or export a backup. Your previous data is intact.',
   'app.recoveryTitle': 'Stored data could not be read',
   'app.recoveryText':
     'The saved database is corrupted or was created by a newer version. Your data is not deleted: download it as a file or restore an auto-snapshot in Settings.',
-  'app.recoveryDownload': '⬇️ Download data',
+  'app.recoveryDownload': 'Download data',
   'app.recoveryRestore': 'Restore from snapshot',
   'app.recoveryDiscard': 'Start with an empty database',
   'app.recoveryForget': 'Continue with current data',
@@ -237,10 +237,10 @@ export const coreEn = {
   'why.rule.rirEasy': 'RIR ≥ 3 means there is room: weight or reps go up sooner than usual.',
   'why.rule.rirHard': 'RIR ≤ 1 means near-limit work: consolidate the weight first, then progress.',
   'workout.asLastTime': 'Same as last time',
-  'workout.finish': '✅ Finish workout',
+  'workout.finish': 'Finish workout',
   'workout.markFirst': 'Mark completed exercises',
-  'workout.finished': '✅ Workout finished',
-  'workout.restDone': '✅ Rest over — next set',
+  'workout.finished': 'Workout finished',
+  'workout.restDone': 'Rest over — next set',
   'workout.applyHint': 'Apply suggestion',
 
   // --- progression hints ---
@@ -292,7 +292,7 @@ export const coreEn = {
   'backup.err.newerSchema': 'File comes from a newer GymBook version',
 
   // --- settings ---
-  'settings.title': '⚙️ Settings',
+  'settings.title': 'Settings',
   'settings.subtitle': 'GymBook · data stays on this device only',
   'settings.profile': 'Profile',
   'settings.sex': 'Sex',
@@ -328,8 +328,8 @@ export const coreEn = {
   'settings.backup': 'Backup',
   'settings.lastBackup': 'Last backup: {date}',
   'settings.never': 'never',
-  'settings.export': '⬇️ Export',
-  'settings.import': '⬆️ Import',
+  'settings.export': 'Export',
+  'settings.import': 'Import',
   'settings.pending': 'Read: {workouts} workouts, {foods} foods, {days} diary days.',
   'settings.merge': 'Merge',
   'settings.replace': 'Replace',
@@ -340,7 +340,7 @@ export const coreEn = {
   'settings.tooBig': 'File is too large',
   'settings.readError': 'Could not read the file',
   'settings.backupSaved': 'Backup saved to file',
-  'settings.exportCsv': '📊 History CSV',
+  'settings.exportCsv': 'History CSV',
   'settings.csvSaved': 'History exported to CSV',
   'settings.about': 'About',
   'settings.snapshots': 'Auto snapshots',

@@ -23,7 +23,7 @@ test('DATA-4: после финиша нельзя добавлять подхо
   await seed(page, db);
 
   await page.locator('.btn.confirm').first().click();
-  await page.getByRole('button', { name: '✅ Завершить тренировку' }).click();
+  await page.getByRole('button', { name: /Завершить тренировку/ }).click();
   const add = page.locator('.btn.confirm').first();
   await expect(add).toBeDisabled();
   await expect(page.locator('.rir-chip').first()).toBeDisabled();

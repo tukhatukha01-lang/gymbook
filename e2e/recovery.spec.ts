@@ -15,7 +15,7 @@ test('DATA-1: повреждённая база не теряется, есть 
 
   // скачивание не трогает данные
   const dl = page.waitForEvent('download');
-  await page.getByRole('button', { name: '⬇️ Скачать данные' }).click();
+  await page.getByRole('button', { name: /Скачать данные/ }).click();
   expect((await dl).suggestedFilename()).toMatch(/^gymbook-recovery-\d{4}-\d{2}-\d{2}\.json$/);
 
   // осознанный сброс: подтверждаем и получаем рабочее приложение

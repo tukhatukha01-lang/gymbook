@@ -113,7 +113,7 @@ test('live-PR: рекорд показывается бейджем, итоги 
   await expect(page.locator('.set-row')).toHaveCount(1);
   await expect(page.locator('.pr-badge').first()).toBeVisible();
 
-  await page.getByRole('button', { name: '✅ Завершить тренировку' }).click();
+  await page.getByRole('button', { name: /Завершить тренировку/ }).click();
   const summary = page.locator('.card.summary');
   await expect(summary).toBeVisible();
   await expect(summary).toContainText('Итог тренировки');

@@ -169,7 +169,7 @@ export function Home() {
 
       {!hasData && (
         <div class="card empty">
-          <div class="big">💪</div>
+          <div class="big"><Icon name="workout" size={44} /></div>
           <p>{t('home.emptyTitle')}</p>
           <button class="link" onClick={openSettings}>{t('home.emptySettings')}</button>
           <p>{t('home.emptyBody')}</p>

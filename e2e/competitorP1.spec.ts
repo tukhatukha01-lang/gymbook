@@ -65,7 +65,7 @@ test('CSV-экспорт истории скачивается', async ({ page }
 
   await page.getByRole('button', { name: 'Настройки', exact: true }).click();
   const download = page.waitForEvent('download');
-  await page.getByRole('button', { name: '📊 CSV истории' }).click();
+  await page.getByRole('button', { name: /CSV истории/ }).click();
   const file = await download;
   expect(file.suggestedFilename()).toMatch(/^gymbook-history-\d{4}-\d{2}-\d{2}\.csv$/);
 });

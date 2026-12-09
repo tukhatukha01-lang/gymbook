@@ -123,6 +123,13 @@ export function Workout() {
   const finished = !!(entry && entry.finished);
   const summary = finished ? sessionSummary(db.log, today) : null;
 
+  // Дизайн: primary (64px) — только ближайшее незавершённое упражнение; остальные
+  // «＋ Подход» вторичные (52px), иначе экран превращается в стену одинаковых кнопок.
+  const nextKey = rows.find(({ ex, k }) => {
+    const it = findItem(entry, k, ex.n, day.n);
+    return !(it && it.done);
+  })?.k;
+
   const openSheet = (ex: ExerciseSlot, baseK: string) => {
     setSheetEx(ex);
     setSheetBaseKey(baseK);
@@ -318,7 +325,7 @@ export function Workout() {
                 </div>
               )}
 
-              <button class="btn block confirm" disabled={finished} onClick={() => addSetTo(ex, k, curW, curR)}>
+              <button class={`btn block confirm${k === nextKey ? '' : ' quiet'}`} disabled={finished} onClick={() => addSetTo(ex, k, curW, curR)}>
                 ＋ {t('workout.addSet')}
                 {last && !finished ? ` · ${ex.eq === 'bw' ? '' : fmtWeight(curW) + ' ' + t('workout.kg') + ' × '}${curR}` : ''}
               </button>
