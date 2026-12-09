@@ -12,6 +12,7 @@ import { makeDemoDB } from '../../data/demo';
 import { evaluateBackup } from '../../domain/backupReminder';
 import { canPromptInstall, dismissInstall, isIOS, onInstallChange, promptInstall, shouldShowInstallCard } from '../installPrompt';
 import { t, locale } from '../../i18n';
+import { Icon } from '../components/Icon';
 
 type Range = 'day' | 'week' | 'month';
 
@@ -84,7 +85,7 @@ export function Home() {
 
   return (
     <section class="screen">
-      <div class="section-title">{greeting} 👋</div>
+      <div class="section-title">{greeting}</div>
       <div class="section-sub">{dateStr}{db.program.name ? ' · ' + db.program.name : ''}</div>
 
       <div class="card">
@@ -187,7 +188,8 @@ export function Home() {
         </div>
       )}
 
-      <button class="btn block" onClick={() => setTab('work')}>
+      <button class="btn block" style="gap:8px" onClick={() => setTab('work')}>
+        <Icon name="play" size={18} />
         {t('home.startWorkout')}
       </button>
     </section>

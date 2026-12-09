@@ -96,6 +96,7 @@ npm run audit:ux      # аудит размеров тапов и контрас
   аудит состояния 2.2 и план спринтов: [docs/audit/gymbook-2.2-audit.md](docs/audit/gymbook-2.2-audit.md).
 - Актуальный статус QA (ворота, цифры, SHA): [docs/qa/current.md](docs/qa/current.md);
   реестр открытых задач: [docs/automation/open-issues.md](docs/automation/open-issues.md).
+- Дизайн: иконографика и генерация иконок приложения — [docs/design/iconography.md](docs/design/iconography.md).
 
 ## Производительность и доступность (Stage 2 аудита 2.1)
 

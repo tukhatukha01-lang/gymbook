@@ -26,7 +26,7 @@ export const screensARu = {
   'home.emptyBody':
     'Здесь появятся твои тренировки и питание. Хочешь посмотреть, как выглядит GymBook с данными?',
   'home.fillDemo': '✨ Заполнить демо-данными',
-  'home.startWorkout': '▶ Начать тренировку',
+  'home.startWorkout': 'Начать тренировку',
   'home.installTitle': 'Установить GymBook',
   'home.installText': 'Добавь приложение на главный экран — оно работает офлайн и открывается без браузера.',
   'home.installIos': 'Safari: кнопка «Поделиться» → «На экран „Домой“». Приложение будет работать офлайн.',
@@ -155,7 +155,7 @@ export const screensAEn = {
   'home.emptyBody':
     'Your workouts and meals will show up here. Want to see what GymBook looks like with data?',
   'home.fillDemo': '✨ Fill with demo data',
-  'home.startWorkout': '▶ Start workout',
+  'home.startWorkout': 'Start workout',
   'home.installTitle': 'Install GymBook',
   'home.installText': 'Add the app to your home screen — it works offline and opens without a browser.',
   'home.installIos': 'Safari: tap Share → “Add to Home Screen”. The app will work offline.',

@@ -1,4 +1,5 @@
 import { t } from '../../i18n';
+import { Icon } from './Icon';
 
 interface TopBarProps {
   theme: 'light' | 'dark';
@@ -14,10 +15,10 @@ export function TopBar({ theme, onToggleTheme, onOpenSettings }: TopBarProps) {
       </span>
       <div style="display:flex;gap:4px">
         <button class="icon-btn" onClick={onToggleTheme} aria-label={t('top.toggleTheme')} title={t('top.themeTitle')}>
-          {theme === 'light' ? '🌙' : '☀️'}
+          <Icon name={theme === 'light' ? 'moon' : 'sun'} size={20} />
         </button>
         <button class="icon-btn" onClick={onOpenSettings} aria-label={t('top.settings')} title={t('top.settingsAndData')}>
-          ⚙️
+          <Icon name="settings" size={20} />
         </button>
       </div>
     </header>

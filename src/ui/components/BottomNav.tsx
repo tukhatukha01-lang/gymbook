@@ -1,12 +1,13 @@
 import type { Tab } from '../store';
 import { t, type TKey } from '../../i18n';
+import { Icon, type IconName } from './Icon';
 
-const TABS: { id: Tab; labelKey: TKey; ic: string }[] = [
-  { id: 'home', labelKey: 'nav.home', ic: '🏠' },
-  { id: 'work', labelKey: 'nav.work', ic: '🏋️' },
-  { id: 'prog', labelKey: 'nav.prog', ic: '📚' },
-  { id: 'food', labelKey: 'nav.food', ic: '🍽' },
-  { id: 'stat', labelKey: 'nav.stat', ic: '📈' },
+const TABS: { id: Tab; labelKey: TKey; ic: IconName }[] = [
+  { id: 'home', labelKey: 'nav.home', ic: 'home' },
+  { id: 'work', labelKey: 'nav.work', ic: 'workout' },
+  { id: 'prog', labelKey: 'nav.prog', ic: 'programs' },
+  { id: 'food', labelKey: 'nav.food', ic: 'food' },
+  { id: 'stat', labelKey: 'nav.stat', ic: 'progress' },
 ];
 
 interface BottomNavProps {
@@ -41,8 +42,8 @@ export function BottomNav({ tab, setTab }: BottomNavProps) {
           class={item.id === tab ? 'on' : ''}
           onClick={() => setTab(item.id)}
         >
-          <span class="ic" aria-hidden="true">
-            {item.ic}
+          <span class="ic">
+            <Icon name={item.ic} size={22} />
           </span>
           {t(item.labelKey)}
         </button>

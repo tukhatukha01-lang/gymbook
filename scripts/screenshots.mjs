@@ -106,18 +106,18 @@ try {
       ['prog', 'programs'],
     ]) {
       await page.goto(`${BASE}/#${hash}`, { waitUntil: 'networkidle' });
-      await page.waitForTimeout(250);
+      await page.waitForTimeout(600);
       await page.screenshot({ path: path.join(OUT, `${name}-${theme}.png`), fullPage: true });
     }
     // Настройки и лист упражнения — как оверлеи.
     await page.goto(`${BASE}/#home`, { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: 'Настройки', exact: true }).click();
-    await page.waitForTimeout(250);
+    await page.waitForTimeout(600);
     await page.screenshot({ path: path.join(OUT, `settings-${theme}.png`) });
     await page.keyboard.press('Escape');
     await page.goto(`${BASE}/#work`, { waitUntil: 'networkidle' });
     await page.locator('.ex-name').first().click();
-    await page.waitForTimeout(250);
+    await page.waitForTimeout(600);
     await page.screenshot({ path: path.join(OUT, `exercise-sheet-${theme}.png`) });
     await context.close();
   }

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { useApp } from '../store';
 import { BottomSheet } from '../components/BottomSheet';
+import { Icon } from '../components/Icon';
 import { ExerciseSheet } from '../components/ExerciseSheet';
 import { todayKey } from '../../domain/dates';
 import { weekNo, workoutSlotKey, findItem } from '../../domain/workout';
@@ -104,7 +105,7 @@ export function Workout() {
         <div class="section-title">{t('workout.title')}</div>
         <div class="section-sub">{t('workout.noProgram')}</div>
         <div class="card empty">
-          <div class="big">📚</div>
+          <div class="big"><Icon name="programs" size={40} /></div>
           <p>{t('workout.noProgram.text')}</p>
         </div>
       </section>
@@ -213,7 +214,7 @@ export function Workout() {
                 {swapped && <span class="swap-tag">{t('workout.swapped')}</span>}
                 {hasPr && (
                   <span class="pr-badge" title={t('workout.pr')} aria-label={t('workout.pr')}>
-                    🏆
+                    <Icon name="trophy" size={14} />
                   </span>
                 )}
                 {done && <span class="ex-check">✓</span>}
@@ -374,7 +375,7 @@ export function Workout() {
           </p>
           {summary.prs > 0 && (
             <p class="caption" style="margin-top:4px">
-              🏆 {t('workout.summaryPrs', { n: summary.prs })}
+              <Icon name="trophy" size={14} /> {t('workout.summaryPrs', { n: summary.prs })}
             </p>
           )}
         </div>

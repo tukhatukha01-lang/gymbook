@@ -280,6 +280,7 @@
 .bnav button {
   flex: 1;
   border: none;
+  outline: none;
   background: none;
   color: var(--mut);
   cursor: pointer;
@@ -294,11 +295,23 @@
   min-height: 52px;
 }
 .bnav button .ic {
-  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
   line-height: 1;
+}
+.bnav button .ic svg,
+.icon-btn svg {
+  display: block;
 }
 .bnav button.on {
   color: var(--accent);
+}
+.bnav button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 12px;
 }
 
 /* --- bottom sheet --- */
