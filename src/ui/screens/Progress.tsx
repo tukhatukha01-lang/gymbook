@@ -28,6 +28,8 @@ export function Progress() {
     // locale() зависит от языка: подписи недель пересчитываются при смене RU/EN.
   }, [db.log, lang]);
   const maxV = Math.max(1, ...weeks.map((w) => w.v));
+  // Дизайн: график из нулей читается как поломка — честное пустое состояние.
+  const hasVolume = weeks.some((w) => w.v > 0);
 
   const records = useMemo(() => bestRecords(db.log).slice(0, 5), [db.log]);
   const total = useMemo(() => db.log.filter((h) => h.finished).length, [db.log]);
@@ -62,17 +64,24 @@ export function Progress() {
         <div class="headline" style="margin-bottom:14px">
           {t('stat.volumeByWeek')}
         </div>
-        <div class="chart">
-          {weeks.map((w, i) => (
-            <div class={`wb ${w.cur ? 'cur' : ''}`} key={i}>
-              <div class="track">
-                <div class="bar" style={{ height: Math.max(3, Math.round((w.v / maxV) * 100)) + '%' }} />
+        {hasVolume ? (
+          <div class="chart">
+            {weeks.map((w, i) => (
+              <div class={`wb ${w.cur ? 'cur' : ''}`} key={i}>
+                <div class="track">
+                  <div class="bar" style={{ height: Math.max(3, Math.round((w.v / maxV) * 100)) + '%' }} />
+                </div>
+                <span class="lb">{w.label}</span>
+                <span class="vl">{fmt(w.v)}</span>
               </div>
-              <span class="lb">{w.label}</span>
-              <span class="vl">{fmt(w.v)}</span>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <div class="empty" style="padding:20px 8px;flex-direction:column;gap:8px">
+            <Icon name="progress" size={24} />
+            {t('stat.emptyVolume')}
+          </div>
+        )}
       </div>
 
       <div class="card">
