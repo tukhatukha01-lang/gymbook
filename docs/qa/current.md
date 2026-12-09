@@ -1,6 +1,6 @@
 # Актуальное состояние QA (канонический отчёт)
 
-**Обновлён:** 09.12.2026 · **HEAD:** `ddb25a3` · **Ветка:** `main` · **Live:** `assets/index-ClokcFLb.js` (asset match OK)
+**Обновлён:** 09.12.2026 · **HEAD:** `3480375` · **Ветка:** `main` · **Live:** `assets/index-qmM4oQdf.js` (asset match OK)
 
 Это единственный актуальный отчёт о состоянии. Остальные файлы в `docs/qa/` — исторические
 артефакты прошлых этапов: их числа (243/26, 293/45, 296/39) относились к своим коммитам и
@@ -13,8 +13,8 @@
 | Типы | `npm run typecheck` | ✅ 0 ошибок |
 | Юнит-тесты | `npm test` | ✅ 39 файлов / **321** |
 | Покрытие | `npm run test:coverage` | ✅ 88.90% stmts / 81.03% branches (порог 85/75) |
-| i18n | `npm run audit:i18n` | ✅ 415 ключей, все используются |
-| Сборка | `npm run build` | ✅ `index-ClokcFLb.js` 238.62 кБ (gzip 68.79) |
+| i18n | `npm run audit:i18n` | ✅ 416 ключей, все используются |
+| Сборка | `npm run build` | ✅ `index-qmM4oQdf.js` 238.99 кБ (gzip 68.88) |
 | Статические проверки | `npm run check` | ✅ 25/25 |
 | E2E | `npx playwright test` | ✅ **55/55** |
 | UX/a11y | `npm run audit:ux` | ✅ тапы ≥44, контраст AA, DOM 412 |
