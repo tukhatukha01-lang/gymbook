@@ -1,6 +1,6 @@
 # Актуальное состояние QA (канонический отчёт)
 
-**Обновлён:** 09.12.2026 · **HEAD:** `44f1c09` · **Ветка:** `main` · **Live:** `assets/index-8ymdyd6M.js` (asset match OK)
+**Обновлён:** 09.12.2026 · **HEAD:** `486e7d4` · **Ветка:** `main` · **Live:** `assets/index-C6YF8Rms.js` (asset match OK)
 
 Это единственный актуальный отчёт о состоянии. Остальные файлы в `docs/qa/` — исторические
 артефакты прошлых этапов: их числа (243/26, 293/45, 296/39) относились к своим коммитам и
@@ -13,8 +13,8 @@
 | Типы | `npm run typecheck` | ✅ 0 ошибок |
 | Юнит-тесты | `npm test` | ✅ 39 файлов / **321** |
 | Покрытие | `npm run test:coverage` | ✅ 88.90% stmts / 81.03% branches (порог 85/75) |
-| i18n | `npm run audit:i18n` | ✅ 412 ключей, все используются |
-| Сборка | `npm run build` | ✅ `index-8ymdyd6M.js` 237.53 кБ (gzip 68.49) |
+| i18n | `npm run audit:i18n` | ✅ 414 ключей, все используются |
+| Сборка | `npm run build` | ✅ `index-C6YF8Rms.js` 238.03 кБ (gzip 68.63) |
 | Статические проверки | `npm run check` | ✅ 25/25 |
 | E2E | `npx playwright test` | ✅ **55/55** |
 | UX/a11y | `npm run audit:ux` | ✅ тапы ≥44, контраст AA, DOM 412 |

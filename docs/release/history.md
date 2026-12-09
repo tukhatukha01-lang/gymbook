@@ -17,3 +17,4 @@
 | 09.12.2026 | `1143aa2` | `index-w2e9Z5mp.js` | ✅ схема v7, rev-защита вкладок — smoke OK, asset match, CI зелёный |
 | 09.12.2026 | `dc9ca19` | `index-D7fwbVfK.js` | ✅ дизайн: solid-иконки, новая иконка приложения — smoke OK, asset match |
 | 09.12.2026 | `44f1c09` | `index-8ymdyd6M.js` | ✅ дизайн 2: чистка эмодзи, иерархия CTA, табличные цифры — smoke OK, asset match |
+| 09.12.2026 | `486e7d4` | `index-C6YF8Rms.js` | ✅ дизайн 3: пустой день питания, шкала типографики, контраст — smoke OK, asset match |
