@@ -84,9 +84,9 @@ docs/               architecture, agents (роли), audit, qa, release, researc
 Один писатель на файл. Lead фиксирует список файлов до старта; аудит/ревью — read-only, их
 артефакты в `docs/qa/**` или `docs/audit/**`. Не деплоить и не пушить без явного разрешения
 человека. Правки схемы/миграций — только Lead после одобрения. Автор изменения не выдаёт
-себе PASS: приёмка и ревью — отдельными агентами. Роли и чартеры (12):
-`docs/agents/README.md` (Lead, Product Owner, Architect, Domain Guardian, Data Integrity,
-Frontend, QA Director, Security, Performance, UX/Accessibility, Release, Data Curator).
+себе PASS: приёмка и ревью — отдельными агентами. Роли: краткий справочник 12 —
+`docs/agents/README.md`, полная библиотека 28 — `docs/agents/charters/`; общая политика —
+`docs/agents/MASTER_SYSTEM_PROMPT.md`, процессы — `docs/agents/workflows/`.
 
 ## Релиз
 

@@ -3,6 +3,11 @@
 Каталог специалистов под проект. Постоянных «сотрудников» нет: под каждую задачу Lead
 создаёт субагента с чартером из этого файла, а после приёмки субагент закрывается.
 
+Расширенная библиотека — 28 ролей в `docs/agents/charters/`, общая политика —
+`docs/agents/MASTER_SYSTEM_PROMPT.md`, процессы — `docs/agents/workflows/`, установка —
+`docs/agents/BOOTSTRAP.md`. Краткие чартеры ниже остаются для быстрых задач и не
+противоречат расширенному набору.
+
 ## Что важно знать про DSH (факты, а не пожелания)
 
 - Субагенты **одноразовые**: `subagent` (свежий контекст) или `subagent_fork` (с историей
@@ -14,7 +19,8 @@
   правок в рабочем дереве.
 - Параллельность и глубина дерева — параметры платформы, а не чартера. На практике:
   параллельно запускаем только роли с **непересекающимися файлами**, глубина — 1
-  (Lead → специалист), без вложенных делегирований.
+  (Lead → специалист), без вложенных делегирований. Поле «Родитель» в чартере — это
+  владелец направления и путь эскалации, а не цепочка запуска.
 - Дорогое — не количество ролей, а размер контекста. Поэтому чартер короткий, а входные
   артефакты перечислены по путям, а не вставлены в промпт.
 
@@ -50,7 +56,43 @@
 7. Перед задачей прочитать `docs/agents/README.md`, `AGENTS.md`,
    `docs/automation/open-issues.md` и последний отчёт по теме (без дублей).
 
-## Чартеры
+## Расширенная библиотека ролей (28)
+
+Полные чартеры: `docs/agents/charters/`. Каждый файл содержит миссию, зону
+ответственности, обязательные проверки, границы и формат отчёта. Общие запреты и
+Definition of Done — в `MASTER_SYSTEM_PROMPT.md`; при конфликте приоритет у MASTER.
+
+| Группа | Роли |
+|---|---|
+| Управление (01–06) | Chief AI Orchestrator, Product Owner, Requirements Analyst, System Architect, Domain Guardian, Technical Debt Analyst |
+| Разработка (07–14) | Frontend Lead, Workout Engineer, Nutrition Engineer, Programs Engineer, UI/UX Engineer, i18n Engineer, PWA Engineer, Data Integrity Engineer |
+| Контроль (15–22) | QA Director, Unit Test Engineer, E2E Test Engineer, Accessibility Engineer, Security Engineer, Privacy Auditor, Performance Engineer, Browser Compatibility Engineer |
+| Инфраструктура (23–28) | DevOps / CI Engineer, Release Manager, Documentation Engineer, Data Curator, Research Engineer, Bug Triage Engineer |
+
+Приоритет при расхождении: `MASTER_SYSTEM_PROMPT.md` → полный чартер → краткий
+справочник ниже → skill `gymbook-agents` (короткая памятка, не канон).
+
+### Маппинг старых 12 ролей на новые
+
+| Было (краткий справочник) | Стало (полный чартер) |
+|---|---|
+| Lead Orchestrator | 01 + 03 Requirements Analyst |
+| Product Owner | 02 |
+| System Architect | 04 + 06 Tech Debt Analyst |
+| Domain Guardian | 05 |
+| Data Integrity Engineer | 14 |
+| Frontend Engineer | 07 + 08 + 09 + 10 + 11 + 12 |
+| QA Director | 15 + 16 + 17 + 18 + 28 |
+| Security Engineer | 19 + 20 Privacy Auditor |
+| Performance Engineer | 21 + 22 Browser Compatibility |
+| UX / Accessibility Engineer | 11 + 18 |
+| Release Manager | 24 + 23 DevOps + 13 PWA |
+| Data Curator | 26 + 25 Documentation + 27 Research |
+
+Расширение не отменяет правило «2–4 активных специалиста на задачу»: 28 — это библиотека
+ролей, а не 28 одновременно работающих процессов.
+
+## Чартеры (краткий справочник)
 
 ### 1. Lead Orchestrator (root)
 Планирует, делит файлы, ставит задачи, принимает результат, ведёт отчёты и релиз.
@@ -89,7 +131,7 @@ Preact-экраны и компоненты, UI-состояния, локали
 
 ### 8. Security Engineer
 XSS, CSP, security-заголовки, импорт недоверенного JSON, зависимости, внешние запросы,
-SW, supply-chain, утечки. Отчёт `docs/automation/security-report.md`. Read-only в аудите.
+SW, supply-chain, утечки. Отчёт — `docs/automation/weekly-security/YYYY-MM-DD.md`. Read-only в аудите.
 
 ### 9. Performance Engineer
 Размер JS/CSS, старт, переключение экранов, рендер Preact, таймер, DOM-бюджеты,
