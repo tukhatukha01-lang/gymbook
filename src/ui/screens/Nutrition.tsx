@@ -75,7 +75,7 @@ export function Nutrition() {
       <div class="section-sub">{t('nutrition.subtitle')}</div>
 
       <div class="card">
-        <div class="headline" style="margin-bottom:10px">
+        <div class="headline" style="margin-bottom:12px">
           {t('nutrition.myNorm')}
         </div>
         <div class="norm">
@@ -86,7 +86,7 @@ export function Nutrition() {
             <span>{t('nutrition.carbs')} <b>{fmt(plan.c)} {t('stat.gram')}</b></span>
           </div>
         </div>
-        <div class="caption" style="margin-top:10px">
+        <div class="caption" style="margin-top:12px">
           {t('nutrition.presetBalanced')} · {t('nutrition.tempo', { pace: paceLabel })}
         </div>
       </div>

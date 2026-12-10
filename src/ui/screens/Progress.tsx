@@ -61,7 +61,7 @@ export function Progress() {
       <div class="section-sub">{t('stat.subtitle')}</div>
 
       <div class="card">
-        <div class="headline" style="margin-bottom:14px">
+        <div class="headline" style="margin-bottom:16px">
           {t('stat.volumeByWeek')}
         </div>
         {hasVolume ? (
@@ -85,7 +85,7 @@ export function Progress() {
       </div>
 
       <div class="card">
-        <div class="headline" style="margin-bottom:10px">
+        <div class="headline" style="margin-bottom:12px">
           {t('stat.personalRecords')}
         </div>
         {records.length ? (
@@ -190,7 +190,7 @@ export function Progress() {
         <div class="headline" style="margin-bottom:4px">
           {t('stat.historyTitle')}
         </div>
-        <div class="caption" style="margin-bottom:6px">
+        <div class="caption" style="margin-bottom:8px">
           {t('stat.totalWorkoutsLabel', {
             n: total,
             unit: getLang() === 'ru' ? pluralRu(total, 'тренировка', 'тренировки', 'тренировок') : total === 1 ? 'workout' : 'workouts',

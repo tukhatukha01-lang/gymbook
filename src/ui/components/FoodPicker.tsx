@@ -81,7 +81,7 @@ export function FoodPicker({ foods, mealLabel, onAdd, onClose }: FoodPickerProps
           <div class="headline" style="margin-bottom:4px">
             {selected.n}
           </div>
-          <div class="caption" style="margin-bottom:14px">
+          <div class="caption" style="margin-bottom:16px">
             {t('picker.per100', { kcal: fmt(selected.k) }) + ' · ' + (selected.cat || '')}
           </div>
           <div style="display:flex;align-items:center;gap:10px">

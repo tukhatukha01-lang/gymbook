@@ -39,7 +39,7 @@ export function ExerciseCatalog() {
         value={query}
         onInput={(e) => setQuery((e.target as HTMLInputElement).value)}
       />
-      <div class="caption" style="margin:0 2px 10px">
+      <div class="caption" style="margin:0 2px 12px">
         {t('catalog.caption', { n: catalog.length })}
       </div>
 
@@ -75,7 +75,7 @@ export function ExerciseCatalog() {
             <div class="headline" style="margin-bottom:4px">
               {sel.name}
             </div>
-            <div class="caption" style="margin-bottom:10px">
+            <div class="caption" style="margin-bottom:12px">
               {sel.eqRu} · {sel.level} · {sel.cat}
             </div>
             {sel.prim.length > 0 && (
@@ -84,7 +84,7 @@ export function ExerciseCatalog() {
               </div>
             )}
             {sel.sec.length > 0 && (
-              <div class="caption" style="margin-bottom:10px">
+              <div class="caption" style="margin-bottom:12px">
                 {t('catalog.secondary', { list: sel.sec.join(', ') })}
               </div>
             )}
@@ -92,7 +92,7 @@ export function ExerciseCatalog() {
               <img
                 src={sel.img}
                 alt={sel.name}
-                style="width:100%;max-width:320px;display:block;margin:6px auto 12px;border-radius:16px;background:var(--section)"
+                style="width:100%;max-width:320px;display:block;margin:8px auto 12px;border-radius:16px;background:var(--section)"
                 // CAT-1: картинки лежат на CDN; офлайн их нет — прячем битую рамку, каталог остаётся usable.
                 onError={(e) => {
                   (e.target as HTMLImageElement).style.display = 'none';

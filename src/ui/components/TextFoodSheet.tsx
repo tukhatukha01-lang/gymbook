@@ -76,7 +76,7 @@ export function TextFoodSheet({ open, onClose }: { open: boolean; onClose: () =>
               </span>
             </div>
           ))}
-          <div class="caption" style="margin:10px 0">
+          <div class="caption" style="margin:12px 0">
             {t('textfood.found', { matched, total: items.length })}
           </div>
           <button class="btn block" onClick={addAll} disabled={matched === 0}>

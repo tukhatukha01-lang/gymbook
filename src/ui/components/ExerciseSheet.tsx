@@ -170,7 +170,7 @@ export function ExerciseSheet({
       <div class="headline" style="margin-bottom:4px">
         {exercise.n}
       </div>
-      <div class="caption" style="margin-bottom:6px">
+      <div class="caption" style="margin-bottom:8px">
         {exercise.m ? exercise.m + ' · ' : ''}
         {EQ_KEY[exercise.eq] ? t(EQ_KEY[exercise.eq]) : exercise.eq}
       </div>
@@ -245,7 +245,7 @@ export function ExerciseSheet({
               </svg>
             );
           })()}
-          <div class="caption" style="margin-top:6px">
+          <div class="caption" style="margin-top:8px">
             {t('ex.rmTable')}
           </div>
           {rmTable(bestE1rm).map((row) => (
@@ -275,7 +275,7 @@ export function ExerciseSheet({
           <div class="caption">{t('ex.swapNone')}</div>
         )}
         {swapped && (
-          <button class="link" style="margin-top:6px" onClick={onRevert}>
+          <button class="link" style="margin-top:8px" onClick={onRevert}>
             {t('ex.swapRevert')}
           </button>
         )}

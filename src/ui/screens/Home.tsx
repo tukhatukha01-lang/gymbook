@@ -98,7 +98,7 @@ export function Home() {
       </div>
 
       <div class="card">
-        <div class="headline" style="margin-bottom:18px">
+        <div class="headline" style="margin-bottom:20px">
           {t('home.today')}
         </div>
         <div class="rings">
@@ -127,7 +127,7 @@ export function Home() {
           <div class="headline" style="margin-bottom:4px">
             {t('home.backupTitle')}
           </div>
-          <div class="caption" style="margin-bottom:10px">
+          <div class="caption" style="margin-bottom:12px">
             {reminder.workouts > 20
               ? t('home.backupMany', { n: reminder.workouts }) + ' '
               : t('home.backupDue') + ' '}
@@ -142,10 +142,10 @@ export function Home() {
 
       {showInstall && (
         <div class="card install">
-          <div class="headline" style="margin-bottom:6px">
+          <div class="headline" style="margin-bottom:8px">
             📲 {t('home.installTitle')}
           </div>
-          <p class="caption" style="margin-bottom:10px">
+          <p class="caption" style="margin-bottom:12px">
             {ios ? t('home.installIos') : t('home.installText')}
           </p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">

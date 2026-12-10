@@ -189,7 +189,7 @@ export function Workout() {
       )}
 
       <div class="card">
-        <div class="headline" style="margin-bottom:6px">
+        <div class="headline" style="margin-bottom:8px">
           {day.n}
         </div>
         <div class="caption" style="margin-bottom:4px">

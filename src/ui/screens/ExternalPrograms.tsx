@@ -34,7 +34,7 @@ export function ExternalPrograms() {
 
   return (
     <div>
-      <div class="caption" style="margin:0 2px 10px">
+      <div class="caption" style="margin:0 2px 12px">
         {t('ext.caption', { n: list.length })}
       </div>
       {(showAll ? list : list.slice(0, 5)).map((p) => {

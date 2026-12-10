@@ -63,6 +63,19 @@ const DB = {
 };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Скриншот под нагрузкой (параллельные Chromium-прогоны) успевал поймать кадр
+// до конца анимации появления экрана — карточки выходили полупрозрачными.
+// Ждём не только таймер, но и фактическое завершение CSS-анимаций.
+async function settle(page) {
+  await sleep(600);
+  await page
+    .waitForFunction(
+      () => document.getAnimations().every((a) => a.playState === 'finished' || a.playState === 'idle'),
+      null,
+      { timeout: 5000 },
+    )
+    .catch(() => {});
+}
 async function waitForServer() {
   for (let i = 0; i < 60; i++) {
     try {
@@ -106,18 +119,18 @@ try {
       ['prog', 'programs'],
     ]) {
       await page.goto(`${BASE}/#${hash}`, { waitUntil: 'networkidle' });
-      await page.waitForTimeout(600);
+      await settle(page);
       await page.screenshot({ path: path.join(OUT, `${name}-${theme}.png`), fullPage: true });
     }
     // Настройки и лист упражнения — как оверлеи.
     await page.goto(`${BASE}/#home`, { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: 'Настройки', exact: true }).click();
-    await page.waitForTimeout(600);
+    await settle(page);
     await page.screenshot({ path: path.join(OUT, `settings-${theme}.png`) });
     await page.keyboard.press('Escape');
     await page.goto(`${BASE}/#work`, { waitUntil: 'networkidle' });
     await page.locator('.ex-name').first().click();
-    await page.waitForTimeout(600);
+    await settle(page);
     await page.screenshot({ path: path.join(OUT, `exercise-sheet-${theme}.png`) });
     await context.close();
   }

@@ -170,7 +170,7 @@ export function Quiz() {
       </button>
 
       {rec && recProg && (
-        <div class="pcard hot" style="margin-top:14px">
+        <div class="pcard hot" style="margin-top:16px">
           <h3>{t('quiz.rec.title', { name: recProg.name })}</h3>
           <div class="pcmeta">
             <span class="tag">{recProg.cat.map((c) => t(('cat.' + c) as TKey)).join(' · ')}</span>

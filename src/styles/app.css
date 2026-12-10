@@ -64,7 +64,7 @@
   font-size: var(--fs-h2);
   font-weight: 700;
   letter-spacing: -0.01em;
-  margin: 10px 0 4px;
+  margin: 12px 0 4px;
 }
 .section-sub {
   color: var(--mut);
@@ -228,7 +228,7 @@
 }
 .empty .big {
   font-size: 40px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 .empty p {
   font-size: 15px;
@@ -348,7 +348,7 @@
   height: 5px;
   border-radius: 3px;
   background: var(--sep);
-  margin: 0 auto 14px;
+  margin: 0 auto 16px;
 }
 @keyframes slideup {
   from {
@@ -370,7 +370,7 @@
   outline: none;
   background: var(--section);
   color: var(--tx);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 .search:focus {
   border-color: var(--accent);
@@ -776,7 +776,7 @@
   display: flex;
   gap: 6px;
   flex-wrap: wrap;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 .chip {
   border: 1px solid var(--sep);
@@ -846,13 +846,13 @@
   padding-top: 8px;
 }
 .pcday {
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 .pcday b {
   font-size: 13px;
 }
 .why {
-  margin-top: 10px;
+  margin-top: 12px;
   font-size: 12px;
   line-height: 1.5;
   color: var(--accent);
@@ -977,7 +977,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 .fld {
   display: flex;
@@ -1018,7 +1018,7 @@
   border: 0.5px solid var(--sep);
   border-radius: 16px;
   padding: 14px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 .bday-head {
   display: flex;
@@ -1068,7 +1068,7 @@
 
 /* --- детали упражнения --- */
 .exs-block {
-  margin-top: 14px;
+  margin-top: 16px;
 }
 .exs-title {
   font-size: 13px;
@@ -1076,7 +1076,7 @@
   color: var(--mut);
   text-transform: uppercase;
   letter-spacing: 0.3px;
-  margin: 14px 0 6px;
+  margin: 16px 0 8px;
 }
 .ol {
   margin: 8px 0 0 18px;
@@ -1084,7 +1084,7 @@
   line-height: 1.55;
 }
 .ol li {
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 /* --- восстановление нечитаемой базы (DATA-1) --- */
@@ -1103,7 +1103,7 @@
   gap: 8px;
   flex-wrap: wrap;
   align-items: center;
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
 /* --- офлайн-индикатор (блок E) --- */
@@ -1121,7 +1121,7 @@
 .btn.confirm {
   min-height: 64px;
   font-size: 15px;
-  margin-top: 10px;
+  margin-top: 12px;
 }
 /* Вторичные «＋ Подход»: то же действие, но не конкурируют с текущим упражнением. */
 .btn.confirm.quiet {
@@ -1145,7 +1145,7 @@
 .ex-actions {
   display: flex;
   gap: 14px;
-  margin-top: 6px;
+  margin-top: 8px;
 }
 .ex-actions .link {
   font-size: 12px;
@@ -1159,7 +1159,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin: 10px 0 4px;
+  margin: 12px 0 4px;
   font-size: 13px;
   font-weight: 600;
   min-height: 44px;
@@ -1185,7 +1185,7 @@
   border-bottom: none;
 }
 .plan-row .caption {
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 /* Посерийная запись: список подходов упражнения. */
@@ -1193,7 +1193,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin-top: 10px;
+  margin-top: 12px;
 }
 .set-row {
   display: flex;
@@ -1318,12 +1318,12 @@
 
 /* Правила прогрессии в карточке программы (G5). */
 .rules {
-  margin-top: 14px;
+  margin-top: 16px;
   padding-top: 12px;
   border-top: 0.5px solid var(--sep);
 }
 .rules .exs-title {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
 }
 .rules .caption {
   margin: 0 0 4px;

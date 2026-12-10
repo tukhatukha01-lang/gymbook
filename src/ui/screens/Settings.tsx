@@ -167,7 +167,7 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
         <div class="headline" style="margin-bottom:4px">
           {t('settings.title')}
         </div>
-        <div class="caption" style="margin-bottom:14px">
+        <div class="caption" style="margin-bottom:16px">
           {t('settings.subtitle')}
         </div>
 
@@ -292,7 +292,7 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
         </div>
 
         {pending && (
-          <div class="note b" style="margin-top:10px">
+          <div class="note b" style="margin-top:12px">
             {t('settings.pending', { workouts: pending.stats.workouts, foods: pending.stats.foods, days: pending.stats.days })}
             <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
               <button class="btn sm" onClick={doMerge}>
@@ -311,7 +311,7 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
         <div class="exs-title" style="margin-top:20px">
           {t('settings.snapshots')}
         </div>
-        <div class="caption" style="margin-bottom:6px">
+        <div class="caption" style="margin-bottom:8px">
           {t('settings.snapshotsHint')}
         </div>
         {snaps.length ? (
@@ -335,10 +335,10 @@ export function Settings({ open, onClose }: { open: boolean; onClose: () => void
         <p class="caption" style="margin:0 0 6px">
           {t('settings.about.text')}
         </p>
-        <div class="caption" style="margin-bottom:6px">
+        <div class="caption" style="margin-bottom:8px">
           {t('settings.about.version', { version: '2.1', schema: SCHEMA_VERSION })}
         </div>
-        <div class="caption" style="margin-bottom:6px">
+        <div class="caption" style="margin-bottom:8px">
           {t('settings.dataSources')}
         </div>
         <div class="caption" style={usage.nearLimit ? 'margin-bottom:4px;color:var(--err-text)' : 'margin-bottom:12px'}>
