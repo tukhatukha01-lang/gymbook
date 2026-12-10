@@ -1,6 +1,6 @@
 # Актуальное состояние QA (канонический отчёт)
 
-**Обновлён:** 09.12.2026 · **HEAD:** `fc0cd5e` · **Ветка:** `main` · **Live:** `assets/index-8PuJ8LsU.js` (asset match OK)
+**Обновлён:** 10.12.2026 · **HEAD (код):** `7a057e6` · **Ветка:** `main` · **Live:** `assets/index-CkhhHYFL.js` / `index-DZGaHFJu.css` (asset match OK)
 
 Это единственный актуальный отчёт о состоянии. Остальные файлы в `docs/qa/` — исторические
 артефакты прошлых этапов: их числа (243/26, 293/45, 296/39) относились к своим коммитам и
@@ -14,11 +14,11 @@
 | Юнит-тесты | `npm test` | ✅ 39 файлов / **321** |
 | Покрытие | `npm run test:coverage` | ✅ 88.90% stmts / 81.03% branches (порог 85/75) |
 | i18n | `npm run audit:i18n` | ✅ 416 ключей, все используются |
-| Сборка | `npm run build` | ✅ `index-8PuJ8LsU.js` 239.12 кБ (gzip 68.93) |
+| Сборка | `npm run build` | ✅ `index-CkhhHYFL.js` 239.12 кБ (gzip 68.92), `index-DZGaHFJu.css` 20.20 кБ |
 | Статические проверки | `npm run check` | ✅ 25/25 |
 | E2E | `npx playwright test` | ✅ **55/55** |
-| UX/a11y | `npm run audit:ux` | ✅ тапы ≥44, контраст AA, DOM 412 |
-| CI | `gh run list` | ✅ зелёный на `545370a` (run 48194310935) |
+| UX/a11y | `npm run audit:ux` | ✅ тапы ≥44, контраст AA, DOM 283 (бюджет 3500) |
+| CI | `gh run list` | ⚠ на `7a057e6` не запускался; локально все гейты зелёные |
 
 ## Открытые проблемы
 
@@ -29,6 +29,7 @@
 
 - Аудит состояния и план спринтов: `docs/audit/gymbook-2.2-audit.md`
 - Соответствие ТЗ «быстрее, надёжнее, приватнее»: `docs/audit/tz-compliance.md`
+- Дизайн-система, иконки и ритм: `docs/design/iconography.md`
 - Роли и правила команды: `docs/agents/README.md`
 - Автоматизации: `docs/automation/README.md`
 
