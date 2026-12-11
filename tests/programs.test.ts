@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { PROGRAMS, seedProgram, libByName, EQN, muscleResolver } from '../src/data/programs';
+import { EXTERNAL_MUSCLES, externalMuscle } from '../src/data/externalMuscles';
+import EXTERNAL from '../src/data/programs-external.json';
 import type { Program } from '../src/types';
 
 describe('каталог программ', () => {
@@ -31,9 +33,9 @@ describe('каталог программ', () => {
   });
 });
 
-describe('muscleResolver', () => {
-  const program = (ex: Program['days'][number]['ex']): Program => ({ name: 'P', id: 'p', days: [{ n: 'A', ex }] });
+const program = (ex: Program['days'][number]['ex']): Program => ({ name: 'P', id: 'p', days: [{ n: 'A', ex }] });
 
+describe('muscleResolver', () => {
   it('находит группу по библиотеке и по слоту программы', () => {
     const resolve = muscleResolver(
       program([{ n: 'Жим штанги лёжа', eq: 'bar', sets: 3, minR: 8, maxR: 10, w: 30 }]),
@@ -72,5 +74,41 @@ describe('muscleResolver', () => {
       ]),
     );
     expect(resolve('Жим штанги лёжа')).toBe('Грудь');
+  });
+});
+
+describe('externalMuscles', () => {
+  it('покрывает имена встроенных внешних программ', () => {
+    expect(EXTERNAL_MUSCLES.size).toBeGreaterThanOrEqual(60);
+    expect(externalMuscle('Тяга к лицу')).toBe('Плечи');
+    expect(externalMuscle('Chest Dip')).toBe('Грудь');
+    expect(externalMuscle('hyp: Hack Squat')).toBe('Ноги');
+    expect(externalMuscle('Bicep Curl, EZ Bar')).toBe('Руки');
+  });
+
+  it('плейсхолдеры без смысла остаются без группы', () => {
+    expect(externalMuscle('accA')).toBeUndefined();
+    expect(externalMuscle('acc')).toBeUndefined();
+  });
+
+  it('карта синхронна с programs-external.json', () => {
+    const names = new Set<string>();
+    for (const p of EXTERNAL as { days: { ex: { n: string }[] }[] }[]) {
+      for (const d of p.days) for (const e of d.ex) names.add(e.n);
+    }
+    expect(names.size).toBe(70);
+    for (const key of EXTERNAL_MUSCLES.keys()) expect(names.has(key)).toBe(true);
+    expect(EXTERNAL_MUSCLES.size).toBe(67);
+    // Единственные непокрытые — бессмысленные плейсхолдеры. Если в каталог добавят
+    // новое имя без записи в карте, этот тест упадёт (иначе покрытие тихо просядет).
+    expect([...names].filter((n) => !EXTERNAL_MUSCLES.has(n)).sort()).toEqual(['acc', 'accA', 'accB']);
+  });
+
+  it('резолвер использует внешнюю карту, но программа важнее', () => {
+    expect(muscleResolver(program([]))('Тяга к лицу')).toBe('Плечи');
+    const custom = muscleResolver(
+      program([{ n: 'Тяга к лицу', m: 'Спина', eq: 'cable', sets: 3, minR: 12, maxR: 15, w: 10 }]),
+    );
+    expect(custom('Тяга к лицу')).toBe('Спина');
   });
 });

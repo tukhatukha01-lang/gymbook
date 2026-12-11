@@ -4,6 +4,7 @@
 import type { Program } from '../types';
 import { STARTW } from '../domain/progression';
 import RF_PROGRAMS from './programs-ru.json';
+import { externalMuscle } from './externalMuscles';
 
 export const EQN: Record<string, string> = { bar: 'штанга', db: 'гантели', mach: 'тренажёр', cable: 'блок', bw: 'свой вес' };
 
@@ -43,9 +44,10 @@ export function libByName(name: string): LibItem | null {
 
 /**
  * Резолвер «упражнение → группа мышц» для аналитики.
- * Основа — библиотека LIB; слоты активной программы имеют приоритет, потому что
- * пользовательская программа может задать свою группу для того же упражнения.
- * Неизвестное имя возвращает undefined — вызывающий сам решает (в аналитике это Unclassified).
+ * Приоритет: слоты активной программы → библиотека LIB → авто-карта внешних программ.
+ * Программа может задать свою группу; LIB — курируемый источник; внешние программы
+ * (17 JSON, 260 слотов) получают группу из `externalMuscles.ts`.
+ * Неизвестное имя возвращает undefined — в аналитике это Unclassified.
  */
 export function muscleResolver(program: Program): (name: string) => string | undefined {
   const map = new Map<string, string>();
@@ -58,7 +60,7 @@ export function muscleResolver(program: Program): (name: string) => string | und
       if (m && m !== 'Своё') map.set(ex.n, m);
     }
   }
-  return (name) => map.get(name);
+  return (name) => map.get(name) ?? externalMuscle(name);
 }
 
 export type ExTuple = [string, number, number, number];
