@@ -17,5 +17,6 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "tests", "coach"]
+  "include": ["src", "tests", "coach"],
+  "exclude": ["coach/vite.config.mts"]
 }

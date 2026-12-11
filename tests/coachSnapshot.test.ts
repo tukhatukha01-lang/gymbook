@@ -210,6 +210,18 @@ describe('parseCoachSnapshot', () => {
       { n: 'Жим', w: 50, r: 5, s: 1, done: true, k: { evil: 1 } as unknown as string },
     ]);
     expect(parseCoachSnapshot({ ...snap, sessions: [badK] })).toEqual({ ok: false, error: 'bad-sessions' });
+    // Границы чисел те же, что в приложении: 1000 кг / 999 повторов / 20 подходов.
+    for (const bad of [
+      { n: 'Жим', w: 2000, r: 5, s: 1, done: true },
+      { n: 'Жим', w: 50, r: 1000, s: 1, done: true },
+      { n: 'Жим', w: 50, r: 5, s: 21, done: true },
+      { n: 'Жим', w: 50, r: 5, s: 1, done: true, setsLog: Array.from({ length: 21 }, () => ({ w: 50, r: 5 })) },
+    ]) {
+      expect(parseCoachSnapshot({ ...snap, sessions: [session('2026-12-08', 1, true, [bad])] })).toEqual({
+        ok: false,
+        error: 'bad-sessions',
+      });
+    }
     const many = Array.from({ length: MAX_SESSIONS + 1 }, () => session('2026-12-08'));
     expect(parseCoachSnapshot({ ...snap, sessions: many })).toEqual({ ok: false, error: 'too-many-sessions' });
     const wide = session('2026-12-08', 1, true, Array.from({ length: MAX_ITEMS_PER_SESSION + 1 }, () => ({

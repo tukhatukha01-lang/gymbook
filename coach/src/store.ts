@@ -1,5 +1,5 @@
 // Хранилище Coach: контракт репозитория и in-memory реализация.
-// IndexedDB-адаптер (coach.v1) появится отдельно; бизнес-логика не должна зависеть
+// IndexedDB-адаптер лежит в idb.ts (та же схема coach.v1); бизнес-логика не зависит
 // от того, где лежат данные, поэтому импортёр работает с этим интерфейсом.
 // Репозиторий отдаёт копии: мутация результата не должна менять хранилище.
 
@@ -113,6 +113,11 @@ export class MemoryCoachRepo implements CoachRepo {
     return this.snapshots
       .filter((s) => s.clientId === clientId)
       .map(cloneStored)
-      .sort((a, b) => b.snapshot.period.to.localeCompare(a.snapshot.period.to));
+      .sort(
+        (a, b) =>
+          b.snapshot.period.to.localeCompare(a.snapshot.period.to) ||
+          b.importedAt.localeCompare(a.importedAt) ||
+          b.snapshot.exportedAt.localeCompare(a.snapshot.exportedAt),
+      );
   }
 }

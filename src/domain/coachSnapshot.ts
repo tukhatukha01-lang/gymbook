@@ -7,6 +7,7 @@
 import type { DB, LogEntry, LogItem, SetEntry } from '../types';
 import { hardSets, e1rmByExercise, muscleVolumeByWeek, weekTonnageSeries } from './analytics';
 import { dkey } from './dates';
+import { MAX_REPS, MAX_SETS, MAX_WEIGHT } from './sets';
 
 export const COACH_SNAPSHOT_FORMAT = 'gymbook-coach-client';
 export const COACH_SNAPSHOT_VERSION = 1 as const;
@@ -205,14 +206,19 @@ function validSession(s: unknown, from: string, to: string): s is LogEntry {
   return s.items.every((it) => {
     if (!isObj(it)) return false;
     if (typeof it.n !== 'string' || !it.n.trim()) return false;
-    if (!isNonNeg(it.w) || !isNonNeg(it.r) || !isNonNeg(it.s)) return false;
+    // Те же границы, что в приложении и валидаторе импорта: 1000 кг / 999 повторов / 20 подходов.
+    if (!isNonNeg(it.w) || it.w > MAX_WEIGHT) return false;
+    if (!isNonNeg(it.r) || it.r > MAX_REPS) return false;
+    if (!isNonNeg(it.s) || it.s > MAX_SETS) return false;
     if (it.done !== undefined && typeof it.done !== 'boolean') return false;
     if (it.rir !== undefined && !isNonNeg(it.rir)) return false;
     if (it.day !== undefined && typeof it.day !== 'string') return false;
     if (it.k !== undefined && typeof it.k !== 'string') return false;
     if (it.setsLog !== undefined) {
-      if (!Array.isArray(it.setsLog) || it.setsLog.length > 50) return false;
-      if (!it.setsLog.every((x) => isObj(x) && isNonNeg(x.w) && isNonNeg(x.r))) return false;
+      if (!Array.isArray(it.setsLog) || it.setsLog.length > MAX_SETS) return false;
+      if (!it.setsLog.every((x) => isObj(x) && isNonNeg(x.w) && x.w <= MAX_WEIGHT && isNonNeg(x.r) && x.r <= MAX_REPS)) {
+        return false;
+      }
     }
     return true;
   });

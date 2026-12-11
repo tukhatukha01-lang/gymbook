@@ -18,7 +18,10 @@
     "zip": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/make-zip.ps1",
     "deploy": "npm run build && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-pages.ps1",
     "test:coverage": "vitest run --coverage",
-    "audit:i18n": "node scripts/i18n-audit.mjs"
+    "audit:i18n": "node scripts/i18n-audit.mjs",
+    "coach:dev": "vite --config coach/vite.config.mts",
+    "coach:build": "vite build --config coach/vite.config.mts",
+    "coach:preview": "vite preview --config coach/vite.config.mts --port 5181"
   },
   "engines": {
     "node": ">=18"
