@@ -22,7 +22,7 @@
 
 ## Открытые проблемы
 
-`docs/automation/open-issues.md` — 0 открытых + 15 `fixed_pending_verify`; независимое ревью спринтов 1–2 (домен + QA) проведено, находки закрыты — [ответ на ревью](review-sprint1-2-response.md).
+`docs/automation/open-issues.md` — 2 открытых (`ANALYTICS-1`, `ANALYTICS-2`) + 15 `fixed_pending_verify`; независимое ревью спринтов 1–2 (домен + QA) проведено, находки закрыты — [ответ на ревью](review-sprint1-2-response.md).
 Критичные для следующего спринта: `DATA-7`, `DATA-8`, `IMP-1`, `PERF-1`.
 
 ## Где смотреть детали
