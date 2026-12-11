@@ -94,3 +94,28 @@ test('i18n: переключение RU/EN в настройках работа�
   await page.reload();
   await expect(page.getByRole('tab', { name: 'Workout' })).toBeVisible();
 });
+
+test('E4: объём по мышцам за неделю виден после записанного подхода', async ({ page }) => {
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const db = defaultDB();
+  db.program.days = [
+    { n: 'А', ex: [{ n: 'Жим штанги лёжа', m: 'Грудь', eq: 'bar', w: 30, sets: 3, minR: 8, maxR: 10 }] },
+  ];
+  db.onb = { quiz: 1, prog: 1, food: 1, work: 1 };
+  db.log = [
+    {
+      d: today,
+      day: 'А',
+      finished: true,
+      items: [{ n: 'Жим штанги лёжа', w: 50, r: 8, s: 3, done: true }],
+    },
+  ];
+  await seed(page, db);
+
+  await page.getByRole('tab', { name: 'Прогресс' }).click();
+  await expect(page.getByText('Объём по мышцам')).toBeVisible();
+  const row = page.locator('.row', { hasText: 'Грудь' }).first();
+  await expect(row).toContainText('3 подх.');
+  await expect(row).toContainText(/1\s200/);
+});

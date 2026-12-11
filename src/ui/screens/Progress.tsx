@@ -6,6 +6,8 @@ import { fmt, fmtWeight, pluralRu } from '../../format';
 import { todayKey, dkey } from '../../domain/dates';
 import { weekKey, weekTonnage, tonnageOf } from '../../domain/progression';
 import { lastWeekMondays, bestRecords, oneRepMax } from '../../domain/stats';
+import { muscleVolumeByWeek, UNCLASSIFIED } from '../../domain/analytics';
+import { muscleResolver } from '../../data/programs';
 import { t, locale, getLang } from '../../i18n';
 import { Icon } from '../components/Icon';
 
@@ -33,6 +35,12 @@ export function Progress() {
 
   const records = useMemo(() => bestRecords(db.log).slice(0, 5), [db.log]);
   const total = useMemo(() => db.log.filter((h) => h.finished).length, [db.log]);
+
+  // Объём по мышцам за текущую ISO-неделю: подходы + тоннаж, неизвестное — «Без группы».
+  const muscleRows = useMemo(() => {
+    const resolve = muscleResolver(db.program);
+    return muscleVolumeByWeek(db.log, weekKey(today), resolve);
+  }, [db.log, db.program, today]);
 
   const base = new Date();
   base.setDate(1);
@@ -80,6 +88,31 @@ export function Progress() {
           <div class="empty" style="padding:20px 8px;flex-direction:column;gap:8px">
             <Icon name="progress" size={24} />
             {t('stat.emptyVolume')}
+          </div>
+        )}
+      </div>
+
+      <div class="card">
+        <div class="headline" style="margin-bottom:4px">
+          {t('stat.muscleVolume')}
+        </div>
+        <div class="caption" style="margin-bottom:12px">
+          {t('stat.muscleVolumeSub')}
+        </div>
+        {muscleRows.length ? (
+          muscleRows.map((m) => (
+            <div class="row" key={m.muscle}>
+              <span class="rn">{m.muscle === UNCLASSIFIED ? t('stat.unclassified') : m.muscle}</span>
+              <span class="rv">
+                {m.sets === 1 ? t('stat.setsShortOne') : t('stat.setsShort', { n: m.sets })}
+                {m.tonnage > 0 ? ' · ' + fmt(m.tonnage) + ' ' + t('stat.kg') : ''}
+              </span>
+            </div>
+          ))
+        ) : (
+          <div class="empty" style="padding:20px 8px;flex-direction:column;gap:8px">
+            <Icon name="progress" size={24} />
+            {t('stat.emptyMuscleVolume')}
           </div>
         )}
       </div>

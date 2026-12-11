@@ -41,6 +41,26 @@ export function libByName(name: string): LibItem | null {
   return LIB.find((x) => x.n === name) || null;
 }
 
+/**
+ * Резолвер «упражнение → группа мышц» для аналитики.
+ * Основа — библиотека LIB; слоты активной программы имеют приоритет, потому что
+ * пользовательская программа может задать свою группу для того же упражнения.
+ * Неизвестное имя возвращает undefined — вызывающий сам решает (в аналитике это Unclassified).
+ */
+export function muscleResolver(program: Program): (name: string) => string | undefined {
+  const map = new Map<string, string>();
+  for (const l of LIB) map.set(l.n, l.m);
+  for (const day of program.days || []) {
+    for (const ex of day.ex || []) {
+      // m приходит из импорта/старой базы: пустая строка и плейсхолдер «Своё» —
+      // это «группа неизвестна», а не реальная мышца.
+      const m = typeof ex.m === 'string' ? ex.m.trim() : '';
+      if (m && m !== 'Своё') map.set(ex.n, m);
+    }
+  }
+  return (name) => map.get(name);
+}
+
 export type ExTuple = [string, number, number, number];
 
 export interface ProgramTemplate {
