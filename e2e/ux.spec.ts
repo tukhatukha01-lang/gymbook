@@ -118,4 +118,13 @@ test('E4: объём по мышцам за неделю виден после �
   const row = page.locator('.row', { hasText: 'Грудь' }).first();
   await expect(row).toContainText('3 подх.');
   await expect(row).toContainText(/1\s200/);
+
+  // EN: метки мышц локализованы, а не показаны по-русски
+  await page.getByRole('button', { name: 'Настройки', exact: true }).click();
+  await page.getByRole('button', { name: 'English' }).click();
+  await page.keyboard.press('Escape');
+  await page.getByRole('tab', { name: 'Progress' }).click();
+  await expect(page.getByText('Volume by muscle')).toBeVisible();
+  await expect(page.locator('.row', { hasText: 'Chest' })).toBeVisible();
+  await expect(page.getByText('Грудь')).toHaveCount(0);
 });

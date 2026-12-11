@@ -17,7 +17,7 @@ const DICTS = [
 ];
 
 /** Префиксы, которые собираются в рантайме (`t(('settings.hint.' + level) as TKey)`). */
-const DYNAMIC_PREFIXES = ['settings.hint.', 'cat.', 'eq.', 'settings.activity.'];
+const DYNAMIC_PREFIXES = ['settings.hint.', 'cat.', 'eq.', 'settings.activity.', 'muscle.'];
 
 const files = [];
 (function walk(dir) {

@@ -12,6 +12,17 @@ export const coreRu = {
   'app.recoveryRestore': 'Восстановить из снимка',
   'app.recoveryDiscard': 'Начать с пустой базой',
   'app.recoveryForget': 'Продолжить с текущими данными',
+
+  // --- группы мышц (аналитика) ---
+  'muscle.chest': 'Грудь',
+  'muscle.back': 'Спина',
+  'muscle.legs': 'Ноги',
+  'muscle.glutes': 'Ягодицы',
+  'muscle.shoulders': 'Плечи',
+  'muscle.arms': 'Руки',
+  'muscle.core': 'Кор',
+  'muscle.cardio': 'Кардио',
+
   'sheet.closeHandle': 'Свернуть лист',
   'app.recoveryDiscardConfirm':
     'Удалить нечитаемые данные и начать с пустой базы? Сначала лучше скачать файл.',
@@ -204,6 +215,17 @@ export const coreEn = {
   'app.recoveryRestore': 'Restore from snapshot',
   'app.recoveryDiscard': 'Start with an empty database',
   'app.recoveryForget': 'Continue with current data',
+
+  // --- muscle groups (analytics) ---
+  'muscle.chest': 'Chest',
+  'muscle.back': 'Back',
+  'muscle.legs': 'Legs',
+  'muscle.glutes': 'Glutes',
+  'muscle.shoulders': 'Shoulders',
+  'muscle.arms': 'Arms',
+  'muscle.core': 'Core',
+  'muscle.cardio': 'Cardio',
+
   'sheet.closeHandle': 'Collapse sheet',
   'app.recoveryDiscardConfirm':
     'Delete the unreadable data and start with an empty database? Download the file first.',

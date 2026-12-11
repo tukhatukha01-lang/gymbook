@@ -5,6 +5,7 @@ import { LIB } from '../../data/programs';
 import { STARTW } from '../../domain/progression';
 import { applyProgram, updateProgram } from '../../data/mutations';
 import { t } from '../../i18n';
+import { muscleLabel } from '../../i18n/muscle';
 import { parseNum } from '../../format';
 import { DecimalInput } from '../components/DecimalInput';
 import { SheetHandle } from '../components/SheetHandle';
@@ -150,7 +151,7 @@ export function Builder({ initial, onDone }: BuilderProps) {
                   }}
                 >
                   <span class="pn">{x.n}</span>
-                  <span class="pv">{x.m}</span>
+                  <span class="pv">{muscleLabel(x.m)}</span>
                 </div>
               ))}
             </div>

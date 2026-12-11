@@ -5,6 +5,7 @@ import { warmupSets, plateCalculator } from '../../domain/plates';
 import { recentResults, oneRepMax, exerciseSeries, rmTable } from '../../domain/stats';
 import { fmtWeight } from '../../format';
 import { locale, t, type TKey } from '../../i18n';
+import { muscleLabel } from '../../i18n/muscle';
 import { beep } from '../feedback';
 import { SheetHandle } from './SheetHandle';
 
@@ -171,7 +172,7 @@ export function ExerciseSheet({
         {exercise.n}
       </div>
       <div class="caption" style="margin-bottom:8px">
-        {exercise.m ? exercise.m + ' · ' : ''}
+        {exercise.m ? muscleLabel(exercise.m) + ' · ' : ''}
         {EQ_KEY[exercise.eq] ? t(EQ_KEY[exercise.eq]) : exercise.eq}
       </div>
 

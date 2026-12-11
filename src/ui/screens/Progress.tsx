@@ -9,6 +9,7 @@ import { lastWeekMondays, bestRecords, oneRepMax } from '../../domain/stats';
 import { muscleVolumeByWeek, UNCLASSIFIED } from '../../domain/analytics';
 import { muscleResolver } from '../../data/programs';
 import { t, locale, getLang } from '../../i18n';
+import { muscleLabel } from '../../i18n/muscle';
 import { Icon } from '../components/Icon';
 
 export function Progress() {
@@ -102,7 +103,9 @@ export function Progress() {
         {muscleRows.length ? (
           muscleRows.map((m) => (
             <div class="row" key={m.muscle}>
-              <span class="rn">{m.muscle === UNCLASSIFIED ? t('stat.unclassified') : m.muscle}</span>
+              <span class="rn">
+                {m.muscle === UNCLASSIFIED ? t('stat.unclassified') : muscleLabel(m.muscle)}
+              </span>
               <span class="rv">
                 {m.sets === 1 ? t('stat.setsShortOne') : t('stat.setsShort', { n: m.sets })}
                 {m.tonnage > 0 ? ' · ' + fmt(m.tonnage) + ' ' + t('stat.kg') : ''}
