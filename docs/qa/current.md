@@ -1,6 +1,6 @@
 # Актуальное состояние QA (канонический отчёт)
 
-**Обновлён:** 11.12.2026 · **HEAD (код):** `778c80b` · **Ветка:** `main` · **Live:** `assets/index-CaYb_gBZ.js` / `index-DZGaHFJu.css` (asset match OK, smoke OK)
+**Обновлён:** 11.12.2026 · **HEAD (код):** `4ccc9c5` · **Ветка:** `main` · **Live:** `assets/index-CaYb_gBZ.js` (старый; локализация меток ждёт деплоя)
 
 Это единственный актуальный отчёт о состоянии. Остальные файлы в `docs/qa/` — исторические
 артефакты прошлых этапов: их числа (243/26, 293/45, 296/39) относились к своим коммитам и
@@ -11,18 +11,18 @@
 | Проверка | Команда | Результат |
 |---|---|---|
 | Типы | `npm run typecheck` | ✅ 0 ошибок |
-| Юнит-тесты | `npm test` | ✅ 40 файлов / **354** |
-| Покрытие | `npm run test:coverage` | ✅ 89.50% stmts / 81.70% branches (порог 85/75) |
-| i18n | `npm run audit:i18n` | ✅ 422 ключа, все используются |
-| Сборка | `npm run build` | ✅ `index-CaYb_gBZ.js` 243.64 кБ (gzip 70.07), `index-DZGaHFJu.css` 20.20 кБ |
+| Юнит-тесты | `npm test` | ✅ 40 файлов / **357** |
+| Покрытие | `npm run test:coverage` | ✅ 89.53% stmts / 81.76% branches (порог 85/75) |
+| i18n | `npm run audit:i18n` | ✅ 430 ключей, все используются |
+| Сборка | `npm run build` | ✅ `index-BE5R08VP.js` 244.36 кБ (gzip 70.38), `index-DZGaHFJu.css` 20.20 кБ |
 | Статические проверки | `npm run check` | ✅ 25/25 |
 | E2E | `npx playwright test` | ✅ **56/56** |
 | UX/a11y | `npm run audit:ux` | ✅ тапы ≥44, контраст AA, DOM 283 (бюджет 3500) |
-| CI | `gh run list` | ⚠ на `778c80b` не проверялся; локально все гейты зелёные |
+| CI | `gh run list` | ⚠ на `4ccc9c5` не проверялся; локально все гейты зелёные |
 
 ## Открытые проблемы
 
-`docs/automation/open-issues.md` — 1 открытая (`ANALYTICS-2`) + 16 `fixed_pending_verify`; независимое ревью спринтов 1–2 (домен + QA) проведено, находки закрыты — [ответ на ревью](review-sprint1-2-response.md).
+`docs/automation/open-issues.md` — 0 открытых + 17 `fixed_pending_verify`; независимое ревью спринтов 1–2 (домен + QA) проведено, находки закрыты — [ответ на ревью](review-sprint1-2-response.md).
 Критичные для следующего спринта: `DATA-7`, `DATA-8`, `IMP-1`, `PERF-1`.
 
 ## Где смотреть детали
